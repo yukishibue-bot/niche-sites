@@ -194,6 +194,21 @@ footer.site .copy{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255
 </div>
 </div></div>
 
+
+<section id="fee-check"><div class="wrap">
+<h2>撮影料金目安ツール｜プランで調べる</h2>
+<p>その撮影、いくらが相場？ プランの種類を選ぶと収録料金の目安を表示します。撮影時間と納品枚数はプランごとに違うため、条件もあわせてご確認ください。</p>
+<div style="border:1px solid #e5e0d8;border-radius:12px;padding:20px;margin:16px 0;background:#fff">
+<label>撮影プランの種類 <select id="fc-plan"><option value="代表プラン">代表プラン</option><option value="手軽なプラン">手軽なプラン</option><option value="長時間・複数回プラン">長時間・複数回プラン</option><option value="ニューボーンフォト">ニューボーンフォト</option></select></label>
+<p id="fc-result" style="font-weight:700;font-size:1.15em;margin-top:14px">条件を選ぶと目安を表示します。</p>
+<p style="font-size:.85em;color:#666">※このサイトに収録した公式公表料金から算出した目安です。実際の料金は条件・見積もりで変わります。出典と確認日は各料金表をご覧ください。</p>
+</div>
+<script>
+const D={"\u4ee3\u8868\u30d7\u30e9\u30f3": {"min": 11000, "max": 42900, "med": 24200, "n": 5}, "\u624b\u8efd\u306a\u30d7\u30e9\u30f3": {"min": 10780, "max": 11000, "med": 10780, "n": 3}, "\u9577\u6642\u9593\u30fb\u8907\u6570\u56de\u30d7\u30e9\u30f3": {"min": 52800, "max": 65780, "med": 56100, "n": 3}, "\u30cb\u30e5\u30fc\u30dc\u30fc\u30f3\u30d5\u30a9\u30c8": {"min": 24200, "max": 49500, "med": 36850, "n": 2}};function fc(){const d=D[document.getElementById("fc-plan").value];document.getElementById("fc-result").textContent="撮影料金目安： "+d.min.toLocaleString()+"円〜"+d.max.toLocaleString()+"円（中央値 "+d.med.toLocaleString()+"円／収録"+d.n+"件）";}
+document.getElementById("fc-plan").addEventListener("change",fc);fc();
+</script>
+</div></section>
+
 <section id="standard"><div class="wrap">
 <div class="sec-head">
 <div class="eyebrow">STANDARD PLAN</div><div class="rule"></div>
@@ -202,7 +217,7 @@ footer.site .copy{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255
 </div>
 <table class="cmp"><thead><tr><th>サービス</th><th>プラン</th><th>条件</th><th>料金</th></tr></thead><tbody><tr><td data-label="サービス"><a href="/services/ourphoto/">OurPhoto（アワーフォト）</a></td><td data-label="プラン">出張撮影 1枠</td><td data-label="条件">税込・50分・30枚以上。フォトグラファーで料金が異なる</td><td data-label="料金" class=price>11,000円〜</td></tr><tr><td data-label="サービス"><a href="/services/photoru/">ふぉとる</a></td><td data-label="プラン">おすすめ撮影プラン</td><td data-label="条件">税込・2時間以内・出張費込み</td><td data-label="料金" class=price>21,780円</td></tr><tr><td data-label="サービス"><a href="/services/fotowa/">fotowa（フォトワ）</a></td><td data-label="プラン">撮影基本料（平日）</td><td data-label="条件">税込・60分・75枚以上・出張料込み</td><td data-label="料金" class=price>24,200円</td></tr><tr><td data-label="サービス"><a href="/services/lovegraph/">ラブグラフ（Lovegraph）</a></td><td data-label="プラン">スタンダードプラン</td><td data-label="条件">税込・60〜90分・75枚以上</td><td data-label="料金" class=price>26,180円〜</td></tr><tr><td data-label="サービス"><a href="/services/lifesnap/">LIFESNAP（ライフスナップ）</a></td><td data-label="プラン">七五三・お宮参り・家族写真（1ロケーション）</td><td data-label="条件">税込（公式表示は税別39,000円）・約60〜90分・約100〜120枚</td><td data-label="料金" class=price>42,900円</td></tr></tbody></table>
 <p class="src">出典：各サービスの公式ページ（2026-11-20確認）。LIFESNAPの公式表示は税別39,000円のため、税込42,900円に換算して表示しています。フォトグラファーごとに料金が変わるサービスは、最安の目安を表示しています。</p>
-<div class="ad-slot" style="margin-top:28px">広告（PR）</div>
+<div class="ad-slot" style="margin-top:28px"><span style="display:inline-block;border:1px solid #8a846e;border-radius:4px;padding:0 6px;margin-right:8px;font-size:11px;">PR</span>出張撮影の依頼なら <a href="https://px.a8.net/svt/ejp?a8mat=4BGV64+4LJJZM+58O8+5YJRM" rel="sponsored noopener" target="_blank" style="color:#5a5340;font-weight:700;text-decoration:underline;">OurPhotoの公式サイトを見る</a><p style="margin:8px 0 0;font-size:11px;color:#8a846e;">※本ページはプロモーションを含みます</p></div>
 </div></section>
 
 <section class="pale" id="services"><div class="wrap">

@@ -205,6 +205,22 @@ footer.site a{color:#2fbf8f}
 </div>
 </div></div>
 
+
+<section id="fee-check"><div class="wrap">
+<h2>駆除料金目安ツール｜害虫と広さで調べる</h2>
+<p>その害虫、いくらで駆除できる？ 種類を選ぶと収録した公式料金から目安を表示します。シロアリは面積を入れてください。</p>
+<div style="border:1px solid #e5e0d8;border-radius:12px;padding:20px;margin:16px 0;background:#fff">
+<label>害虫の種類 <select id="fc-pest"><option value="シロアリ駆除">シロアリ駆除</option><option value="ゴキブリ駆除">ゴキブリ駆除</option><option value="ハチ・蜂の巣駆除">ハチ・蜂の巣駆除</option><option value="ネズミ駆除">ネズミ駆除</option><option value="トコジラミ駆除">トコジラミ駆除</option><option value="ムカデ・アリ・ダニ等の駆除">ムカデ・アリ・ダニ等の駆除</option></select></label><br>
+<label>シロアリの場合の床面積（㎡） <input id="fc-area" type="number" value="60" min="1" step="1"> ※シロアリは㎡単価（1,320円〜2,475円／㎡・中央値1,925円）で計算します</label>
+<p id="fc-result" style="font-weight:700;font-size:1.15em;margin-top:14px">条件を選ぶと目安を表示します。</p>
+<p style="font-size:.85em;color:#666">※このサイトに収録した公式公表料金から算出した目安です。実際の料金は条件・見積もりで変わります。出典と確認日は各料金表をご覧ください。</p>
+</div>
+<script>
+const D={"\u30b7\u30ed\u30a2\u30ea\u99c6\u9664": {"min": 1320, "max": 2475, "med": 1925, "n": 4}, "\u30b4\u30ad\u30d6\u30ea\u99c6\u9664": {"min": 16500, "max": 60500, "med": 39600, "n": 8}, "\u30cf\u30c1\u30fb\u8702\u306e\u5de3\u99c6\u9664": {"min": 12100, "max": 49500, "med": 30250, "n": 4}, "\u30cd\u30ba\u30df\u99c6\u9664": {"min": 14300, "max": 260000, "med": 71000, "n": 4}, "\u30c8\u30b3\u30b8\u30e9\u30df\u99c6\u9664": {"min": 20000, "max": 93500, "med": 56750, "n": 2}, "\u30e0\u30ab\u30c7\u30fb\u30a2\u30ea\u30fb\u30c0\u30cb\u7b49\u306e\u99c6\u9664": {"min": 11000, "max": 27500, "med": 22000, "n": 5}};function fc(){const k=document.getElementById("fc-pest").value;const d=D[k];const r=document.getElementById("fc-result");if(k.indexOf("シロアリ")===0){const a=+document.getElementById("fc-area").value||0;r.textContent="駆除料金目安： "+Math.round(1320*a).toLocaleString()+"円〜"+Math.round(2475*a).toLocaleString()+"円（中央値単価では "+Math.round(1925*a).toLocaleString()+"円／面積 "+a+"㎡）";}else{r.textContent="駆除料金目安： "+d.min.toLocaleString()+"円〜"+d.max.toLocaleString()+"円（中央値 "+d.med.toLocaleString()+"円／収録"+d.n+"件）";}}
+document.getElementById("fc-pest").addEventListener("change",fc);document.getElementById("fc-area").addEventListener("input",fc);fc();
+</script>
+</div></section>
+
 <section><div class="wrap">
 <div class="sec-head"><p class="eyebrow">OUR PROMISE</p><h2>このデータベースの3つの約束</h2></div>
 <div class="trust">
@@ -212,7 +228,7 @@ footer.site a{color:#2fbf8f}
 <div class="tcard"><b>「〜」は総額ではないと明示</b><p>多くの料金は、いちばん軽い被害を想定した下限の目安です。面積・種類・契約期間など、金額が変わる条件をレコードごとに条件欄で区別しています。</p></div>
 <div class="tcard"><b>確認できないものは「公表なし」</b><p>公式サイトに金額の記載がない項目は、推測で補わず「公表なし」と正直に表示します。たとえば三共消毒のシロアリ駆除は、公式サイトでは調査後の見積もりとされています。</p></div>
 </div>
-<div class="adslot">PR（広告枠）</div>
+<div class="adslot"><span style="display:inline-block;border:1px solid #8a846e;border-radius:4px;padding:0 6px;margin-right:8px;font-size:11px;">PR</span>害虫駆除の相談なら <a href="https://px.a8.net/svt/ejp?a8mat=4BGV64+P14LE+39GM+5AIXAQ" rel="sponsored noopener" target="_blank" style="color:#5a5340;font-weight:700;text-decoration:underline;">害虫駆除110番の公式サイトを見る</a><p style="margin:8px 0 0;font-size:11px;color:#8a846e;">※本ページはプロモーションを含みます</p></div>
 </div></section>
 
 <section class="alt" id="categories"><div class="wrap">
@@ -226,7 +242,7 @@ footer.site a{color:#2fbf8f}
 <p>全27件の収録データの要約です。対象ごとに金額の決まり方が違うため、実際には対象別のページで条件まで確認することをおすすめします。</p></div>
 <table class="compare"><thead><tr><th>対象</th><th>中央値</th><th>収録レンジ</th><th>件数</th><th>出典</th></tr></thead>
 <tbody><tr><td data-label="対象"><a href="/category/shiroari/">シロアリ駆除</a></td><td data-label="中央値" class="price">1,925円／㎡</td><td data-label="収録レンジ">1,320円〜2,475円</td><td data-label="件数">4件</td><td data-label="出典">ダスキン ターミニックス、害虫駆除110番、株式会社雨宮</td></tr><tr><td data-label="対象"><a href="/category/gokiburi/">ゴキブリ駆除</a></td><td data-label="中央値" class="price">39,600円</td><td data-label="収録レンジ">16,500円〜60,500円</td><td data-label="件数">8件</td><td data-label="出典">ダスキン ターミニックス、三共消毒、害虫駆除110番</td></tr><tr><td data-label="対象"><a href="/category/hachi/">ハチ・蜂の巣駆除</a></td><td data-label="中央値" class="price">30,250円</td><td data-label="収録レンジ">12,100円〜49,500円</td><td data-label="件数">4件</td><td data-label="出典">ダスキン ターミニックス、害虫駆除110番</td></tr><tr><td data-label="対象"><a href="/category/nezumi/">ネズミ駆除</a></td><td data-label="中央値" class="price">71,000円</td><td data-label="収録レンジ">14,300円〜260,000円</td><td data-label="件数">4件</td><td data-label="出典">三共消毒、害獣駆除110番</td></tr><tr><td data-label="対象"><a href="/category/tokojirami/">トコジラミ駆除</a></td><td data-label="中央値" class="price">56,750円</td><td data-label="収録レンジ">20,000円〜93,500円</td><td data-label="件数">2件</td><td data-label="出典">ダスキン ターミニックス、害虫駆除110番</td></tr><tr><td data-label="対象"><a href="/category/other/">ムカデ・アリ・ダニ等の駆除</a></td><td data-label="中央値" class="price">22,000円</td><td data-label="収録レンジ">11,000円〜27,500円</td><td data-label="件数">5件</td><td data-label="出典">ダスキン ターミニックス、害虫駆除110番</td></tr></tbody></table>
-<div class="adslot">PR（広告枠）</div>
+<div class="adslot"><span style="display:inline-block;border:1px solid #8a846e;border-radius:4px;padding:0 6px;margin-right:8px;font-size:11px;">PR</span>害虫駆除の相談なら <a href="https://px.a8.net/svt/ejp?a8mat=4BGV64+P14LE+39GM+5AIXAQ" rel="sponsored noopener" target="_blank" style="color:#5a5340;font-weight:700;text-decoration:underline;">害虫駆除110番の公式サイトを見る</a><p style="margin:8px 0 0;font-size:11px;color:#8a846e;">※本ページはプロモーションを含みます</p></div>
 </div></section>
 
 <section class="alt"><div class="wrap">

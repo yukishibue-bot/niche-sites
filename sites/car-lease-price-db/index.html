@@ -208,6 +208,25 @@ footer.site a{color:#34d399}
 </div>
 </div></div>
 
+
+<section id="fee-check"><div class="wrap">
+<h2>総支払額シミュレーター｜月額から総額を出す</h2>
+<p>その月額、総額だといくら？ 月額・契約期間・ボーナス加算から契約満了までの総額と実質月額を試算します。月額の初期値はカテゴリ中央値からも選べます。</p>
+<div style="border:1px solid #e5e0d8;border-radius:12px;padding:20px;margin:16px 0;background:#fff">
+<label>車種カテゴリから月額を選ぶ <select id="fc-cat"><option value="19140">軽自動車（月額中央値 19,140円）</option><option value="28050">コンパクトカー（月額中央値 28,050円）</option><option value="30775">コンパクトSUV（月額中央値 30,775円）</option><option value="52965">SUV（ミドルサイズ以上）（月額中央値 52,965円）</option><option value="43945">ミニバン（月額中央値 43,945円）</option><option value="54285">セダン・ワゴン・スポーツ（月額中央値 54,285円）</option><option value="27500">ボーナス併用で月額はどう変わるか（KINTO・ヤリス）（月額中央値 27,500円）</option></select></label><br>
+<label>月額リース料（円） <input id="fc-monthly" type="number" value="20000" min="0" step="100"></label><br>
+<label>契約期間（か月） <input id="fc-months" type="number" value="84" min="1" step="1"></label><br>
+<label>ボーナス加算 1回（円） <input id="fc-bonus" type="number" value="0" min="0" step="1000"> × 年 <input id="fc-btimes" type="number" value="2" min="0" step="1"> 回</label>
+<p id="fc-result" style="font-weight:700;font-size:1.15em;margin-top:14px">条件を選ぶと目安を表示します。</p>
+<p style="font-size:.85em;color:#666">※このサイトに収録した公式公表料金から算出した目安です。実際の料金は条件・見積もりで変わります。出典と確認日は各料金表をご覧ください。</p>
+</div>
+<script>
+function fc(){const m=+document.getElementById("fc-monthly").value||0,mo=+document.getElementById("fc-months").value||0,b=+document.getElementById("fc-bonus").value||0,bt=+document.getElementById("fc-btimes").value||0;const years=mo/12;const btotal=Math.round(b*bt*years);const total=m*mo+btotal;document.getElementById("fc-result").textContent="総支払額の目安： "+total.toLocaleString()+"円（月額×"+mo+"か月 "+(m*mo).toLocaleString()+"円＋ボーナス加算 "+btotal.toLocaleString()+"円）／実質月額 "+Math.round(total/Math.max(mo,1)).toLocaleString()+"円";}
+document.getElementById("fc-cat").addEventListener("change",e=>{document.getElementById("fc-monthly").value=e.target.value;fc();});
+["fc-monthly","fc-months","fc-bonus","fc-btimes"].forEach(id=>document.getElementById(id).addEventListener("input",fc));fc();
+</script>
+</div></section>
+
 <section><div class="wrap">
 <div class="sec-head"><p class="eyebrow">OUR PROMISE</p><h2>このデータベースの3つの約束</h2></div>
 <div class="trust">
@@ -215,7 +234,7 @@ footer.site a{color:#34d399}
 <div class="tcard"><b>条件を必ず併記する</b><p>月額は契約年数・走行距離・ボーナス併用の有無で大きく変わります。レコードごとに条件を書き、条件の違う数字を混ぜた中央値は出しません。</p></div>
 <div class="tcard"><b>最安表示は「下限」と明示</b><p>車種別の金額は公式の最安表示（最安グレード等の最安条件）です。相場の上限ではなく下限の目安として読めるよう、すべてのページでその旨を書いています。</p></div>
 </div>
-<div class="adslot">PR（広告枠）</div>
+<div class="adslot"><span style="display:inline-block;border:1px solid #047857;border-radius:4px;padding:0 6px;margin-right:8px;font-size:11px;">PR</span>カーリースを検討中なら <a href="https://px.a8.net/svt/ejp?a8mat=4BGV64+8D5TU+4R22+60H7M" rel="sponsored noopener" target="_blank" style="color:#047857;font-weight:700;text-decoration:underline;">ニコノリの月額プランを見る</a><p style="margin:8px 0 0;font-size:11px;color:#82a495;">※本ページはプロモーションを含みます</p></div>
 </div></section>
 
 <section class="alt" id="categories"><div class="wrap">
@@ -229,7 +248,7 @@ footer.site a{color:#34d399}
 <p>収録データの要約です。いずれも公式の最安条件での表示を集計したもので、実際の見積もりは条件によって上がります。</p></div>
 <table class="compare"><thead><tr><th>ボディタイプ</th><th>中央値</th><th>収録レンジ</th><th>車種数</th><th>出典</th></tr></thead>
 <tbody><tr><td data-label="ボディタイプ"><a href="/category/kei/">軽自動車</a></td><td data-label="中央値" class="price">19,140円</td><td data-label="収録レンジ">15,290円〜22,440円</td><td data-label="車種数">16車種</td><td data-label="出典">おトクにマイカー 定額カルモくん 公式ラインアップ</td></tr><tr><td data-label="ボディタイプ"><a href="/category/compact/">コンパクトカー</a></td><td data-label="中央値" class="price">28,050円</td><td data-label="収録レンジ">23,710円〜42,350円</td><td data-label="車種数">14車種</td><td data-label="出典">おトクにマイカー 定額カルモくん 公式ラインアップ</td></tr><tr><td data-label="ボディタイプ"><a href="/category/compact-suv/">コンパクトSUV</a></td><td data-label="中央値" class="price">30,775円</td><td data-label="収録レンジ">24,090円〜38,940円</td><td data-label="車種数">14車種</td><td data-label="出典">おトクにマイカー 定額カルモくん 公式ラインアップ</td></tr><tr><td data-label="ボディタイプ"><a href="/category/suv/">SUV（ミドルサイズ以上）</a></td><td data-label="中央値" class="price">52,965円</td><td data-label="収録レンジ">44,880円〜100,540円</td><td data-label="車種数">10車種</td><td data-label="出典">おトクにマイカー 定額カルモくん 公式ラインアップ</td></tr><tr><td data-label="ボディタイプ"><a href="/category/minivan/">ミニバン</a></td><td data-label="中央値" class="price">43,945円</td><td data-label="収録レンジ">28,820円〜80,520円</td><td data-label="車種数">12車種</td><td data-label="出典">おトクにマイカー 定額カルモくん 公式ラインアップ</td></tr><tr><td data-label="ボディタイプ"><a href="/category/sedan-sports/">セダン・ワゴン・スポーツ</a></td><td data-label="中央値" class="price">54,285円</td><td data-label="収録レンジ">39,490円〜67,980円</td><td data-label="車種数">8車種</td><td data-label="出典">おトクにマイカー 定額カルモくん 公式ラインアップ</td></tr></tbody></table>
-<div class="adslot">PR（広告枠）</div>
+<div class="adslot"><span style="display:inline-block;border:1px solid #047857;border-radius:4px;padding:0 6px;margin-right:8px;font-size:11px;">PR</span>相場を比べたら、<a href="https://px.a8.net/svt/ejp?a8mat=4BGV64+8D5TU+4R22+60H7M" rel="sponsored noopener" target="_blank" style="color:#047857;font-weight:700;text-decoration:underline;">ニコノリの月額プランで確かめる</a><p style="margin:8px 0 0;font-size:11px;color:#82a495;">※本ページはプロモーションを含みます</p></div>
 </div></section>
 
 <section class="alt"><div class="wrap">

@@ -208,6 +208,24 @@ footer.site a{color:#34d399}
 </div>
 </div></div>
 
+
+<section id="fee-check"><div class="wrap">
+<h2>手取りシミュレーター｜代行手数料と清掃費を差し引く</h2>
+<p>あなたの民泊、いくら残る？ 月間売上に公表手数料率と清掃費・固定費を当てはめて試算します。料率をかける対象は会社ごとに違うため、条件もあわせてご確認ください。</p>
+<div style="border:1px solid #e5e0d8;border-radius:12px;padding:20px;margin:16px 0;background:#fff">
+<label>月間宿泊売上（円） <input id="fc-sales" type="number" value="300000" min="0" step="1000"></label><br>
+<label>運営代行手数料率 <select id="fc-rate"><option value="8">8%（公表値）</option><option value="10">10%（公表値）</option><option value="15" selected>15%（公表4件の中央値）</option><option value="20">20%（公表値）</option></select></label><br>
+<label>清掃費 1回（円） <input id="fc-clean" type="number" value="8000" min="0" step="500"> × 月 <input id="fc-times" type="number" value="8" min="0" step="1"> 回</label><br>
+<label>月額固定費（円） <input id="fc-fixed" type="number" value="10000" min="0" step="1000"></label>
+<p id="fc-result" style="font-weight:700;font-size:1.15em;margin-top:14px">条件を選ぶと目安を表示します。</p>
+<p style="font-size:.85em;color:#666">※このサイトに収録した公式公表料金から算出した目安です。実際の料金は条件・見積もりで変わります。出典と確認日は各料金表をご覧ください。</p>
+</div>
+<script>
+function fc(){const s=+document.getElementById("fc-sales").value||0,r=+document.getElementById("fc-rate").value||0,cl=(+document.getElementById("fc-clean").value||0)*(+document.getElementById("fc-times").value||0),fx=+document.getElementById("fc-fixed").value||0;const fee=Math.round(s*r/100);const net=s-fee-cl-fx;document.getElementById("fc-result").textContent="手取り目安： 月 "+net.toLocaleString()+"円（手数料 "+fee.toLocaleString()+"円・清掃費 "+cl.toLocaleString()+"円・固定費 "+fx.toLocaleString()+"円を差し引き）／年 "+(net*12).toLocaleString()+"円";}
+["fc-sales","fc-rate","fc-clean","fc-times","fc-fixed"].forEach(id=>{document.getElementById(id).addEventListener("input",fc);document.getElementById(id).addEventListener("change",fc);});fc();
+</script>
+</div></section>
+
 <section><div class="wrap">
 <div class="sec-head"><p class="eyebrow">OUR PROMISE</p><h2>このデータベースの3つの約束</h2></div>
 <div class="trust">
@@ -215,7 +233,7 @@ footer.site a{color:#34d399}
 <div class="tcard"><b>宿泊料金は扱わない</b><p>1泊の宿泊料金は立地・季節・曜日で毎日変動し、固定した相場として出典付きで示せません。固定できる料金項目（手数料率・初期費用・月額費用・清掃単価）に絞っています。</p></div>
 <div class="tcard"><b>確認できないものは「公表なし」</b><p>公式サイトに金額の記載がない項目は、推測で補わず「公表なし」と正直に表示します。たとえばSEKAI STAYとPREMIER HOSTの初期費用は、公式ページに金額の公表がありません。</p></div>
 </div>
-<div class="adslot">PR（広告枠）</div>
+<div class="ad-slot"><span style="display:inline-block;border:1px solid #8a846e;border-radius:4px;padding:0 6px;margin-right:8px;font-size:11px;">PR</span>一棟貸しの宿を探すなら <a href="https://px.a8.net/svt/ejp?a8mat=4BGWQ8+G3XBCA+5WNK+5YJRM" rel="sponsored noopener" target="_blank" style="color:#5a5340;font-weight:700;text-decoration:underline;">TABILMOの一棟貸し予約を見る</a><p style="margin:8px 0 0;font-size:11px;color:#8a846e;">※本ページはプロモーションを含みます</p></div>
 </div></section>
 
 <section class="alt" id="categories"><div class="wrap">
@@ -229,7 +247,7 @@ footer.site a{color:#34d399}
 <p>全23件の収録データの要約です。月額費用の中央値は性質の異なる金額を並べた参考値、初期費用の中央値は「金額を公表している会社」の中での値です。各項目のページで前提を確認してください。</p></div>
 <table class="compare"><thead><tr><th>料金項目</th><th>中央値</th><th>収録レンジ</th><th>件数</th><th>出典</th></tr></thead>
 <tbody><tr><td data-label="料金項目"><a href="/category/management-full/">完全代行の手数料率</a></td><td data-label="中央値" class="price">15%</td><td data-label="収録レンジ">8%〜20%</td><td data-label="件数">4件</td><td data-label="出典">PIRIKA BASE（株式会社PIRIKA BASE）、PREMIER HOST（株式会社むらさき）、SEKAI STAY（株式会社セカイチ）、株式会社ネクストクリエイツ（運営代行サービス）</td></tr><tr><td data-label="料金項目"><a href="/category/management-partial/">部分代行・レベニューマネジメントの手数料率</a></td><td data-label="中央値" class="price">3%</td><td data-label="収録レンジ">3%〜3%</td><td data-label="件数">1件</td><td data-label="出典">民泊RevRise（合同会社グッドネイバーズ）</td></tr><tr><td data-label="料金項目"><a href="/category/monthly-fees/">月額固定・最低月額・システム利用料</a></td><td data-label="中央値" class="price">10,000円</td><td data-label="収録レンジ">5,000円〜100,000円</td><td data-label="件数">3件</td><td data-label="出典">PIRIKA BASE（株式会社PIRIKA BASE）、SEKAI STAY（株式会社セカイチ）、民泊RevRise（合同会社グッドネイバーズ）</td></tr><tr><td data-label="料金項目"><a href="/category/initial-fees/">初期費用</a></td><td data-label="中央値" class="price">0円</td><td data-label="収録レンジ">0円〜0円</td><td data-label="件数">3件</td><td data-label="出典">PIRIKA BASE（株式会社PIRIKA BASE）、株式会社ネクストクリエイツ（運営代行サービス）、民泊RevRise（合同会社グッドネイバーズ）</td></tr><tr><td data-label="料金項目"><a href="/category/cleaning-monthly/">清掃代行単価（月契約・1回あたり）</a></td><td data-label="中央値" class="price">10,340円</td><td data-label="収録レンジ">5,500円〜14,300円</td><td data-label="件数">6件</td><td data-label="出典">Hoan Clean Hokkaido</td></tr><tr><td data-label="料金項目"><a href="/category/cleaning-spot/">清掃代行単価（スポット・1回あたり）</a></td><td data-label="中央値" class="price">13,442円</td><td data-label="収録レンジ">7,150円〜18,590円</td><td data-label="件数">6件</td><td data-label="出典">Hoan Clean Hokkaido</td></tr></tbody></table>
-<div class="adslot">PR（広告枠）</div>
+<div class="ad-slot"><span style="display:inline-block;border:1px solid #8a846e;border-radius:4px;padding:0 6px;margin-right:8px;font-size:11px;">PR</span>一棟貸しの宿を探すなら <a href="https://px.a8.net/svt/ejp?a8mat=4BGWQ8+G3XBCA+5WNK+5YJRM" rel="sponsored noopener" target="_blank" style="color:#5a5340;font-weight:700;text-decoration:underline;">TABILMOの一棟貸し予約を見る</a><p style="margin:8px 0 0;font-size:11px;color:#8a846e;">※本ページはプロモーションを含みます</p></div>
 </div></section>
 
 <section class="alt"><div class="wrap">
@@ -264,6 +282,7 @@ footer.site a{color:#34d399}
 <a class="btn" href="#categories">料金項目別の相場を見る</a>
 </div></div>
 
+<div class="ad-slot"><span style="display:inline-block;border:1px solid #8a846e;border-radius:4px;padding:0 6px;margin-right:8px;font-size:11px;">PR</span>宿泊先のホテルも比べるなら <a href="https://px.a8.net/svt/ejp?a8mat=4BGXIF+4DSZFU+4X1W+5YRHE" rel="sponsored noopener" target="_blank" style="color:#5a5340;font-weight:700;text-decoration:underline;">アゴダで国内・海外ホテルを探す</a><p style="margin:8px 0 0;font-size:11px;color:#8a846e;">※本ページはプロモーションを含みます</p></div>
 </main>
 <footer class="site"><div class="wrap">
 <p class="fname">民泊相場データベース</p>

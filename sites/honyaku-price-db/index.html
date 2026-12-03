@@ -192,6 +192,23 @@ footer.site .copy{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255
 </div>
 </div></div>
 
+
+<section id="fee-check"><div class="wrap">
+<h2>翻訳料金シミュレーター｜文字数で試算</h2>
+<p>その原稿、翻訳するといくら？ 言語ペアと原文の量を選ぶと、収録した公式単価から推定金額を算出します。単価は下限表示が多いため、実際の見積もりはこれより高くなる場合があります。</p>
+<div style="border:1px solid #e5e0d8;border-radius:12px;padding:20px;margin:16px 0;background:#fff">
+<label>言語ペア・方式 <select id="fc-pair"><option value="日英翻訳の相場（原文1文字あたり）">日英翻訳の相場（原文1文字あたり）</option><option value="英日翻訳の相場（原文1ワードあたり）">英日翻訳の相場（原文1ワードあたり）</option><option value="日本語 → 中国語の相場（原文1文字あたり）">日本語 → 中国語の相場（原文1文字あたり）</option><option value="日本語 → 韓国語の相場（原文1文字あたり）">日本語 → 韓国語の相場（原文1文字あたり）</option><option value="日本語 → 欧州主要言語の相場（原文1文字あたり）">日本語 → 欧州主要言語の相場（原文1文字あたり）</option><option value="日英・AI翻訳＋ポストエディットの相場（1文字あたり）">日英・AI翻訳＋ポストエディットの相場（1文字あたり）</option></select></label><br>
+<label>原文の量（文字数またはワード数） <input id="fc-chars" type="number" value="4000" min="0" step="100"></label><br>
+<label>納期 <select id="fc-speed"><option value="1">通常（単価そのまま）</option><option value="1.5">特急の目安（単価×1.5で試算・各社の特急料金は見積もりで確認）</option></select></label>
+<p id="fc-result" style="font-weight:700;font-size:1.15em;margin-top:14px">条件を選ぶと目安を表示します。</p>
+<p style="font-size:.85em;color:#666">※このサイトに収録した公式公表料金から算出した目安です。実際の料金は条件・見積もりで変わります。出典と確認日は各料金表をご覧ください。</p>
+</div>
+<script>
+const D={"\u65e5\u82f1\u7ffb\u8a33\u306e\u76f8\u5834\uff08\u539f\u65871\u6587\u5b57\u3042\u305f\u308a\uff09": {"min": 7, "max": 18, "med": 11, "n": 4, "unit": "\u539f\u65871\u6587\u5b57\u3042\u305f\u308a"}, "\u82f1\u65e5\u7ffb\u8a33\u306e\u76f8\u5834\uff08\u539f\u65871\u30ef\u30fc\u30c9\u3042\u305f\u308a\uff09": {"min": 10, "max": 20, "med": 16, "n": 4, "unit": "\u539f\u65871\u30ef\u30fc\u30c9\u3042\u305f\u308a"}, "\u65e5\u672c\u8a9e \u2192 \u4e2d\u56fd\u8a9e\u306e\u76f8\u5834\uff08\u539f\u65871\u6587\u5b57\u3042\u305f\u308a\uff09": {"min": 10, "max": 12, "med": 11, "n": 2, "unit": "\u539f\u65871\u6587\u5b57\u3042\u305f\u308a"}, "\u65e5\u672c\u8a9e \u2192 \u97d3\u56fd\u8a9e\u306e\u76f8\u5834\uff08\u539f\u65871\u6587\u5b57\u3042\u305f\u308a\uff09": {"min": 10, "max": 16, "med": 13, "n": 2, "unit": "\u539f\u65871\u6587\u5b57\u3042\u305f\u308a"}, "\u65e5\u672c\u8a9e \u2192 \u6b27\u5dde\u4e3b\u8981\u8a00\u8a9e\u306e\u76f8\u5834\uff08\u539f\u65871\u6587\u5b57\u3042\u305f\u308a\uff09": {"min": 13, "max": 20, "med": 16, "n": 2, "unit": "\u539f\u65871\u6587\u5b57\u3042\u305f\u308a"}, "\u65e5\u82f1\u30fbAI\u7ffb\u8a33\uff0b\u30dd\u30b9\u30c8\u30a8\u30c7\u30a3\u30c3\u30c8\u306e\u76f8\u5834\uff081\u6587\u5b57\u3042\u305f\u308a\uff09": {"min": 7, "max": 9, "med": 8, "n": 2, "unit": "1\u6587\u5b57\u3042\u305f\u308a"}};function fc(){const k=document.getElementById("fc-pair").value;const d=D[k];const n=+document.getElementById("fc-chars").value||0;const sp=+document.getElementById("fc-speed").value;document.getElementById("fc-result").textContent="翻訳料金目安： "+Math.round(d.min*n*sp).toLocaleString()+"円〜"+Math.round(d.max*n*sp).toLocaleString()+"円（中央値単価 "+d.med+"円／"+d.unit+"×"+n.toLocaleString()+"・税別単価ベース）";}
+document.getElementById("fc-pair").addEventListener("change",fc);document.getElementById("fc-chars").addEventListener("input",fc);document.getElementById("fc-speed").addEventListener("change",fc);fc();
+</script>
+</div></section>
+
 <section id="nichiei"><div class="wrap">
 <div class="sec-head">
 <div class="eyebrow">JA → EN PER CHARACTER</div><div class="rule"></div>

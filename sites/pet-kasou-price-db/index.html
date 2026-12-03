@@ -241,10 +241,26 @@ footer.site a{color:#cfe3dc}
 </div>
 </div></section>
 
+
+<section id="fee-check"><div class="wrap">
+<h2>費用目安診断｜体重とプランで調べる</h2>
+<p>うちの子の火葬、いくらが妥当？ 体重とプランを選ぶと、収録した公式料金から目安を表示します。</p>
+<div style="border:1px solid #e5e0d8;border-radius:12px;padding:20px;margin:16px 0;background:#fff">
+<label>体重の目安 <select id="fc-band"><option value="small_pet">小動物（1kg未満）</option><option value="small">小型（猫・小型犬／5kg前後）</option><option value="medium">中型（10kg前後）</option><option value="large">大型（25kg前後）</option><option value="xlarge">超大型（35kg前後）</option></select></label><br>
+<label>火葬プラン <select id="fc-cat"><option value="tachiai">立会火葬</option><option value="ichinin">一任個別火葬</option><option value="godo">合同火葬</option><option value="ceremony">セレモニープラン</option></select></label>
+<p id="fc-result" style="font-weight:700;font-size:1.15em;margin-top:14px">条件を選ぶと目安を表示します。</p>
+<p style="font-size:.85em;color:#666">※このサイトに収録した公式公表料金から算出した目安です。実際の料金は条件・見積もりで変わります。出典と確認日は各料金表をご覧ください。</p>
+</div>
+<script>
+const D={"small_pet": {"tachiai": [24200, 22000, 26000], "ichinin": [16500, 14278, 14200], "godo": [11000, 5478, 12000], "ceremony": [71390, 36000]}, "small": {"tachiai": [38500, 36300, 36000], "ichinin": [27500, 27500, 24000], "godo": [22000, 18700, 16000], "ceremony": [137500, 59000]}, "medium": {"tachiai": [41800, 39600, 41000], "ichinin": [30800, 33000, 29000], "godo": [25300, 24200, 21000], "ceremony": [165000, 61000]}, "large": {"tachiai": [49500, 47300, 56000], "ichinin": [38500, 49500, 44000], "godo": [40700, 35000], "ceremony": [247500, 76000]}, "xlarge": {"tachiai": [58300, 55000, 66000], "ichinin": [46200, 60500, 54000], "godo": [51700, 46000], "ceremony": [302500, 91000]}};function fc(){const b=document.getElementById("fc-band").value,c=document.getElementById("fc-cat").value;const xs=(D[b]||{})[c]||[];const r=document.getElementById("fc-result");if(!xs.length){r.textContent="この組み合わせの公表料金は収録がありません。別のプランをご覧ください。";return;}xs.sort((a,b)=>a-b);const m=xs[Math.floor(xs.length/2)];r.textContent="費用目安： "+xs[0].toLocaleString()+"円〜"+xs[xs.length-1].toLocaleString()+"円（中央値 "+m.toLocaleString()+"円／収録"+xs.length+"件）";}
+document.getElementById("fc-band").addEventListener("change",fc);document.getElementById("fc-cat").addEventListener("change",fc);fc();
+</script>
+</div></section>
+
 <section id="categories"><div class="wrap">
 <div class="sec-head"><p class="eyebrow">PRICE BY METHOD</p><div class="bar"></div><h2>お別れの形ごとに、<br>費用を見る</h2><p>ペット火葬の費用は、体重と、お別れの形（火葬の方法）で決まります。まずは形ごとの目安を確認してください。金額は猫・小型犬（5kg前後）の区分です。</p></div>
 <div class="cards"><div class="mcard featured"><span class="badge">ご家族で見送る形</span><p class="en">STANDING BY</p><h3><a href="/categories/tachiai/">立会火葬</a></h3><p class="median">36,300円<small> ／ 中央値（収録3プラン）</small></p><p class="range">収録プランの価格帯 36,000円 〜 38,500円</p><p class="desc">ご家族が火葬に立ち会い、火葬のあとにご自身の手でお骨を拾う（拾骨する）ことができるプランです。お別れの時間をゆっくり取りたい場合に選ばれます。</p><p class="range">※ 金額は猫・小型犬（5kg前後）の区分の公表料金から算出</p></div><div class="mcard"><p class="en">PRIVATE, ENTRUSTED</p><h3><a href="/categories/ichinin/">一任個別火葬</a></h3><p class="median">27,500円<small> ／ 中央値（収録3プラン）</small></p><p class="range">収録プランの価格帯 24,000円 〜 27,500円</p><p class="desc">その子だけを個別に火葬し、収骨は事業者に任せるプランです。ご遺骨は骨壺などで返骨されます。立ち会いはできない、または出棺まで、という事業者が一般的です。</p><p class="range">※ 金額は猫・小型犬（5kg前後）の区分の公表料金から算出</p></div><div class="mcard"><p class="en">JOINT CREMATION</p><h3><a href="/categories/godo/">合同火葬</a></h3><p class="median">18,700円<small> ／ 中央値（収録3プラン）</small></p><p class="range">収録プランの価格帯 16,000円 〜 22,000円</p><p class="desc">他の子と一緒に火葬するプランです。費用は抑えられますが、ご遺骨は個別には戻らず、霊園の合祀墓などに納められます。</p><p class="range">※ 金額は猫・小型犬（5kg前後）の区分の公表料金から算出</p></div><div class="mcard"><p class="en">CEREMONY</p><h3><a href="/categories/ceremony/">セレモニープラン</a></h3><p class="median">59,000円 〜 137,500円<small> ／ 収録2プランの価格帯</small></p><p class="range">収録プランが2件のため、中央値ではなく幅で示しています</p><p class="desc">祭壇を設け、お清めや焼香などのお別れの儀式を含んだプランです。内容の幅が大きく、料金にも大きな開きがあります。含まれるものを一つずつ確認することが大切です。</p><p class="range">※ 金額は猫・小型犬（5kg前後）の区分の公表料金から算出</p></div></div>
-<div class="adslot">PR（広告枠）</div>
+<div class="adslot"><span style="display:inline-block;border:1px solid #8a846e;border-radius:4px;padding:0 6px;margin-right:8px;font-size:11px;">PR</span>ペット葬儀の相談なら <a href="https://px.a8.net/svt/ejp?a8mat=4BGV64+3QKYZM+39GM+3YW8WI" rel="sponsored noopener" target="_blank" style="color:#5a5340;font-weight:700;text-decoration:underline;">ペット葬儀110番の公式サイトを見る</a><p style="margin:8px 0 0;font-size:11px;color:#8a846e;">※本ページはプロモーションを含みます</p></div>
 </div></section>
 
 <section class="pale"><div class="wrap">
@@ -256,7 +272,7 @@ footer.site a{color:#cfe3dc}
 <section><div class="wrap">
 <div class="sec-head"><p class="eyebrow">COMPANIES</p><div class="bar"></div><h2>収録事業者</h2><p>事業者名を選ぶと、その事業者の公表している料金表（全区分）を確認できます。</p></div>
 <div class="company-grid"><div class="ccard"><p class="type">ペット霊園（千葉県八千代市）</p><h3><a href="/companies/yachiyo-pet-reien/">八千代ペット霊園 方丈苑妙見寺</a></h3><p>霊園の施設で葬儀・火葬・収骨までを行うプランを、体重別の料金表で公表しています。運営は株式会社アシスト、管理は方丈苑妙見寺です。</p><p>収録プラン料金：32件</p></div><div class="ccard"><p class="type">訪問型のペット葬儀（東京・神奈川・愛知・静岡）</p><h3><a href="/companies/pet-ceremony/">ペットセレモニー</a></h3><p>ペットセレモニーカー（ペット専用霊柩車）でお見送りする訪問型の葬儀社です。体重ランク（A〜K）ごとの一律料金を公表しています。</p><p>収録プラン料金：30件</p></div><div class="ccard"><p class="type">訪問火葬（火葬車での出張）</p><h3><a href="/companies/omiokuri-pet/">おみおくりペット火葬</a></h3><p>火葬車がご自宅へ訪問する訪問火葬のサービスです。体重ごとの料金一覧を公式サイトに掲載し、出張費を含む総額表示としています。料金表は同社公式サイトの店舗ページ（吉田町）で確認しました。</p><p>収録プラン料金：44件</p></div></div>
-<div class="adslot">PR（広告枠）</div>
+<div class="adslot"><span style="display:inline-block;border:1px solid #8a846e;border-radius:4px;padding:0 6px;margin-right:8px;font-size:11px;">PR</span>ペット葬儀の相談なら <a href="https://px.a8.net/svt/ejp?a8mat=4BGV64+3QKYZM+39GM+3YW8WI" rel="sponsored noopener" target="_blank" style="color:#5a5340;font-weight:700;text-decoration:underline;">ペット葬儀110番の公式サイトを見る</a><p style="margin:8px 0 0;font-size:11px;color:#8a846e;">※本ページはプロモーションを含みます</p></div>
 </div></section>
 
 <section class="pale"><div class="wrap">

@@ -217,6 +217,23 @@ nav.main a:not(.btn){display:none}
 </div>
 </div></div>
 
+
+<section id="fee-check"><div class="wrap">
+<h2>月額シミュレーター｜1回単価と初年度総費用</h2>
+<p>そのペース、月いくらかかる？ 月額と実際の受講回数から1回単価と初年度総費用を試算します。</p>
+<div style="border:1px solid #e5e0d8;border-radius:12px;padding:20px;margin:16px 0;background:#fff">
+<label>月額（円） <input id="fc-monthly" type="number" value="7230" min="0" step="10"> ※初期値はオンライン毎日プランの中央値7,230円</label><br>
+<label>月に実際に受講する回数 <input id="fc-times" type="number" value="20" min="1" step="1"></label><br>
+<label>入会金（円） <input id="fc-initial" type="number" value="0" min="0" step="1000"></label>
+<p id="fc-result" style="font-weight:700;font-size:1.15em;margin-top:14px">条件を選ぶと目安を表示します。</p>
+<p style="font-size:.85em;color:#666">※このサイトに収録した公式公表料金から算出した目安です。実際の料金は条件・見積もりで変わります。出典と確認日は各料金表をご覧ください。</p>
+</div>
+<script>
+function fc(){const m=+document.getElementById("fc-monthly").value||0,t=Math.max(+document.getElementById("fc-times").value||1,1),i=+document.getElementById("fc-initial").value||0;document.getElementById("fc-result").textContent="月額シミュレーション： 1回あたり "+Math.round(m/t).toLocaleString()+"円（月額÷月"+t+"回）／初年度総費用の目安 "+(m*12+i).toLocaleString()+"円（月額×12＋入会金・教材費は公表がある場合のみ別途）";}
+["fc-monthly","fc-times","fc-initial"].forEach(id=>document.getElementById(id).addEventListener("input",fc));fc();
+</script>
+</div></section>
+
 <section><div class="wrap">
 <span class="eyebrow">Price Menus</span>
 <h2 class="st">英会話で見るべき<br><span class="grad-text">4つの料金</span></h2>
@@ -429,6 +446,7 @@ nav.main a:not(.btn){display:none}
 <a class="btn ghost" href="/menus/group/">通学の月謝を見る</a>
 </div>
 </div></section>
+<div class="ad-slot" style="border:1px dashed #c9c9b8;color:#8a846e;text-align:center;padding:22px 10px;border-radius:10px;font-size:12px;margin:22px 0"><span style="display:inline-block;border:1px solid #8a846e;border-radius:4px;padding:0 6px;margin-right:8px;font-size:11px;">PR</span>オンライン英会話なら <a href="https://px.a8.net/svt/ejp?a8mat=4BGV64+20NVAY+35VG+5YJRM" rel="sponsored noopener" target="_blank" style="color:#5a5340;font-weight:700;text-decoration:underline;">NativeCampの公式サイトを見る</a><p style="margin:8px 0 0;font-size:11px;color:#8a846e;">※本ページはプロモーションを含みます</p></div>
 </main>
 
 <footer><div class="wrap">

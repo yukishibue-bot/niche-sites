@@ -205,6 +205,22 @@ section.narrow{padding:40px 0 88px}
 </div>
 </div></div>
 
+
+<section id="fee-check"><div class="wrap">
+<h2>料金目安ツール｜サイズとコースで調べる</h2>
+<p>うちの子のトリミング、いくらが妥当？ サイズとコースを選ぶと収録料金の目安と年間費用を表示します。毛玉・毛量などの追加料金は含みません。</p>
+<div style="border:1px solid #e5e0d8;border-radius:12px;padding:20px;margin:16px 0;background:#fff">
+<label>サイズとコース <select id="fc-menu"><option value="small-cut">小型犬・カットコース</option><option value="small-shampoo">小型犬・シャンプーコース</option><option value="tiny-cut">超小型犬・カットコース</option><option value="tiny-shampoo">超小型犬・シャンプーコース</option><option value="medium-shampoo">中型犬・シャンプーコース</option><option value="medium-cut">中型犬・カットコース</option><option value="large-shampoo">大型犬・シャンプーコース</option><option value="large-cut">大型犬・カットコース</option></select></label><br>
+<label>利用頻度 <select id="fc-freq"><option value="12">月1回（年12回）</option><option value="6">2か月に1回（年6回）</option><option value="4">3か月に1回（年4回）</option></select></label>
+<p id="fc-result" style="font-weight:700;font-size:1.15em;margin-top:14px">条件を選ぶと目安を表示します。</p>
+<p style="font-size:.85em;color:#666">※このサイトに収録した公式公表料金から算出した目安です。実際の料金は条件・見積もりで変わります。出典と確認日は各料金表をご覧ください。</p>
+</div>
+<script>
+const D={"small-cut": {"min": 8800, "max": 9790, "med": 9275, "n": 4}, "small-shampoo": {"min": 6800, "max": 7300, "med": 7150, "n": 4}, "tiny-cut": {"min": 6300, "max": 7150, "med": 6755, "n": 4}, "tiny-shampoo": {"min": 5200, "max": 5800, "med": 5445, "n": 4}, "medium-shampoo": {"min": 6900, "max": 7700, "med": 7450, "n": 4}, "medium-cut": {"min": 8800, "max": 9000, "med": 8900, "n": 2}, "large-shampoo": {"min": 11400, "max": 13400, "med": 12210, "n": 4}, "large-cut": {"min": 15400, "max": 20000, "med": 17350, "n": 4}};function fc(){const d=D[document.getElementById("fc-menu").value];const f=+document.getElementById("fc-freq").value;document.getElementById("fc-result").textContent="料金目安： 1回 "+d.min.toLocaleString()+"円〜"+d.max.toLocaleString()+"円（中央値 "+d.med.toLocaleString()+"円／収録"+d.n+"件）／年間目安 "+(d.med*f).toLocaleString()+"円（中央値×年"+f+"回）";}
+document.getElementById("fc-menu").addEventListener("change",fc);document.getElementById("fc-freq").addEventListener("change",fc);fc();
+</script>
+</div></section>
+
 <section id="overview"><div class="wrap">
 <p class="eyebrow">Overview</p><div class="bar"></div>
 <h2 class="sec">区分別の、<span class="grad-text">トリミング相場</span>の全体像</h2>

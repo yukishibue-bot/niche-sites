@@ -223,6 +223,22 @@ footer.site a{color:#5eead4}
 </div>
 </div></div>
 
+
+<section id="fee-check"><div class="wrap">
+<h2>家賃目安ツール｜エリアで調べる</h2>
+<p>そのエリアの個室、いくらが相場？ 区を選ぶと収録物件の家賃・共益費込み月額・初期費用の目安を表示します。収録2社の物件だけの集計で、空室情報ではありません。</p>
+<div style="border:1px solid #e5e0d8;border-radius:12px;padding:20px;margin:16px 0;background:#fff">
+<label>エリア（区） <select id="fc-area"><option value="新宿区">新宿区</option><option value="豊島区">豊島区</option><option value="足立区">足立区</option><option value="板橋区">板橋区</option><option value="品川区">品川区</option><option value="文京区">文京区</option><option value="中野区">中野区</option><option value="台東区">台東区</option><option value="杉並区">杉並区</option><option value="江戸川区">江戸川区</option><option value="大田区">大田区</option><option value="江東区">江東区</option></select></label><br>
+<label>部屋タイプ <select id="fc-type"><option value="private">個室</option></select></label>
+<p id="fc-result" style="font-weight:700;font-size:1.15em;margin-top:14px">条件を選ぶと目安を表示します。</p>
+<p style="font-size:.85em;color:#666">※このサイトに収録した公式公表料金から算出した目安です。実際の料金は条件・見積もりで変わります。出典と確認日は各料金表をご覧ください。</p>
+</div>
+<script>
+const D={"\u65b0\u5bbf\u533a": {"min": 50000, "max": 63000, "med": 57000, "tmed": 72000, "n": 3, "initial": 30000}, "\u8c4a\u5cf6\u533a": {"min": 49000, "max": 77000, "med": 73000, "tmed": 88000, "n": 3, "initial": 45000}, "\u8db3\u7acb\u533a": {"min": 40000, "max": 52000, "med": 40000, "tmed": 55000, "n": 3, "initial": 30000}, "\u677f\u6a4b\u533a": {"min": 39000, "max": 70000, "med": 52500, "tmed": 66500, "n": 2, "initial": 37500}, "\u54c1\u5ddd\u533a": {"min": 54000, "max": 64000, "med": 57000, "tmed": 72000, "n": 2, "initial": 30000}, "\u6587\u4eac\u533a": {"min": 68000, "max": 76000, "med": 68000, "tmed": 82500, "n": 2, "initial": 45000}, "\u4e2d\u91ce\u533a": {"min": 58000, "max": 64000, "med": 58000, "tmed": 73000, "n": 1, "initial": 30000}, "\u53f0\u6771\u533a": {"min": 71000, "max": 75000, "med": 71000, "tmed": 86000, "n": 1, "initial": 45000}, "\u6749\u4e26\u533a": {"min": 45000, "max": 55000, "med": 45000, "tmed": 60000, "n": 1, "initial": 30000}, "\u6c5f\u6238\u5ddd\u533a": {"min": 50000, "max": 50000, "med": 50000, "tmed": 65000, "n": 1, "initial": 30000}, "\u5927\u7530\u533a": {"min": 48000, "max": 48000, "med": 48000, "tmed": 63000, "n": 1, "initial": 30000}, "\u6c5f\u6771\u533a": {"min": 42000, "max": 44000, "med": 42000, "tmed": 57000, "n": 1, "initial": 30000}};function fc(){const d=D[document.getElementById("fc-area").value];document.getElementById("fc-result").textContent="家賃目安： 個室 "+d.min.toLocaleString()+"円〜"+d.max.toLocaleString()+"円（中央値 "+d.med.toLocaleString()+"円／収録"+d.n+"物件）／共益費込み月額の中央値 "+d.tmed.toLocaleString()+"円／初期費用の中央値 "+d.initial.toLocaleString()+"円";}
+document.getElementById("fc-area").addEventListener("change",fc);fc();
+</script>
+</div></section>
+
 <section><div class="wrap">
 <div class="sec-head"><p class="eyebrow">Our Promise</p><div class="u-line"></div><h2>数字の出どころを、<br>すべて開示する</h2><p>相場サイトの数字は、どう集めたかが分からないものが少なくありません。このデータベースは、公式物件ページだけを使い、集計のしかたまでそのまま書きます。</p></div>
 <div class="trust">
@@ -230,7 +246,7 @@ footer.site a{color:#5eead4}
 <div class="tcard"><p class="num">02</p><b>代表値の決め方を明示</b><p>物件ごとに「その物件で最も安い個室の家賃」を代表値にし、中央値はその並びの真ん中です。家賃に幅がある物件は、幅もそのまま併記しています。</p></div>
 <div class="tcard"><p class="num">03</p><b>母数が小さい集計はn数を明記</b><p>エリア別の中央値は、収録物件が1件だけのエリアでは参考値としてn=1と書きます。個室の公表がない物件は、推測で補わず「公表なし」と書きます。</p></div>
 </div>
-<div class="adslot">PR（広告枠）</div>
+<div class="adslot"><span style="display:inline-block;border:1px solid #8a846e;border-radius:4px;padding:0 6px;margin-right:8px;font-size:11px;">PR</span>シェアハウスを探すなら <a href="https://px.a8.net/svt/ejp?a8mat=4BGV64+46NP3E+41A0+5YJRM" rel="sponsored noopener" target="_blank" style="color:#5a5340;font-weight:700;text-decoration:underline;">オークハウスの公式サイトを見る</a> ／ <a href="https://px.a8.net/svt/ejp?a8mat=4BGV64+4CM156+4EZ2+BWVTE" rel="sponsored noopener" target="_blank" style="color:#5a5340;font-weight:700;text-decoration:underline;">クロスワンルームの公式サイトを見る</a><p style="margin:8px 0 0;font-size:11px;color:#8a846e;">※本ページはプロモーションを含みます</p></div>
 </div></section>
 
 <section class="soft" id="areas"><div class="wrap">
@@ -243,7 +259,7 @@ footer.site a{color:#5eead4}
 <section><div class="wrap">
 <div class="sec-head"><p class="eyebrow">By Operator</p><div class="u-line"></div><h2>運営会社で比べると、<br>家賃帯が違う</h2><p>収録した2社は、料金体系も家賃帯も対照的です。エリアの前に、運営会社の違いを知っておくと相場が読みやすくなります。</p></div>
 <div class="cards"><div class="ccard"><p class="en">XROSS HOUSE</p><h3><a href="/operators/xross-house/">XROSS HOUSE（クロスハウス）</a></h3><p class="fee">50,000円<small> ／ 個室家賃の中央値（n=15）</small></p><p>東京を中心にシェアハウスとシェアドアパートメントを展開する運営会社。料金体系が全物件でほぼ共通しているのが特徴です。 共益費は共益費（水道・電気・ガス・共用備品込み）、初期費用は30,000円です。</p></div><div class="ccard"><p class="en">BORDERLESS HOUSE</p><h3><a href="/operators/borderless-house/">BORDERLESS HOUSE（ボーダレスハウス）</a></h3><p class="fee">69,500円<small> ／ 個室家賃の中央値（n=6）</small></p><p>入居者の国籍比率を調整する国際交流型のシェアハウス運営会社。共益費にあたる「水道光熱費・インターネット費」は物件ごとに金額が異なります。 共益費は水道光熱費・インターネット費（物件ごとに13,000〜16,000円）、初期費用は45,000円です。</p></div></div>
-<div class="adslot">PR（広告枠）</div>
+<div class="adslot"><span style="display:inline-block;border:1px solid #8a846e;border-radius:4px;padding:0 6px;margin-right:8px;font-size:11px;">PR</span>シェアハウスを探すなら <a href="https://px.a8.net/svt/ejp?a8mat=4BGV64+46NP3E+41A0+5YJRM" rel="sponsored noopener" target="_blank" style="color:#5a5340;font-weight:700;text-decoration:underline;">オークハウスの公式サイトを見る</a> ／ <a href="https://px.a8.net/svt/ejp?a8mat=4BGV64+4CM156+4EZ2+BWVTE" rel="sponsored noopener" target="_blank" style="color:#5a5340;font-weight:700;text-decoration:underline;">クロスワンルームの公式サイトを見る</a><p style="margin:8px 0 0;font-size:11px;color:#8a846e;">※本ページはプロモーションを含みます</p></div>
 </div></section>
 
 <section class="soft"><div class="wrap">

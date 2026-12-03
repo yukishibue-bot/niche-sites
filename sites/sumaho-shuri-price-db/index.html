@@ -203,6 +203,21 @@ footer.site a{color:#38bdf8}
 </div>
 </div></div>
 
+
+<section id="fee-check"><div class="wrap">
+<h2>修理箇所別 目安ツール｜カテゴリで調べる</h2>
+<p>その故障、修理するといくら？ カテゴリを選ぶと収録料金の目安を表示します。</p>
+<div style="border:1px solid #e5e0d8;border-radius:12px;padding:20px;margin:16px 0;background:#fff">
+<label>機種・修理箇所・修理先 <select id="fc-cat"><option value="iPhone 画面修理（Apple正規）">iPhone 画面修理（Apple正規）</option><option value="iPhone 画面修理（修理専門店）">iPhone 画面修理（修理専門店）</option><option value="iPhone バッテリー交換（Apple正規）">iPhone バッテリー交換（Apple正規）</option><option value="iPhone バッテリー交換（修理専門店）">iPhone バッテリー交換（修理専門店）</option><option value="Galaxy 画面修理（メーカー公式）">Galaxy 画面修理（メーカー公式）</option><option value="Galaxy バッテリー交換（メーカー公式）">Galaxy バッテリー交換（メーカー公式）</option><option value="iPhone 充電ポート修理（修理専門店）">iPhone 充電ポート修理（修理専門店）</option><option value="iPhone 背面カメラ修理（修理専門店）">iPhone 背面カメラ修理（修理専門店）</option></select></label>
+<p id="fc-result" style="font-weight:700;font-size:1.15em;margin-top:14px">条件を選ぶと目安を表示します。</p>
+<p style="font-size:.85em;color:#666">※このサイトに収録した公式公表料金から算出した目安です。実際の料金は条件・見積もりで変わります。出典と確認日は各料金表をご覧ください。</p>
+</div>
+<script>
+const D={"iPhone \u753b\u9762\u4fee\u7406\uff08Apple\u6b63\u898f\uff09": {"min": 20800, "max": 182800, "med": 57800, "n": 34}, "iPhone \u753b\u9762\u4fee\u7406\uff08\u4fee\u7406\u5c02\u9580\u5e97\uff09": {"min": 4400, "max": 23100, "med": 12100, "n": 37}, "iPhone \u30d0\u30c3\u30c6\u30ea\u30fc\u4ea4\u63db\uff08Apple\u6b63\u898f\uff09": {"min": 12000, "max": 40800, "med": 17200, "n": 10}, "iPhone \u30d0\u30c3\u30c6\u30ea\u30fc\u4ea4\u63db\uff08\u4fee\u7406\u5c02\u9580\u5e97\uff09": {"min": 4400, "max": 10450, "med": 6600, "n": 39}, "Galaxy \u753b\u9762\u4fee\u7406\uff08\u30e1\u30fc\u30ab\u30fc\u516c\u5f0f\uff09": {"min": 15730, "max": 95370, "med": 46970, "n": 21}, "Galaxy \u30d0\u30c3\u30c6\u30ea\u30fc\u4ea4\u63db\uff08\u30e1\u30fc\u30ab\u30fc\u516c\u5f0f\uff09": {"min": 11990, "max": 15070, "med": 13750, "n": 21}, "iPhone \u5145\u96fb\u30dd\u30fc\u30c8\u4fee\u7406\uff08\u4fee\u7406\u5c02\u9580\u5e97\uff09": {"min": 9900, "max": 17600, "med": 13200, "n": 22}, "iPhone \u80cc\u9762\u30ab\u30e1\u30e9\u4fee\u7406\uff08\u4fee\u7406\u5c02\u9580\u5e97\uff09": {"min": 12100, "max": 24200, "med": 17600, "n": 22}};function fc(){const d=D[document.getElementById("fc-cat").value];document.getElementById("fc-result").textContent="修理料金目安： "+d.min.toLocaleString()+"円〜"+d.max.toLocaleString()+"円（中央値 "+d.med.toLocaleString()+"円／収録"+d.n+"件）。正規と専門店では使う部品と保証が違うため、金額だけで比べず条件もご確認ください。";}
+document.getElementById("fc-cat").addEventListener("change",fc);fc();
+</script>
+</div></section>
+
 <section><div class="wrap">
 <div class="sec-head"><p class="eyebrow">OUR PROMISE</p><h2>このデータベースの3つの約束</h2></div>
 <div class="trust">
@@ -257,6 +272,7 @@ footer.site a{color:#38bdf8}
 <a class="btn" href="#categories">修理別の相場を見る</a>
 </div></div>
 
+<div style="margin:24px auto;max-width:760px;border:1px solid #ddd;border-radius:8px;padding:14px 16px;background:#fafafa;"><span style="display:inline-block;border:1px solid #1a56db;border-radius:4px;padding:0 6px;margin-right:8px;font-size:11px;">PR</span>iPhone修理を依頼するなら <a href="https://px.a8.net/svt/ejp?a8mat=4BGXIF+4HZ27U+36GA+5YJRM" rel="sponsored noopener" target="_blank" style="color:#1a56db;font-weight:700;text-decoration:underline;">iPhone修理アイサポを見る</a><p style="margin:8px 0 0;font-size:11px;color:#888;">※本ページはプロモーションを含みます</p></div>
 </main>
 <footer class="site"><div class="wrap">
 <p class="fname">スマホ修理相場データベース</p>
