@@ -1,13 +1,13 @@
 # 整体料金相場データベース
 
-整体料金相場データベースは、整体・もみほぐしの大手チェーン4社（カラダファクトリー、りらくる、グイット、ラフィネ）の公式料金を収録した相場データベースです。運営は整体料金相場データベース運営事務局。料金データの確認日は2026-11-18です。
+整体料金相場データベースは、整体・もみほぐしの大手チェーン15社（カラダファクトリー、りらくる、グイット、ラフィネ、てもみん、ドクターストレッチ、ナチュラルボディ、Re.Ra.Ku、アジアンリラクゼーション・ヴィラ、もみかる、ほぐしの達人、ASIESTA、もみの匠、みんなのてもみ、ほぐし本舗）の料金を収録した相場データベースです。運営は整体料金相場データベース運営事務局。料金データの確認日は既存4社2026-11-18、追加11社2026-12-07です。全身60分の通常料金の中央値は4,200円（15件）です。
 
 ## 主なページ
 - トップ（全身60分の中央値と料金比較）: https://seitai-price-db.vercel.app/
-- チェーン別料金: https://seitai-price-db.vercel.app/companies/karada-factory/ , https://seitai-price-db.vercel.app/companies/rirakuru/ , https://seitai-price-db.vercel.app/companies/gooit/ , https://seitai-price-db.vercel.app/companies/raffine/
+- チェーン別料金: https://seitai-price-db.vercel.app/companies/karada-factory/ , https://seitai-price-db.vercel.app/companies/rirakuru/ , https://seitai-price-db.vercel.app/companies/gooit/ , https://seitai-price-db.vercel.app/companies/raffine/ , https://seitai-price-db.vercel.app/companies/temomin/ , https://seitai-price-db.vercel.app/companies/dr-stretch/ , https://seitai-price-db.vercel.app/companies/natural-body/ , https://seitai-price-db.vercel.app/companies/reraku/ , https://seitai-price-db.vercel.app/companies/asian-relaxation-villa/ , https://seitai-price-db.vercel.app/companies/momikaru/ , https://seitai-price-db.vercel.app/companies/hogushi-no-tatsujin/ , https://seitai-price-db.vercel.app/companies/asiesta/ , https://seitai-price-db.vercel.app/companies/mominotakumi/ , https://seitai-price-db.vercel.app/companies/minnanotemomi/ , https://seitai-price-db.vercel.app/companies/hogushi-honpo/
 - コース別の比較: https://seitai-price-db.vercel.app/courses/zenshin-60/ ほか
 - よくある質問: https://seitai-price-db.vercel.app/faq/
 - このサイトについて: https://seitai-price-db.vercel.app/about/
 
 ## データの方針
-掲載は各社の公式ページで確認できた料金のみで、全データに出典と確認日を明記しています。中央値は収録データからの算出です。
+掲載は確認できた料金のみで、全データに出典と確認日を明記しています。中央値は収録データの下限額からの算出です。ヴィラのバリ式リンパ60分4,950円はもみほぐし60分ではないため中央値の対象外です。てもみん・ドクターストレッチの価格は二次確認、もみかるの価格はホットペッパービューティー店舗ページでの確認です。
