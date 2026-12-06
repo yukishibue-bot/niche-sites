@@ -11,3 +11,15 @@
 - 選び方ガイド: https://kakuyasu-sim-db.vercel.app/guide/
 - FAQ: https://kakuyasu-sim-db.vercel.app/faq/
 - このサイトについて（収録方針・出典）: https://kakuyasu-sim-db.vercel.app/about/
+- 1GB以下の人向けの格安SIMの選び方: https://kakuyasu-sim-db.vercel.app/guide/1gb/
+- 3GB以下の人向けの格安SIMの選び方: https://kakuyasu-sim-db.vercel.app/guide/3gb/
+- 5GB前後の人向けの格安SIMの選び方: https://kakuyasu-sim-db.vercel.app/guide/5gb/
+- 10GB前後の人向けの格安SIMの選び方: https://kakuyasu-sim-db.vercel.app/guide/10gb/
+- 20GB前後の人向けの格安SIMの選び方: https://kakuyasu-sim-db.vercel.app/guide/20gb/
+- 30GB前後の人向けの格安SIMの選び方: https://kakuyasu-sim-db.vercel.app/guide/30gb/
+- 大容量・無制限で使いたい人向けの格安SIMの選び方: https://kakuyasu-sim-db.vercel.app/guide/unlimited/
+- 通話が多い人向けの格安SIMの選び方: https://kakuyasu-sim-db.vercel.app/guide/calls/
+- 使った分だけ払いたい人向けの格安SIMの選び方（段階制）: https://kakuyasu-sim-db.vercel.app/guide/step/
+- サブ回線向けの格安SIMの選び方: https://kakuyasu-sim-db.vercel.app/guide/sub/
+- 子ども用に持たせる格安SIMの選び方: https://kakuyasu-sim-db.vercel.app/guide/kids/
+- 動画・テザリングで多く使う人向けの格安SIMの選び方: https://kakuyasu-sim-db.vercel.app/guide/heavy/

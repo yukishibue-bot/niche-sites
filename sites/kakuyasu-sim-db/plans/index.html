@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMETRK8BX6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BMETRK8BX6');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>容量帯別の料金表｜格安SIM料金データベース</title>
@@ -102,6 +110,7 @@ section#band3{padding-top:40px}
   padding:28px 18px;margin:32px 0;font-size:.9rem;background:#fff}
 .adslot b{display:block;color:#555;font-size:1rem;margin-bottom:6px}
 .adslot p{margin:0;font-size:.85rem}
+.apply-ph{display:inline-block;border:1px dashed #cbd5e1;border-radius:8px;padding:6px 12px;color:#94a3b8;font-size:.85rem;background:#f8fafc;white-space:nowrap}
 .company-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .ccard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
   padding:26px;transition:transform .2s,box-shadow .2s}
@@ -160,6 +169,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bronze);outline-off
   table.compare td.price{font-size:1.15rem;white-space:normal}
   table.compare th:nth-child(n),table.compare td:nth-child(n){width:auto}
   nav.main a{padding:10px}
+  #cmpTable td.cmp-opt,#cmpTable th.cmp-opt{display:none}
 }
 
 /* Nyle型 2026-11-17 */
@@ -208,8 +218,36 @@ table.compare th{background:#f2f5f8;color:#0f172a}
 <div style="overflow-x:auto;margin-top:16px"><table class="compare" style="min-width:640px"><thead><tr><th>プラン</th><th>容量</th><th>月額（税込）</th><th>年間総額</th><th>1GBあたり</th><th>通話の扱い</th></tr></thead><tbody id="simResult"></tbody></table></div>
 <p style="color:var(--faint);font-size:.8rem;margin:10px 0 0" id="simNote"></p>
 </div></section>
+<section id="compare-all"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">COMPARE ALL PLANS</p><h2>全プラン比較表（26件）</h2>
+<p>容量帯別の全26件を、容量帯・月額の上限・通話条件の3条件で絞り込み、月額順または年額順に並べ替えて比較できます。料金は各社の公式サイトで公表された通常価格（税込）のみです。</p></div>
+<div class="srcbox" id="cmpBox">
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end">
+<label style="font-weight:700">容量帯
+<select id="cmpBand" style="margin-left:8px;padding:9px;border:1px solid #ddd;border-radius:8px;font-size:1rem">
+<option value="all" selected>すべて</option><option value="band3">〜3GB</option><option value="band10">〜10GB</option><option value="band20">〜20GB</option><option value="bandbig">大容量・無制限</option>
+</select></label>
+<label style="font-weight:700">月額の上限
+<select id="cmpCap" style="margin-left:8px;padding:9px;border:1px solid #ddd;border-radius:8px;font-size:1rem">
+<option value="0" selected>指定なし</option><option value="1000">1,000円まで</option><option value="1500">1,500円まで</option><option value="2000">2,000円まで</option><option value="3000">3,000円まで</option><option value="5000">5,000円まで</option>
+</select></label>
+<label style="font-weight:700">通話条件
+<select id="cmpCall" style="margin-left:8px;padding:9px;border:1px solid #ddd;border-radius:8px;font-size:1rem">
+<option value="any" selected>指定なし</option><option value="metered">従量制</option><option value="included">かけ放題込み</option><option value="option">かけ放題オプションあり</option>
+</select></label>
+<label style="font-weight:700">並び替え
+<select id="cmpSort" style="margin-left:8px;padding:9px;border:1px solid #ddd;border-radius:8px;font-size:1rem">
+<option value="monthly" selected>月額の安い順</option><option value="yearly">年額の安い順</option>
+</select></label>
+<button id="cmpReset" type="button" style="padding:10px 22px;border:1px solid #d5d6d9;border-radius:8px;background:#fff;font-size:1rem;font-weight:700;cursor:pointer">条件をリセット</button>
+</div>
+<p style="color:var(--muted);margin:16px 0 0" id="cmpCount"></p>
+<div style="overflow-x:auto;margin-top:16px"><table class="compare" id="cmpTable" style="min-width:640px"><thead><tr><th>プラン</th><th class="cmp-opt">容量</th><th>月額（税込）</th><th>年間総額</th><th class="cmp-opt">通話の扱い</th><th>申込導線</th></tr></thead><tbody id="cmpResult"></tbody></table></div>
+<p style="color:var(--faint);font-size:.8rem;margin:10px 0 0">回線（ドコモ／au／ソフトバンク等の利用回線）は現行の収録データにないため、比較条件には含めていません。申込導線は提携コードの確定後にリンクを掲載します（現時点は枠のみ）。料金は各社の公式サイトで公表された通常価格（税込）です。料金は改定されることがあります。契約前に各社の公式サイトでご確認ください。出典・確認日は容量帯別の各表にあります。</p>
+</div>
+</div></section>
 <script>
-var SIM_PLANS = [{"name": "日本通信SIM合理的シンプル290プラン", "gb": 1.0, "price": 290, "call": "従量制 11円/30秒1GBを超えた分は1GBあたり220円が加算（上限設定可）"}, {"name": "HISモバイル自由自在3.0プラン", "gb": 1.0, "price": 550, "call": "従量制 9円/30秒その月の利用量が100MB未満の月は280円6分かけ放題オプ"}, {"name": "HISモバイル自由自在3.0プラン", "gb": 3.0, "price": 770, "call": "従量制 9円/30秒"}, {"name": "NUROモバイルバリュープラス VS", "gb": 3.0, "price": 792, "call": "従量制 22円/30秒（NUROモバイルでんわ利用時 11円/30秒）通話定額オ"}, {"name": "IIJmioギガプラン（音声SIM）", "gb": 2.0, "price": 850, "call": "従量制 11円/30秒通話定額5分+ 500円10分+ 700円かけ放題+ 1,"}, {"name": "LINEMOベストプラン", "gb": 3.0, "price": 990, "call": "従量制 22円/30秒使ったデータ量で決まる段階制通話準定額 550円通話定額 "}, {"name": "楽天モバイルRakuten最強プラン", "gb": 3.0, "price": 1078, "call": "Rakuten Linkアプリ利用で国内通話無料使ったデータ量で決まる段階制15"}, {"name": "mineoマイピタ（デュアルタイプ）", "gb": 3.0, "price": 1298, "call": "従量制 22円/30秒時間無制限かけ放題オプション 1,210円/月A・D・Sプ"}, {"name": "IIJmioギガプラン（音声SIM）", "gb": 5.0, "price": 950, "call": "従量制 11円/30秒通話定額5分+ 500円10分+ 700円かけ放題+ 1,"}, {"name": "NUROモバイルバリュープラス VM", "gb": 5.0, "price": 990, "call": "従量制 22円/30秒（NUROモバイルでんわ利用時 11円/30秒）通話定額オ"}, {"name": "HISモバイル自由自在3.0プラン", "gb": 7.0, "price": 990, "call": "従量制 9円/30秒"}, {"name": "IIJmioギガプラン（音声SIM）", "gb": 10.0, "price": 1400, "call": "従量制 11円/30秒通話定額5分+ 500円10分+ 700円かけ放題+ 1,"}, {"name": "mineoマイピタ（デュアルタイプ）", "gb": 7.0, "price": 1518, "call": "従量制 22円/30秒時間無制限かけ放題オプション 1,210円/月A・D・Sプ"}, {"name": "LINEMOベストプラン", "gb": 10.0, "price": 2090, "call": "従量制 22円/30秒使ったデータ量で決まる段階制（3GB超〜10GB）"}, {"name": "日本通信SIM合理的みんなのプラン", "gb": 20.0, "price": 1390, "call": "通話5分かけ放題 または 月70分無料通話 のいずれかを含む通話かけ放題オプショ"}, {"name": "IIJmioギガプラン（音声SIM）", "gb": 15.0, "price": 1600, "call": "従量制 11円/30秒通話定額5分+ 500円10分+ 700円かけ放題+ 1,"}, {"name": "HISモバイル自由自在3.0プラン", "gb": 20.0, "price": 1699, "call": "6分かけ放題込み（従量分 9円/30秒）"}, {"name": "mineoマイピタ（デュアルタイプ）", "gb": 15.0, "price": 1958, "call": "従量制 22円/30秒時間無制限かけ放題オプション 1,210円/月A・D・Sプ"}, {"name": "楽天モバイルRakuten最強プラン", "gb": 20.0, "price": 2178, "call": "Rakuten Linkアプリ利用で国内通話無料使ったデータ量で決まる段階制"}, {"name": "HISモバイル自由自在3.0プラン", "gb": 30.0, "price": 1999, "call": "6分かけ放題込み（従量分 9円/30秒）"}, {"name": "日本通信SIM合理的50GBプラン", "gb": 50.0, "price": 2178, "call": "通話5分かけ放題 または 月70分無料通話 のいずれかを含む通話かけ放題オプショ"}, {"name": "ahamoahamo", "gb": 40.0, "price": 3135, "call": "5分以内の国内通話無料込み（超過分 22円/30秒）使ったデータ量で決まる段階制（〜40GB）"}, {"name": "ahamoahamo", "gb": 60.0, "price": 4125, "call": "5分以内の国内通話無料込み（超過分 22円/30秒）使ったデータ量で決まる段階制（40GB超〜60GB）"}, {"name": "ahamoahamo", "gb": 120.0, "price": 5115, "call": "5分以内の国内通話無料込み（超過分 22円/30秒）使ったデータ量で決まる段階制（60GB超〜120GB）"}, {"name": "楽天モバイルRakuten最強プラン", "gb": 9999, "price": 3278, "call": "Rakuten Linkアプリ利用で国内通話無料20GBを超えた分はデータ無制限"}, {"name": "UQモバイルコミコミプランバリュー", "gb": 35.0, "price": 3828, "call": "1回10分以内の国内通話かけ放題込み（超過分 22円/30秒）通話放題オプション"}];
+var SIM_PLANS = [{"name": "日本通信SIM合理的シンプル290プラン", "gb": 1.0, "price": 290, "callType": "option", "call": "従量制 11円/30秒1GBを超えた分は1GBあたり220円が加算（上限設定可）"}, {"name": "HISモバイル自由自在3.0プラン", "gb": 1.0, "price": 550, "callType": "option", "call": "従量制 9円/30秒その月の利用量が100MB未満の月は280円6分かけ放題オプ"}, {"name": "HISモバイル自由自在3.0プラン", "gb": 3.0, "price": 770, "callType": "metered", "call": "従量制 9円/30秒"}, {"name": "NUROモバイルバリュープラス VS", "gb": 3.0, "price": 792, "callType": "option", "call": "従量制 22円/30秒（NUROモバイルでんわ利用時 11円/30秒）通話定額オ"}, {"name": "IIJmioギガプラン（音声SIM）", "gb": 2.0, "price": 850, "callType": "option", "call": "従量制 11円/30秒通話定額5分+ 500円10分+ 700円かけ放題+ 1,"}, {"name": "LINEMOベストプラン", "gb": 3.0, "price": 990, "callType": "option", "call": "従量制 22円/30秒使ったデータ量で決まる段階制通話準定額 550円通話定額 "}, {"name": "楽天モバイルRakuten最強プラン", "gb": 3.0, "price": 1078, "callType": "included", "call": "Rakuten Linkアプリ利用で国内通話無料使ったデータ量で決まる段階制15"}, {"name": "mineoマイピタ（デュアルタイプ）", "gb": 3.0, "price": 1298, "callType": "option", "call": "従量制 22円/30秒時間無制限かけ放題オプション 1,210円/月A・D・Sプ"}, {"name": "IIJmioギガプラン（音声SIM）", "gb": 5.0, "price": 950, "callType": "option", "call": "従量制 11円/30秒通話定額5分+ 500円10分+ 700円かけ放題+ 1,"}, {"name": "NUROモバイルバリュープラス VM", "gb": 5.0, "price": 990, "callType": "option", "call": "従量制 22円/30秒（NUROモバイルでんわ利用時 11円/30秒）通話定額オ"}, {"name": "HISモバイル自由自在3.0プラン", "gb": 7.0, "price": 990, "callType": "metered", "call": "従量制 9円/30秒"}, {"name": "IIJmioギガプラン（音声SIM）", "gb": 10.0, "price": 1400, "callType": "option", "call": "従量制 11円/30秒通話定額5分+ 500円10分+ 700円かけ放題+ 1,"}, {"name": "mineoマイピタ（デュアルタイプ）", "gb": 7.0, "price": 1518, "callType": "option", "call": "従量制 22円/30秒時間無制限かけ放題オプション 1,210円/月A・D・Sプ"}, {"name": "LINEMOベストプラン", "gb": 10.0, "price": 2090, "callType": "metered", "call": "従量制 22円/30秒使ったデータ量で決まる段階制（3GB超〜10GB）"}, {"name": "日本通信SIM合理的みんなのプラン", "gb": 20.0, "price": 1390, "callType": "included", "call": "通話5分かけ放題 または 月70分無料通話 のいずれかを含む通話かけ放題オプショ"}, {"name": "IIJmioギガプラン（音声SIM）", "gb": 15.0, "price": 1600, "callType": "option", "call": "従量制 11円/30秒通話定額5分+ 500円10分+ 700円かけ放題+ 1,"}, {"name": "HISモバイル自由自在3.0プラン", "gb": 20.0, "price": 1699, "callType": "included", "call": "6分かけ放題込み（従量分 9円/30秒）"}, {"name": "mineoマイピタ（デュアルタイプ）", "gb": 15.0, "price": 1958, "callType": "option", "call": "従量制 22円/30秒時間無制限かけ放題オプション 1,210円/月A・D・Sプ"}, {"name": "楽天モバイルRakuten最強プラン", "gb": 20.0, "price": 2178, "callType": "included", "call": "Rakuten Linkアプリ利用で国内通話無料使ったデータ量で決まる段階制"}, {"name": "HISモバイル自由自在3.0プラン", "gb": 30.0, "price": 1999, "callType": "included", "call": "6分かけ放題込み（従量分 9円/30秒）"}, {"name": "日本通信SIM合理的50GBプラン", "gb": 50.0, "price": 2178, "callType": "included", "call": "通話5分かけ放題 または 月70分無料通話 のいずれかを含む通話かけ放題オプショ"}, {"name": "ahamoahamo", "gb": 40.0, "price": 3135, "callType": "included", "call": "5分以内の国内通話無料込み（超過分 22円/30秒）使ったデータ量で決まる段階制（〜40GB）"}, {"name": "ahamoahamo", "gb": 60.0, "price": 4125, "callType": "included", "call": "5分以内の国内通話無料込み（超過分 22円/30秒）使ったデータ量で決まる段階制（40GB超〜60GB）"}, {"name": "ahamoahamo", "gb": 120.0, "price": 5115, "callType": "included", "call": "5分以内の国内通話無料込み（超過分 22円/30秒）使ったデータ量で決まる段階制（60GB超〜120GB）"}, {"name": "楽天モバイルRakuten最強プラン", "gb": 9999, "price": 3278, "callType": "included", "call": "Rakuten Linkアプリ利用で国内通話無料20GBを超えた分はデータ無制限"}, {"name": "UQモバイルコミコミプランバリュー", "gb": 35.0, "price": 3828, "callType": "included", "call": "1回10分以内の国内通話かけ放題込み（超過分 22円/30秒）通話放題オプション"}];
 (function(){
   var fmt = function(n){ return n.toLocaleString('ja-JP') + '円'; };
   function run(){
@@ -256,6 +294,61 @@ var SIM_PLANS = [{"name": "日本通信SIM合理的シンプル290プラン", "g
       tr.appendChild(a); tr.appendChild(b);
     });
   });
+})();
+</script>
+<script>
+(function(){
+  var CALL_LABEL = {metered: '従量制', included: 'かけ放題込み', option: 'かけ放題オプションあり'};
+  function bandOf(gb){
+    if (gb <= 3) return 'band3';
+    if (gb <= 10) return 'band10';
+    if (gb <= 20) return 'band20';
+    return 'bandbig';
+  }
+  var fmt = function(n){ return n.toLocaleString('ja-JP') + '円'; };
+  function run(){
+    var band = document.getElementById('cmpBand').value;
+    var cap = parseInt(document.getElementById('cmpCap').value, 10);
+    var call = document.getElementById('cmpCall').value;
+    var sort = document.getElementById('cmpSort').value;
+    var list = SIM_PLANS.filter(function(p){
+      if (band !== 'all' && bandOf(p.gb) !== band) return false;
+      if (cap > 0 && p.price > cap) return false;
+      if (call !== 'any' && p.callType !== call) return false;
+      return true;
+    });
+    list.sort(function(a, b){ return sort === 'yearly' ? (a.price * 12 - b.price * 12) : (a.price - b.price); });
+    var tb = document.getElementById('cmpResult');
+    tb.innerHTML = '';
+    if (!list.length) {
+      var tr0 = document.createElement('tr');
+      tr0.innerHTML = '<td colspan="6">条件に合うプランがありません。条件を変えてお試しください。</td>';
+      tb.appendChild(tr0);
+    }
+    list.forEach(function(p){
+      var tr = document.createElement('tr');
+      var gbLabel = p.gb >= 9999 ? '無制限' : (p.gb + 'GB');
+      tr.innerHTML = '<td data-label="プラン"><b>' + p.name + '</b></td>'
+        + '<td data-label="容量" class="cmp-opt">' + gbLabel + '</td>'
+        + '<td data-label="月額（税込）" class="price">' + fmt(p.price) + '</td>'
+        + '<td data-label="年間総額">' + fmt(p.price * 12) + '</td>'
+        + '<td data-label="通話の扱い" class="cmp-opt" style="font-size:.85rem"><b>' + CALL_LABEL[p.callType] + '</b><span class="sub">' + p.call + '</span></td>'
+        + '<td data-label="申込導線"><span class="apply-ph">公式申込（準備中）</span></td>';
+      tb.appendChild(tr);
+    });
+    document.getElementById('cmpCount').textContent = '該当：' + list.length + '件（全26件中）';
+  }
+  ['cmpBand', 'cmpCap', 'cmpCall', 'cmpSort'].forEach(function(id){
+    document.getElementById(id).addEventListener('change', run);
+  });
+  document.getElementById('cmpReset').addEventListener('click', function(){
+    document.getElementById('cmpBand').value = 'all';
+    document.getElementById('cmpCap').value = '0';
+    document.getElementById('cmpCall').value = 'any';
+    document.getElementById('cmpSort').value = 'monthly';
+    run();
+  });
+  run();
 })();
 </script>
 <section id="band3"><div class="wrap">
