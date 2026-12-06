@@ -24,3 +24,5 @@
 - FAQ: https://sharehouse-price-db.vercel.app/faq/
 - このサイトについて（集計方法・出典）: https://sharehouse-price-db.vercel.app/about/
 - プライバシーポリシー: https://sharehouse-price-db.vercel.app/privacy/
+- 月額総費用で物件を探す（収録22物件の検索・エリア別比較表）: https://sharehouse-price-db.vercel.app/tools/monthly-cost/
+トップページでは、家賃だけでなく共益費込みの実質月額（中央値69,000円）でのエリア別比較も掲載しています。収録物件の構造化データ（ItemList／Service／Offer）もトップページに公開しています。
