@@ -16,3 +16,4 @@
 - データの出典: https://reform-price-db.vercel.app/sources/
 - FAQ: https://reform-price-db.vercel.app/faq/
 - このサイトについて（出典・算出方法）: https://reform-price-db.vercel.app/about/
+- 費用目安ツール（部位×工事内容・見積チェック）: https://reform-price-db.vercel.app/tools/estimator/
