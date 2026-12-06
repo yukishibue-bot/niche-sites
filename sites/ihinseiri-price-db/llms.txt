@@ -1,17 +1,33 @@
 # 遺品整理料金相場データベース
 
-遺品整理料金相場データベースは、遺品整理の各社が公式サイトに掲載された料金目安（確認日：2026-11-17）だけを収録した料金相場データベースです。
-収録：6社・料金データ32件。確認できない料金は「公表なし」と明示しています。
+遺品整理料金相場データベースは、遺品整理の各社が公式サイトに掲載された料金目安（確認日：2026-11-17・2026-12-06）だけを収録した料金相場データベースです。
+収録：20社・料金データ133件。確認できない料金は「公表なし」と明示しています。
 運営：遺品整理料金相場データベース運営事務局
 
 ## ページ一覧
-- トップ（間取り別相場・全社比較）: https://ihinseiri-price-db.vercel.app/
+- トップ（間取り別相場・全社比較・料金シミュレーター）: https://ihinseiri-price-db.vercel.app/
+- 料金シミュレーター（トップ内）: https://ihinseiri-price-db.vercel.app/#simulator
+- 遺品整理の流れ: https://ihinseiri-price-db.vercel.app/flow/
 - メモリーズの料金一覧: https://ihinseiri-price-db.vercel.app/companies/memories/
 - プログレスの料金一覧: https://ihinseiri-price-db.vercel.app/companies/progress/
 - リリーフの料金一覧: https://ihinseiri-price-db.vercel.app/companies/relief/
 - きずな屋の料金一覧: https://ihinseiri-price-db.vercel.app/companies/kizunaya/
 - 関西遺品整理サポートの料金一覧: https://ihinseiri-price-db.vercel.app/companies/kansai-ihinseiri-support/
 - 遺品あんしん整理の料金一覧: https://ihinseiri-price-db.vercel.app/companies/ihin-anshin-seiri/
+- Hold hands合同会社の料金一覧: https://ihinseiri-price-db.vercel.app/companies/hold-hands/
+- エンディールの料金一覧: https://ihinseiri-price-db.vercel.app/companies/endeal/
+- 遺品整理のティプロの料金一覧: https://ihinseiri-price-db.vercel.app/companies/tipro/
+- Buy Quick（バイクイック）の料金一覧: https://ihinseiri-price-db.vercel.app/companies/buy-quick/
+- エンドロールの料金一覧: https://ihinseiri-price-db.vercel.app/companies/endroll/
+- 遺品整理 AI GROUPの料金一覧: https://ihinseiri-price-db.vercel.app/companies/ai-group/
+- ハロッズの料金一覧: https://ihinseiri-price-db.vercel.app/companies/harodds/
+- 株式会社コーモドの料金一覧: https://ihinseiri-price-db.vercel.app/companies/comodo/
+- 株式会社レリックの料金一覧: https://ihinseiri-price-db.vercel.app/companies/relic/
+- 遺品整理ネクストの料金一覧: https://ihinseiri-price-db.vercel.app/companies/ihin-next/
+- 遺品整理クオーレ東京の料金一覧: https://ihinseiri-price-db.vercel.app/companies/cuore-tokyo/
+- JAの片付け隊の料金一覧: https://ihinseiri-price-db.vercel.app/companies/ja-kataduketai/
+- エコスマイルの料金一覧: https://ihinseiri-price-db.vercel.app/companies/eco-smile/
+- 遺品整理プロスタッフの料金一覧: https://ihinseiri-price-db.vercel.app/companies/prostaff/
 - 1K・1R（ワンルーム）の遺品整理料金相場: https://ihinseiri-price-db.vercel.app/menus/room-1k/
 - 1DKの遺品整理料金相場: https://ihinseiri-price-db.vercel.app/menus/room-1dk/
 - 1LDKの遺品整理料金相場: https://ihinseiri-price-db.vercel.app/menus/room-1ldk/
