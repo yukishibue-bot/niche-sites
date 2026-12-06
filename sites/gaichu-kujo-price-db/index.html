@@ -182,7 +182,7 @@ footer.site a{color:#2fbf8f}
 <div class="hero-text">
 <p class="eyebrow">PEST CONTROL PRICE DATABASE</p>
 <h1>害虫駆除の<span class="grad">料金相場</span>を、<br>各社の公式料金で確かめる。</h1>
-<p class="lead">害虫駆除の会社が公式サイトで公表している料金だけを集めたデータベースです。対象ごとに、料金・条件・出典をそろえて整理しました。「〜」の料金は総額ではないこと、金額の公表がない会社は「公表なし」と明示し、推測では補いません。</p>
+<p class="lead">害虫駆除の会社が公式サイトで公表している<strong>料金だけ</strong>を集めたデータベースです。対象ごとに、料金・条件・出典をそろえて整理しました。「〜」の料金は総額ではないこと、金額の公表がない会社は「公表なし」と明示し、推測では補いません。</p>
 <div class="hero-cta">
 <a class="btn" href="#categories">対象別の相場を見る</a>
 <a class="btn-ghost" href="/sources/">出典と費用の条件</a>
@@ -199,7 +199,7 @@ footer.site a{color:#2fbf8f}
 <div class="hc-body">
 <p class="hc-label">シロアリ駆除の㎡単価の中央値（公表単価4件から算出）</p>
 <p class="hc-num">1,925円<small>／㎡</small></p>
-<p class="hc-note">公表単価は1,320円〜2,475円／㎡（税込）。総額は単価×1階の床面積が目安です（イメージ写真：AI生成）。</p>
+<p class="hc-note">公表単価は<strong>1,320円〜2,475円／㎡（税込）</strong>。総額は単価×1階の床面積が目安です（イメージ写真：AI生成）。</p>
 </div>
 </div>
 </div>
@@ -220,6 +220,15 @@ const D={"\u30b7\u30ed\u30a2\u30ea\u99c6\u9664": {"min": 1320, "max": 2475, "med
 document.getElementById("fc-pest").addEventListener("change",fc);document.getElementById("fc-area").addEventListener("input",fc);fc();
 </script>
 </div></section>
+<section class="alt"><div class="wrap">
+<div class="sec-head"><span class="eyebrow">Tools</span><h2>料金検索・面積計算ツール</h2>
+<p>害虫と被害状況から公表料金を検索できるツールと、シロアリ駆除の面積計算ツールを用意しました。どちらも収録した公式料金（出典・確認日つき）だけを使います。</p></div>
+<div class="cards">
+<div class="mcard"><span class="en">Search</span><h3><a href="/tools/search/">害虫別・被害状況別の料金検索</a></h3><p class="desc">害虫を選ぶと、収録27件の公式料金を業者・作業内容・出典つきで一覧表示します。</p></div>
+<div class="mcard"><span class="en">Termite Area</span><h3><a href="/tools/termite-area/">シロアリ駆除面積計算</a></h3><p class="desc">面積（㎡）を入れると、各社の公式㎡単価による試算と、50㎡まで一律料金の条件を反映した金額を表示します。</p></div>
+</div>
+</div></section>
+
 
 <section><div class="wrap">
 <div class="sec-head"><p class="eyebrow">OUR PROMISE</p><h2>このデータベースの3つの約束</h2></div>
@@ -232,7 +241,7 @@ document.getElementById("fc-pest").addEventListener("change",fc);document.getEle
 </div></section>
 
 <section class="alt" id="categories"><div class="wrap">
-<div class="sec-head"><p class="eyebrow">PRICE BY PEST</p><h2>対象別の料金相場</h2>
+<div class="sec-head"><p class="eyebrow">PRICE BY PEST</p><h2>害虫駆除・対象別の料金相場</h2>
 <p>対象を選ぶと、各社の公式料金と条件、出典を確認できます。中央値は、収録した公表価格を並べた中央の値です（算出方法は「このサイトについて」に明記）。バーは収録レンジの広がりと中央値の位置を示します。</p></div>
 <div class="cards"><div class="mcard"><p class="en">TERMITE</p><h3><a href="/category/shiroari/">シロアリ駆除</a></h3><p class="median">1,925円<small>／㎡ ／ ㎡単価の中央値（収録した公表単価から算出）</small></p><p class="range">収録レンジ 1,320円〜2,475円（4件）</p><div class="bar"><div class="fill"></div><div class="tick" style="left:52.4%"></div></div><div class="bar-labels"><span>1,320円</span><span>中央値 1,925円</span><span>2,475円</span></div></div><div class="mcard"><p class="en">COCKROACH</p><h3><a href="/category/gokiburi/">ゴキブリ駆除</a></h3><p class="median">39,600円<small> ／ 中央値（収録した公表価格から算出）</small></p><p class="range">収録レンジ 16,500円〜60,500円（8件）</p><div class="bar"><div class="fill"></div><div class="tick" style="left:52.5%"></div></div><div class="bar-labels"><span>16,500円</span><span>中央値 39,600円</span><span>60,500円</span></div></div><div class="mcard"><p class="en">WASP &amp; BEE</p><h3><a href="/category/hachi/">ハチ・蜂の巣駆除</a></h3><p class="median">30,250円<small> ／ 中央値（収録した公表価格から算出）</small></p><p class="range">収録レンジ 12,100円〜49,500円（4件）</p><div class="bar"><div class="fill"></div><div class="tick" style="left:48.5%"></div></div><div class="bar-labels"><span>12,100円</span><span>中央値 30,250円</span><span>49,500円</span></div></div><div class="mcard"><p class="en">RODENT</p><h3><a href="/category/nezumi/">ネズミ駆除</a></h3><p class="median">71,000円<small> ／ 中央値（収録した公表価格から算出）</small></p><p class="range">収録レンジ 14,300円〜260,000円（4件）</p><div class="bar"><div class="fill"></div><div class="tick" style="left:23.1%"></div></div><div class="bar-labels"><span>14,300円</span><span>中央値 71,000円</span><span>260,000円</span></div></div><div class="mcard"><p class="en">BED BUG</p><h3><a href="/category/tokojirami/">トコジラミ駆除</a></h3><p class="median">56,750円<small> ／ 中央値（収録した公表価格から算出）</small></p><p class="range">収録レンジ 20,000円〜93,500円（2件）</p><div class="bar"><div class="fill"></div><div class="tick" style="left:50.0%"></div></div><div class="bar-labels"><span>20,000円</span><span>中央値 56,750円</span><span>93,500円</span></div></div><div class="mcard"><p class="en">OTHER PESTS</p><h3><a href="/category/other/">ムカデ・アリ・ダニ等の駆除</a></h3><p class="median">22,000円<small> ／ 中央値（収録した公表価格から算出）</small></p><p class="range">収録レンジ 11,000円〜27,500円（5件）</p><div class="bar"><div class="fill"></div><div class="tick" style="left:66.7%"></div></div><div class="bar-labels"><span>11,000円</span><span>中央値 22,000円</span><span>27,500円</span></div></div></div>
 </div></section>

@@ -11,12 +11,12 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ハウスクリーニング料金相場データベース｜大手各社の公式料金で相場を比較</title>
-<meta name="description" content="ハウスクリーニングの料金相場を、大手各社の公式サイト掲載の通常料金だけで比較。エアコン・キッチン・浴室などメニュー別の中央値と価格帯、会社別の料金一覧を出典・確認日付きで掲載。">
+<title>ハウスクリーニング料金表｜場所別の相場と見積もりの見方</title>
+<meta name="description" content="ハウスクリーニングの料金相場を場所別に解説。キッチン・浴室・エアコンの料金表の見方、広さで変わる料金の仕組み、大掃除シーズンに料金が変わる理由と予約の時期、見積もりで確認すべき追加料金の内訳まで、公式料金データをもとにまとめました。">
 <link rel="canonical" href="https://house-cleaning-price-db.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ハウスクリーニング料金相場データベース">
-<meta property="og:title" content="ハウスクリーニング料金相場データベース｜大手各社の公式料金で相場を比較">
+<meta property="og:title" content="ハウスクリーニング料金表｜場所別の相場と見積もりの見方">
 <meta property="og:description" content="ハウスクリーニングの料金相場を、大手各社の公式サイト掲載の通常料金だけで比較。エアコン・キッチン・浴室などメニュー別の中央値と価格帯、会社別の料金一覧を出典・確認日付きで掲載。">
 <meta property="og:url" content="https://house-cleaning-price-db.vercel.app/">
 <meta property="og:image" content="https://house-cleaning-price-db.vercel.app/assets/hero.webp">
@@ -187,6 +187,10 @@ table.compare{box-shadow:none;border:none;border-radius:0}
 .sim-missing ul{margin:0;padding-left:1.2em;color:var(--muted);font-size:.93rem}
 .sim-break{font-size:.88rem;color:var(--muted)}
 button.btn{border:none;cursor:pointer;font-family:inherit}
+.sim-presets{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.sim-preset-btn{background:#fff;border:1px solid var(--teal);color:var(--teal-dark);border-radius:999px;padding:10px 18px;font-size:.92rem;font-weight:700;cursor:pointer;font-family:inherit}
+.sim-preset-btn:hover{background:var(--teal-pale)}
+.sim-warn{background:#fffbeb;border:1px solid #f59e0b;border-radius:12px;padding:12px 16px;margin-top:18px;font-size:.93rem}
 
 /* Nyle型 2026-11-17 */
 .hero h1{color:#fff}
@@ -208,6 +212,7 @@ table.compare th{background:#f2f5f8;color:#0f172a}
 <a class="logo" href="/"><small>HOUSE CLEANING PRICE DB</small>ハウスクリーニング料金相場DB</a>
 <nav class="main">
 <a href="/#simulator">合計見積もり</a>
+<a href="/#scenes">シーン別に比べる</a>
 <a href="/#menus">メニュー別相場</a>
 <a href="/#companies">会社別料金</a>
 <a href="/faq/">FAQ</a>
@@ -222,11 +227,12 @@ table.compare th{background:#f2f5f8;color:#0f172a}
 <div class="hero-text">
 <p class="eyebrow">HOUSE CLEANING PRICE DATABASE</p>
 <h1>ハウスクリーニングの料金は、<br><span class="grad">公式価格</span>で比べる。</h1>
-<p class="lead">大手ハウスクリーニング各社が公式サイトに掲載している通常料金だけを集めた、料金相場データベースです。確認できない料金は「公表なし」と明示し、推測では埋めません。</p>
+<p class="lead">大手ハウスクリーニング各社が公式サイトに掲載している<strong>通常料金だけ</strong>を集めた、料金相場データベースです。確認できない料金は「公表なし」と明示し、推測では埋めません。</p>
+<p style="margin:0 0 28px"><a class="btn" href="#simulator">合計見積もりを計算する</a></p>
 <div class="hero-stats">
 <div class="stat"><b>6社</b><span>収録会社数</span></div>
 <div class="stat"><b>52件</b><span>公式掲載の料金データ</span></div>
-<div class="stat"><b>14,245円</b><span>エアコン壁掛けの中央値</span></div>
+<div class="stat"><b><strong>14,245円</strong></b><span>エアコン壁掛けの中央値</span></div>
 <div class="stat"><b>2026-11-16</b><span>料金の確認日</span></div>
 </div>
 </div>
@@ -234,21 +240,18 @@ table.compare th{background:#f2f5f8;color:#0f172a}
 </div>
 </div></div>
 
-<section><div class="wrap">
-<div class="sec-head"><p class="eyebrow">WHY TRUST US</p><h2>このデータベースの3つの約束</h2></div>
-<div class="trust">
-<div class="tcard"><b>出典は公式サイトだけ</b><p>料金はすべて各社の公式サイトに掲載された通常料金です。キャンペーン価格や口コミサイトの推定額は収録しません。</p></div>
-<div class="tcard"><b>確認できないものは「公表なし」</b><p>公式サイトで確認できなかった項目は、推測で埋めずに「公表なし」と正直に表示します。</p></div>
-<div class="tcard"><b>相場は収録データからのみ算出</b><p>中央値・価格帯は、収録した公式料金だけから計算しています。算出方法は「このサイトについて」で公開しています。</p></div>
-</div>
-<div class="srcbox"><b style="font-size:1.05rem">料金相場の見方ガイド</b><p style="color:var(--muted);margin:8px 0 14px">メニューごとの相場と、見積もりで確認すべきポイントをまとめています。複数社の見積もりを比べる前の下調べにどうぞ。</p><a class="btn" href="/guide/">ガイドを読む</a></div>
-</div></section>
-
-
 <section id="simulator"><div class="wrap">
 <div class="sec-head"><p class="eyebrow">TOTAL ESTIMATOR</p><h2>合計見積もりシミュレーター</h2>
 <p>頼みたいメニューと台数・点数を選ぶと、収録している大手6社の公式掲載料金だけで会社別の合計を計算します。複数台割引（2台目以降の割引・まとめ割）も、公式ページに明記された条件は自動で反映します。</p></div>
 <div class="sim-box">
+<p class="sim-subhead" style="margin-top:0">シーン別クリーニング診断（プリセット）</p>
+<p class="note-list" style="margin:0 0 12px">場面を選ぶと、そのシーンでよく頼まれるメニューが自動でセットされ、そのまま計算します。あとから台数・点数は変更できます。各シーンの詳しい料金比較は<a href="/#scenes">シーン別ページ</a>にもあります。</p>
+<div class="sim-presets">
+<button type="button" class="sim-preset-btn" data-preset="year-end">年末大掃除</button>
+<button type="button" class="sim-preset-btn" data-preset="move-out">引っ越し・退去前</button>
+<button type="button" class="sim-preset-btn" data-preset="move-in">入居前</button>
+<button type="button" class="sim-preset-btn" data-preset="aircon-summer">エアコンの夏支度</button>
+</div>
 <div class="sim-menus">
 <div class="sim-row"><label class="sim-menu" for="sim-aircon-wall"><a href="/menus/aircon-wall/">エアコン（壁掛け・お掃除機能なし）</a></label><span class="sim-qty"><select id="sim-aircon-wall" data-menu="aircon-wall"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select> 台</span></div>
 <div class="sim-row"><label class="sim-menu" for="sim-aircon-auto"><a href="/menus/aircon-auto/">エアコン（壁掛け・お掃除機能付き）</a></label><span class="sim-qty"><select id="sim-aircon-auto" data-menu="aircon-auto"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select> 台</span></div>
@@ -261,14 +264,14 @@ table.compare th{background:#f2f5f8;color:#0f172a}
 <div class="sim-row"><label class="sim-menu" for="sim-water-set"><a href="/menus/water-set/">水回りセット</a></label><span class="sim-qty"><select id="sim-water-set" data-menu="water-set"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select> 式</span></div>
 <div class="sim-row"><label class="sim-menu" for="sim-vacant"><a href="/menus/vacant/">空室クリーニング（引っ越し前後）</a></label><span class="sim-qty"><select id="sim-vacant" data-menu="vacant"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select> 件</span></div>
 </div>
-<p class="sim-subhead">エアコンのオプション（台数分を加算）</p>
+<p class="sim-subhead">エアコンのオプション（課金単位が公式で明記されたものだけ、台数分を加算）</p>
 <div class="sim-opt-group"><p class="sim-opt-head">おそうじ本舗</p><label class="sim-opt"><input type="checkbox" data-opt-company="osouji-honpo" data-opt-idx="0"> エアコン完全分解洗浄（8,800円／台）</label><label class="sim-opt"><input type="checkbox" data-opt-company="osouji-honpo" data-opt-idx="1"> 防カビチタンコーティング（3,300円／台）</label><label class="sim-opt"><input type="checkbox" data-opt-company="osouji-honpo" data-opt-idx="2"> 室外機クリーニング（5,500円／台）</label></div>
-<div class="sim-opt-group"><p class="sim-opt-head">おそうじ革命</p><label class="sim-opt"><input type="checkbox" data-opt-company="osouji-kakumei" data-opt-idx="0"> 室外機クリーニング（3,300円）</label><label class="sim-opt"><input type="checkbox" data-opt-company="osouji-kakumei" data-opt-idx="1"> 防カビ抗菌コート（2,750円）</label></div>
-<p class="note-list">※ オプションは、その会社で選択したエアコン（壁掛け・お掃除機能付き・天井埋込）の合計台数分を加算します。おそうじ革命のオプションは公式ページに単位の明記がないため、エアコン1台あたりとして計算しています。</p>
+<div class="sim-opt-group"><p class="sim-opt-head">おそうじ革命</p><label class="sim-opt"><input type="checkbox" data-opt-company="osouji-kakumei" data-opt-idx="0"> 室外機クリーニング（3,300円・課金単位は要確認）</label><label class="sim-opt"><input type="checkbox" data-opt-company="osouji-kakumei" data-opt-idx="1"> 防カビ抗菌コート（2,750円・課金単位は要確認）</label></div>
+<p class="note-list">※ オプションは、課金単位が公式ページで明記されているものだけ、その会社で選択したエアコン（壁掛け・お掃除機能付き・天井埋込）の合計台数分を加算します。おそうじ革命のオプションは公式ページに課金単位の明記がないため、1台単位では自動加算しません。チェックした場合は「課金単位は要確認」として結果に表示するだけで、合計には含めません。</p>
 <p style="margin:18px 0 0"><button type="button" class="btn" id="sim-calc">会社別の合計を計算する</button></p>
 <div id="sim-result" aria-live="polite"></div>
 </div>
-<p class="note-list">計算の前提：公式掲載料金のみで計算した概算です。実際の見積もりは汚れ具合・オプション・サイズ条件などで変わります。「〜」と下限のみ表示された料金は、その下限額で計算しています（結果に「下限額を含む」と表示します）。水回りセットは単品メニューと対象が重なる場合があるため、セットか単品か一方での計算をおすすめします。料金の確認日：2026-11-16。各メニューの条件・備考は各メニューページをご確認ください。</p>
+<p class="note-list">計算の前提：公式掲載料金のみで計算した概算です。実際の見積もりは汚れ具合・オプション・サイズ条件などで変わります。「〜」と下限のみ表示された料金は、その下限額で計算しています（結果に「下限額を含む」と表示します）。水回りセットと水回りの単品メニュー（キッチン・レンジフード・浴室・トイレ・洗面所）を同時に選んだ場合は、二重計上を防ぐためセットのみを計上し、単品は合計に含めません（結果の内訳に明記します）。セットの対象箇所は会社ごとに異なります。料金の確認日：2026-11-16。各メニューの条件・備考は各メニューページをご確認ください。</p>
 </div></section>
 
 <script>
@@ -276,6 +279,9 @@ table.compare th{background:#f2f5f8;color:#0f172a}
 "use strict";
 var DATA = {"menus": [{"id": "aircon-wall", "label": "エアコン（壁掛け・お掃除機能なし）", "unit": "台"}, {"id": "aircon-auto", "label": "エアコン（壁掛け・お掃除機能付き）", "unit": "台"}, {"id": "aircon-ceiling", "label": "エアコン（天井埋込）", "unit": "台"}, {"id": "kitchen", "label": "キッチン", "unit": "ヵ所"}, {"id": "rangehood", "label": "レンジフード・換気扇", "unit": "台"}, {"id": "bathroom", "label": "浴室", "unit": "室"}, {"id": "toilet", "label": "トイレ", "unit": "室"}, {"id": "washbasin", "label": "洗面所・洗面台", "unit": "ヵ所"}, {"id": "water-set", "label": "水回りセット", "unit": "式"}, {"id": "vacant", "label": "空室クリーニング（引っ越し前後）", "unit": "件"}], "companies": {"osouji-honpo": "おそうじ本舗", "duskin": "ダスキン（サービスマスター）", "bears": "ベアーズ", "kajitaku": "カジタク", "osouji-kakumei": "おそうじ革命", "tokyo-gas": "東京ガス（ハウスクリーニング）"}, "prices": {"aircon-wall": {"osouji-kakumei": {"kind": "second", "price": 9980, "second": 7980, "secondFrom": true}, "tokyo-gas": {"kind": "second", "price": 13200, "second": 9900}, "bears": {"kind": "flat", "price": 14190, "from": true}, "osouji-honpo": {"kind": "multi", "price": 14300, "multi": 12100}, "kajitaku": {"kind": "multi", "price": 14300, "multi": 11550}, "duskin": {"kind": "flat", "price": 15400}}, "aircon-auto": {"osouji-kakumei": {"kind": "second", "price": 18700, "second": 16700, "secondFrom": true}, "tokyo-gas": {"kind": "second", "price": 22000, "second": 16500}, "osouji-honpo": {"kind": "flat", "price": 24200}, "kajitaku": {"kind": "multi", "price": 25080, "multi": 18900}, "duskin": {"kind": "flat", "price": 26400}, "bears": {"kind": "none", "reason": "公表なし"}}, "aircon-ceiling": {"osouji-kakumei": {"kind": "second", "price": 20900, "second": 18900, "secondFrom": true}, "osouji-honpo": {"kind": "flat", "price": 27500}, "tokyo-gas": {"kind": "flat", "price": 27500}, "duskin": {"kind": "flat", "price": 34100, "from": true}, "bears": {"kind": "none", "reason": "公表なし"}, "kajitaku": {"kind": "none", "reason": "取扱なし"}}, "kitchen": {"bears": {"kind": "flat", "price": 12100, "from": true}, "osouji-kakumei": {"kind": "flat", "price": 17930}, "kajitaku": {"kind": "flat", "price": 19580}, "osouji-honpo": {"kind": "flat", "price": 19800}, "tokyo-gas": {"kind": "flat", "price": 19800}, "duskin": {"kind": "flat", "price": 20680}}, "rangehood": {"bears": {"kind": "flat", "price": 10780, "from": true}, "tokyo-gas": {"kind": "flat", "price": 17600}, "osouji-kakumei": {"kind": "flat", "price": 17930}, "kajitaku": {"kind": "flat", "price": 19580}, "osouji-honpo": {"kind": "flat", "price": 19800}, "duskin": {"kind": "flat", "price": 22000}}, "bathroom": {"bears": {"kind": "flat", "price": 13200, "from": true}, "tokyo-gas": {"kind": "flat", "price": 17600}, "osouji-kakumei": {"kind": "flat", "price": 17930, "from": true}, "kajitaku": {"kind": "flat", "price": 19580}, "osouji-honpo": {"kind": "flat", "price": 19800}, "duskin": {"kind": "flat", "price": 22000}}, "toilet": {"osouji-kakumei": {"kind": "flat", "price": 8250, "from": true}, "osouji-honpo": {"kind": "flat", "price": 9900}, "kajitaku": {"kind": "flat", "price": 9900}, "duskin": {"kind": "flat", "price": 10340}, "bears": {"kind": "flat", "price": 10340, "from": true}, "tokyo-gas": {"kind": "flat", "price": 13200}}, "washbasin": {"osouji-kakumei": {"kind": "flat", "price": 8250}, "osouji-honpo": {"kind": "flat", "price": 9350}, "kajitaku": {"kind": "flat", "price": 9900}, "duskin": {"kind": "flat", "price": 10340}, "bears": {"kind": "flat", "price": 10340, "from": true}, "tokyo-gas": {"kind": "flat", "price": 13200}}, "water-set": {"osouji-kakumei": {"kind": "flat", "price": 32890}, "kajitaku": {"kind": "flat", "price": 34800}, "osouji-honpo": {"kind": "flat", "price": 36300}, "tokyo-gas": {"kind": "flat", "price": 44000, "from": true}, "bears": {"kind": "flat", "price": 69740, "from": true}, "duskin": {"kind": "none", "reason": "公表なし"}}, "vacant": {"osouji-honpo": {"kind": "range", "min": 26400, "max": 52800}, "bears": {"kind": "flat", "price": 30800, "from": true}, "duskin": {"kind": "none", "reason": "公表なし"}, "kajitaku": {"kind": "none", "reason": "公表なし"}, "osouji-kakumei": {"kind": "none", "reason": "公表なし"}, "tokyo-gas": {"kind": "none", "reason": "公表なし"}}}, "options": {"osouji-honpo": [{"name": "エアコン完全分解洗浄", "price": 8800, "unit": "台"}, {"name": "防カビチタンコーティング", "price": 3300, "unit": "台"}, {"name": "室外機クリーニング", "price": 5500, "unit": "台"}], "osouji-kakumei": [{"name": "室外機クリーニング", "price": 3300, "unit": null}, {"name": "防カビ抗菌コート", "price": 2750, "unit": null}]}};
 var AIRCON = ['aircon-wall','aircon-auto','aircon-ceiling'];
+var WATER_SINGLES = ['kitchen','rangehood','bathroom','toilet','washbasin'];
+var OFFICIAL = {"osouji-honpo": "https://www.osoujihonpo.com/house-cleaning/", "duskin": "https://www.duskin.jp/servicemaster/", "bears": "https://www.happy-bears.com/houseclean_price/", "kajitaku": "https://www.kajitaku.com/house-cleaning/", "osouji-kakumei": "https://www.osoujikakumei.jp/house-cleaning/wet-areas/", "tokyo-gas": "https://kaji.tokyo-gas.co.jp/housecleaning/guide/price/"};
+var PRESETS = {"year-end": {"aircon-wall": 1, "kitchen": 1, "rangehood": 1, "bathroom": 1, "toilet": 1, "washbasin": 1}, "move-out": {"vacant": 1}, "move-in": {"vacant": 1}, "aircon-summer": {"aircon-wall": 2}};
 function fmt(n){ return n.toLocaleString('ja-JP') + '円'; }
 function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 function calcMenu(rec, qty){
@@ -306,8 +312,11 @@ document.getElementById('sim-calc').addEventListener('click', function(){
   var airconQty = AIRCON.reduce(function(s, id){ return s + (qty[id] || 0); }, 0);
   var complete = [], partial = [];
   Object.keys(DATA.companies).forEach(function(comp){
-    var total = 0, hasFrom = false, missing = [], lines = [];
+    var total = 0, hasFrom = false, missing = [], lines = [], notes = [];
+    var setRec = (qty['water-set'] > 0) ? DATA.prices['water-set'][comp] : null;
+    var setCounts = !!(setRec && setRec.kind !== 'none' && setRec.kind !== 'range');
     selected.forEach(function(m){
+      if (setCounts && WATER_SINGLES.indexOf(m.id) >= 0) { notes.push(m.label + '：水回りセットと対象が重なるため、二重計上を防いで合計に含めていません（セットのみ計上）'); return; }
       var rec = DATA.prices[m.id][comp];
       if (rec.kind === 'none') { missing.push(m.label + '：' + rec.reason + 'のため合計に含めていません'); return; }
       if (rec.kind === 'range') { missing.push(m.label + '：料金が価格帯表示（' + fmt(rec.min) + '〜' + fmt(rec.max) + '）のため合計に含めていません'); return; }
@@ -317,25 +326,32 @@ document.getElementById('sim-calc').addEventListener('click', function(){
     });
     checkedOpts.filter(function(o){ return o.company === comp; }).forEach(function(o){
       var opt = DATA.options[comp][o.idx];
+      if (!opt.unit) {
+        notes.push('オプション「' + opt.name + '」（' + fmt(opt.price) + '）：公式ページに課金単位の明記がないため、合計に自動加算していません。課金単位は要確認です');
+        return;
+      }
       if (airconQty > 0) {
         total += opt.price * airconQty;
-        lines.push('オプション「' + opt.name + '」×エアコン' + airconQty + '台：' + fmt(opt.price * airconQty));
+        lines.push('オプション「' + opt.name + '」×エアコン' + airconQty + '台（' + fmt(opt.price) + '／' + opt.unit + '）：' + fmt(opt.price * airconQty));
       } else {
         missing.push('オプション「' + opt.name + '」：エアコンが未選択のため加算していません');
       }
     });
-    var entry = {comp: comp, name: DATA.companies[comp], total: total, hasFrom: hasFrom, missing: missing, lines: lines};
+    var entry = {comp: comp, name: DATA.companies[comp], total: total, hasFrom: hasFrom, missing: missing, lines: lines, notes: notes};
     if (missing.length) partial.push(entry); else complete.push(entry);
   });
   complete.sort(function(a, b){ return a.total - b.total; });
   partial.sort(function(a, b){ return a.total - b.total; });
   var out = '';
+  var anyNotes = complete.concat(partial).some(function(e){ return e.notes && e.notes.length; });
+  if (anyNotes) out += '<p class="sim-warn">二重計上と未確認課金の自動加算を防ぐため、一部の項目を合計に含めていません。除外した項目と理由は、各社の内訳欄に明記しています。</p>';
   if (complete.length) {
-    out += '<table class="compare sim-result-table"><thead><tr><th>会社</th><th>合計（税込・概算）</th><th>内訳</th></tr></thead><tbody>';
+    out += '<table class="compare sim-result-table"><thead><tr><th>会社</th><th>合計（税込・概算）</th><th>内訳・条件</th><th>公式サイトで確認</th></tr></thead><tbody>';
     complete.forEach(function(e){
       out += '<tr><td data-label="会社"><a href="/companies/' + e.comp + '/">' + esc(e.name) + '</a></td>' +
         '<td data-label="合計" class="price">' + fmt(e.total) + (e.hasFrom ? '〜' : '') + '</td>' +
-        '<td data-label="内訳" class="sim-break">' + e.lines.map(esc).join('<br>') + (e.hasFrom ? '<br>※「〜」表示の下限額を含む合計です' : '') + '</td></tr>';
+        '<td data-label="内訳・条件" class="sim-break">' + e.lines.map(esc).join('<br>') + (e.notes && e.notes.length ? '<br>' + e.notes.map(function(n){ return '※ ' + esc(n); }).join('<br>') : '') + (e.hasFrom ? '<br>※「〜」表示の下限額を含む合計です' : '') + '</td>' +
+        '<td data-label="公式サイトで確認"><a href="/companies/' + e.comp + '/">この会社の料金・条件を見る</a><br><a href="' + OFFICIAL[e.comp] + '" rel="nofollow noopener" target="_blank">公式サイトで最新の料金を確認する</a></td></tr>';
     });
     out += '</tbody></table>';
   } else {
@@ -348,14 +364,48 @@ document.getElementById('sim-calc').addEventListener('click', function(){
         (e.total > 0 ? fmt(e.total) + (e.hasFrom ? '〜' : '') : '―（計算できる項目なし）') + '</p><ul>' +
         e.missing.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>';
       if (e.lines.length) out += '<p class="sim-break" style="margin:2px 0 8px">内訳：' + e.lines.map(esc).join('／') + '</p>';
+      if (e.notes && e.notes.length) out += '<p class="sim-break" style="margin:2px 0 8px">' + e.notes.map(function(n){ return '※ ' + esc(n); }).join('<br>') + '</p>';
+      out += '<p style="margin:2px 0 10px"><a href="/companies/' + e.comp + '/">この会社の料金・条件を見る</a> ／ <a href="' + OFFICIAL[e.comp] + '" rel="nofollow noopener" target="_blank">公式サイトで最新の料金を確認する</a></p>';
     });
     out += '</div>';
   }
   out += '<p class="note-list" style="margin-top:16px">※ 公式掲載料金のみで計算した概算です。実際の見積もりは汚れ具合・オプション・サイズ条件などで変わります。申し込み前に各社の公式サイトでご確認ください。</p>';
   box.innerHTML = out;
 });
+document.querySelectorAll('[data-preset]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var preset = PRESETS[btn.getAttribute('data-preset')];
+    if (!preset) return;
+    DATA.menus.forEach(function(m){
+      var el = document.getElementById('sim-' + m.id);
+      if (el) el.value = String(preset[m.id] || 0);
+    });
+    document.querySelectorAll('input[data-opt-company]').forEach(function(cb){ cb.checked = false; });
+    document.getElementById('sim-calc').click();
+  });
+});
 })();
 </script>
+
+<section><div class="wrap">
+<div class="sec-head"><p class="eyebrow">WHY TRUST US</p><h2>このデータベースの3つの約束</h2></div>
+<div class="trust">
+<div class="tcard"><b>出典は公式サイトだけ</b><p>料金はすべて各社の公式サイトに掲載された通常料金です。キャンペーン価格や口コミサイトの推定額は収録しません。</p></div>
+<div class="tcard"><b>確認できないものは「公表なし」</b><p>公式サイトで確認できなかった項目は、推測で埋めずに「公表なし」と正直に表示します。</p></div>
+<div class="tcard"><b>相場は収録データからのみ算出</b><p>中央値・価格帯は、収録した公式料金だけから計算しています。算出方法は「このサイトについて」で公開しています。</p></div>
+</div>
+<div class="srcbox"><b style="font-size:1.05rem">料金相場の見方ガイド</b><p style="color:var(--muted);margin:8px 0 14px">メニューごとの相場と、見積もりで確認すべきポイントをまとめています。複数社の見積もりを比べる前の下調べにどうぞ。</p><a class="btn" href="/guide/">ガイドを読む</a></div>
+</div></section>
+
+
+
+
+<section id="scenes"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">COMPARE BY SCENE</p><h2>シーン別に比べる</h2>
+<p>頼みたい場面から選ぶと、条件に合った料金だけを比べられます。価格はすべて各社の公式掲載料金（確認日：2026-11-16）です。</p></div>
+<div class="cards"><div class="mcard"><p class="en">SCENE 1 / TWO AIR CONDITIONERS</p><h3><a href="/scene/aircon-2/">エアコン2台のクリーニング料金を比べる</a></h3><p class="median">17,960円 〜 30,800円<small> ／ 2台合計（6社）</small></p><p class="range">2台固定のシミュレーターつき</p></div><div class="mcard"><p class="en">SCENE 2 / WATER-AREA SET</p><h3><a href="/scene/water-set/">水回りセットの掃除料金を比べる</a></h3><p class="median">32,890円 〜 69,740円<small> ／ 代表価格（5社）</small></p><p class="range">2点・3点・4点の点数別シミュレーターつき</p></div><div class="mcard"><p class="en">SCENE 3 / YEAR-END CLEANING</p><h3><a href="/scene/year-end/">年末の大掃除、いくらかかる？</a></h3><p class="median">39,600円 〜 112,200円<small> ／ マンション間取り別（下限）</small></p><p class="range">間取り別シミュレーターつき</p></div><div class="mcard"><p class="en">SCENE 4 / BEFORE MOVING OUT</p><h3><a href="/scene/move-out/">退去前の掃除、いくらかかる？</a></h3><p class="median">26,400円 〜 74,800円<small> ／ マンション間取り別（下限）</small></p><p class="range">間取り別シミュレーターつき</p></div></div>
+<div class="srcbox" style="margin-top:20px"><b style="font-size:1.05rem">見積書をチェックする</b><p style="color:var(--muted);margin:8px 0 14px">受け取った見積書の金額を入力すると、公式料金の価格帯と比べて「高め」「範囲内」「低め」の参考表示をします。判定ではなく目安の確認です。</p><a class="btn" href="/tools/estimate-check/">見積書をチェックする</a></div>
+</div></section>
 
 <section id="menus"><div class="wrap">
 <div class="sec-head"><p class="eyebrow">PRICE BY MENU</p><h2>メニュー別の相場</h2>
@@ -378,8 +428,55 @@ document.getElementById('sim-calc').addEventListener('click', function(){
 </div></section>
 
 <section><div class="wrap">
+<div class="sec-head"><p class="eyebrow">GUIDE</p><h2>ハウスクリーニング料金表の見方（場所別・広さ別）</h2></div>
+<p>ハウスクリーニングの料金表は、業者ごとに表記が少しずつ違うため、そのまま横に並べても比べにくいことがあります。まず押さえたいのは、料金が「場所ごと」に決まるのか、「広さごと」に決まるのかという違いです。キッチン、浴室、レンジフード、エアコンといった設備単位で料金が決まるメニューが中心の会社もあれば、空室クリーニングのように間取りで料金が変わるメニューもあります。</p>
+<p>場所別の料金表を見るときは、作業範囲の書き方に注目してください。たとえばキッチンなら、シンクやコンロだけでなくレンジフードが含まれるのか、レンジフードは別メニューなのかで、実質の総額が変わります。浴室も、浴槽だけなのか、壁や天井、換気扇まで含むのかで範囲が異なります。本サイトの料金表では、メニューごとに各社の公式料金と条件を並べています。場所別の詳細は<a href="/menus/kitchen/">キッチンの料金相場</a>、<a href="/menus/rangehood/">レンジフード・換気扇の料金相場</a>、<a href="/menus/bathroom/">浴室の料金相場</a>の各ページで確認できます。</p>
+<p>広さで料金が変わるのは、家全体や空室のクリーニングです。1LDK、2LDK、3LDKと部屋数が増えるほど作業範囲が広がり、作業時間も長くなるため、料金は段階的に上がります。見積もりを比べるときは、間取りだけでなく「どこまでが作業範囲か」をそろえて見ることが大切です。同じ3LDKでも、水回り一式が含まれるプランと、居室中心のプランでは中身が違います。</p>
+<p>相場をつかむコツは、1か所の料金だけを見ないことです。頼みたい場所を2〜3か所決めて、その合計で比べると、会社ごとの料金の傾向が見えてきます。本サイトのトップページにある合計見積もりシミュレーターでは、メニューと台数・点数を選ぶだけで、収録している各社の公式料金による合計を計算できます。まず合計の相場感をつかんでから、各社の条件を詳しく見る流れがおすすめです。</p>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head"><p class="eyebrow">GUIDE</p><h2>大掃除シーズンに料金が変わる理由と予約の時期</h2></div>
+<p>ハウスクリーニングの料金は、年間を通じて同じとは限りません。とくに大掃除の需要が集中する年末は、多くの家庭が同じ時期に依頼するため、業者の予約枠が埋まりやすくなります。繁忙期には、通常期と同じメニューでも料金の扱いが変わったり、希望の日程が取りにくくなったりします。大掃除の代行を考えている場合は、「年内に終わらせたい」という期限から逆算して動くことが大切です。</p>
+<p>予約の時期の目安として、年末の大掃除なら、秋のうちに見積もりを取り始めるのが安全です。人気のある日程は週末から埋まっていくため、平日に作業日を調整できる家庭ほど、希望を通しやすくなります。また、大掃除は1日で家全体を終える計画にすると作業時間が長くなり、料金も大きくなります。水回りのセットと居室を分けて、優先順位の高い場所から頼む方法もあります。本サイトでは<a href="/scene/year-end/">大掃除のシーン別料金</a>で、年末向けの頼み方と料金の考え方を整理しています。</p>
+<p>もうひとつ、料金が変わる要因が「汚れの程度」です。長年手入れしていないレンジフードや浴室は、通常の作業時間では終わらず、追加の作業が必要になることがあります。繁忙期は業者のスケジュールに余裕がないため、汚れが重い場合は早めに相談し、現地確認のうえで見積もりを確定してもらうほうが、後のトラブルを避けられます。</p>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head"><p class="eyebrow">GUIDE</p><h2>エアコンクリーニング料金の内訳（お掃除機能付きで変わる点）</h2></div>
+<p>エアコンクリーニングの料金は、エアコンの種類で大きく3つに分かれます。壁掛けの一般的なタイプ、天井埋込タイプ、そしてお掃除機能付きのタイプです。お掃除機能付きは、内部の構造が複雑で分解と組み立てに手間がかかるため、一般的な壁掛けより料金が高く設定されているのが通例です。料金表でエアコンの相場を見るときは、まず自分のエアコンがどのタイプかを確認してください。リモコンや本体の表示で判断できない場合は、品番を控えて見積もり時に伝えるのが確実です。</p>
+<p>内訳で見落としやすいのがオプションです。防カビや抗菌のコーティング、室外機のクリーニング、完全分解洗浄などは、基本料金とは別に加算されることがあります。「エアコン1台の料金」だけで比べると安く見えても、必要なオプションを足すと総額が変わります。逆に、オプションは必須ではないため、汚れの状態によっては基本の洗浄だけでも十分な場合があります。本サイトでは<a href="/menus/aircon-wall/">壁掛けエアコンの料金相場</a>と<a href="/menus/aircon-auto/">お掃除機能付きエアコンの料金相場</a>を分け、各社の公式料金とオプションの扱いを並べています。</p>
+<p>台数による扱いも確認点です。2台目以降の割引や、複数台をまとめて頼む場合の条件は会社ごとに異なります。リビングと寝室など複数台を考えている場合は、1台ずつ別々に頼むより、まとめて見積もりを取るほうが、条件を正確に比べられます。</p>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head"><p class="eyebrow">GUIDE</p><h2>見積もりで確認すべき追加料金の項目</h2></div>
+<p>見積もりの総額は、基本料金だけでは決まりません。あとから加わることがある追加料金の項目を、申し込み前に確認しておくことが、相場より高くつく失敗を避ける近道です。代表的な項目を挙げます。</p>
+<ul>
+<li><b>駐車場代</b>：作業車の駐車場を確保できない場合、近隣のコインパーキング代が実費で加わることがあります。自宅に駐車スペースがある場合は、その旨を見積もり時に伝えると確実です。</li>
+<li><b>オプション料金</b>：前の節で触れたコーティングや室外機クリーニングなど、基本メニュー外の作業です。「おすすめされたから」で足すのではなく、必要なものだけを選んでください。</li>
+<li><b>汚れの程度による追加</b>：標準の作業時間を超える場合や、特殊な洗剤・機材が必要な場合に追加されることがあります。事前の写真送付や現地確認で確定できる会社もあります。</li>
+<li><b>サイズ・仕様による加算</b>：大型のレンジフード、広い浴室、天井の高い部屋など、標準サイズを超える場合は加算の対象になることがあります。</li>
+<li><b>日時指定の扱い</b>：繁忙期や休日の指定で料金が変わる場合があります。</li>
+</ul>
+<p>確認のコツは、「見積もりの金額に何が含まれ、何が含まれないか」を文書で残してもらうことです。口頭の説明だけで進めると、当日に認識のずれが出やすくなります。本サイトの<a href="/tools/estimate-check/">見積もりチェックツール</a>では、手元の見積もりの項目を確認する観点を整理しています。複数社の見積もりを比べるときは、基本料金の安さではなく、追加料金を含めた総額と作業範囲で判断してください。</p>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head"><p class="eyebrow">GUIDE</p><h2>業者選びで料金以外に見る点</h2></div>
+<p>料金は大切な判断材料ですが、安さだけで業者を選ぶと、作業範囲が想定より狭かったり、当日に追加料金が発生したりして、結果的に割高になることがあります。料金以外では、次の点を見てください。</p>
+<p>まず、料金表と作業範囲が公式に明示されているかです。何にいくらかかるのかが事前に分からない業者は、比較のしようがありません。次に、見積もりの確定方法です。写真や現地確認で事前に総額を確定してくれるか、当日変動があり得るならその条件は何かを確認します。さらに、作業時間の目安と、作業後の確認・手直しの対応です。仕上がりの確認を一緒に行う流れがあるかどうかで、安心感が変わります。</p>
+<p>本サイトに収録している各社の料金は、公式サイトに掲載された通常料金だけを集めたものです。キャンペーンや口コミサイトの推定額は収録していません。会社ごとの料金ページでは、メニュー別の公式料金を確認できます。料金の根拠が公式情報に基づいているかを確かめながら、自分の頼みたい場所と広さに合う業者を選んでください。選び方の全体像は<a href="/guide/">料金相場の見方ガイド</a>にもまとめています。</p>
+</div></section>
+
+<section><div class="wrap">
 <div class="sec-head"><p class="eyebrow">FAQ</p><h2>よくある質問</h2></div>
 <div class="faq-item"><h3>Q. ハウスクリーニングの相場はいくらですか？</h3><p>大手各社の公式掲載料金（2026-11-16確認）では、エアコン壁掛け（お掃除機能なし）の中央値は14,245円、キッチンは19,690円、浴室は18,755円でした。メニューごとの中央値と価格帯は各メニューページに掲載しています。</p></div><div class="faq-item"><h3>Q. 同じメニューでも会社によって料金が違うのはなぜですか？</h3><p>作業範囲（分解の程度や対象パーツ）、サイズ条件（間口・床面積など）、税込・税別の表記、複数台割引の有無が会社ごとに違うためです。本サイトでは各社の公式表記どおりに掲載し、条件は備考に明記しています。</p></div><div class="faq-item"><h3>Q. 掲載料金のほかに追加料金はかかりますか？</h3><p>会社や状況により、駐車場代、汚れの状態による追加費用、オプション料金がかかる場合があります。申し込み前に各社の公式サイトと見積もりでご確認ください。本サイトの料金は公式掲載の通常料金で、キャンペーン価格は含みません。</p></div>
+<div class="faq-item"><h3>Q. ハウスクリーニングの料金相場はどうやって調べればよいですか？</h3><p>頼みたい場所と広さを決めて、その組み合わせの合計で調べるのが実態に近い調べ方です。1か所だけの相場は目安にはなりますが、実際の見積もりは複数か所の合計になることが多いためです。本サイトの料金表とシミュレーターで、各社の公式料金による合計を確認できます。</p></div>
+<div class="faq-item"><h3>Q. 大掃除の代行はいつ予約すればよいですか？</h3><p>年末の大掃除は予約が集中するため、秋のうちに見積もりを取り始めるのが安全です。週末や年末に近い日程から埋まっていきます。作業日を平日に調整できる場合は、希望が通りやすくなります。</p></div>
+<div class="faq-item"><h3>Q. エアコンのお掃除機能付きはなぜ料金が違うのですか？</h3><p>お掃除機能付きは内部の構造が複雑で、分解と組み立てに手間がかかるため、一般的な壁掛けタイプより料金が高く設定されているのが通例です。見積もりの際は、エアコンのタイプと品番を正確に伝えることが大切です。</p></div>
+<div class="faq-item"><h3>Q. 見積もりのあとに追加料金がかかることはありますか？</h3><p>駐車場代、オプション、汚れの程度による追加など、基本料金のほかに加わる項目があります。申し込み前に「何が含まれ、何が含まれないか」を確認し、文書で残してもらうと当日のずれを防げます。</p></div>
+<div class="faq-item"><h3>Q. 空室クリーニングの料金は何で決まりますか？</h3><p>主に間取りと作業範囲で決まります。同じ2LDKや3LDKでも、水回りや窓、床の扱いによって範囲が変わります。引っ越しの前後で頼む場合は、退去日や入居日との兼ね合いで日程も早めに押さえてください。詳しくは空室クリーニングのページで確認できます。</p></div>
 <p><a class="btn" href="/faq/">FAQをもっと見る</a></p>
 </div></section>
 

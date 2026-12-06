@@ -12,10 +12,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-site-verification" content="_Cl3dykdJT_y5_Ea0K1ZLRhkz50O_8cl7t365VP74uA">
-<title>フィットネスジム料金相場データベース｜ジムの月会費・入会金の相場を公式料金で比較</title>
+<title>ジム料金相場を比較！月会費・初期費用・年間総額がわかる</title>
 <meta name="description" content="大手フィットネスジム5社の公式料金を収録。月会費（通い放題）の中央値は7,414円（税込）。入会金・年額プランも出典付きで比較できます。">
 <link rel="canonical" href="https://gym-price-db.vercel.app/">
-<meta property="og:title" content="フィットネスジム料金相場データベース｜ジムの月会費・入会金の相場を公式料金で比較">
+<meta property="og:title" content="ジム料金相場を比較！月会費・初期費用・年間総額がわかる">
 <meta property="og:description" content="大手フィットネスジム5社の公式料金を収録。月会費（通い放題）の中央値は7,414円（税込）。入会金・年額プランも出典付きで比較できます。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gym-price-db.vercel.app/">
@@ -145,6 +145,31 @@ footer a{color:#cbd5e1;text-decoration:none}
 footer ul{list-style:none}
 footer li{margin:6px 0}
 .foot-bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:40px;padding-top:22px;font-size:12px;color:#64748b}
+
+.sim-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:start}
+.sim-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 30px;box-shadow:0 12px 32px rgba(15,23,42,.05)}
+.sim-card h3{font-size:19px;font-weight:800;margin:0 0 6px}
+.sim-field{margin-top:18px}
+.sim-field label{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
+.sim-field input[type=number],.sim-field select{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;font-family:inherit;color:var(--ink);background:#fff}
+.sim-field input:disabled{background:var(--bgsoft);color:var(--faint)}
+.sim-field input:focus,.sim-field select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--pale);border-color:var(--accent);color:var(--accent-dark)}
+.sim-note{font-size:13px;color:var(--muted);margin-top:10px}
+.sim-result{background:var(--pale);border-radius:16px;padding:24px 26px}
+.sim-result .total{font-size:44px;font-weight:800;line-height:1.2;color:var(--accent-dark);font-variant-numeric:tabular-nums}
+.sim-result .total .u{font-size:16px;color:var(--muted);font-weight:700}
+.sim-lines{margin-top:14px}
+.sim-lines .opt-row{font-size:14px}
+.sim-empty{color:var(--muted);font-size:14px}
+.sim-err{color:#b91c1c;font-size:14px;font-weight:700}
+.check-line{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-top:16px;cursor:pointer}
+.check-line input{margin-top:4px;min-width:18px;min-height:18px;accent-color:var(--accent)}
+.sim-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+@media (max-width:720px){.sim-grid{grid-template-columns:1fr}.sim-result .total{font-size:36px}}
+
 .cta-band{text-align:center}
 .cta-band h2{font-size:36px;font-weight:800;line-height:1.4;margin:18px 0 14px}
 .cta-band .eyebrow{justify-items:center}
@@ -184,6 +209,7 @@ nav.main a:not(.btn){display:none}
 <a href="/menus/monthly/">月会費</a>
 <a href="/menus/initial/">入会時の費用</a>
 <a href="/menus/annual/">年額プラン</a>
+<a href="/#purpose">目的別</a>
 <a href="/faq/">よくある質問</a>
 <a class="btn small" href="/#companies">ジム別に見る</a>
 </nav>
@@ -193,11 +219,12 @@ nav.main a:not(.btn){display:none}
 <div class="hero"><div class="wrap hero-grid">
 <div>
 <span class="eyebrow on-dark">Fitness Gym Price Database</span>
-<h1>ジムの<span class="grad-text">月会費相場</span>を、<br>公式料金で比べる。</h1>
-<p class="lead">大手フィットネスジム5社の公式サイトに掲載された月会費・入会時の費用・年額費用だけを集めたデータベースです。全データに出典と確認日を明記し、店舗で料金が違う会社はその旨を正直に表示します。</p>
+<h1>ジムの<span class="grad-text">料金相場を比較</span>｜<br>月会費・入会金・初年度総額</h1>
+<p class="lead">大手フィットネスジム5社の公式サイトに掲載された月会費・入会時の費用・年額費用だけを集めたデータベースです。月会費の中央値は<strong>7,414円（税込）</strong>、最安は<strong>3,278円</strong>。全データに出典と確認日を明記し、店舗で料金が違う会社はその旨を正直に表示します。</p>
 <div class="hero-cta">
 <a class="btn" href="/menus/monthly/">月会費の相場を見る</a>
 <a class="btn ghost" href="#companies">ジム別に見る</a>
+<a class="btn ghost" href="#simulator">初年度総額を計算</a>
 </div>
 <p class="hero-meta">収録5社 ／ 料金データ11件＋オプション14件 ／ 全件、公式サイトで確認（2026-11-18）</p>
 </div>
@@ -215,6 +242,64 @@ nav.main a:not(.btn){display:none}
 </div>
 </div>
 </div></div>
+
+<section class="soft" id="simulator"><div class="wrap">
+<span class="eyebrow">First-Year Total Simulator</span>
+<h2 class="st">ジムの<span class="grad-text">初年度総額</span>を計算する</h2>
+<p class="lead">月会費だけでは見えない、本当のジム料金を比較。入会時費用・年額費用・オプションまで分けて入力すると、1年間通った場合の支払総額の目安が出ます。週の利用回数は総額には影響しません。1回あたりの参考コストの計算にだけ使います。</p>
+<div class="sim-grid" style="margin-top:36px">
+<div class="sim-card">
+<h3>ジムの初年度コストを計算</h3>
+<p style="font-size:14px;color:var(--muted)">収録ジムの料金を呼び出すか、自分で金額を入力してください。表示される金額は、あなたが入力した料金からの計算結果です。デモ用の金額は使っていません。</p>
+<div class="sim-field"><label for="sim-company">収録ジムから選ぶ（月会費・入会時費用を自動入力）</label>
+<select id="sim-company">
+<option value="">自分で入力する</option>
+<option value="chocozap">chocoZAP（チョコザップ）</option>
+<option value="fit365">FIT365（フィット365）</option>
+<option value="konami">コナミスポーツクラブ</option>
+<option value="goldsgym">ゴールドジム</option>
+<option value="anytime">エニタイムフィットネス（月会費は店舗別）</option>
+</select>
+<p class="sim-note" id="sim-company-note">エニタイムフィットネスの月会費は店舗ごとに異なるため、全国一律の金額はありません。お近くの店舗の公式料金を入力してください。</p></div>
+<div class="sim-field"><label>週に何回通う予定ですか？</label>
+<div class="chips" id="sim-freq">
+<button type="button" class="chip" data-freq="1" aria-pressed="false">週1回</button>
+<button type="button" class="chip" data-freq="2" aria-pressed="false">週2回</button>
+<button type="button" class="chip" data-freq="3" aria-pressed="true">週3回</button>
+<button type="button" class="chip" data-freq="4" aria-pressed="false">週4回以上</button>
+</div>
+<p class="sim-note">利用回数は総額を変えません。1回あたりの参考コストの計算にだけ使います。</p></div>
+<div class="sim-field"><label>主な利用目的</label>
+<div class="chips" id="sim-purpose">
+<button type="button" class="chip" data-purpose="ダイエット" aria-pressed="false">ダイエット</button>
+<button type="button" class="chip" data-purpose="筋トレ・ボディメイク" aria-pressed="true">筋トレ・ボディメイク</button>
+<button type="button" class="chip" data-purpose="健康維持" aria-pressed="false">健康維持</button>
+<button type="button" class="chip" data-purpose="プール・総合施設利用" aria-pressed="false">プール・総合施設利用</button>
+</div></div>
+<div class="sim-field"><label for="sim-monthly">月会費（円・税込）</label>
+<input type="number" id="sim-monthly" inputmode="numeric" min="0" step="1" placeholder="例：3,278">
+<p class="sim-note">各社の「回数制限なし」で通える基本プランの月会費を入力してください。</p></div>
+<div class="sim-field"><label for="sim-initial">入会時費用（円・税込）</label>
+<input type="number" id="sim-initial" inputmode="numeric" min="0" step="1" placeholder="例：5,500">
+<p class="sim-note">入会金・登録料・カードやキーの発行料など、入会時に一度だけかかる費用です。</p></div>
+<div class="sim-field"><label for="sim-annual">年額費用（円・税込）</label>
+<input type="number" id="sim-annual" inputmode="numeric" min="0" step="1" placeholder="例：5,478">
+<p class="sim-note">年額プランの一括料金、または年に1回かかる費用を入力してください。ない場合は空欄のままでかまいません。</p></div>
+<div class="sim-field"><label for="sim-opt">月額オプション（円・税込）</label>
+<input type="number" id="sim-opt" inputmode="numeric" min="0" step="1" placeholder="例：0">
+<p class="sim-note">毎月かかるオプション料金があれば入力してください。ない場合は空欄のままでかまいません。</p></div>
+<label class="check-line"><input type="checkbox" id="sim-annual-plan"><span><b>年額プランで支払う（月会費の代わり）</b><br>年額プランを利用する場合はチェックしてください。月会費×12の代わりに年額費用で計算し、二重計上を防ぎます。</span></label>
+<div class="sim-actions">
+<button type="button" class="btn" id="sim-calc">初年度総額を計算する</button>
+<button type="button" class="btn light" id="sim-reset">入力をリセット</button>
+</div>
+</div>
+<div class="sim-result" id="sim-result" aria-live="polite">
+<p class="sim-empty">金額を入力して「計算する」を押してください。週の利用回数は総額には影響しません。1回あたりの参考コストの計算にだけ使います。</p>
+</div>
+</div>
+<p style="font-size:13px;color:var(--faint);margin-top:16px">※ 料金は各社の公式サイトの掲載値（確認日 2026-11-18）に基づきます。キャンペーン価格は含みません。計算結果は入力された料金に基づく目安であり、実際の支払額は店舗・プラン・キャンペーン条件で変わります。最新の料金は各社の公式サイトでご確認ください。</p>
+</div></section>
 
 <section><div class="wrap">
 <span class="eyebrow">Price Menus</span>
@@ -244,7 +329,7 @@ nav.main a:not(.btn){display:none}
 </article></div>
 </div></section>
 
-<section class="soft"><div class="wrap">
+<section class="soft" id="ranking"><div class="wrap">
 <span class="eyebrow">Monthly Fee Ranking</span>
 <h2 class="st">月会費の<span class="grad-text">安い順</span>に見る</h2>
 <p class="lead">回数制限なしで通える基本プランの月会費（税込）を安い順に並べました。24時間セルフ型と総合型では設備も料金も大きく変わります。全国一律の料金がない会社は、金額を出さずに理由を表示しています。</p>
@@ -347,6 +432,56 @@ nav.main a:not(.btn){display:none}
 </article></div>
 </div></section>
 
+<section class="soft" id="purpose"><div class="wrap">
+<span class="eyebrow">Purpose</span>
+<h2 class="st">あなたの目的なら、<br><span class="grad-text">どのタイプのジム？</span></h2>
+<p class="lead">目的別に、タイプと料金の目安をまとめました。掲載する会社・設備・料金は、公式サイトで確認できたデータの範囲に限定しています（確認日 2026-11-18）。</p>
+<div class="cards3">
+<article class="mcard">
+<span class="kind">24時間・セルフ型</span>
+<h3>自分のペースで通いたい</h3>
+<p>24時間営業で、好きな時間に短時間でも通えるタイプ。月会費は収録データの中で最も低く、継続の負担を抑えやすい料金帯です。</p>
+<div class="big"><span class="grad-text">3,278</span><span class="u">円〜／月</span></div>
+<div class="range">chocoZAP・FIT365（税込）／ エニタイムは店舗ごとに異なる</div>
+<div class="go"><a class="btn small light" href="/purpose/diet/">ダイエット目的の料金を見る</a></div>
+</article>
+<article class="mcard">
+<span class="kind">総合型（プール・スタジオ・温浴）</span>
+<h3>トレーニング以外も使いたい</h3>
+<p>プール・スタジオ・温浴まで備える総合型。収録5社のうちプール付きが確認できたのはコナミスポーツクラブです。月会費は施設カテゴリで変わります。</p>
+<div class="big"><span class="grad-text">12,680</span><span class="u">円〜／月</span></div>
+<div class="range">コナミスポーツクラブ「好きなだけフリー」カテゴリⅠ（税込）</div>
+<div class="go"><a class="btn small light" href="/purpose/pool/">プール付きジムの料金を見る</a></div>
+</article>
+<article class="mcard">
+<span class="kind">本格トレーニング型</span>
+<h3>マシン・設備を重視したい</h3>
+<p>フリーウエイトやマシンの充実で知られる本格派のトレーニングジム。料金は店舗と会員種別ごとに設定されます。</p>
+<div class="big"><span class="grad-text">11,550</span><span class="u">円／月</span></div>
+<div class="range">ゴールドジム レギュラーメンバー（イースト東京店の例・税込）</div>
+<div class="go"><a class="btn small light" href="/purpose/muscle/">筋トレ向けジムの料金を見る</a></div>
+</article>
+</div>
+<p style="font-size:13px;color:var(--faint);margin-top:28px">※ 料金は各社の公式サイトの掲載値です。キャンペーン価格は含みません。店舗や施設カテゴリで料金が異なる場合は、その旨を各データに明記しています。</p>
+</div></section>
+<section id="estimate-check"><div class="wrap">
+<span class="eyebrow">Estimate Check</span>
+<h2 class="st">ジムの見積もり、<br><span class="grad-text">月会費だけ</span>で判断していませんか？</h2>
+<p class="lead">見積書の金額を入力すると、初年度の支払総額を計算します。キャンペーン料金と通常料金は分けて計算し、収録データ（月会費の中央値 7,414円・最安 3,278円・最高 12,680円、確認日 2026-11-18）と比較します。</p>
+<div class="sim-grid" style="margin-top:44px">
+<div class="sim-card">
+<h3>見積書の金額を入力</h3>
+<div class="sim-field"><label for="est-monthly">月会費（円・税込）</label><input type="number" id="est-monthly" inputmode="numeric" min="0" step="1" placeholder="例：3,278"></div>
+<div class="sim-field"><label for="est-initial">入会金・事務手数料（円）</label><input type="number" id="est-initial" inputmode="numeric" min="0" step="1" placeholder="例：5,500"></div>
+<div class="sim-field"><label for="est-annual">年額費用（円）</label><input type="number" id="est-annual" inputmode="numeric" min="0" step="1" placeholder="例：5,478"></div>
+<div class="sim-field"><label for="est-opt">月額オプション（円）</label><input type="number" id="est-opt" inputmode="numeric" min="0" step="1" placeholder="例：0"></div>
+<label class="check-line"><input type="checkbox" id="est-campaign"><span><b>キャンペーン料金が適用されている</b><br>キャンペーン終了後の通常料金も入力すると、終了後の初年度総額も計算します。</span></label>
+<div class="sim-field"><label for="est-normal">キャンペーン終了後の通常料金（月会費・円・税込）</label><input type="number" id="est-normal" inputmode="numeric" min="0" step="1" placeholder="例：3,278" disabled></div>
+<div class="sim-actions"><button type="button" class="btn" id="est-calc">見積もりをチェックする</button><button type="button" class="btn light" id="est-reset">入力をリセット</button></div>
+</div>
+<div class="sim-result" id="est-result" aria-live="polite"><p class="sim-empty">金額を入力して「見積もりをチェックする」を押してください。キャンペーン料金と通常料金は分けて計算します。</p></div>
+</div>
+</div></section>
 <section class="dark"><div class="wrap">
 <span class="eyebrow on-dark">How We Build Data</span>
 <h2 class="st">数字の<span class="grad-text">作り方</span></h2>
@@ -364,7 +499,7 @@ nav.main a:not(.btn){display:none}
 <h2 class="st">よくある<span class="grad-text">質問</span></h2>
 <div style="margin-top:40px"><div class="faq-item"><h3><span class="q">Q</span>ジムの月会費の相場はいくらですか？</h3><p>通い放題プランの公式掲載料金を収録できた4社では、中央値は月7,414円（税込）でした。最安は24時間セルフ型の月3,278円で、総合型や本格トレーニング型は月1万円を超えます。店舗や施設カテゴリで料金が変わる会社もあるため、あくまで目安としてご覧ください。</p></div><div class="faq-item"><h3><span class="q">Q</span>入会時にかかる費用の相場は？</h3><p>収録した5社の中央値は5,500円です。chocoZAPは初回入会に限り0円で、その他の4社は登録料・会員カード発行料・セキュリティキー発行手数料として5,500円（税込）でした。このほかに、初月・翌月の月会費を入会時に払う会社が多くあります。</p></div><div class="faq-item"><h3><span class="q">Q</span>「公表なし」「店舗ごとに異なる」とは何ですか？</h3><p>「公表なし」は、公式サイトで該当項目の金額を確認できなかったものです。推測による金額の補完はしていません。「店舗ごとに異なる」は、公式が店舗ごとの設定と案内している項目です。たとえばエニタイムフィットネスの月会費は公式FAQでも店舗ごとに異なると案内されており、全国一律の金額はありません。</p></div></div>
 <a class="btn light" href="/faq/">質問をすべて見る</a>
-<div class="adslot">PR — 広告枠</div>
+<div class="ad-slot"><span style="display:inline-block;border:1px solid #8a846e;border-radius:4px;padding:0 6px;margin-right:8px;font-size:11px;">PR</span>パーソナルジムを検討中なら <a href="https://px.a8.net/svt/ejp?a8mat=4BGV64+1H0782+3D3Q+5YJRM" rel="sponsored noopener" target="_blank" style="color:#5a5340;font-weight:700;text-decoration:underline;">RIZAPの無料カウンセリングを見る</a><p style="margin:8px 0 0;font-size:11px;color:#8a846e;">※本ページはプロモーションを含みます</p></div>
 </div></section>
 
 <section class="dark cta-band"><div class="wrap">
@@ -387,8 +522,108 @@ nav.main a:not(.btn){display:none}
 <div><div class="foot-title" style="font-size:15px">料金メニュー</div><ul><li><a href="/menus/monthly/">月会費</a></li><li><a href="/menus/initial/">入会時にかかる費用</a></li><li><a href="/menus/annual/">年額プラン・年額費用</a></li><li><a href="/faq/">よくある質問</a></li><li><a href="/about/">このサイトについて</a></li></ul></div>
 <div><div class="foot-title" style="font-size:15px">収録ジム</div><ul><li><a href="/companies/chocozap/">chocoZAP（チョコザップ）</a></li><li><a href="/companies/fit365/">FIT365（フィット365）</a></li><li><a href="/companies/anytime/">エニタイムフィットネス</a></li><li><a href="/companies/konami/">コナミスポーツクラブ</a></li><li><a href="/companies/goldsgym/">ゴールドジム</a></li></ul></div>
 </div>
-<div class="adslot">PR — 広告枠</div>
+<div class="ad-slot"><span style="display:inline-block;border:1px solid #8a846e;border-radius:4px;padding:0 6px;margin-right:8px;font-size:11px;">PR</span>パーソナルジムを検討中なら <a href="https://px.a8.net/svt/ejp?a8mat=4BGV64+1H0782+3D3Q+5YJRM" rel="sponsored noopener" target="_blank" style="color:#5a5340;font-weight:700;text-decoration:underline;">RIZAPの無料カウンセリングを見る</a><p style="margin:8px 0 0;font-size:11px;color:#8a846e;">※本ページはプロモーションを含みます</p></div>
 <div class="foot-bottom">運営：フィットネスジム料金相場データベース運営事務局 ／ 料金データ確認日：2026-11-18 ／ 本サイトは各ジムの運営会社とは関係のない独立した情報サイトです。</div>
 </div></footer>
+
+<script>
+(function(){
+var PRESETS={
+chocozap:{m:3278,i:0,a:'',note:'年額プラン 32,780円（税込）があります。年額プランで支払う場合は、下の「年額プランで支払う」にチェックを入れて年額費用に 32,780 を入力してください。月会費の代わりに年額費用で計算します。'},
+fit365:{m:3278,i:5500,a:5478,note:'年額費用としてセキュリティ管理／施設メンテナンス料 5,478円（税込）が別途かかります（年額プランではなく、毎年かかる費用です）。'},
+konami:{m:12680,i:5500,a:'',note:'月会費は「好きなだけフリー」カテゴリⅠの料金です。カテゴリⅡは13,980円／Ⅲは16,580円／Ⅳは19,080円です。'},
+goldsgym:{m:11550,i:5500,a:'',note:'月会費はレギュラーメンバー（フルタイム・全営業時間）の料金例です（イースト東京店）。店舗により異なります。'},
+anytime:{m:'',i:5500,a:'',note:'月会費は店舗ごとに異なるため、全国一律の金額はありません。お近くの店舗の公式料金を入力してください。'}};
+function $(id){return document.getElementById(id);}
+function num(id){var v=parseFloat($(id).value);return isNaN(v)||v<0?0:v;}
+function fmt(n){return Math.round(n).toLocaleString('ja-JP');}
+function chipVal(wrap){var b=wrap.querySelector('[aria-pressed="true"]');return b?b.getAttribute('data-freq')||b.getAttribute('data-purpose'):null;}
+function bindChips(wrap){wrap.addEventListener('click',function(e){var t=e.target.closest('.chip');if(!t)return;wrap.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed','false');});t.setAttribute('aria-pressed','true');});}
+bindChips($('sim-freq'));bindChips($('sim-purpose'));
+$('sim-company').addEventListener('change',function(){
+var p=PRESETS[this.value];
+if(!p){$('sim-company-note').textContent='エニタイムフィットネスの月会費は店舗ごとに異なるため、全国一律の金額はありません。お近くの店舗の公式料金を入力してください。';return;}
+$('sim-monthly').value=p.m;$('sim-initial').value=p.i;$('sim-annual').value=p.a;
+$('sim-company-note').textContent=p.note;
+});
+$('sim-annual-plan').addEventListener('change',function(){
+$('sim-monthly').disabled=this.checked;
+});
+function calc(){
+var plan=$('sim-annual-plan').checked;
+var m=num('sim-monthly'),init=num('sim-initial'),ann=num('sim-annual'),opt=num('sim-opt');
+var freq=parseInt(chipVal($('sim-freq')),10)||3;
+var purpose=chipVal($('sim-purpose'))||'筋トレ・ボディメイク';
+var res=$('sim-result');
+if(!plan&&m<=0){res.innerHTML='<p class="sim-err">月会費を入力してください。収録ジムを選ぶと自動入力されます。</p>';return;}
+if(plan&&ann<=0){res.innerHTML='<p class="sim-err">年額プランの年額費用を入力してください。</p>';return;}
+var total,rows;
+if(plan){
+total=ann+init+opt*12;
+rows=[['年額プラン（月会費の代わり）',fmt(ann)+'円'],['入会時費用',fmt(init)+'円'],['月額オプション × 12か月',fmt(opt*12)+'円']];
+}else{
+total=m*12+init+ann+opt*12;
+rows=[['月会費 × 12か月',fmt(m*12)+'円'],['入会時費用',fmt(init)+'円'],['年額費用',fmt(ann)+'円'],['月額オプション × 12か月',fmt(opt*12)+'円']];
+}
+var visits=freq*52;
+var per=total/visits;
+var freqLabel=freq>=4?'週4回以上（週4回として計算）':'週'+freq+'回';
+var html='<p style="font-size:13px;font-weight:800;color:var(--accent);letter-spacing:.1em">初年度の支払総額（目安）</p>'
++'<div class="total">'+fmt(total)+'<span class="u">円（税込）</span></div>'
++'<div class="sim-lines">'
++rows.map(function(r){return '<div class="opt-row"><span>'+r[0]+'</span><span class="ov">'+r[1]+'</span></div>';}).join('')
++'<div class="opt-row"><span>1回あたりの参考コスト（年'+visits+'回として）</span><span class="ov">'+fmt(per)+'円</span></div>'
++'</div>'
++'<p style="font-size:14px;color:var(--muted);margin-top:14px">目的：'+purpose+' ／ 利用頻度：'+freqLabel+'</p>'
++(plan?'<p style="font-size:14px;color:var(--muted)">年額プランを利用しているため、月会費は計算に含めていません。</p>':'<p style="font-size:14px;color:var(--muted)">週の利用回数は総額には影響しません。1回あたりの参考コストの計算にだけ使っています。</p>')
++'<p style="font-size:13px;color:var(--faint);margin-top:10px">計算結果は、入力された料金に基づく目安です。キャンペーン価格は含みません。収録5社の公式料金は<a href="#ranking">月会費ランキング</a>で比べられます。</p>';
+res.innerHTML=html;
+}
+$('sim-calc').addEventListener('click',calc);
+$('sim-reset').addEventListener('click',function(){
+['sim-monthly','sim-initial','sim-annual','sim-opt'].forEach(function(id){$(id).value='';});
+$('sim-company').value='';
+$('sim-annual-plan').checked=false;$('sim-monthly').disabled=false;
+$('sim-company-note').textContent='エニタイムフィットネスの月会費は店舗ごとに異なるため、全国一律の金額はありません。お近くの店舗の公式料金を入力してください。';
+document.querySelectorAll('#sim-freq .chip').forEach(function(c){c.setAttribute('aria-pressed',c.getAttribute('data-freq')==='3'?'true':'false');});
+document.querySelectorAll('#sim-purpose .chip').forEach(function(c){c.setAttribute('aria-pressed',c.getAttribute('data-purpose')==='筋トレ・ボディメイク'?'true':'false');});
+$('sim-result').innerHTML='<p class="sim-empty">金額を入力して「計算する」を押してください。週の利用回数は総額には影響しません。1回あたりの参考コストの計算にだけ使います。</p>';
+});
+
+$('est-campaign').addEventListener('change',function(){$('est-normal').disabled=!this.checked;if(!this.checked){$('est-normal').value='';}});
+function estCalc(){
+var m=num('est-monthly'),init=num('est-initial'),ann=num('est-annual'),opt=num('est-opt');
+var camp=$('est-campaign').checked,norm=num('est-normal');
+var res=$('est-result');
+if(m<=0){res.innerHTML='<p class="sim-err">月会費を入力してください。</p>';return;}
+if(camp&&norm<=0){res.innerHTML='<p class="sim-err">キャンペーン終了後の通常料金（月会費）を入力してください。</p>';return;}
+var total=m*12+init+ann+opt*12;
+var rows=[['月会費 × 12か月',fmt(m*12)+'円'],['入会金・事務手数料',fmt(init)+'円'],['年額費用',fmt(ann)+'円'],['月額オプション × 12か月',fmt(opt*12)+'円']];
+var html='<p style="font-size:13px;font-weight:800;color:var(--accent);letter-spacing:.1em">初年度の支払総額（目安）</p>'
++'<div class="total">'+fmt(total)+'<span class="u">円（税込）</span></div>'
++'<div class="sim-lines">'+rows.map(function(r){return '<div class="opt-row"><span>'+r[0]+'</span><span class="ov">'+r[1]+'</span></div>';}).join('')+'</div>';
+if(camp){
+var ntotal=norm*12+init+ann+opt*12;
+var diff=ntotal-total;
+var dmsg=diff>0?fmt(diff)+'円高くなります':(diff<0?fmt(-diff)+'円安くなります':'変わりません');
+html+='<p style="font-size:13px;font-weight:800;color:var(--accent);letter-spacing:.1em;margin-top:18px">キャンペーン終了後（通常料金）の初年度総額</p>'
++'<div class="total">'+fmt(ntotal)+'<span class="u">円（税込）</span></div>'
++'<p style="font-size:14px;color:var(--muted);margin-top:10px">キャンペーン終了後は月会費が '+fmt(norm)+'円になるため、初年度総額は '+dmsg+'。キャンペーンの適用期間や初年度限定条件は、通常料金と分けて確認してください。</p>';
+}
+var med=7414;
+var cmp=m>med?'収録データの中央値（7,414円）より '+fmt(m-med)+'円高い':(m<med?'収録データの中央値（7,414円）より '+fmt(med-m)+'円安い':'収録データの中央値（7,414円）と同額');
+html+='<p style="font-size:14px;color:var(--muted);margin-top:14px">月会費の比較：入力した月会費 '+fmt(m)+'円は、'+cmp+'です。収録データの範囲は 3,278円〜12,680円（確認日 2026-11-18、キャンペーン価格を除く）です。</p>'
++'<p style="font-size:13px;color:var(--faint);margin-top:10px">計算結果は、入力された料金に基づく目安です。年額費用は1回だけ加算しています（二重計上していません）。</p>';
+res.innerHTML=html;
+}
+$('est-calc').addEventListener('click',estCalc);
+$('est-reset').addEventListener('click',function(){
+['est-monthly','est-initial','est-annual','est-opt','est-normal'].forEach(function(id){$(id).value='';});
+$('est-campaign').checked=false;$('est-normal').disabled=true;
+$('est-result').innerHTML='<p class="sim-empty">金額を入力して「見積もりをチェックする」を押してください。キャンペーン料金と通常料金は分けて計算します。</p>';
+});
+})();
+</script>
+
 </body>
 </html>
