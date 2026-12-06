@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMETRK8BX6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BMETRK8BX6');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="_Cl3dykdJT_y5_Ea0K1ZLRhkz50O_8cl7t365VP74uA">
+<title>オーダー家具の見積もり比較ツール｜近い公表事例で条件の違いを確認｜オーダー家具相場DB</title>
+<meta name="description" content="見積額・サイズ・素材を入力すると、条件の近い公表事例と条件の違い（横幅差・素材差・価格差）を表示します。見積の妥当性を判定するものではありません。出典・確認日付き。">
+<link rel="canonical" href="https://order-kagu-price-db.vercel.app/estimate/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="オーダー家具相場データベース">
+<meta property="og:title" content="オーダー家具の見積もり比較ツール｜近い公表事例で条件の違いを確認｜オーダー家具相場DB">
+<meta property="og:description" content="見積額・サイズ・素材を入力すると、条件の近い公表事例と条件の違い（横幅差・素材差・価格差）を表示します。見積の妥当性を判定するものではありません。出典・確認日付き。">
+<meta property="og:url" content="https://order-kagu-price-db.vercel.app/estimate/">
+<meta name="twitter:card" content="summary">
+<style>
+:root{
+  --ink:#221a14; --muted:#5d5248; --faint:#8a7a68;
+  --line:#e8ddcd; --hair:#f1e9db;
+  --accent:#b45309; --accent-dark:#92400e; --accent-pale:#fdf3e3;
+  --grad:linear-gradient(90deg,#92400e,#d97706 55%,#f59e0b);
+  --shadow:0 8px 28px rgba(34,26,20,.07);
+  --shadow-hover:0 14px 34px rgba(34,26,20,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Kaku Gothic ProN",Arial,sans-serif;
+  color:var(--ink);font-size:16px;line-height:1.9;background:#fff;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);border-bottom:1px solid var(--hair);backdrop-filter:blur(8px)}
+header.site .wrap{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none;line-height:1.4;letter-spacing:-0.02em}
+.logo small{display:block;font-size:.66rem;letter-spacing:.16em;font-weight:700;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto;align-items:center}
+nav.main a{color:var(--ink);text-decoration:none;font-size:.92rem;padding:8px 12px;border-radius:999px;transition:background .2s}
+nav.main a:hover{background:#faf3e7}
+nav.main a.cta{background:var(--grad);color:#fff;font-weight:700;padding:9px 18px}
+.hero{background:linear-gradient(160deg,#140d07 0%,#221407 55%,#2e1c0a 100%);padding:72px 0 88px;color:#fff}
+.eyebrow{display:block;background:none;color:#f59e0b;font-size:13px;font-weight:800;
+  letter-spacing:.16em;text-transform:uppercase;padding:0;border-radius:0;margin:0 0 16px}
+.eyebrow::after{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--grad);margin-top:10px}
+section .eyebrow{color:var(--accent)}
+.hero h1{font-size:clamp(32px,4vw,50px);line-height:1.35;margin:0 0 20px;font-weight:800;letter-spacing:-0.03em;text-wrap:balance}
+.hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:1.06rem;max-width:720px;margin:0 0 30px;color:#eadfce}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 36px}
+.hero-stats{display:flex;gap:40px;flex-wrap:wrap}
+.hero-stats .stat b{display:block;font-size:clamp(28px,3.2vw,42px);line-height:1.2;font-weight:800;letter-spacing:-0.03em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-stats .stat span{font-size:.82rem;color:#bfae97}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+.hero-card{background:#fff;color:var(--ink);border-radius:20px;box-shadow:0 18px 44px rgba(0,0,0,.35);overflow:hidden}
+.hero-card img{display:block;width:100%;height:250px;object-fit:cover;object-position:center}
+.hero-card .hc-body{padding:24px 28px 28px}
+.hero-card .hc-label{font-size:.82rem;color:var(--muted);font-weight:700;margin:0}
+.hero-card .hc-num{font-size:clamp(38px,4.4vw,58px);font-weight:800;letter-spacing:-0.03em;line-height:1.2;margin:4px 0 8px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-card .hc-note{font-size:.88rem;color:var(--muted);margin:0 0 16px}
+.hero-card .hc-link{font-weight:700;font-size:.95rem}
+.btn{display:inline-block;background:var(--grad);color:#fff;border-radius:999px;padding:14px 28px;
+  font-size:14px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(217,119,6,.30)}
+.btn-ghost{display:inline-block;background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;
+  padding:14px 28px;font-size:14px;font-weight:700;text-decoration:none}
+section{padding:80px 0}
+section.alt{background:#faf6ef}
+.sec-head{margin-bottom:30px}
+.sec-head h2{font-size:clamp(24px,3vw,32px);margin:0;line-height:1.45;font-weight:800;letter-spacing:-0.03em}
+.sec-head p{color:var(--muted);margin:12px 0 0;max-width:760px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.trust .tcard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:26px;transition:transform .2s,box-shadow .2s}
+.trust .tcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.trust .tcard b{display:block;font-size:1.02rem;margin-bottom:8px;font-weight:800;letter-spacing:-0.02em}
+.trust .tcard p{margin:0;color:var(--muted);font-size:.93rem}
+.stat-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.stat-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:30px}
+.stat-card .big{font-size:clamp(30px,3.6vw,48px);font-weight:800;letter-spacing:-0.03em;line-height:1.25;margin:6px 0 10px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat-card h3{margin:0;font-size:1rem;font-weight:800}
+.stat-card p{margin:0;color:var(--muted);font-size:.93rem}
+.stat-card .src{margin-top:12px;font-size:.85rem}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.cards.three{grid-template-columns:repeat(3,1fr)}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:26px 28px;transition:transform .2s,box-shadow .2s}
+.mcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.mcard .en{display:block;background:none;color:var(--accent);letter-spacing:.16em;
+  font-size:11.5px;font-weight:800;padding:0;border-radius:0;margin:0;text-transform:uppercase}
+.mcard .en::after{content:"";display:block;width:32px;height:3px;border-radius:2px;background:var(--grad);margin-top:8px}
+.mcard h3{margin:12px 0 10px;font-size:1.15rem;font-weight:800;letter-spacing:-0.02em}
+.mcard h3 a{color:var(--ink);text-decoration:none}
+.mcard h3 a:hover{color:var(--accent)}
+.mcard .median{font-size:clamp(28px,3vw,40px);font-weight:800;letter-spacing:-0.03em;line-height:1.3;margin:0;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mcard .median small{font-size:.85rem;color:var(--muted);font-weight:600;letter-spacing:0;-webkit-text-fill-color:var(--muted)}
+.mcard .range{color:var(--muted);font-size:.9rem;margin:6px 0 0}
+.mcard p.desc{color:var(--muted);font-size:.9rem;margin:8px 0 0}
+.bar{position:relative;height:8px;background:#f3e6d2;border-radius:99px;margin:18px 0 8px}
+.bar .fill{position:absolute;top:0;bottom:0;left:0;width:100%;background:var(--grad);border-radius:99px;opacity:.75}
+.bar .tick{position:absolute;top:50%;transform:translate(-50%,-50%);width:15px;height:15px;border-radius:50%;
+  background:var(--grad);border:3px solid #fff;box-shadow:0 1px 5px rgba(34,26,20,.25)}
+.bar-labels{display:flex;justify-content:space-between;font-size:.78rem;color:var(--faint)}
+table.compare{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);
+  border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+table.compare th,table.compare td{padding:14px 16px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+table.compare th{background:#faf3e7;font-size:.88rem;font-weight:700}
+table.compare tbody tr:nth-child(even){background:#fbf8f2}
+table.compare td.price{font-weight:800;color:var(--accent-dark);white-space:nowrap;font-variant-numeric:tabular-nums;font-size:1.05rem}
+table.compare td .sub{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
+table.compare tr:last-child td{border-bottom:none}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:24px 26px;margin-bottom:14px}
+.faq-item h3{margin:0 0 6px;font-size:1.02rem;font-weight:800;letter-spacing:-0.02em}
+.faq-item p{margin:0;color:var(--muted)}
+.crumb{font-size:.85rem;color:var(--faint);padding:22px 0 0}
+.crumb a{color:var(--faint)}
+.page-hero{padding:56px 0 0}
+.page-hero h1{font-size:clamp(28px,3.4vw,40px);margin:0;line-height:1.4;font-weight:800;letter-spacing:-0.03em}
+.page-hero p{color:var(--muted);max-width:780px}
+.page-stats{display:flex;gap:36px;flex-wrap:wrap;margin:26px 0 8px}
+.page-stats .stat b{display:block;font-size:clamp(26px,3vw,38px);line-height:1.25;font-weight:800;letter-spacing:-0.03em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.page-stats .stat span{font-size:.8rem;color:var(--faint)}
+.srcbox{background:#faf6ef;border:1px solid var(--line);border-radius:16px;padding:22px 26px;font-size:.92rem}
+.srcbox b{color:var(--ink)}
+.note-list{color:var(--muted);font-size:.93rem}
+footer.site{background:#171009;color:#d3c3ab;padding:48px 0 38px}
+footer.site .fname{font-weight:800;color:#fff;font-size:1.05rem;letter-spacing:-0.02em}
+footer.site p{font-size:.88rem;margin:8px 0}
+footer.site a{color:#f59e0b}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0}
+.foot-links a{text-decoration:none;font-size:.9rem}
+.foot-cta{margin:18px 0}
+@media (max-width:720px){
+  .hero{padding:48px 0 60px}
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .hero-card img{height:210px}
+  section{padding:54px 0}
+  .page-hero{padding:44px 0 0}
+  .hero-stats,.page-stats{gap:24px}
+  .trust,.cards,.cards.three,.stat-cards{grid-template-columns:1fr}
+  table.compare{border:none;background:transparent;box-shadow:none;overflow:visible}
+  table.compare,table.compare tbody,table.compare tr,table.compare td{display:block;width:100%}
+  table.compare thead{display:none}
+  table.compare tr{background:#fff;border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);padding:14px 8px;margin-bottom:14px}
+  table.compare td{border-bottom:none;padding:5px 12px}
+  table.compare td::before{content:attr(data-label);display:block;font-size:.75rem;color:var(--faint);font-weight:700}
+  table.compare td.price{font-size:1.15rem;white-space:normal}
+  nav.main a{padding:10px}
+}
+
+.search-form{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px 28px;margin-bottom:26px}
+.search-form .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.search-form label{display:block;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:6px}
+.search-form select,.search-form input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:.95rem;background:#fff;color:var(--ink)}
+.search-form .range{display:flex;gap:8px;align-items:center}
+.search-form .range input{flex:1}
+.search-form .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.btn-sub{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:13px 26px;font-size:14px;font-weight:700;cursor:pointer}
+button.btn{border:none;cursor:pointer;font-family:inherit}
+.case-count{font-weight:800;margin:0 0 16px}
+.case-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.case-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:24px 26px}
+.case-card .cat{font-size:.78rem;font-weight:800;color:var(--accent);letter-spacing:.08em;margin:0}
+.case-card h3{margin:6px 0 8px;font-size:1.08rem;font-weight:800;letter-spacing:-0.02em}
+.case-card .price{font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-0.02em;line-height:1.3;margin:0;color:var(--accent-dark)}
+.case-card .price small{font-size:.82rem;color:var(--muted);font-weight:600}
+.case-card .spec{color:var(--muted);font-size:.9rem;margin:10px 0}
+.case-card .src{font-size:.85rem;margin:0}
+.case-empty{background:#fff;border:1px dashed var(--line);border-radius:16px;padding:30px;text-align:center;color:var(--muted)}
+.check-list{list-style:none;padding:0;margin:0}
+.check-list li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px;font-size:.95rem}
+.check-list li b{color:var(--accent-dark)}
+.radio-row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.radio-row label{display:inline-flex;gap:6px;align-items:center;font-size:.95rem;font-weight:600;color:var(--ink);margin:0}
+@media (max-width:720px){.search-form .grid{grid-template-columns:1fr}.case-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><small>ORDER KAGU PRICE DB</small>オーダー家具相場DB</a>
+<nav class="main">
+<a href="/category/cupboard/">食器棚・カップボード</a><a href="/category/tvboard/">テレビボード</a><a href="/category/bookshelf/">本棚・デスク</a>
+<a href="/sources/">出典</a>
+<a href="/faq/">FAQ</a>
+<a class="cta" href="/#case-search">製作事例を検索する</a>
+</nav>
+</div></header>
+<div class="wrap"><p class="crumb"><a href="/">トップ</a> ＞ 見積もり比較ツール</p></div>
+<main>
+<div class="wrap"><div class="page-hero">
+<p class="eyebrow">ESTIMATE TOOL</p>
+<h1>そのオーダー家具、見積もりは高い？ 実際の製作価格から確かめよう。</h1>
+<p>手元の見積額と、メーカー・工房が公表している製作事例の価格を、サイズと素材の条件をそろえて見比べるためのツールです。判定ではなく、条件の違いを確認する材料としてご利用ください。</p>
+</div></div>
+
+<section id="estimate-tool"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">ESTIMATE CHECK</p><h2>見積内容を入力</h2>
+<p>見積額・サイズ・素材を入力すると、条件の近い公表事例を表示します。表示される事例は、見積の妥当性を判定するものではありません。条件の違いを確認する材料としてご利用ください。「高い／安い」の判定は行いません。</p></div>
+<div class="search-form"><div class="grid">
+<div><label for="e-cat">種類</label><select id="e-cat"><option value="">すべて</option><option value="cupboard">食器棚・カップボード</option><option value="tvboard">テレビボード</option><option value="bookshelf">本棚・デスク</option><option value="wall">壁面収納・キャビネット</option><option value="table">テーブル</option><option value="other">チェスト・カウンター下収納</option></select></div>
+<div><label for="e-mat">素材・面材</label><select id="e-mat"><option value="">指定なし</option><option value="メラミン">メラミン</option><option value="低圧メラミン">低圧メラミン</option><option value="オレフィン">オレフィン</option><option value="無垢材">無垢材</option><option value="ウォールナット">ウォールナット</option><option value="ハードメイプル">ハードメイプル</option><option value="オーク">オーク</option></select></div>
+<div><label for="e-width">横幅（mm）</label><input id="e-width" type="number" min="0" step="100" placeholder="例：1500"></div>
+<div><label for="e-quote">見積額（円）</label><input id="e-quote" type="number" min="0" step="1000" placeholder="例：500000"></div>
+<div><label>見積額の税区分</label><div class="radio-row"><label><input type="radio" name="e-tax" id="taxin" value="taxin" checked>税込</label><label><input type="radio" name="e-tax" value="taxout">税抜</label></div></div>
+</div>
+<div class="actions"><button type="button" class="btn" id="btn-est">近い公表事例を表示する</button><button type="button" class="btn-sub" id="btn-est-reset">入力をリセット</button></div>
+</div>
+</div></section>
+<section class="alt"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">NEAR CASES</p><h2>近い公表事例と条件の違い</h2></div>
+<p class="note-list" id="est-note"></p>
+<div class="case-grid" id="est-results"></div>
+<div class="case-empty" id="est-empty" style="display:none"><p>条件に合う事例はありません。条件を緩めてください。</p></div>
+</div></section>
+<section><div class="wrap">
+<div class="sec-head"><p class="eyebrow">CHECKLIST</p><h2>見積もりで確認したい事項</h2></div>
+<ul class="check-list">
+<li><b>寸法</b>：幅・高さ・奥行をそろえて比較する（同じ種類でも幅と面材で価格が大きく変わります）</li>
+<li><b>素材・面材の指定</b>：扉・天板・本体の面材（メラミン／オレフィン／無垢材など）を明記して見積もりを取る</li>
+<li><b>税込／税抜の別</b>：当サイトの収録価格はすべて税込表示です。見積書の表示とそろえて確認する</li>
+<li><b>設置費・配送費の有無</b>：ファニチャーメーカーの価格例は設置費込・税込ですが、見積側に含まれているかは個別に確認する</li>
+<li><b>設備機器の扱い</b>：水栓・ボウル・照明などの設備機器が含まれるか別途か（kannaの事例には「設備機器は別途」のものがあります）</li>
+<li><b>製作期間</b>：ファニチャーメーカー公式では、お打合せから納品までの製作期間は1か月〜1か月半が目安とされています（採寸・打ち合わせの期間は別）</li>
+</ul>
+</div></section>
+<section class="alt"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">NOTICE</p><h2>ご利用にあたって</h2></div>
+<div class="srcbox"><b>出典と確認日</b><br>
+・ファニチャーメーカー（オーダー家具専門店・公式の価格例）：<a href="https://furnituremaker.co.jp/" target="_blank" rel="noopener">https://furnituremaker.co.jp/</a>（確認日：2026-11-21）<br>
+・kanna（神戸のオーダー家具）（オーダー家具工房・公式の参考価格）：<a href="https://www.kanna-fc.com/price/" target="_blank" rel="noopener">https://www.kanna-fc.com/price/</a>（確認日：2026-11-21）<br>
+※ 本ページの価格は、ファニチャーメーカーとkanna（神戸のオーダー家具）の2出典の公表情報に基づく参考値です。収録範囲はこの2出典の公表事例（全30件）に限られ、市場全体の相場を示すものではありません。価格は確認日（2026-11-21）時点の公表値で、実際の製作費はサイズ・面材・仕様によって変わります。</div>
+</div></section>
+<script>
+var CASES = [{"name": "本棚/デスク No.210241", "cat": "bookshelf", "catlabel": "本棚・デスク", "pmin": 175000, "pmax": 175000, "wmin": 840, "wmax": 840, "mats": ["低圧メラミン"], "spec": "W840×H2500×D290mm。扉：低圧メラミン、天板：なし、本体：ホワイト。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "本棚/デスク No.200188-2", "cat": "bookshelf", "catlabel": "本棚・デスク", "pmin": 273000, "pmax": 273000, "wmin": 2224, "wmax": 2224, "mats": [], "spec": "W2224×H2046×D300mm。扉・天板：なし、本体：ホワイト。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "本棚/デスク No.200188-1", "cat": "bookshelf", "catlabel": "本棚・デスク", "pmin": 355000, "pmax": 355000, "wmin": 1418, "wmax": 1418, "mats": ["オレフィン"], "spec": "W1418×H2160×D1005mm。扉・天板：オレフィン、本体：ホワイト。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "本棚/デスク No.210248", "cat": "bookshelf", "catlabel": "本棚・デスク", "pmin": 388000, "pmax": 388000, "wmin": 2193, "wmax": 2193, "mats": ["メラミン"], "spec": "W2193×H1800×D1800mm。扉：なし、天板：メラミン、本体：グレー。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "本棚/デスク No.200338-2", "cat": "bookshelf", "catlabel": "本棚・デスク", "pmin": 490000, "pmax": 490000, "wmin": 2700, "wmax": 2700, "mats": ["低圧メラミン", "メラミン"], "spec": "W2700×H2335mm（デスクD700・本棚D350）。扉：低圧メラミン、天板：メラミン、本体：ホワイト。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "カップボード No.210057", "cat": "cupboard", "catlabel": "食器棚・カップボード", "pmin": 220000, "pmax": 220000, "wmin": 904, "wmax": 904, "mats": ["オレフィン"], "spec": "W904×H2200×D450mm。扉・天板：オレフィン、本体：ホワイト。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "カップボード No.210150", "cat": "cupboard", "catlabel": "食器棚・カップボード", "pmin": 335000, "pmax": 335000, "wmin": 1088, "wmax": 1088, "mats": ["メラミン"], "spec": "W1088×H2200×D525mm。扉・天板：メラミン、本体：グレー。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "カップボード No.210213", "cat": "cupboard", "catlabel": "食器棚・カップボード", "pmin": 339000, "pmax": 339000, "wmin": 900, "wmax": 900, "mats": ["メラミン"], "spec": "W900×H2100×D700mm。扉・天板：メラミン、本体：グレー。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "カップボード No.210198", "cat": "cupboard", "catlabel": "食器棚・カップボード", "pmin": 379000, "pmax": 379000, "wmin": 1298, "wmax": 1298, "mats": ["オレフィン", "メラミン"], "spec": "W1298×H2300×D450mm。扉：オレフィン、天板：メラミン、本体：グレー。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "カップボード No.210083", "cat": "cupboard", "catlabel": "食器棚・カップボード", "pmin": 432000, "pmax": 432000, "wmin": 1700, "wmax": 1700, "mats": ["メラミン"], "spec": "W1700×H930×D550mm＋棚板。扉・天板：メラミン、本体：グレー。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "カップボード No.210136", "cat": "cupboard", "catlabel": "食器棚・カップボード", "pmin": 508000, "pmax": 508000, "wmin": 2716, "wmax": 2716, "mats": ["メラミン"], "spec": "W2716×H1022×D530mm。扉・天板：メラミン、本体：グレー。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "カップボード No.210161", "cat": "cupboard", "catlabel": "食器棚・カップボード", "pmin": 539000, "pmax": 539000, "wmin": 2195, "wmax": 2195, "mats": ["オレフィン", "メラミン"], "spec": "W2195×H2296×D500mm。扉：オレフィン、天板：メラミン、本体：ホワイト。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "カップボード No.210236", "cat": "cupboard", "catlabel": "食器棚・カップボード", "pmin": 561000, "pmax": 561000, "wmin": 1500, "wmax": 1500, "mats": ["メラミン"], "spec": "W1500×H2150×D450mm。扉・天板：メラミン、本体：グレー。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "据え付け型食器棚（上部収納）", "cat": "cupboard", "catlabel": "食器棚・カップボード", "pmin": 690000, "pmax": 690000, "wmin": null, "wmax": null, "mats": [], "spec": "完全オーダーメイドの据え付け型食器棚の上部収納のみの参考価格（税込）。セパレート型・壁一面タイプ・置き式に対応。下部収納は別価格", "src": "kanna（神戸のオーダー家具）", "srcurl": "https://www.kanna-fc.com/price/", "date": "2026-11-21"}, {"name": "据え付け型食器棚（下部収納）", "cat": "cupboard", "catlabel": "食器棚・カップボード", "pmin": 1138500, "pmax": 1138500, "wmin": null, "wmax": null, "mats": [], "spec": "完全オーダーメイドの据え付け型食器棚の下部収納のみの参考価格（税込）。上部収納は別価格で、合計額ではない", "src": "kanna（神戸のオーダー家具）", "srcurl": "https://www.kanna-fc.com/price/", "date": "2026-11-21"}, {"name": "テレビボード No.210055", "cat": "tvboard", "catlabel": "テレビボード", "pmin": 254000, "pmax": 254000, "wmin": 2100, "wmax": 2100, "mats": ["オレフィン", "メラミン"], "spec": "W2100×H400×D400mm。扉：オレフィン、天板：メラミン、本体：グレー。ローボード型。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "テレビボード No.210222", "cat": "tvboard", "catlabel": "テレビボード", "pmin": 788000, "pmax": 788000, "wmin": 2835, "wmax": 2835, "mats": ["オレフィン", "メラミン"], "spec": "W2835×H2250×D575mm。扉：オレフィン、天板：メラミン、本体：グレー。壁面一体型。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "SLIT ORDER TV CABINET（TVボード部）", "cat": "tvboard", "catlabel": "テレビボード", "pmin": 842490, "pmax": 842490, "wmin": 2500, "wmax": 2500, "mats": [], "spec": "TV部 W2500×D500×H450mmの参考価格（税込）。天袋（W3200、別途452,364円）は含まない", "src": "kanna（神戸のオーダー家具）", "srcurl": "https://www.kanna-fc.com/price/", "date": "2026-11-21"}, {"name": "テレビボード No.210167", "cat": "tvboard", "catlabel": "テレビボード", "pmin": 1046000, "pmax": 1046000, "wmin": 3800, "wmax": 3800, "mats": ["オレフィン"], "spec": "W3800×H2268×D435mm。扉・天板：オレフィン、本体：ホワイト。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "2WAY ORDER TV CABINET（W3700）", "cat": "tvboard", "catlabel": "テレビボード", "pmin": 1696020, "pmax": 1696020, "wmin": 3700, "wmax": 3700, "mats": [], "spec": "W3700×D600×H1800mmの参考価格（税込）。両サイドが引戸収納、天蓋に90インチのスクリーンを内蔵した事例", "src": "kanna（神戸のオーダー家具）", "srcurl": "https://www.kanna-fc.com/price/", "date": "2026-11-21"}, {"name": "2WAY ORDER TV CABINET（W4200）", "cat": "tvboard", "catlabel": "テレビボード", "pmin": 2530000, "pmax": 2530000, "wmin": 4200, "wmax": 4200, "mats": [], "spec": "W4200×D635×H2200mmの参考価格（税込）。壁掛け補強なしで設置でき、配線が見えない仕上がりの事例", "src": "kanna（神戸のオーダー家具）", "srcurl": "https://www.kanna-fc.com/price/", "date": "2026-11-21"}, {"name": "白いキッチントール収納", "cat": "wall", "catlabel": "壁面収納・キャビネット", "pmin": 1009470, "pmax": 1009470, "wmin": 1530, "wmax": 1530, "mats": ["オーク"], "spec": "W1530×D530×H2500mmの参考価格（税込）。カラーウレタン塗装とオークのワックスフィニッシュ扉。※設備機器は別途", "src": "kanna（神戸のオーダー家具）", "srcurl": "https://www.kanna-fc.com/price/", "date": "2026-11-21"}, {"name": "POWDER ROOM CABINET", "cat": "wall", "catlabel": "壁面収納・キャビネット", "pmin": 1127874, "pmax": 1127874, "wmin": 2400, "wmax": 2400, "mats": [], "spec": "W2400×D550×H1800mmの参考価格（税込）。天板・面材・ボール水栓・ミラー・照明までオーダー可能。※設備機器は別途", "src": "kanna（神戸のオーダー家具）", "srcurl": "https://www.kanna-fc.com/price/", "date": "2026-11-21"}, {"name": "ORDER WALL CABINET", "cat": "wall", "catlabel": "壁面収納・キャビネット", "pmin": 1996170, "pmax": 1996170, "wmin": 4300, "wmax": 4300, "mats": [], "spec": "W4300×H2500×D700-350mmの参考価格（税込）。完全オーダーメイド対応の壁面収納", "src": "kanna（神戸のオーダー家具）", "srcurl": "https://www.kanna-fc.com/price/", "date": "2026-11-21"}, {"name": "SEPARATE ORDER CABINET", "cat": "wall", "catlabel": "壁面収納・キャビネット", "pmin": 2440944, "pmax": 2440944, "wmin": 3500, "wmax": 3500, "mats": [], "spec": "W3500×H2200×D500-350mmの参考価格（税込）。マンションから戸建てまで施工可能なセパレート型キャビネット", "src": "kanna（神戸のオーダー家具）", "srcurl": "https://www.kanna-fc.com/price/", "date": "2026-11-21"}, {"name": "BASIC DINING TABLE", "cat": "table", "catlabel": "テーブル", "pmin": 398475, "pmax": 683226, "wmin": 1400, "wmax": 2200, "mats": ["無垢材"], "spec": "W1400〜2200×D900×H670mmの参考価格（税込）。素材の持ち味を生かした無垢材ダイニングテーブル。サイズにより価格が変わる", "src": "kanna（神戸のオーダー家具）", "srcurl": "https://www.kanna-fc.com/price/", "date": "2026-11-21"}, {"name": "SLIT TRAY LOW TABLE", "cat": "table", "catlabel": "テーブル", "pmin": 409860, "pmax": 409860, "wmin": 1500, "wmax": 1500, "mats": ["ウォールナット"], "spec": "W1500×D650×H320mmの参考価格（税込）。胡桃（ウォールナット）をソープ仕上げしたローテーブル", "src": "kanna（神戸のオーダー家具）", "srcurl": "https://www.kanna-fc.com/price/", "date": "2026-11-21"}, {"name": "FULL MOON DINING TABLE", "cat": "table", "catlabel": "テーブル", "pmin": 567773, "pmax": 662354, "wmin": 1000, "wmax": 1400, "mats": ["ハードメイプル"], "spec": "直径1000〜1400mmの参考価格（税込）。ハードメイプル、ソープフィニッシュ仕上げの円形ダイニングテーブル", "src": "kanna（神戸のオーダー家具）", "srcurl": "https://www.kanna-fc.com/price/", "date": "2026-11-21"}, {"name": "カウンター下収納 No.210240", "cat": "other", "catlabel": "チェスト・カウンター下収納", "pmin": 209000, "pmax": 209000, "wmin": 1853, "wmax": 1853, "mats": ["オレフィン"], "spec": "W1853×H820×D267mm。扉：オレフィン、天板：なし、本体：ホワイト。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "SLIM LEG CHEST", "cat": "other", "catlabel": "チェスト・カウンター下収納", "pmin": 774180, "pmax": 774180, "wmin": 1350, "wmax": 1350, "mats": [], "spec": "W1350×D450×H1000mmの参考価格（税込）。収納する物や用途に合わせて引出しの深さ・形状を設計するチェスト", "src": "kanna（神戸のオーダー家具）", "srcurl": "https://www.kanna-fc.com/price/", "date": "2026-11-21"}];
+function yen(n){return '¥' + n.toLocaleString('ja-JP');}
+function priceLabel(c){return c.pmin === c.pmax ? yen(c.pmin) : yen(c.pmin) + '〜' + yen(c.pmax);}
+function rangeOverlap(aMin, aMax, bMin, bMax){return aMax >= bMin && aMin <= bMax;}
+function filterCases(cond){
+  return CASES.filter(function(c){
+    if(cond.cat && c.cat !== cond.cat) return false;
+    if(cond.mat && c.mats.indexOf(cond.mat) < 0) return false;
+    if(cond.wmin !== null || cond.wmax !== null){
+      if(c.wmin === null) return false;
+      if(!rangeOverlap(c.wmin, c.wmax, cond.wmin || 0, cond.wmax === null ? Infinity : cond.wmax)) return false;
+    }
+    if(cond.pmin !== null || cond.pmax !== null){
+      if(!rangeOverlap(c.pmin, c.pmax, cond.pmin || 0, cond.pmax === null ? Infinity : cond.pmax)) return false;
+    }
+    return true;
+  });
+}
+function sortCases(list, sort){
+  var arr = list.slice();
+  if(sort === 'price-asc') arr.sort(function(a,b){return a.pmin - b.pmin;});
+  else if(sort === 'price-desc') arr.sort(function(a,b){return b.pmax - a.pmax;});
+  else if(sort === 'width-desc') arr.sort(function(a,b){return (b.wmax === null ? -1 : b.wmax) - (a.wmax === null ? -1 : a.wmax);});
+  return arr;
+}
+
+function findNear(input){
+  var list = CASES.filter(function(c){ return !input.cat || c.cat === input.cat; });
+  var scored = list.map(function(c){
+    var wd = null;
+    if(input.width !== null && c.wmin !== null){
+      if(input.width >= c.wmin && input.width <= c.wmax) wd = 0;
+      else wd = Math.min(Math.abs(input.width - c.wmin), Math.abs(input.width - c.wmax));
+    }
+    var matMatch = null;
+    if(input.mat){ matMatch = c.mats.indexOf(input.mat) >= 0; }
+    return {c: c, wd: wd, matMatch: matMatch};
+  });
+  scored.sort(function(a, b){
+    if(a.matMatch !== b.matMatch){ if(a.matMatch) return -1; if(b.matMatch) return 1; }
+    var aw = a.wd === null ? 1e12 : a.wd, bw = b.wd === null ? 1e12 : b.wd;
+    if(aw !== bw) return aw - bw;
+    if(input.quote !== null){
+      var am = Math.abs(input.quote - (a.c.pmin + a.c.pmax) / 2), bm = Math.abs(input.quote - (b.c.pmin + b.c.pmax) / 2);
+      if(am !== bm) return am - bm;
+    }
+    return 0;
+  });
+  return scored.slice(0, 5);
+}
+function signedYen(n){ return (n > 0 ? '+' : (n < 0 ? '−' : '±')) + '¥' + Math.abs(n).toLocaleString('ja-JP'); }
+function runEstimate(){
+  var taxEl = document.querySelector('input[name="e-tax"]:checked');
+  var input = {
+    cat: document.getElementById('e-cat').value,
+    mat: document.getElementById('e-mat').value,
+    width: numValE('e-width'),
+    quote: numValE('e-quote'),
+    tax: taxEl ? taxEl.value : 'taxin'
+  };
+  var res = findNear(input);
+  var box = document.getElementById('est-results');
+  box.innerHTML = '';
+  var note = document.getElementById('est-note');
+  if(!res.length){
+    document.getElementById('est-empty').style.display = 'block';
+    note.textContent = '';
+    return;
+  }
+  document.getElementById('est-empty').style.display = 'none';
+  if(input.quote !== null && input.tax === 'taxout'){
+    note.textContent = '※ 収録事例はすべて税込価格のため、税抜の見積額とは表示条件が異なります。金額の差は表示せず、条件の近い事例のみを表示しています。';
+  } else if(input.quote !== null){
+    note.textContent = '※ 価格差は「見積額 − 事例価格」の単純な差額です。見積の妥当性を判定するものではありません。';
+  } else {
+    note.textContent = '※ 見積額が未入力のため、サイズと素材の近さで事例を表示しています。';
+  }
+  res.forEach(function(r){
+    var c = r.c;
+    var card = document.createElement('article'); card.className = 'case-card';
+    var cat = document.createElement('p'); cat.className = 'cat'; cat.textContent = c.catlabel; card.appendChild(cat);
+    var h = document.createElement('h3'); h.textContent = c.name; card.appendChild(h);
+    var p = document.createElement('p'); p.className = 'price'; p.textContent = priceLabel(c);
+    var sm = document.createElement('small'); sm.textContent = '（税込）'; p.appendChild(sm); card.appendChild(p);
+    var spec = document.createElement('p'); spec.className = 'spec'; spec.textContent = c.spec; card.appendChild(spec);
+    var diff = document.createElement('p'); diff.className = 'spec';
+    var parts = [];
+    if(input.width !== null){
+      parts.push(r.wd === null ? '横幅：事例側はサイズ公表なし' : ('横幅の差：' + r.wd.toLocaleString('ja-JP') + 'mm'));
+    }
+    if(input.mat){
+      parts.push(r.matMatch ? ('素材：' + input.mat + '（一致）') : ('素材：' + input.mat + '（この事例の公表素材とは不一致または公表なし）'));
+    }
+    if(input.quote !== null && input.tax === 'taxin'){
+      if(c.pmin === c.pmax) parts.push('価格差（見積額−事例価格）：' + signedYen(input.quote - c.pmin));
+      else parts.push('価格差（見積額−事例価格）：' + signedYen(input.quote - c.pmax) + '〜' + signedYen(input.quote - c.pmin) + '（事例価格がレンジ表示のため幅があります）');
+    }
+    diff.textContent = parts.length ? ('条件の違い：' + parts.join('／')) : '条件の違い：比較条件が入力されていません';
+    card.appendChild(diff);
+    var src = document.createElement('p'); src.className = 'src';
+    src.appendChild(document.createTextNode('出典：'));
+    var a = document.createElement('a'); a.href = c.srcurl; a.target = '_blank'; a.rel = 'noopener'; a.textContent = c.src; src.appendChild(a);
+    src.appendChild(document.createTextNode('（確認日：' + c.date + '）'));
+    card.appendChild(src);
+    box.appendChild(card);
+  });
+}
+function numValE(id){var v = document.getElementById(id).value.trim(); if(v === '') return null; var n = Number(v); return isNaN(n) ? null : n;}
+function resetEstimate(){
+  document.getElementById('e-cat').value = '';
+  document.getElementById('e-mat').value = '';
+  document.getElementById('e-width').value = '';
+  document.getElementById('e-quote').value = '';
+  document.getElementById('taxin').checked = true;
+  document.getElementById('est-results').innerHTML = '';
+  document.getElementById('est-note').textContent = '';
+  document.getElementById('est-empty').style.display = 'none';
+}
+if(typeof document !== 'undefined' && document.getElementById && document.getElementById('estimate-tool')){
+  document.getElementById('btn-est').addEventListener('click', runEstimate);
+  document.getElementById('btn-est-reset').addEventListener('click', resetEstimate);
+}
+</script>
+
+</main>
+<footer class="site"><div class="wrap">
+<p class="fname">オーダー家具相場データベース</p>
+<p>運営：オーダー家具相場データベース運営事務局</p>
+<p>掲載している価格は、オーダー家具メーカー・工房の公式サイトで公表されている価格例です（確認日：2026-11-21）。実際の製作費はサイズ・面材・仕様によって変わります。見積もりは仕様をそろえて、設置費や設備機器の扱いまで含めて比較してください。</p>
+<p class="foot-cta"><a class="btn" href="/#case-search">製作事例を検索する</a></p>
+<div class="foot-links">
+<a href="/">トップ</a><a href="/sources/">出典一覧</a><a href="/faq/">FAQ</a><a href="/about/">このサイトについて（出典・算出方法）</a><a href="/estimate/">見積もり比較ツール</a>
+</div>
+<p>© オーダー家具相場データベース運営事務局</p>
+</div></footer>
+</body>
+</html>

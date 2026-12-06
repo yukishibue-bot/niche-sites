@@ -208,6 +208,150 @@ footer.site a{color:#f59e0b}
 </div>
 </div></div>
 
+
+<section id="case-search" class="alt"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">CASE SEARCH</p><h2>条件で製作事例を探す</h2>
+<p>種類・横幅・素材・予算を指定すると、条件に合う製作事例を一覧で確認できます（条件はすべてANDで絞り込みます）。掲載事例は、ファニチャーメーカーとkanna（神戸のオーダー家具）の公表情報をもとにしています。寸法・価格・仕様は出典時点の情報であり、現在の価格を保証するものではありません。サイズが公表されていない事例は、横幅の条件を指定すると表示されません。</p></div>
+<style>
+.search-form{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px 28px;margin-bottom:26px}
+.search-form .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.search-form label{display:block;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:6px}
+.search-form select,.search-form input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:.95rem;background:#fff;color:var(--ink)}
+.search-form .range{display:flex;gap:8px;align-items:center}
+.search-form .range input{flex:1}
+.search-form .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.btn-sub{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:13px 26px;font-size:14px;font-weight:700;cursor:pointer}
+button.btn{border:none;cursor:pointer;font-family:inherit}
+.case-count{font-weight:800;margin:0 0 16px}
+.case-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.case-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:24px 26px}
+.case-card .cat{font-size:.78rem;font-weight:800;color:var(--accent);letter-spacing:.08em;margin:0}
+.case-card h3{margin:6px 0 8px;font-size:1.08rem;font-weight:800;letter-spacing:-0.02em}
+.case-card .price{font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-0.02em;line-height:1.3;margin:0;color:var(--accent-dark)}
+.case-card .price small{font-size:.82rem;color:var(--muted);font-weight:600}
+.case-card .spec{color:var(--muted);font-size:.9rem;margin:10px 0}
+.case-card .src{font-size:.85rem;margin:0}
+.case-empty{background:#fff;border:1px dashed var(--line);border-radius:16px;padding:30px;text-align:center;color:var(--muted)}
+.check-list{list-style:none;padding:0;margin:0}
+.check-list li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px;font-size:.95rem}
+.check-list li b{color:var(--accent-dark)}
+.radio-row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.radio-row label{display:inline-flex;gap:6px;align-items:center;font-size:.95rem;font-weight:600;color:var(--ink);margin:0}
+@media (max-width:720px){.search-form .grid{grid-template-columns:1fr}.case-grid{grid-template-columns:1fr}}
+</style>
+<div class="search-form"><div class="grid">
+<div><label for="f-cat">種類</label><select id="f-cat"><option value="">すべて</option><option value="cupboard">食器棚・カップボード</option><option value="tvboard">テレビボード</option><option value="bookshelf">本棚・デスク</option><option value="wall">壁面収納・キャビネット</option><option value="table">テーブル</option><option value="other">チェスト・カウンター下収納</option></select></div>
+<div><label for="f-mat">素材・面材</label><select id="f-mat"><option value="">すべて</option><option value="メラミン">メラミン</option><option value="低圧メラミン">低圧メラミン</option><option value="オレフィン">オレフィン</option><option value="無垢材">無垢材</option><option value="ウォールナット">ウォールナット</option><option value="ハードメイプル">ハードメイプル</option><option value="オーク">オーク</option></select></div>
+<div><label for="f-sort">並び替え</label><select id="f-sort"><option value="">収録順</option><option value="price-asc">価格の安い順</option><option value="price-desc">価格の高い順</option><option value="width-desc">横幅の大きい順</option></select></div>
+<div><label>横幅（mm）</label><div class="range"><input id="f-wmin" type="number" min="0" step="100" placeholder="下限"><span>〜</span><input id="f-wmax" type="number" min="0" step="100" placeholder="上限"></div></div>
+<div><label>予算（円・税込）</label><div class="range"><input id="f-pmin" type="number" min="0" step="10000" placeholder="下限"><span>〜</span><input id="f-pmax" type="number" min="0" step="10000" placeholder="上限"></div></div>
+</div>
+<div class="actions"><button type="button" class="btn" id="btn-search">この条件で検索する</button><button type="button" class="btn-sub" id="btn-reset">条件をリセット</button></div>
+</div>
+<p class="case-count" id="case-count"></p>
+<div class="case-grid" id="case-results"></div>
+<div class="case-empty" id="case-empty" style="display:none"><p>条件に合う事例はありません。条件を緩めてください。</p><p><button type="button" class="btn-sub" id="btn-reset2">条件をリセット</button></p></div>
+<div class="sec-head" style="margin-top:44px"><h2>購入検討ガイドと見積もり比較</h2>
+<p>検索意図別の確認ページと、手元の見積額に近い公表事例を探すツールを追加しました。</p></div>
+<div class="cards">
+<div class="mcard"><p class="en">GUIDE</p><h3><a href="/guide/order-vs-ready/">オーダー家具と既製品の違い</a></h3><p class="desc">サイズ・面材の指定、製作期間、価格表示の条件など、既製品と比べるときの確認ポイントを整理しました。</p></div>
+<div class="mcard"><p class="en">GUIDE</p><h3><a href="/guide/size/">サイズ別の検討ポイント</a></h3><p class="desc">幅と価格の実例（公表事例）をもとに、サイズを決めるときに確認したい点をまとめました。</p></div>
+<div class="mcard"><p class="en">GUIDE</p><h3><a href="/guide/material/">素材別の検討ポイント</a></h3><p class="desc">メラミン・オレフィン・無垢材など、収録事例に登場する面材・素材ごとの確認点を整理しました。</p></div>
+<div class="mcard"><p class="en">TOOL</p><h3><a href="/estimate/">見積もり比較ツール</a></h3><p class="desc">見積額・サイズ・素材を入力すると、条件の近い公表事例と条件の違いを表示します。見積の妥当性を判定するものではありません。</p></div>
+</div>
+<p class="note-list" style="margin-top:26px">※ 本ページの価格は、ファニチャーメーカーとkanna（神戸のオーダー家具）の2出典の公表情報に基づく参考値です。収録範囲はこの2出典の公表事例（全30件）に限られ、市場全体の相場を示すものではありません。価格は確認日（2026-11-21）時点の公表値で、実際の製作費はサイズ・面材・仕様によって変わります。</p>
+</div></section>
+<script>
+var CASES = [{"name": "本棚/デスク No.210241", "cat": "bookshelf", "catlabel": "本棚・デスク", "pmin": 175000, "pmax": 175000, "wmin": 840, "wmax": 840, "mats": ["低圧メラミン"], "spec": "W840×H2500×D290mm。扉：低圧メラミン、天板：なし、本体：ホワイト。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "本棚/デスク No.200188-2", "cat": "bookshelf", "catlabel": "本棚・デスク", "pmin": 273000, "pmax": 273000, "wmin": 2224, "wmax": 2224, "mats": [], "spec": "W2224×H2046×D300mm。扉・天板：なし、本体：ホワイト。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "本棚/デスク No.200188-1", "cat": "bookshelf", "catlabel": "本棚・デスク", "pmin": 355000, "pmax": 355000, "wmin": 1418, "wmax": 1418, "mats": ["オレフィン"], "spec": "W1418×H2160×D1005mm。扉・天板：オレフィン、本体：ホワイト。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "本棚/デスク No.210248", "cat": "bookshelf", "catlabel": "本棚・デスク", "pmin": 388000, "pmax": 388000, "wmin": 2193, "wmax": 2193, "mats": ["メラミン"], "spec": "W2193×H1800×D1800mm。扉：なし、天板：メラミン、本体：グレー。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "本棚/デスク No.200338-2", "cat": "bookshelf", "catlabel": "本棚・デスク", "pmin": 490000, "pmax": 490000, "wmin": 2700, "wmax": 2700, "mats": ["低圧メラミン", "メラミン"], "spec": "W2700×H2335mm（デスクD700・本棚D350）。扉：低圧メラミン、天板：メラミン、本体：ホワイト。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "カップボード No.210057", "cat": "cupboard", "catlabel": "食器棚・カップボード", "pmin": 220000, "pmax": 220000, "wmin": 904, "wmax": 904, "mats": ["オレフィン"], "spec": "W904×H2200×D450mm。扉・天板：オレフィン、本体：ホワイト。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "カップボード No.210150", "cat": "cupboard", "catlabel": "食器棚・カップボード", "pmin": 335000, "pmax": 335000, "wmin": 1088, "wmax": 1088, "mats": ["メラミン"], "spec": "W1088×H2200×D525mm。扉・天板：メラミン、本体：グレー。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "カップボード No.210213", "cat": "cupboard", "catlabel": "食器棚・カップボード", "pmin": 339000, "pmax": 339000, "wmin": 900, "wmax": 900, "mats": ["メラミン"], "spec": "W900×H2100×D700mm。扉・天板：メラミン、本体：グレー。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "カップボード No.210198", "cat": "cupboard", "catlabel": "食器棚・カップボード", "pmin": 379000, "pmax": 379000, "wmin": 1298, "wmax": 1298, "mats": ["オレフィン", "メラミン"], "spec": "W1298×H2300×D450mm。扉：オレフィン、天板：メラミン、本体：グレー。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "カップボード No.210083", "cat": "cupboard", "catlabel": "食器棚・カップボード", "pmin": 432000, "pmax": 432000, "wmin": 1700, "wmax": 1700, "mats": ["メラミン"], "spec": "W1700×H930×D550mm＋棚板。扉・天板：メラミン、本体：グレー。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "カップボード No.210136", "cat": "cupboard", "catlabel": "食器棚・カップボード", "pmin": 508000, "pmax": 508000, "wmin": 2716, "wmax": 2716, "mats": ["メラミン"], "spec": "W2716×H1022×D530mm。扉・天板：メラミン、本体：グレー。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "カップボード No.210161", "cat": "cupboard", "catlabel": "食器棚・カップボード", "pmin": 539000, "pmax": 539000, "wmin": 2195, "wmax": 2195, "mats": ["オレフィン", "メラミン"], "spec": "W2195×H2296×D500mm。扉：オレフィン、天板：メラミン、本体：ホワイト。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "カップボード No.210236", "cat": "cupboard", "catlabel": "食器棚・カップボード", "pmin": 561000, "pmax": 561000, "wmin": 1500, "wmax": 1500, "mats": ["メラミン"], "spec": "W1500×H2150×D450mm。扉・天板：メラミン、本体：グレー。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "据え付け型食器棚（上部収納）", "cat": "cupboard", "catlabel": "食器棚・カップボード", "pmin": 690000, "pmax": 690000, "wmin": null, "wmax": null, "mats": [], "spec": "完全オーダーメイドの据え付け型食器棚の上部収納のみの参考価格（税込）。セパレート型・壁一面タイプ・置き式に対応。下部収納は別価格", "src": "kanna（神戸のオーダー家具）", "srcurl": "https://www.kanna-fc.com/price/", "date": "2026-11-21"}, {"name": "据え付け型食器棚（下部収納）", "cat": "cupboard", "catlabel": "食器棚・カップボード", "pmin": 1138500, "pmax": 1138500, "wmin": null, "wmax": null, "mats": [], "spec": "完全オーダーメイドの据え付け型食器棚の下部収納のみの参考価格（税込）。上部収納は別価格で、合計額ではない", "src": "kanna（神戸のオーダー家具）", "srcurl": "https://www.kanna-fc.com/price/", "date": "2026-11-21"}, {"name": "テレビボード No.210055", "cat": "tvboard", "catlabel": "テレビボード", "pmin": 254000, "pmax": 254000, "wmin": 2100, "wmax": 2100, "mats": ["オレフィン", "メラミン"], "spec": "W2100×H400×D400mm。扉：オレフィン、天板：メラミン、本体：グレー。ローボード型。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "テレビボード No.210222", "cat": "tvboard", "catlabel": "テレビボード", "pmin": 788000, "pmax": 788000, "wmin": 2835, "wmax": 2835, "mats": ["オレフィン", "メラミン"], "spec": "W2835×H2250×D575mm。扉：オレフィン、天板：メラミン、本体：グレー。壁面一体型。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "SLIT ORDER TV CABINET（TVボード部）", "cat": "tvboard", "catlabel": "テレビボード", "pmin": 842490, "pmax": 842490, "wmin": 2500, "wmax": 2500, "mats": [], "spec": "TV部 W2500×D500×H450mmの参考価格（税込）。天袋（W3200、別途452,364円）は含まない", "src": "kanna（神戸のオーダー家具）", "srcurl": "https://www.kanna-fc.com/price/", "date": "2026-11-21"}, {"name": "テレビボード No.210167", "cat": "tvboard", "catlabel": "テレビボード", "pmin": 1046000, "pmax": 1046000, "wmin": 3800, "wmax": 3800, "mats": ["オレフィン"], "spec": "W3800×H2268×D435mm。扉・天板：オレフィン、本体：ホワイト。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "2WAY ORDER TV CABINET（W3700）", "cat": "tvboard", "catlabel": "テレビボード", "pmin": 1696020, "pmax": 1696020, "wmin": 3700, "wmax": 3700, "mats": [], "spec": "W3700×D600×H1800mmの参考価格（税込）。両サイドが引戸収納、天蓋に90インチのスクリーンを内蔵した事例", "src": "kanna（神戸のオーダー家具）", "srcurl": "https://www.kanna-fc.com/price/", "date": "2026-11-21"}, {"name": "2WAY ORDER TV CABINET（W4200）", "cat": "tvboard", "catlabel": "テレビボード", "pmin": 2530000, "pmax": 2530000, "wmin": 4200, "wmax": 4200, "mats": [], "spec": "W4200×D635×H2200mmの参考価格（税込）。壁掛け補強なしで設置でき、配線が見えない仕上がりの事例", "src": "kanna（神戸のオーダー家具）", "srcurl": "https://www.kanna-fc.com/price/", "date": "2026-11-21"}, {"name": "白いキッチントール収納", "cat": "wall", "catlabel": "壁面収納・キャビネット", "pmin": 1009470, "pmax": 1009470, "wmin": 1530, "wmax": 1530, "mats": ["オーク"], "spec": "W1530×D530×H2500mmの参考価格（税込）。カラーウレタン塗装とオークのワックスフィニッシュ扉。※設備機器は別途", "src": "kanna（神戸のオーダー家具）", "srcurl": "https://www.kanna-fc.com/price/", "date": "2026-11-21"}, {"name": "POWDER ROOM CABINET", "cat": "wall", "catlabel": "壁面収納・キャビネット", "pmin": 1127874, "pmax": 1127874, "wmin": 2400, "wmax": 2400, "mats": [], "spec": "W2400×D550×H1800mmの参考価格（税込）。天板・面材・ボール水栓・ミラー・照明までオーダー可能。※設備機器は別途", "src": "kanna（神戸のオーダー家具）", "srcurl": "https://www.kanna-fc.com/price/", "date": "2026-11-21"}, {"name": "ORDER WALL CABINET", "cat": "wall", "catlabel": "壁面収納・キャビネット", "pmin": 1996170, "pmax": 1996170, "wmin": 4300, "wmax": 4300, "mats": [], "spec": "W4300×H2500×D700-350mmの参考価格（税込）。完全オーダーメイド対応の壁面収納", "src": "kanna（神戸のオーダー家具）", "srcurl": "https://www.kanna-fc.com/price/", "date": "2026-11-21"}, {"name": "SEPARATE ORDER CABINET", "cat": "wall", "catlabel": "壁面収納・キャビネット", "pmin": 2440944, "pmax": 2440944, "wmin": 3500, "wmax": 3500, "mats": [], "spec": "W3500×H2200×D500-350mmの参考価格（税込）。マンションから戸建てまで施工可能なセパレート型キャビネット", "src": "kanna（神戸のオーダー家具）", "srcurl": "https://www.kanna-fc.com/price/", "date": "2026-11-21"}, {"name": "BASIC DINING TABLE", "cat": "table", "catlabel": "テーブル", "pmin": 398475, "pmax": 683226, "wmin": 1400, "wmax": 2200, "mats": ["無垢材"], "spec": "W1400〜2200×D900×H670mmの参考価格（税込）。素材の持ち味を生かした無垢材ダイニングテーブル。サイズにより価格が変わる", "src": "kanna（神戸のオーダー家具）", "srcurl": "https://www.kanna-fc.com/price/", "date": "2026-11-21"}, {"name": "SLIT TRAY LOW TABLE", "cat": "table", "catlabel": "テーブル", "pmin": 409860, "pmax": 409860, "wmin": 1500, "wmax": 1500, "mats": ["ウォールナット"], "spec": "W1500×D650×H320mmの参考価格（税込）。胡桃（ウォールナット）をソープ仕上げしたローテーブル", "src": "kanna（神戸のオーダー家具）", "srcurl": "https://www.kanna-fc.com/price/", "date": "2026-11-21"}, {"name": "FULL MOON DINING TABLE", "cat": "table", "catlabel": "テーブル", "pmin": 567773, "pmax": 662354, "wmin": 1000, "wmax": 1400, "mats": ["ハードメイプル"], "spec": "直径1000〜1400mmの参考価格（税込）。ハードメイプル、ソープフィニッシュ仕上げの円形ダイニングテーブル", "src": "kanna（神戸のオーダー家具）", "srcurl": "https://www.kanna-fc.com/price/", "date": "2026-11-21"}, {"name": "カウンター下収納 No.210240", "cat": "other", "catlabel": "チェスト・カウンター下収納", "pmin": 209000, "pmax": 209000, "wmin": 1853, "wmax": 1853, "mats": ["オレフィン"], "spec": "W1853×H820×D267mm。扉：オレフィン、天板：なし、本体：ホワイト。設置費込・税込", "src": "ファニチャーメーカー", "srcurl": "https://furnituremaker.co.jp/", "date": "2026-11-21"}, {"name": "SLIM LEG CHEST", "cat": "other", "catlabel": "チェスト・カウンター下収納", "pmin": 774180, "pmax": 774180, "wmin": 1350, "wmax": 1350, "mats": [], "spec": "W1350×D450×H1000mmの参考価格（税込）。収納する物や用途に合わせて引出しの深さ・形状を設計するチェスト", "src": "kanna（神戸のオーダー家具）", "srcurl": "https://www.kanna-fc.com/price/", "date": "2026-11-21"}];
+function yen(n){return '¥' + n.toLocaleString('ja-JP');}
+function priceLabel(c){return c.pmin === c.pmax ? yen(c.pmin) : yen(c.pmin) + '〜' + yen(c.pmax);}
+function rangeOverlap(aMin, aMax, bMin, bMax){return aMax >= bMin && aMin <= bMax;}
+function filterCases(cond){
+  return CASES.filter(function(c){
+    if(cond.cat && c.cat !== cond.cat) return false;
+    if(cond.mat && c.mats.indexOf(cond.mat) < 0) return false;
+    if(cond.wmin !== null || cond.wmax !== null){
+      if(c.wmin === null) return false;
+      if(!rangeOverlap(c.wmin, c.wmax, cond.wmin || 0, cond.wmax === null ? Infinity : cond.wmax)) return false;
+    }
+    if(cond.pmin !== null || cond.pmax !== null){
+      if(!rangeOverlap(c.pmin, c.pmax, cond.pmin || 0, cond.pmax === null ? Infinity : cond.pmax)) return false;
+    }
+    return true;
+  });
+}
+function sortCases(list, sort){
+  var arr = list.slice();
+  if(sort === 'price-asc') arr.sort(function(a,b){return a.pmin - b.pmin;});
+  else if(sort === 'price-desc') arr.sort(function(a,b){return b.pmax - a.pmax;});
+  else if(sort === 'width-desc') arr.sort(function(a,b){return (b.wmax === null ? -1 : b.wmax) - (a.wmax === null ? -1 : a.wmax);});
+  return arr;
+}
+
+function numVal(id){var v = document.getElementById(id).value.trim(); if(v === '') return null; var n = Number(v); return isNaN(n) ? null : n;}
+function readCond(){
+  return {cat: document.getElementById('f-cat').value, mat: document.getElementById('f-mat').value,
+    wmin: numVal('f-wmin'), wmax: numVal('f-wmax'), pmin: numVal('f-pmin'), pmax: numVal('f-pmax'),
+    sort: document.getElementById('f-sort').value};
+}
+function makeCard(c){
+  var card = document.createElement('article'); card.className = 'case-card';
+  var cat = document.createElement('p'); cat.className = 'cat'; cat.textContent = c.catlabel; card.appendChild(cat);
+  var h = document.createElement('h3'); h.textContent = c.name; card.appendChild(h);
+  var p = document.createElement('p'); p.className = 'price'; p.textContent = priceLabel(c);
+  var sm = document.createElement('small'); sm.textContent = '（税込）'; p.appendChild(sm); card.appendChild(p);
+  var spec = document.createElement('p'); spec.className = 'spec'; spec.textContent = c.spec; card.appendChild(spec);
+  var src = document.createElement('p'); src.className = 'src';
+  src.appendChild(document.createTextNode('出典：'));
+  var a = document.createElement('a'); a.href = c.srcurl; a.target = '_blank'; a.rel = 'noopener'; a.textContent = c.src; src.appendChild(a);
+  src.appendChild(document.createTextNode('（確認日：' + c.date + '）'));
+  card.appendChild(src);
+  return card;
+}
+function syncParams(cond){
+  var q = new URLSearchParams();
+  if(cond.cat) q.set('cat', cond.cat);
+  if(cond.mat) q.set('mat', cond.mat);
+  if(cond.wmin !== null) q.set('wmin', cond.wmin);
+  if(cond.wmax !== null) q.set('wmax', cond.wmax);
+  if(cond.pmin !== null) q.set('pmin', cond.pmin);
+  if(cond.pmax !== null) q.set('pmax', cond.pmax);
+  if(cond.sort) q.set('sort', cond.sort);
+  var s = q.toString();
+  history.replaceState(null, '', s ? ('?' + s + '#case-search') : '#case-search');
+}
+function runSearch(updateUrl){
+  var cond = readCond();
+  var list = sortCases(filterCases(cond), cond.sort);
+  var grid = document.getElementById('case-results');
+  grid.innerHTML = '';
+  list.forEach(function(c){ grid.appendChild(makeCard(c)); });
+  document.getElementById('case-count').textContent = '検索結果：' + list.length + '件（収録30件中）';
+  document.getElementById('case-empty').style.display = list.length ? 'none' : 'block';
+  grid.style.display = list.length ? 'grid' : 'none';
+  if(updateUrl) syncParams(cond);
+}
+function resetSearch(){
+  ['f-cat','f-mat','f-sort'].forEach(function(id){ document.getElementById(id).value = ''; });
+  ['f-wmin','f-wmax','f-pmin','f-pmax'].forEach(function(id){ document.getElementById(id).value = ''; });
+  history.replaceState(null, '', '#case-search');
+  runSearch(false);
+}
+if(typeof document !== 'undefined' && document.getElementById && document.getElementById('case-search')){
+  document.getElementById('btn-search').addEventListener('click', function(){ runSearch(true); });
+  document.getElementById('btn-reset').addEventListener('click', resetSearch);
+  document.getElementById('btn-reset2').addEventListener('click', resetSearch);
+  var q0 = new URLSearchParams(location.search);
+  [['cat','f-cat'],['mat','f-mat'],['sort','f-sort']].forEach(function(pair){
+    var v = q0.get(pair[0]); if(v) document.getElementById(pair[1]).value = v;
+  });
+  [['wmin','f-wmin'],['wmax','f-wmax'],['pmin','f-pmin'],['pmax','f-pmax']].forEach(function(pair){
+    var v = q0.get(pair[0]); if(v) document.getElementById(pair[1]).value = v;
+  });
+  runSearch(false);
+}
+</script>
+
 <section><div class="wrap">
 <div class="sec-head"><p class="eyebrow">OUR PROMISE</p><h2>このデータベースの3つの約束</h2></div>
 <div class="trust">
@@ -256,6 +400,9 @@ footer.site a{color:#f59e0b}
 <p><a class="btn" href="/faq/">FAQをもっと見る</a></p>
 </div></section>
 
+<div style="margin:24px auto;max-width:760px;border:1px solid #ddd;border-radius:8px;padding:14px 16px;background:#fafafa;"><span style="display:inline-block;border:1px solid #5a4632;border-radius:4px;padding:0 6px;margin-right:8px;font-size:11px;">PR</span>オーダー家具の前に通販家具も比べるなら <a href="https://px.a8.net/svt/ejp?a8mat=4BGXIF+5H3M4Y+20EY+601S2" rel="sponsored noopener" target="_blank" style="color:#5a4632;font-weight:700;text-decoration:underline;">家具350でソファー・ベッドを見る</a><p style="margin:8px 0 0;font-size:11px;color:#888;">※本ページはプロモーションを含みます</p></div>
+<div style="margin:24px auto;max-width:760px;border:1px solid #ddd;border-radius:8px;padding:14px 16px;background:#fafafa;"><span style="display:inline-block;border:1px solid #5a4632;border-radius:4px;padding:0 6px;margin-right:8px;font-size:11px;">PR</span>インテリア雑貨までまとめて探すなら <a href="https://px.a8.net/svt/ejp?a8mat=4BGXIF+5JHCK2+20EY+BWVTE" rel="sponsored noopener" target="_blank" style="color:#5a4632;font-weight:700;text-decoration:underline;">家具350のインテリア雑貨を見る</a><p style="margin:8px 0 0;font-size:11px;color:#888;">※本ページはプロモーションを含みます</p></div>
+<div style="margin:24px auto;max-width:760px;border:1px solid #ddd;border-radius:8px;padding:14px 16px;background:#fafafa;"><span style="display:inline-block;border:1px solid #5a4632;border-radius:4px;padding:0 6px;margin-right:8px;font-size:11px;">PR</span>北欧デザイナーズ家具を探すなら <a href="https://px.a8.net/svt/ejp?a8mat=4BGXIF+5L9NDE+5HR6+5YJRM" rel="sponsored noopener" target="_blank" style="color:#5a4632;font-weight:700;text-decoration:underline;">KuHoN（クホン）を見る</a><p style="margin:8px 0 0;font-size:11px;color:#888;">※本ページはプロモーションを含みます</p></div>
 </main>
 <footer class="site"><div class="wrap">
 <p class="fname">オーダー家具相場データベース</p>
