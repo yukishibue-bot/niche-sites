@@ -6,6 +6,7 @@
 - トップ（費用の早見表とコーポレート月額の中央値）: https://homepage-seisaku-price-db.vercel.app/
 - 会社・サービス別料金: https://homepage-seisaku-price-db.vercel.app/companies/akibare-hp/ , https://homepage-seisaku-price-db.vercel.app/companies/propagate/ , https://homepage-seisaku-price-db.vercel.app/companies/kurumi/ , https://homepage-seisaku-price-db.vercel.app/companies/colorme-shop/
 - 種別ごとの比較: https://homepage-seisaku-price-db.vercel.app/types/corporate/ , https://homepage-seisaku-price-db.vercel.app/types/lp/ , https://homepage-seisaku-price-db.vercel.app/types/ec/
+- 費用ツール: 総保有コスト比較ツール https://homepage-seisaku-price-db.vercel.app/tools/cost-compare/ , ホームページ制作方法診断 https://homepage-seisaku-price-db.vercel.app/tools/method-diagnosis/ , 見積依頼書自動生成 https://homepage-seisaku-price-db.vercel.app/tools/estimate-request/
 - よくある質問: https://homepage-seisaku-price-db.vercel.app/faq/
 - このサイトについて: https://homepage-seisaku-price-db.vercel.app/about/
 
