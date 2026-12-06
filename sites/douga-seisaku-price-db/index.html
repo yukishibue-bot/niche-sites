@@ -147,6 +147,21 @@ footer.site .copy{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255
   table.cmp td.price{font-size:1.15rem}
   .hero-card img{height:190px}
 }
+
+/* --- #1625 navi / generator --- */
+.tool-form{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:28px}
+.tool-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.tool-grid.full{grid-column:1/-1}
+.fld label{display:block;font-size:.85rem;font-weight:700;color:var(--ink);margin-bottom:6px}
+.fld select,.fld input,.fld textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;color:var(--ink);background:#fff}
+.fld textarea{min-height:220px;line-height:1.7}
+.fld.hint{font-size:.8rem;color:var(--mut);margin-top:4px}
+.tool-actions{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;align-items:center}
+.tool-result{margin-top:28px}
+.tool-result h3{font-size:1.15rem;margin-bottom:14px}
+.plan-note{font-size:.85rem;color:var(--mut);margin-top:8px}
+.shoot-tag{display:inline-block;font-size:.76rem;font-weight:700;border-radius:999px;padding:2px 10px;margin-left:8px;background:#FEF3C7;color:#92400E}
+@media (max-width:720px){.tool-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -155,6 +170,7 @@ footer.site .copy{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255
 <nav class="main">
 <a href="/#companies">会社・サービス別料金</a>
 <a href="/#types">作り方で比較</a>
+<a href="/compare/">AI・実写の比較</a>
 <a href="/faq/">よくある質問</a>
 <a href="/about/">このサイトについて</a>
 </nav>
@@ -186,6 +202,50 @@ footer.site .copy{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255
 </div>
 </div></div>
 
+
+<section class="pale" id="navi"><div class="wrap">
+<div class="sec-head">
+<div class="eyebrow">BUDGET NAVI</div><div class="rule"></div>
+<h2>用途別<span class="grad-text">動画制作予算ナビ</span></h2>
+<p>用途・尺・本数・撮影の有無を選ぶと、このサイトに収録している既存プランの中から、条件に合うものを表示します。条件の一部が公式ページで公表されていないプランは、断定せず「条件が未公表のプラン」として分けて表示します。プランや価格は新たに作ったものではなく、各社の公式料金（2026-11-21確認）の収録データそのままです。</p>
+</div>
+<form class="tool-form" id="naviForm">
+<div class="tool-grid">
+<div class="fld"><label for="nvPurpose">用途</label><select id="nvPurpose"><option value="any">指定なし（すべて）</option><option value="short">短尺動画（30秒まで）</option><option value="sns">SNS広告・商品紹介・告知</option><option value="shortad">縦型ショート動画広告</option><option value="service">サービス紹介・企業紹介</option><option value="recruit">採用</option><option value="youtube">企業YouTube・継続制作</option><option value="sales">営業ツール・マニュアル</option><option value="promo">プロモーション・会社紹介・イベント</option><option value="tvcm">TVCM・ブランディング</option><option value="live">ライブ配信</option><option value="abtest">動画広告のABテスト</option><option value="full">企画から一式（撮影込み）</option></select></div>
+<div class="fld"><label for="nvLength">尺（作りたい動画の長さ）</label><select id="nvLength"><option value="any">指定なし</option><option value="30">30秒まで</option><option value="60">60秒まで</option><option value="1200">長尺（20分以内まで）</option></select></div>
+<div class="fld"><label for="nvCount">本数</label><select id="nvCount"><option value="any">指定なし</option><option value="1">1本</option><option value="3">3本</option><option value="6">6本</option><option value="10">10本</option><option value="monthly">月額で継続制作</option></select></div>
+<div class="fld"><label for="nvShoot">撮影</label><select id="nvShoot"><option value="any">どちらでも</option><option value="yes">撮影あり（プランに含む）</option><option value="no">撮影なし</option></select></div>
+</div>
+<div class="tool-actions"><button type="submit" class="btn btn-grad">条件に合うプランを表示する</button><span class="plan-note">収録プラン21件（動画制作プランのみ。ムビラボの企画・撮影・ナレーション等の工程別料金はプランではないため含みません）から抽出します。</span></div>
+</form>
+<div class="tool-result" id="naviResult" aria-live="polite"></div>
+<p style="margin-top:22px;text-align:center"><a class="btn btn-ghost" href="/compare/">AI制作・実写制作の比較ページを見る</a></p>
+</div></section>
+<section id="order"><div class="wrap">
+<div class="sec-head">
+<div class="eyebrow">ORDER SHEET GENERATOR</div><div class="rule"></div>
+<h2>動画制作<span class="grad-text">発注書ジェネレーター</span></h2>
+<p>入力した内容から、制作会社へ送る見積依頼文をその場で組み立てます。入力内容はこのページの中だけで使われ、保存も送信もされません。連絡先は、生成する文面に含めたい場合だけ入力してください。</p>
+</div>
+<form class="tool-form" id="ordForm">
+<div class="tool-grid">
+<div class="fld"><label for="odTitle">動画タイトル（仮題で可）</label><input type="text" id="odTitle" placeholder="例：新サービス紹介動画"></div>
+<div class="fld"><label for="odPurpose">用途</label><select id="odPurpose"><option value="">未定</option><option value="短尺動画（30秒まで）">短尺動画（30秒まで）</option><option value="SNS広告・商品紹介・告知">SNS広告・商品紹介・告知</option><option value="縦型ショート動画広告">縦型ショート動画広告</option><option value="サービス紹介・企業紹介">サービス紹介・企業紹介</option><option value="採用">採用</option><option value="企業YouTube・継続制作">企業YouTube・継続制作</option><option value="営業ツール・マニュアル">営業ツール・マニュアル</option><option value="プロモーション・会社紹介・イベント">プロモーション・会社紹介・イベント</option><option value="TVCM・ブランディング">TVCM・ブランディング</option><option value="ライブ配信">ライブ配信</option><option value="動画広告のABテスト">動画広告のABテスト</option><option value="企画から一式（撮影込み）">企画から一式（撮影込み）</option></select></div>
+<div class="fld"><label for="odLength">尺（秒）</label><input type="number" id="odLength" min="1" step="1" placeholder="例：30"><p class="hint">上限は設けていません。作りたい長さをそのまま入力してください。</p></div>
+<div class="fld"><label for="odCount">本数</label><input type="number" id="odCount" min="1" step="1" placeholder="例：1"><p class="hint">上限は設けていません。作りたい本数をそのまま入力してください。</p></div>
+<div class="fld"><label for="odShoot">撮影の有無</label><select id="odShoot"><option value="">未定</option><option value="撮影ありを希望します">撮影あり</option><option value="撮影なしを希望します">撮影なし</option></select></div>
+<div class="fld"><label for="odBudget">予算</label><input type="text" id="odBudget" placeholder="例：30万円程度／未定"></div>
+<div class="fld"><label for="odDeadline">希望納期</label><input type="text" id="odDeadline" placeholder="例：来月末まで／未定"></div>
+<div class="fld"><label for="odContact">連絡先（任意）</label><input type="text" id="odContact" placeholder="会社名・担当者名・メールアドレスなど"><p class="hint">このページでは保存・送信しません。生成文に含める場合だけ入力してください。</p></div>
+<div class="fld full"><label for="odNote">その他・備考（任意）</label><input type="text" id="odNote" placeholder="例：既存の写真素材があります"></div>
+</div>
+<div class="tool-actions"><button type="submit" class="btn btn-grad">見積依頼文を生成する</button></div>
+<div class="tool-result" id="ordResult" hidden>
+<div class="fld"><label for="odOut">生成された見積依頼文</label><textarea id="odOut" readonly></textarea></div>
+<div class="tool-actions"><button type="button" class="btn btn-ghost" id="odCopy">文面をコピーする</button><span class="plan-note" id="odCopied"></span></div>
+</div>
+</form>
+</div></section>
 <section id="quick"><div class="wrap">
 <div class="sec-head">
 <div class="eyebrow">QUICK VIEW</div><div class="rule"></div>
@@ -299,6 +359,7 @@ footer.site .copy{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255
 <div style="max-width:840px;margin:0 auto"><div class="faq-item"><h3>Q. 動画制作の費用は、なぜ会社によって大きく違うのですか？</h3><p>撮影の有無、尺（長さ）、含まれる工程（企画・撮影・編集・ナレーション）の範囲が会社ごとに違うためです。このサイトの収録データでも、30秒までの短尺動画は1本15,000円からある一方、企画から撮影・編集まで一式の価格帯は10万円〜300万円〜まで幅があります。金額だけを見比べず、含まれる範囲をあわせて確認してください。</p></div><div class="faq-item"><h3>Q. 撮影なしの短尺動画は、どれくらいの費用で作れますか？</h3><p>このサイトで税区分が確認できた単発プラン3件では、中央値は55,000円（税込換算）でした。内訳は、SAKUMOVIの単発30秒プラン50,000円（税抜）、縦型ショートラボのプロにお任せプラン30,000円（税別・毎月5社限定）、プロ伴走プラン100,000円（税別）です。ムビラボは静止画なら15,000円／本から公表していますが、税込／税別の明記がないため中央値には含めていません。</p></div><div class="faq-item"><h3>Q. 「1本2万円」などの安い表示で、注意することはありますか？</h3><p>基本料金に撮影・企画・ナレーションが含まれていない場合があることです。たとえばムビラボは、撮影（1時間10,000〜20,000円、1日80,000〜150,000円）や内容企画（1本15,000〜100,000円）、ナレーションの音入れ（1本15,000円〜）を別の料金項目にしています。また、30秒を超えると30秒ごとに見積もりになるなど、尺の上限も確認してください。</p></div></div>
 <p style="text-align:center;margin-top:10px"><a class="btn btn-ghost" href="/faq/">質問をもっと見る</a></p>
 </div></section>
+<div style="margin:24px auto;max-width:760px;border:1px solid #ddd;border-radius:8px;padding:14px 16px;background:#fafafa;"><span style="display:inline-block;border:1px solid #4338ca;border-radius:4px;padding:0 6px;margin-right:8px;font-size:11px;">PR</span>映像制作の業者を無料で見積比較するなら <a href="https://px.a8.net/svt/ejp?a8mat=4BGXIF+4044DU+2LHA+2T7WK2" rel="sponsored noopener" target="_blank" style="color:#4338ca;font-weight:700;text-decoration:underline;">一括.jpで映像制作を見積比較する</a><p style="margin:8px 0 0;font-size:11px;color:#888;">※本ページはプロモーションを含みます</p></div>
 <footer class="site"><div class="wrap">
 <div class="f-grid">
 <div>
@@ -314,5 +375,99 @@ footer.site .copy{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255
 </div>
 <div class="copy">運営：動画制作費用相場データベース運営事務局｜料金データ確認日：2026-11-21｜掲載料金は各社の公式ページで確認したものです。最新情報は各社の公式ページでご確認ください。</div>
 </div></footer>
+
+<script>
+var PLANS = [{"c": "ムビラボ", "slug": "movilab", "p": "動画制作（静止画）", "price": "15,000円（税区分の明記なし）／1本", "maxSec": 30, "cntType": "single", "cntN": 1, "shoot": "separate", "pur": ["short"], "inc": "基本料金に撮影は含まれません（撮影は別料金の項目）", "note": "長さは〜30秒までの動画。それ以降は30秒ごとに見積もり。写真のレタッチ費は別途かかります", "longOk": false}, {"c": "ムビラボ", "slug": "movilab", "p": "動画制作（実写）", "price": "20,000円（税区分の明記なし）／1本", "maxSec": 30, "cntType": "single", "cntN": 1, "shoot": "separate", "pur": ["short"], "inc": "基本料金に撮影は含まれません（撮影は別料金の項目）", "note": "長さは〜30秒までの動画。それ以降は30秒ごとに見積もり", "longOk": false}, {"c": "ムビラボ", "slug": "movilab", "p": "アニメーション制作", "price": "30,000円（税区分の明記なし）／1本", "maxSec": 30, "cntType": "single", "cntN": 1, "shoot": "separate", "pur": ["short"], "inc": "基本料金に撮影は含まれません（撮影は別料金の項目）", "note": "長さは〜30秒ほど。それ以降は30秒ごとに見積もり。アニメーション素材をムビラボで作成する場合は別途費用が発生します", "longOk": false}, {"c": "SAKUMOVI", "slug": "sakumovi", "p": "単発30秒プラン", "price": "50,000円（税別）／1本", "maxSec": 30, "cntType": "single", "cntN": 1, "shoot": "no", "pur": ["short", "sns"], "inc": "企画・構成、AI生成、基本編集", "note": "30秒までの動画を1本制作。SNS広告・商品紹介・告知動画向け", "longOk": false}, {"c": "SAKUMOVI", "slug": "sakumovi", "p": "単発60秒プラン", "price": "80,000円（税別）／1本", "maxSec": 60, "cntType": "single", "cntN": 1, "shoot": "no", "pur": ["service", "recruit"], "inc": "企画・構成、AI生成、基本編集", "note": "60秒までの動画を1本制作。採用・サービス紹介・企業紹介向け", "longOk": false}, {"c": "SAKUMOVI", "slug": "sakumovi", "p": "3本プラン", "price": "126,000円（税別）／3本", "maxSec": 30, "cntType": "pack", "cntN": 3, "shoot": "no", "pur": ["short"], "inc": "企画・構成、AI生成、基本編集", "note": "30秒までの動画を3本制作。～60秒動画は1本ごとに＋30,000円。各動画の修正は2回まで", "longOk": false}, {"c": "SAKUMOVI", "slug": "sakumovi", "p": "6本プラン", "price": "200,000円（税別）／6本", "maxSec": 30, "cntType": "pack", "cntN": 6, "shoot": "no", "pur": ["short"], "inc": "企画・構成、AI生成、基本編集", "note": "30秒までの動画を6本制作。～60秒動画は1本ごとに＋30,000円。1本あたり単価は公式ページの「約34,000円」表記。各動画の修正は2回まで", "longOk": false}, {"c": "SAKUMOVI", "slug": "sakumovi", "p": "10本プラン", "price": "330,000円（税別）／10本", "maxSec": 30, "cntType": "pack", "cntN": 10, "shoot": "no", "pur": ["short"], "inc": "企画・構成、AI生成、基本編集", "note": "30秒までの動画を10本制作。～60秒動画は1本ごとに＋30,000円。各動画の修正は2回まで", "longOk": false}, {"c": "縦型ショートラボ（LeapAI）", "slug": "leapai", "p": "プロにお任せプラン", "price": "30,000円（税別）／1本", "maxSec": 30, "cntType": "min", "cntN": 10, "shoot": "no", "pur": ["short", "shortad"], "inc": "企画・構成案の設計（プロが設計）、AI制作", "note": "30秒前後以内の縦型動画。最低10本から。最低金額は300,000円〜。毎月5社限定の価格（通常は1本50,000円）。制作後の修正は軽微な修正1回まで", "longOk": false}, {"c": "縦型ショートラボ（LeapAI）", "slug": "leapai", "p": "プロ伴走プラン", "price": "100,000円（税別）／1本", "maxSec": 30, "cntType": "min", "cntN": 5, "shoot": "no", "pur": ["short", "shortad"], "inc": "企画・構成案の設計（プロと複数回すり合わせ）、AI制作", "note": "30秒前後以内の縦型動画。最低5本から。最低金額は500,000円〜。制作後の修正は軽微な修正2回まで", "longOk": false}, {"c": "Pinmov", "slug": "pinmov", "p": "横型長尺プラン", "price": "550,000円（税別）／月額", "maxSec": 1200, "cntType": "monthly", "cntN": 0, "shoot": "yes", "pur": ["youtube", "recruit"], "inc": "訴求設計・台本作成、撮影/機材手配、編集（20分以内4本＋ショート4本）、納期内の修正無制限、YouTubeへの投稿作業、月次レポート（改善案つき）、サムネイル作成（横型のみ2パターン）", "note": "毎月、横型（20分以内）4本＋ショート4本を制作。5本目からは同じ単価で追加できます", "longOk": false}, {"c": "Pinmov", "slug": "pinmov", "p": "縦型短尺プラン", "price": "390,000円（税別）／10本", "maxSec": null, "cntType": "pack", "cntN": 10, "shoot": "yes", "pur": ["short", "youtube"], "inc": "訴求設計・台本作成、撮影/機材手配、編集（ショート10本）、納期内の修正無制限、YouTubeへの投稿作業、月次レポート（改善案つき）", "note": "縦型ショート動画10本を制作。11本目からは1本39,000円（税抜）で追加できます。尺の上限は公式ページに明記なし", "longOk": false}, {"c": "Pinmov", "slug": "pinmov", "p": "1本トライアル", "price": "160,000円（税別）／1回", "maxSec": 1200, "cntType": "single", "cntN": 1, "shoot": "yes", "pur": ["youtube", "recruit", "full"], "inc": "訴求設計・台本作成、撮影/機材手配、編集（20分以内1本＋ショート1本）、サムネイル作成（横型のみ2パターン）、納期内の修正無制限", "note": "初回のみ。横型（20分以内）1本＋ショート1本を制作", "longOk": false}, {"c": "Pinmov", "slug": "pinmov", "p": "単発制作", "price": "220,000円（税別）／1回", "maxSec": 1200, "cntType": "single", "cntN": 1, "shoot": "yes", "pur": ["youtube", "recruit", "full"], "inc": "訴求設計・台本作成、撮影/機材手配、編集（20分以内1本＋ショート1本）、納期内の修正無制限", "note": "2回目以降。横型（20分以内）1本＋ショート1本を制作", "longOk": false}, {"c": "ムビサク", "slug": "movisaku", "p": "BASICプラン", "price": "100,000円〜300,000円（税区分の明記なし）", "maxSec": null, "cntType": "unknown", "cntN": 0, "shoot": "yes", "pur": ["full", "abtest"], "inc": "基本的なプラン（詳細な内訳は公式ページに個別の明記なし）", "note": "複数のクリエイティブを作成したいシーン向け。YouTubeやSNSなど動画広告のABテストにも最適と公式ページに記載。本数・尺の条件は公式ページに明記なし", "longOk": false}, {"c": "ムビサク", "slug": "movisaku", "p": "PROプラン", "price": "300,000円〜500,000円（税区分の明記なし）", "maxSec": null, "cntType": "unknown", "cntN": 0, "shoot": "yes", "pur": ["full"], "inc": "企画アイデアの提案や、構成・絵コンテの作成から丸投げが可能", "note": "課題解決につなげる本格的なプラン。本数・尺の条件は公式ページに明記なし", "longOk": false}, {"c": "ムビサク", "slug": "movisaku", "p": "PREMIUMプラン", "price": "500,000円〜（税区分の明記なし）", "maxSec": null, "cntType": "unknown", "cntN": 0, "shoot": "yes", "pur": ["full"], "inc": "イラスト制作から完全オリジナル。長尺の動画にも対応", "note": "ブランドイメージの向上も目指すプラン。本数の条件は公式ページに明記なし", "longOk": true}, {"c": "プルークス", "slug": "proox", "p": "サービス紹介・営業ツール・マニュアル", "price": "〜1,000,000円（税区分の明記なし）", "maxSec": null, "cntType": "unknown", "cntN": 0, "shoot": "yes", "pur": ["service", "sales", "full"], "inc": "企画、シナリオ作成、絵コンテ作成、撮影、編集、アフターフォロー", "note": "用途：サービス紹介、営業ツール、マニュアル。尺や演出方法によって金額は変動します。本数・尺の条件は公式ページに明記なし", "longOk": false}, {"c": "プルークス", "slug": "proox", "p": "プロモーション・会社紹介・採用・イベント", "price": "1,000,000円〜2,000,000円（税区分の明記なし）", "maxSec": null, "cntType": "unknown", "cntN": 0, "shoot": "yes", "pur": ["promo", "recruit", "service", "full"], "inc": "企画、シナリオ作成、絵コンテ作成、撮影、編集、アフターフォロー", "note": "用途：プロモーション、会社紹介、採用、イベント。尺や演出方法によって金額は変動します。本数・尺の条件は公式ページに明記なし", "longOk": false}, {"c": "プルークス", "slug": "proox", "p": "TVCM・ブランディング", "price": "3,000,000円〜（税区分の明記なし）", "maxSec": null, "cntType": "unknown", "cntN": 0, "shoot": "yes", "pur": ["tvcm", "full"], "inc": "企画、シナリオ作成、絵コンテ作成、撮影、編集、アフターフォロー", "note": "用途：TVCM、ブランディング。尺や演出方法によって金額は変動します。本数・尺の条件は公式ページに明記なし", "longOk": false}, {"c": "プルークス", "slug": "proox", "p": "ライブ配信代行", "price": "500,000円〜（税区分の明記なし）", "maxSec": null, "cntType": "unknown", "cntN": 0, "shoot": "yes", "pur": ["live"], "inc": "2カメラまで、マイク2本＋BGM、ウォーターマーク挿入、ディレクター、アシスタント、PC画面取込（画面のみ）、ワイプ（場所固定）、当日簡易リハーサル", "note": "設営・配信込みで5時間まで。別日リハーサル、スタジオ手配は別途費用がかかります", "longOk": false}];
+var SHOOT_LABEL = {yes:"撮影込み", no:"撮影なし", separate:"撮影は別料金"};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function planCard(pl, warn){
+return '<article class="card"><span class="type">'+esc(pl.c)+'<span class="shoot-tag">'+SHOOT_LABEL[pl.shoot]+'</span></span>'
++ '<h3>'+esc(pl.p)+'</h3><p>'+esc(pl.inc)+'</p>'
++ (warn? '<p class="plan-note">'+esc(warn)+'</p>': '')
++ '<p class="plan-note">'+esc(pl.note)+'</p>'
++ '<div class="price-line"><b>'+esc(pl.price)+'</b><a class="more" href="/companies/'+pl.slug+'/">料金の内訳を見る →</a></div></article>';
+}
+function matchPlan(pl, f){
+var warn = [];
+if (f.purpose!== "any" && pl.pur.indexOf(f.purpose) === -1) return null;
+if (f.length!== "any"){
+var req = parseInt(f.length, 10);
+if (pl.maxSec === null){ if (!(req === 1200 && pl.longOk)) warn.push("尺の上限は未公表");}
+else if (pl.maxSec < req) return null;
+}
+if (f.count!== "any"){
+if (f.count === "monthly"){ if (pl.cntType!== "monthly") return null;}
+else {
+var n = parseInt(f.count, 10);
+if (pl.cntType === "single"){ if (n!== 1) return null;}
+else if (pl.cntType === "pack"){ if (pl.cntN < n) return null;}
+else if (pl.cntType === "min"){ if (n < pl.cntN) return null;}
+else if (pl.cntType === "monthly") return null;
+else warn.push("本数の条件は未公表");
+}
+}
+if (f.shoot!== "any"){
+if (pl.shoot === "separate") warn.push("撮影は基本料金に含まれず別料金");
+else if (pl.shoot!== f.shoot) return null;
+}
+return warn;
+}
+document.getElementById("naviForm").addEventListener("submit", function(e){
+e.preventDefault();
+var f = {purpose: document.getElementById("nvPurpose").value, length: document.getElementById("nvLength").value,
+count: document.getElementById("nvCount").value, shoot: document.getElementById("nvShoot").value};
+var main = [], sub = [];
+PLANS.forEach(function(pl){ var w = matchPlan(pl, f); if (w === null) return; if (w.length) sub.push({pl:pl, warn:w.join("／")}); else main.push(pl);});
+var h = "";
+h += '<h3>条件に合う収録プラン（'+main.length+'件）</h3>';
+h += main.length? '<div class="cards">'+main.map(function(pl){return planCard(pl,"");}).join("")+'</div>'
+: '<p>指定した条件のすべてに合う収録プランはありませんでした。条件を一部「指定なし」に戻すと候補が広がります。</p>';
+if (sub.length){
+h += '<h3 style="margin-top:30px">一部の条件が未公表・別条件のプラン（'+sub.length+'件）</h3>'
++ '<p class="plan-note">公式ページで条件が確認できなかったため、合うかどうかは断定できません。各社のページで確認してください。</p>'
++ '<div class="cards">'+sub.map(function(x){return planCard(x.pl, x.warn);}).join("")+'</div>';
+}
+h += '<p class="src">出典：各社の公式料金ページ（2026-11-21確認）。金額は公式ページの表記のままです。最新の料金と条件は各社の公式ページでご確認ください。</p>';
+document.getElementById("naviResult").innerHTML = h;
+});
+document.getElementById("ordForm").addEventListener("submit", function(e){
+e.preventDefault();
+function v(id){ var x = document.getElementById(id).value.trim(); return x || "未定";}
+var lines = [];
+lines.push("件名：動画制作の見積もり依頼（"+v("odTitle")+"）");
+lines.push("");
+lines.push("動画制作の見積もりをお願いしたく、ご連絡しました。");
+lines.push("下記の条件で、対応可否と概算費用、納期の目安をご提示ください。");
+lines.push("");
+lines.push("");
+lines.push("・動画タイトル："+v("odTitle"));
+lines.push("・用途："+v("odPurpose"));
+lines.push("・尺："+(document.getElementById("odLength").value.trim()? document.getElementById("odLength").value.trim()+"秒": "未定"));
+lines.push("・本数："+(document.getElementById("odCount").value.trim()? document.getElementById("odCount").value.trim()+"本": "未定"));
+lines.push("・撮影の有無："+v("odShoot"));
+lines.push("・予算："+v("odBudget"));
+lines.push("・希望納期："+v("odDeadline"));
+var note = document.getElementById("odNote").value.trim();
+if (note) lines.push("・その他："+note);
+lines.push("");
+lines.push("");
+lines.push("・上記の条件で対応可能か（対応範囲に含まれる工程：企画／撮影／編集など）");
+lines.push("・修正対応の回数と、追加費用が発生する条件");
+lines.push("・納品形式と、完成した動画の権利関係（著作権・素材の利用範囲）");
+lines.push("");
+var contact = document.getElementById("odContact").value.trim();
+if (contact){ lines.push(""); lines.push(contact); lines.push("");}
+lines.push("よろしくお願いいたします。");
+document.getElementById("odOut").value = lines.join("\n");
+document.getElementById("ordResult").hidden = false;
+document.getElementById("odCopied").textContent = "";
+});
+document.getElementById("odCopy").addEventListener("click", function(){
+var ta = document.getElementById("odOut");
+function done(){ document.getElementById("odCopied").textContent = "コピーしました。";}
+if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(ta.value).then(done, function(){ ta.select(); document.execCommand("copy"); done();});}
+else { ta.select(); document.execCommand("copy"); done();}
+});
+</script>
 </body>
 </html>
