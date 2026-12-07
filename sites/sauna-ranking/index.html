@@ -26,6 +26,7 @@
 <meta name="twitter:description" content="全国の有名サウナ施設12件を、公式サイト等の公表スペック（サウナ室温度・水風呂温度・基本料金・外気浴）で比較。並び順は公表数値の順序のみで、独自のおすすめ順は作っていません。出典・確認日（2026-11-18）明記。">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "サウナランキング", "url": "https://sauna-ranking.vercel.app/"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "収録サウナ施設一覧", "numberOfItems": 12, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "サウナ＆カプセルホテル北欧", "url": "https://sauna-ranking.vercel.app/facilities/hokuou/"}, {"@type": "ListItem", "position": 2, "name": "スカイスパYOKOHAMA", "url": "https://sauna-ranking.vercel.app/facilities/skyspa-yokohama/"}, {"@type": "ListItem", "position": 3, "name": "かるまる池袋", "url": "https://sauna-ranking.vercel.app/facilities/karumaru-ikebukuro/"}, {"@type": "ListItem", "position": 4, "name": "サウナラボ神田", "url": "https://sauna-ranking.vercel.app/facilities/saunalab-kanda/"}, {"@type": "ListItem", "position": 5, "name": "ウェルビー栄", "url": "https://sauna-ranking.vercel.app/facilities/wellbe-sakae/"}, {"@type": "ListItem", "position": 6, "name": "サウナしきじ", "url": "https://sauna-ranking.vercel.app/facilities/sauna-shikiji/"}, {"@type": "ListItem", "position": 7, "name": "ニコーリフレ", "url": "https://sauna-ranking.vercel.app/facilities/nikoh-refre/"}, {"@type": "ListItem", "position": 8, "name": "ジートピア", "url": "https://sauna-ranking.vercel.app/facilities/gtopia/"}, {"@type": "ListItem", "position": 9, "name": "湯らっくす", "url": "https://sauna-ranking.vercel.app/facilities/yurax/"}, {"@type": "ListItem", "position": 10, "name": "黄金湯", "url": "https://sauna-ranking.vercel.app/facilities/koganeyu/"}, {"@type": "ListItem", "position": 11, "name": "草加健康センター", "url": "https://sauna-ranking.vercel.app/facilities/soka-kenko-center/"}, {"@type": "ListItem", "position": 12, "name": "神戸サウナ＆スパ", "url": "https://sauna-ranking.vercel.app/facilities/kobe-sauna/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sauna-ranking.vercel.app/"}]}</script>
 <style>
 :root{--ink:#0F172A;--body:#334155;--sub:#64748B;--dark:#050A14;--dark2:#0B0F1E;
 --pale:#F2F5F8;--pale2:#F7F9FB;--line:#E5EAF0;--teal:#0B6E7E;
@@ -185,6 +186,14 @@ letter-spacing:.06em;color:var(--teal);margin-bottom:2px}
 table.compare td.fname{font-size:17px}
 .cta-dark{padding:60px 0}
 }
+.finder{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 10px 30px rgba(11,30,60,.06)}
+.finder-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.finder-field label{display:block;font-size:13px;font-weight:800;color:var(--ink);margin-bottom:6px}
+.finder-field select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;color:var(--body);background:#fff}
+.finder-count{font-weight:800;color:var(--ink);margin:24px 0 16px}
+.finder-note{font-size:14px;color:var(--sub)}
+@media(max-width:900px){.finder-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.finder-grid{grid-template-columns:1fr}.finder{padding:20px}}
 </style>
 </head>
 <body>
@@ -215,6 +224,176 @@ table.compare td.fname{font-size:17px}
 </div>
 </div>
 </div></div></div>
+
+<section class="alt" id="finder"><div class="wrap">
+<div class="sec-head">
+<span class="eyebrow center">Finder</span><div class="u-line center"></div>
+<h2>数字で選ぶ、<span class="grad">今日のサウナ。</span></h2>
+<p class="sec-lead">エリア・予算・サウナ室の温度・水風呂の温度・外気浴の有無・利用区分を選ぶと、収録12施設の中からあてはまる施設だけを表示します。並びは掲載順で、順位ではありません。数値は各施設ページの公表値のみで、公表されていない項目は「公表なし」と表示します。</p>
+</div>
+<div class="finder">
+<div class="finder-grid">
+<div class="finder-field"><label for="f-area">エリア</label><select id="f-area"><option value="">指定なし</option><option>東京</option><option>神奈川</option><option>千葉</option><option>埼玉</option><option>静岡</option><option>愛知</option><option>兵庫</option><option>北海道</option><option>熊本</option></select></div>
+<div class="finder-field"><label for="f-budget">予算上限（基本料金）</label><select id="f-budget"><option value="">指定なし</option><option value="1500">1,500円以下</option><option value="2000">2,000円以下</option><option value="3000">3,000円以下</option><option value="4000">4,000円以下</option></select></div>
+<div class="finder-field"><label for="f-sauna">サウナ室の温度</label><select id="f-sauna"><option value="">指定なし</option><option value="80">80℃以上</option><option value="90">90℃以上</option><option value="100">100℃以上</option><option value="110">110℃以上</option></select></div>
+<div class="finder-field"><label for="f-water">水風呂の温度</label><select id="f-water"><option value="">指定なし</option><option value="15">15℃以下</option><option value="10">10℃以下</option><option value="5">5℃以下</option></select></div>
+<div class="finder-field"><label for="f-outdoor">外気浴</label><select id="f-outdoor"><option value="">指定なし</option><option value="yes">あり</option><option value="no">なし</option></select></div>
+<div class="finder-field"><label for="f-gender">利用区分</label><select id="f-gender"><option value="">指定なし</option><option value="women">女性が利用できる施設</option><option value="men">男性が利用できる施設</option></select></div>
+</div>
+<div class="btn-row" style="margin-top:18px"><button type="button" class="btn dark-ghost" id="finder-reset">条件をリセット</button></div>
+<p class="finder-note" style="margin-top:14px">サウナ室・水風呂の温度が公表されていない施設は、温度の条件を指定したときに表示されません。外気浴の有無が公表されていない施設も、外気浴の条件を指定したときに表示されません。水風呂がない施設（サウナラボ神田）は、水風呂の条件を指定したときに表示されません。料金は各施設ページの基本料金です。出典・確認日（2026-11-18）は各施設ページに明記しています。「女性が利用できる施設」を選ぶと、男女で利用できる6施設と、サウナシアターのみ男女共用のウェルビー栄を表示します。「男性が利用できる施設」を選ぶと全12施設を表示します。北欧・かるまる池袋のレディースデーは不定期のため、通常は男性専用として扱います。神戸サウナ＆スパの女性専用別館（神戸レディススパ）は収録対象外のため、「女性が利用できる」には含めていません。</p>
+</div>
+<p class="finder-count" id="finder-count">該当する施設：12件（全12件中）</p>
+<div class="fac-grid" id="finder-results">
+<div class="card fac-card" data-area="東京" data-price="2000" data-sauna="100" data-gender="men" data-water="" data-outdoor="yes">
+<p class="area">東京・上野</p>
+<h3><a href="/facilities/hokuou/">サウナ＆カプセルホテル北欧</a></h3>
+<p>上野駅前の老舗カプセルサウナ。ドラマ『サ道』のロケ地として知られ、100℃を超える第1サウナと露天エリアの外気浴デッキが特徴。名物は北欧カレーと、フィンランドの湖を模した「トゴールの湯」。</p>
+<div class="fac-specs">
+<div><span class="k">基本料金</span><span class="v">2,000円〜</span></div>
+<div><span class="k">サウナ室</span><span class="v">第1サウナ 100℃超</span></div>
+<div><span class="k">水風呂</span><span class="v">公式未公表</span></div>
+<div><span class="k">外気浴</span><span class="v">あり</span></div>
+</div>
+<p style="margin-top:14px"><a class="more-link" href="/facilities/hokuou/">施設の詳細を見る →</a></p>
+</div>
+<div class="card fac-card" data-area="神奈川" data-price="2700" data-gender="women" data-sauna="90" data-water="15" data-outdoor="unknown">
+<p class="area">神奈川・横浜</p>
+<h3><a href="/facilities/skyspa-yokohama/">スカイスパYOKOHAMA</a></h3>
+<p>横浜駅直結の高層ビル14Fにある都市型スパ。24時間営業で、男女別の浴室サウナに加え、15Fにはアウフグースを行う男女共用サウナシアターを備える。</p>
+<div class="fac-specs">
+<div><span class="k">基本料金</span><span class="v">2,700円〜</span></div>
+<div><span class="k">サウナ室</span><span class="v">男湯 約90℃</span></div>
+<div><span class="k">水風呂</span><span class="v">男湯 約16℃／女湯 約15℃</span></div>
+<div><span class="k">外気浴</span><span class="v">公式に外気浴の明記なし</span></div>
+</div>
+<p style="margin-top:14px"><a class="more-link" href="/facilities/skyspa-yokohama/">施設の詳細を見る →</a></p>
+</div>
+<div class="card fac-card" data-area="東京" data-price="3480" data-gender="men" data-sauna="" data-water="6.8" data-outdoor="yes">
+<p class="area">東京・池袋</p>
+<h3><a href="/facilities/karumaru-ikebukuro/">かるまる池袋</a></h3>
+<p>池袋駅至近の大型サウナ施設。岩・ケロ・蒸・薪の4種のサウナと、6.8℃のシングル水風呂を含む4種の水風呂を備え、「サウナの遊園地」とも呼ばれる。館内は会話を控えるルールで静かに過ごせる。</p>
+<div class="fac-specs">
+<div><span class="k">基本料金</span><span class="v">3,480円〜</span></div>
+<div><span class="k">サウナ室</span><span class="v">公式未公表（岩・ケロ・蒸・薪の4種のサウナ室）</span></div>
+<div><span class="k">水風呂</span><span class="v">4種の水風呂 約6.8℃〜33℃</span></div>
+<div><span class="k">外気浴</span><span class="v">あり</span></div>
+</div>
+<p style="margin-top:14px"><a class="more-link" href="/facilities/karumaru-ikebukuro/">施設の詳細を見る →</a></p>
+</div>
+<div class="card fac-card" data-area="東京" data-price="2980" data-gender="women" data-sauna="" data-water="" data-outdoor="no">
+<p class="area">東京・神田</p>
+<h3><a href="/facilities/saunalab-kanda/">サウナラボ神田</a></h3>
+<p>ウェルビーが手がける都市型サウナ。水風呂を置かず、-25℃のアイスサウナで体を冷やす独自のスタイルが特徴。フィンランド式のサウナ空間をコンパクトに楽しめる。</p>
+<div class="fac-specs">
+<div><span class="k">基本料金</span><span class="v">2,980円〜</span></div>
+<div><span class="k">サウナ室</span><span class="v">公式未公表</span></div>
+<div><span class="k">水風呂</span><span class="v">水風呂なし</span></div>
+<div><span class="k">外気浴</span><span class="v">なし</span></div>
+</div>
+<p style="margin-top:14px"><a class="more-link" href="/facilities/saunalab-kanda/">施設の詳細を見る →</a></p>
+</div>
+<div class="card fac-card" data-area="愛知" data-price="2000" data-gender="women" data-sauna="90" data-water="0" data-outdoor="yes">
+<p class="area">愛知・名古屋 栄</p>
+<h3><a href="/facilities/wellbe-sakae/">ウェルビー栄</a></h3>
+<p>名古屋・栄の老舗サウナ。室温-25℃のアイスサウナの中に0℃台の水風呂を置く「冷×冷」の構成で知られる。森のサウナではセルフロウリュができ、リニューアルでサウナシアターも加わった。</p>
+<div class="fac-specs">
+<div><span class="k">基本料金</span><span class="v">2,000円〜</span></div>
+<div><span class="k">サウナ室</span><span class="v">高温サウナ 90℃超</span></div>
+<div><span class="k">水風呂</span><span class="v">アイスサウナ内の水風呂 約0〜3℃／ほか約13℃・約25℃の水風呂</span></div>
+<div><span class="k">外気浴</span><span class="v">あり</span></div>
+</div>
+<p style="margin-top:14px"><a class="more-link" href="/facilities/wellbe-sakae/">施設の詳細を見る →</a></p>
+</div>
+<div class="card fac-card" data-area="静岡" data-price="1700" data-gender="women" data-sauna="120" data-water="" data-outdoor="unknown">
+<p class="area">静岡・静岡市</p>
+<h3><a href="/facilities/sauna-shikiji/">サウナしきじ</a></h3>
+<p>「サウナの聖地」として全国から人が集まる静岡の名店。飲めるほど清浄な地下天然水の水風呂と薬草サウナが名物。サウナイキタイのイキタイ数は34,456（2026年10月22日時点・静岡県最多、集計記事による）。</p>
+<div class="fac-specs">
+<div><span class="k">基本料金</span><span class="v">1,700円〜</span></div>
+<div><span class="k">サウナ室</span><span class="v">高温サウナ 約120℃（施設紹介記事）</span></div>
+<div><span class="k">水風呂</span><span class="v">飲める地下天然水の水風呂</span></div>
+<div><span class="k">外気浴</span><span class="v">公式未公表</span></div>
+</div>
+<p style="margin-top:14px"><a class="more-link" href="/facilities/sauna-shikiji/">施設の詳細を見る →</a></p>
+</div>
+<div class="card fac-card" data-area="北海道" data-price="4000" data-gender="men" data-sauna="80" data-water="" data-outdoor="no">
+<p class="area">北海道・札幌 すすきの</p>
+<h3><a href="/facilities/nikoh-refre/">ニコーリフレ</a></h3>
+<p>札幌・すすきのの男性専用サウナ。1日18回のロウリュサービスで知られ、「エレガント渡会」らのアウフグースが名物。地下水を使った水風呂は16℃以下に保たれる。</p>
+<div class="fac-specs">
+<div><span class="k">基本料金</span><span class="v">4,000円〜</span></div>
+<div><span class="k">サウナ室</span><span class="v">ロッキーサウナ 約80℃</span></div>
+<div><span class="k">水風呂</span><span class="v">地下水の水風呂 16℃以下</span></div>
+<div><span class="k">外気浴</span><span class="v">なし</span></div>
+</div>
+<p style="margin-top:14px"><a class="more-link" href="/facilities/nikoh-refre/">施設の詳細を見る →</a></p>
+</div>
+<div class="card fac-card" data-area="千葉" data-price="1600" data-gender="men" data-sauna="110" data-water="" data-outdoor="yes">
+<p class="area">千葉・船橋</p>
+<h3><a href="/facilities/gtopia/">ジートピア</a></h3>
+<p>船橋駅前の男性専用カプセル＆サウナ。110℃設定の高温サウナと、天然地下水かけ流しの水風呂「船っ水（ふなっすい）」で知られる。低温サウナではセルフロウリュとヴィヒタが楽しめる。</p>
+<div class="fac-specs">
+<div><span class="k">基本料金</span><span class="v">1,600円〜</span></div>
+<div><span class="k">サウナ室</span><span class="v">高温サウナ 110℃設定（公式案内）</span></div>
+<div><span class="k">水風呂</span><span class="v">天然地下水かけ流し</span></div>
+<div><span class="k">外気浴</span><span class="v">あり</span></div>
+</div>
+<p style="margin-top:14px"><a class="more-link" href="/facilities/gtopia/">施設の詳細を見る →</a></p>
+</div>
+<div class="card fac-card" data-area="熊本" data-price="900" data-gender="women" data-sauna="100" data-water="15" data-outdoor="unknown">
+<p class="area">熊本・熊本市</p>
+<h3><a href="/facilities/yurax/">湯らっくす</a></h3>
+<p>「西の聖地」と呼ばれる熊本の温浴施設。天然温泉と男女各3種のサウナを備え、水深171cmの深い「MADMAX水風呂」とアウフグースが名物。2026年11月16日〜20日はメンテナンス休館予定。</p>
+<div class="fac-specs">
+<div><span class="k">基本料金</span><span class="v">900円〜</span></div>
+<div><span class="k">サウナ室</span><span class="v">男女各3種のサウナ（クラシックサウナ 約100℃・施設案内記事）</span></div>
+<div><span class="k">水風呂</span><span class="v">MADMAX水風呂 約15℃</span></div>
+<div><span class="k">外気浴</span><span class="v">公式未公表</span></div>
+</div>
+<p style="margin-top:14px"><a class="more-link" href="/facilities/yurax/">施設の詳細を見る →</a></p>
+</div>
+<div class="card fac-card featured" data-area="東京" data-price="1150" data-gender="women" data-sauna="103" data-water="13" data-outdoor="yes">
+<span class="badge">イキタイ数 東京都1位 39,031（出典明記）</span>
+<p class="area">東京・錦糸町</p>
+<h3><a href="/facilities/koganeyu/">黄金湯</a></h3>
+<p>錦糸町の老舗銭湯をリニューアルしたデザイナーズ銭湯サウナ。銭湯料金にサウナ追加という手頃な価格設定ながら、100℃超のサウナと深い大水風呂を備える。サウナイキタイのイキタイ数は39,031（2026年10月26日時点・東京都最多、集計記事による）。</p>
+<div class="fac-specs">
+<div><span class="k">基本料金</span><span class="v">1,150円〜</span></div>
+<div><span class="k">サウナ室</span><span class="v">男湯 約103℃</span></div>
+<div><span class="k">水風呂</span><span class="v">大水風呂 約13℃</span></div>
+<div><span class="k">外気浴</span><span class="v">あり</span></div>
+</div>
+<p style="margin-top:14px"><a class="more-link" href="/facilities/koganeyu/">施設の詳細を見る →</a></p>
+</div>
+<div class="card fac-card" data-area="埼玉" data-price="1100" data-gender="women" data-sauna="96" data-water="15" data-outdoor="yes">
+<p class="area">埼玉・草加</p>
+<h3><a href="/facilities/soka-kenko-center/">草加健康センター</a></h3>
+<p>草加の大型健康ランド。名物の効仙薬湯と露天の草津の湯で知られ、高温サウナと外気浴スペースを備える。サウナイキタイのイキタイ数は30,818（2026年10月28日時点・埼玉県最多、集計記事による）。</p>
+<div class="fac-specs">
+<div><span class="k">基本料金</span><span class="v">1,100円〜</span></div>
+<div><span class="k">サウナ室</span><span class="v">サウナ 約96℃</span></div>
+<div><span class="k">水風呂</span><span class="v">水風呂 約15℃</span></div>
+<div><span class="k">外気浴</span><span class="v">あり</span></div>
+</div>
+<p style="margin-top:14px"><a class="more-link" href="/facilities/soka-kenko-center/">施設の詳細を見る →</a></p>
+</div>
+<div class="card fac-card" data-area="兵庫" data-price="3100" data-gender="men" data-sauna="" data-water="11.7" data-outdoor="yes">
+<p class="area">兵庫・神戸 三宮</p>
+<h3><a href="/facilities/kobe-sauna/">神戸サウナ＆スパ</a></h3>
+<p>三宮の男性専用サウナ。六甲山系の天然地下水かけ流しの水風呂は11.7℃と冷たく、フィンランドサウナのロウリュサービスとあわせて関西の名店として知られる。</p>
+<div class="fac-specs">
+<div><span class="k">基本料金</span><span class="v">3,100円〜</span></div>
+<div><span class="k">サウナ室</span><span class="v">公式未公表（フィンランドサウナでロウリュサービスあり）</span></div>
+<div><span class="k">水風呂</span><span class="v">メイン水風呂 11.7℃</span></div>
+<div><span class="k">外気浴</span><span class="v">あり</span></div>
+</div>
+<p style="margin-top:14px"><a class="more-link" href="/facilities/kobe-sauna/">施設の詳細を見る →</a></p>
+</div>
+</div>
+<div id="finder-empty" hidden><div class="card" style="margin-top:24px"><h3>条件にあてはまる施設がありませんでした</h3><p>条件をゆるめてもう一度お試しください。予算を上げる、温度の条件を外す、外気浴の条件を「指定なし」にすると見つかりやすくなります。</p><p style="margin-top:10px"><a class="more-link" href="/compare/">全施設スペック比較表を見る →</a><br><a class="more-link" href="/ranking/price/">料金が安い順ランキングを見る →</a></p></div></div>
+<p style="margin-top:28px">エリア別・目的別ガイド：<a href="/guide/tokyo/">東京の有名サウナ</a> ／ <a href="/guide/first-time/">サウナ初心者の施設選び</a> ／ <a href="/compare/">全施設スペック比較表</a></p>
+</div></section>
 
 <section><div class="wrap">
 <div class="sec-head">
@@ -274,7 +453,7 @@ table.compare td.fname{font-size:17px}
 <h3><a href="/facilities/skyspa-yokohama/">スカイスパYOKOHAMA</a></h3>
 <p>横浜駅直結の高層ビル14Fにある都市型スパ。24時間営業で、男女別の浴室サウナに加え、15Fにはアウフグースを行う男女共用サウナシアターを備える。</p>
 <div class="fac-specs">
-<div><span class="k">基本料金</span><span class="v">2,600円〜</span></div>
+<div><span class="k">基本料金</span><span class="v">2,700円〜</span></div>
 <div><span class="k">サウナ室</span><span class="v">男湯 約90℃</span></div>
 <div><span class="k">水風呂</span><span class="v">男湯 約16℃／女湯 約15℃</span></div>
 <div><span class="k">外気浴</span><span class="v">公式に外気浴の明記なし</span></div>
@@ -455,5 +634,31 @@ table.compare td.fname{font-size:17px}
 </div>
 <p class="copyright">© サウナランキング運営事務局　掲載データの確認日：2026-11-18。料金・営業時間は変更される場合があります。訪問前に各施設の公式サイトで最新情報をご確認ください。</p>
 </div></footer>
+<script>
+(function(){
+var cards=Array.prototype.slice.call(document.querySelectorAll("#finder-results .fac-card"));
+function val(id){return document.getElementById(id).value;}
+function run(){
+var area=val("f-area"),budget=val("f-budget"),sauna=val("f-sauna"),water=val("f-water"),outdoor=val("f-outdoor"),gender=val("f-gender");
+var n=0;
+cards.forEach(function(c){
+var ok=true;
+if(area&&c.dataset.area!==area)ok=false;
+if(ok&&budget&&(+c.dataset.price)>(+budget))ok=false;
+if(ok&&sauna){var s=c.dataset.sauna;if(s===""||(+s)<(+sauna))ok=false;}
+if(ok&&water){var w=c.dataset.water;if(w===""||(+w)>(+water))ok=false;}
+if(ok&&outdoor&&c.dataset.outdoor!==outdoor)ok=false;
+if(ok&&gender==="women"&&c.dataset.gender!=="women")ok=false;
+c.style.display=ok?"":"none";
+if(ok)n++;
+});
+document.getElementById("finder-count").textContent="該当する施設："+n+"件（全12件中）";
+document.getElementById("finder-empty").hidden=n!==0;
+}
+["f-area","f-budget","f-sauna","f-water","f-outdoor","f-gender"].forEach(function(id){document.getElementById(id).addEventListener("change",run);});
+document.getElementById("finder-reset").addEventListener("click",function(){["f-area","f-budget","f-sauna","f-water","f-outdoor","f-gender"].forEach(function(id){document.getElementById(id).value="";});run();});
+run();
+})();
+</script>
 </body>
 </html>

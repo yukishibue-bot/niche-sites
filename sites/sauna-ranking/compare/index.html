@@ -26,6 +26,7 @@
 <meta name="twitter:description" content="有名サウナ施設12件の公表スペック（基本料金・サウナ室温度・水風呂温度・外気浴・利用区分）を一覧で比較。出典・確認日（2026-11-18）明記。">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "サウナランキング", "url": "https://sauna-ranking.vercel.app/"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sauna-ranking.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "全施設スペック比較表", "item": "https://sauna-ranking.vercel.app/compare/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "全施設スペック比較表（収録12施設）", "numberOfItems": 12, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "サウナ＆カプセルホテル北欧", "url": "https://sauna-ranking.vercel.app/facilities/hokuou/"}, {"@type": "ListItem", "position": 2, "name": "スカイスパYOKOHAMA", "url": "https://sauna-ranking.vercel.app/facilities/skyspa-yokohama/"}, {"@type": "ListItem", "position": 3, "name": "かるまる池袋", "url": "https://sauna-ranking.vercel.app/facilities/karumaru-ikebukuro/"}, {"@type": "ListItem", "position": 4, "name": "サウナラボ神田", "url": "https://sauna-ranking.vercel.app/facilities/saunalab-kanda/"}, {"@type": "ListItem", "position": 5, "name": "ウェルビー栄", "url": "https://sauna-ranking.vercel.app/facilities/wellbe-sakae/"}, {"@type": "ListItem", "position": 6, "name": "サウナしきじ", "url": "https://sauna-ranking.vercel.app/facilities/sauna-shikiji/"}, {"@type": "ListItem", "position": 7, "name": "ニコーリフレ", "url": "https://sauna-ranking.vercel.app/facilities/nikoh-refre/"}, {"@type": "ListItem", "position": 8, "name": "ジートピア", "url": "https://sauna-ranking.vercel.app/facilities/gtopia/"}, {"@type": "ListItem", "position": 9, "name": "湯らっくす", "url": "https://sauna-ranking.vercel.app/facilities/yurax/"}, {"@type": "ListItem", "position": 10, "name": "黄金湯", "url": "https://sauna-ranking.vercel.app/facilities/koganeyu/"}, {"@type": "ListItem", "position": 11, "name": "草加健康センター", "url": "https://sauna-ranking.vercel.app/facilities/soka-kenko-center/"}, {"@type": "ListItem", "position": 12, "name": "神戸サウナ＆スパ", "url": "https://sauna-ranking.vercel.app/facilities/kobe-sauna/"}]}</script>
 <style>
 :root{--ink:#0F172A;--body:#334155;--sub:#64748B;--dark:#050A14;--dark2:#0B0F1E;
 --pale:#F2F5F8;--pale2:#F7F9FB;--line:#E5EAF0;--teal:#0B6E7E;
@@ -205,7 +206,7 @@ table.compare td.fname{font-size:17px}
 <table class="compare">
 <thead><tr><th>施設</th><th>エリア</th><th>基本料金</th><th>サウナ室</th><th>水風呂</th><th>外気浴</th><th>利用区分</th></tr></thead>
 <tbody>
-<tr>
+<tr id="cmp-hokuou">
 <td class="fname" data-label="施設"><a href="/facilities/hokuou/" style="color:var(--ink)">サウナ＆カプセルホテル北欧</a></td>
 <td data-label="エリア">東京・上野</td>
 <td class="num" data-label="基本料金">2,000円〜</td>
@@ -214,16 +215,16 @@ table.compare td.fname{font-size:17px}
 <td data-label="外気浴">あり（露天エリア・外気浴デッキ）</td>
 <td data-label="利用区分">男性専用（レディースデーは不定期開催）</td>
 </tr>
-<tr>
+<tr id="cmp-skyspa-yokohama">
 <td class="fname" data-label="施設"><a href="/facilities/skyspa-yokohama/" style="color:var(--ink)">スカイスパYOKOHAMA</a></td>
 <td data-label="エリア">神奈川・横浜</td>
-<td class="num" data-label="基本料金">2,600円〜</td>
+<td class="num" data-label="基本料金">2,700円〜</td>
 <td data-label="サウナ室">男湯 約90℃／女湯 約80℃（サウナイキタイ掲載値）／男女共用サウナシアター 約65℃</td>
 <td data-label="水風呂">男湯 約16℃／女湯 約15℃（サウナイキタイ掲載値）</td>
 <td data-label="外気浴">公式に外気浴の明記なし（浴室内に休憩スペース）</td>
 <td data-label="利用区分">男女（男女別浴室／15Fに男女共用サウナシアター）</td>
 </tr>
-<tr>
+<tr id="cmp-karumaru-ikebukuro">
 <td class="fname" data-label="施設"><a href="/facilities/karumaru-ikebukuro/" style="color:var(--ink)">かるまる池袋</a></td>
 <td data-label="エリア">東京・池袋</td>
 <td class="num" data-label="基本料金">3,480円〜</td>
@@ -232,7 +233,7 @@ table.compare td.fname{font-size:17px}
 <td data-label="外気浴">あり（屋上・露天スペース）</td>
 <td data-label="利用区分">男性専用（レディースデーは不定期開催）</td>
 </tr>
-<tr>
+<tr id="cmp-saunalab-kanda">
 <td class="fname" data-label="施設"><a href="/facilities/saunalab-kanda/" style="color:var(--ink)">サウナラボ神田</a></td>
 <td data-label="エリア">東京・神田</td>
 <td class="num" data-label="基本料金">2,980円〜</td>
@@ -241,7 +242,7 @@ table.compare td.fname{font-size:17px}
 <td data-label="外気浴">なし（屋内施設）</td>
 <td data-label="利用区分">男女（曜日により男女スペースの入れ替えあり・予約制）</td>
 </tr>
-<tr>
+<tr id="cmp-wellbe-sakae">
 <td class="fname" data-label="施設"><a href="/facilities/wellbe-sakae/" style="color:var(--ink)">ウェルビー栄</a></td>
 <td data-label="エリア">愛知・名古屋 栄</td>
 <td class="num" data-label="基本料金">2,000円〜</td>
@@ -250,7 +251,7 @@ table.compare td.fname{font-size:17px}
 <td data-label="外気浴">あり（外気浴・ととのいスペース）</td>
 <td data-label="利用区分">浴室エリアは男性専用／サウナシアターは男女共用</td>
 </tr>
-<tr>
+<tr id="cmp-sauna-shikiji">
 <td class="fname" data-label="施設"><a href="/facilities/sauna-shikiji/" style="color:var(--ink)">サウナしきじ</a></td>
 <td data-label="エリア">静岡・静岡市</td>
 <td class="num" data-label="基本料金">1,700円〜</td>
@@ -259,7 +260,7 @@ table.compare td.fname{font-size:17px}
 <td data-label="外気浴">公式未公表</td>
 <td data-label="利用区分">男女</td>
 </tr>
-<tr>
+<tr id="cmp-nikoh-refre">
 <td class="fname" data-label="施設"><a href="/facilities/nikoh-refre/" style="color:var(--ink)">ニコーリフレ</a></td>
 <td data-label="エリア">北海道・札幌 すすきの</td>
 <td class="num" data-label="基本料金">4,000円〜</td>
@@ -268,7 +269,7 @@ table.compare td.fname{font-size:17px}
 <td data-label="外気浴">なし（屋内施設・露天風呂なし）</td>
 <td data-label="利用区分">男性専用</td>
 </tr>
-<tr>
+<tr id="cmp-gtopia">
 <td class="fname" data-label="施設"><a href="/facilities/gtopia/" style="color:var(--ink)">ジートピア</a></td>
 <td data-label="エリア">千葉・船橋</td>
 <td class="num" data-label="基本料金">1,600円〜</td>
@@ -277,7 +278,7 @@ table.compare td.fname{font-size:17px}
 <td data-label="外気浴">あり（外気浴スペース）</td>
 <td data-label="利用区分">男性専用</td>
 </tr>
-<tr>
+<tr id="cmp-yurax">
 <td class="fname" data-label="施設"><a href="/facilities/yurax/" style="color:var(--ink)">湯らっくす</a></td>
 <td data-label="エリア">熊本・熊本市</td>
 <td class="num" data-label="基本料金">900円〜</td>
@@ -286,7 +287,7 @@ table.compare td.fname{font-size:17px}
 <td data-label="外気浴">公式未公表</td>
 <td data-label="利用区分">男女</td>
 </tr>
-<tr>
+<tr id="cmp-koganeyu">
 <td class="fname" data-label="施設"><a href="/facilities/koganeyu/" style="color:var(--ink)">黄金湯</a></td>
 <td data-label="エリア">東京・錦糸町</td>
 <td class="num" data-label="基本料金">1,150円〜</td>
@@ -295,7 +296,7 @@ table.compare td.fname{font-size:17px}
 <td data-label="外気浴">あり（外気浴スペース）</td>
 <td data-label="利用区分">男女（水曜は男女入れ替え）</td>
 </tr>
-<tr>
+<tr id="cmp-soka-kenko-center">
 <td class="fname" data-label="施設"><a href="/facilities/soka-kenko-center/" style="color:var(--ink)">草加健康センター</a></td>
 <td data-label="エリア">埼玉・草加</td>
 <td class="num" data-label="基本料金">1,100円〜</td>
@@ -304,7 +305,7 @@ table.compare td.fname{font-size:17px}
 <td data-label="外気浴">あり（露天エリア）</td>
 <td data-label="利用区分">男女</td>
 </tr>
-<tr>
+<tr id="cmp-kobe-sauna">
 <td class="fname" data-label="施設"><a href="/facilities/kobe-sauna/" style="color:var(--ink)">神戸サウナ＆スパ</a></td>
 <td data-label="エリア">兵庫・神戸 三宮</td>
 <td class="num" data-label="基本料金">3,100円〜</td>

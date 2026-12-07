@@ -12,6 +12,8 @@
 - 全施設スペック比較表: https://sauna-ranking.vercel.app/compare/
 - 出典・並び順の方針: https://sauna-ranking.vercel.app/about/
 - よくある質問: https://sauna-ranking.vercel.app/faq/
+- 東京の有名サウナ（エリア別ガイド）: https://sauna-ranking.vercel.app/guide/tokyo/
+- サウナ初心者の施設選び（目的別ガイド）: https://sauna-ranking.vercel.app/guide/first-time/
 - サウナ＆カプセルホテル北欧（東京・上野）: https://sauna-ranking.vercel.app/facilities/hokuou/
 - スカイスパYOKOHAMA（神奈川・横浜）: https://sauna-ranking.vercel.app/facilities/skyspa-yokohama/
 - かるまる池袋（東京・池袋）: https://sauna-ranking.vercel.app/facilities/karumaru-ikebukuro/
