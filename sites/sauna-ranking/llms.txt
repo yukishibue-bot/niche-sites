@@ -10,6 +10,15 @@
 - 水風呂が冷たい順: https://sauna-ranking.vercel.app/ranking/water-temp/
 - 基本料金が安い順: https://sauna-ranking.vercel.app/ranking/price/
 - 全施設スペック比較表: https://sauna-ranking.vercel.app/compare/
+- 目的別・体験別ランキング一覧: https://sauna-ranking.vercel.app/ranking/
+- 外気浴充実ランキング: https://sauna-ranking.vercel.app/ranking/outdoor-bath/
+- 初心者向けランキング: https://sauna-ranking.vercel.app/ranking/beginner/
+- 上級者向けランキング: https://sauna-ranking.vercel.app/ranking/advanced/
+- 深夜利用ランキング: https://sauna-ranking.vercel.app/ranking/late-night/
+- 日帰りランキング: https://sauna-ranking.vercel.app/ranking/day-trip/
+- 宿泊可ランキング: https://sauna-ranking.vercel.app/ranking/overnight/
+- 地域別一覧: https://sauna-ranking.vercel.app/area/
+- 東京のサウナ（地域別）: https://sauna-ranking.vercel.app/area/tokyo/
 - 出典・並び順の方針: https://sauna-ranking.vercel.app/about/
 - よくある質問: https://sauna-ranking.vercel.app/faq/
 - 東京の有名サウナ（エリア別ガイド）: https://sauna-ranking.vercel.app/guide/tokyo/

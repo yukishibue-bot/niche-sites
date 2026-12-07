@@ -238,10 +238,10 @@ table.compare td.fname{font-size:17px}
 <div class="finder-field"><label for="f-sauna">サウナ室の温度</label><select id="f-sauna"><option value="">指定なし</option><option value="80">80℃以上</option><option value="90">90℃以上</option><option value="100">100℃以上</option><option value="110">110℃以上</option></select></div>
 <div class="finder-field"><label for="f-water">水風呂の温度</label><select id="f-water"><option value="">指定なし</option><option value="15">15℃以下</option><option value="10">10℃以下</option><option value="5">5℃以下</option></select></div>
 <div class="finder-field"><label for="f-outdoor">外気浴</label><select id="f-outdoor"><option value="">指定なし</option><option value="yes">あり</option><option value="no">なし</option></select></div>
-<div class="finder-field"><label for="f-gender">利用区分</label><select id="f-gender"><option value="">指定なし</option><option value="women">女性が利用できる</option><option value="men">男性専用</option></select></div>
+<div class="finder-field"><label for="f-gender">利用区分</label><select id="f-gender"><option value="">指定なし</option><option value="women">女性が利用できる施設</option><option value="men">男性が利用できる施設</option></select></div>
 </div>
 <div class="btn-row" style="margin-top:18px"><button type="button" class="btn dark-ghost" id="finder-reset">条件をリセット</button></div>
-<p class="finder-note" style="margin-top:14px">サウナ室・水風呂の温度が公表されていない施設は、温度の条件を指定したときに表示されません。外気浴の有無が公表されていない施設も、外気浴の条件を指定したときに表示されません。水風呂がない施設（サウナラボ神田）は、水風呂の条件を指定したときに表示されません。料金は各施設ページの基本料金です。出典・確認日（2026-11-18）は各施設ページに明記しています。「女性が利用できる」を選ぶと、男女で利用できる6施設と、サウナシアターのみ男女共用のウェルビー栄を表示します。北欧・かるまる池袋のレディースデーは不定期のため、通常は男性専用として扱います。</p>
+<p class="finder-note" style="margin-top:14px">サウナ室・水風呂の温度が公表されていない施設は、温度の条件を指定したときに表示されません。外気浴の有無が公表されていない施設も、外気浴の条件を指定したときに表示されません。水風呂がない施設（サウナラボ神田）は、水風呂の条件を指定したときに表示されません。料金は各施設ページの基本料金です。出典・確認日（2026-11-18）は各施設ページに明記しています。「女性が利用できる施設」を選ぶと、男女で利用できる6施設と、サウナシアターのみ男女共用のウェルビー栄を表示します。「男性が利用できる施設」を選ぶと全12施設を表示します。北欧・かるまる池袋のレディースデーは不定期のため、通常は男性専用として扱います。神戸サウナ＆スパの女性専用別館（神戸レディススパ）は収録対象外のため、「女性が利用できる」には含めていません。</p>
 </div>
 <p class="finder-count" id="finder-count">該当する施設：12件（全12件中）</p>
 <div class="fac-grid" id="finder-results">
@@ -598,7 +598,15 @@ table.compare td.fname{font-size:17px}
 </div></section>
 
 <section><div class="wrap">
-<div class="adslot">PR</div>
+<div class="sec-head">
+<span class="eyebrow center">Purpose Ranking</span><div class="u-line center"></div>
+<h2>目的別・体験別ランキング</h2>
+<p class="sec-lead">目的や体験ごとに、公表スペックの数値で並べたランキングです。並び順は公表数値の順序のみで、独自のおすすめ順は作っていません。</p>
+</div>
+<div class="cards">
+<div class="card"><h3><a href="/ranking/sauna-temp/">最も熱い</a></h3><p>サウナ室の温度が高い順。温度の公表がある9施設が対象です。</p></div><div class="card"><h3><a href="/ranking/water-temp/">最も冷たい水風呂</a></h3><p>水風呂の温度が低い順。温度の公表がある8施設が対象です。</p></div><div class="card"><h3><a href="/ranking/outdoor-bath/">外気浴充実</a></h3><p>外気浴の環境で選ぶ。外気浴「あり」の7施設を掲載しています。</p></div><div class="card"><h3><a href="/ranking/price/">低価格</a></h3><p>料金で選ぶ。基本料金が安い順。12施設すべてが対象です。</p></div><div class="card"><h3><a href="/ranking/beginner/">初心者向け</a></h3><p>はじめての方向け。サウナ室の温度が低い順。温度の公表がある9施設が対象です。</p></div><div class="card"><h3><a href="/ranking/advanced/">上級者向け</a></h3><p>サウナ好きに向けて。水風呂の温度が低い順。温度の公表がある8施設が対象です。</p></div><div class="card"><h3><a href="/ranking/late-night/">深夜利用</a></h3><p>深夜まで利用できる。営業時間が0時をまたぐ10施設を掲載しています。</p></div><div class="card"><h3><a href="/ranking/day-trip/">日帰り</a></h3><p>日帰りで行ける。日帰り利用ができる12施設を料金順に並べています。</p></div><div class="card"><h3><a href="/ranking/overnight/">宿泊可</a></h3><p>宿泊して楽しむ。宿泊可が確認できた施設を掲載しています。</p></div>
+</div>
+<p style="text-align:center;margin-top:36px"><a class="btn" href="/ranking/">目的別ランキングの一覧を見る</a></p>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
@@ -621,6 +629,7 @@ table.compare td.fname{font-size:17px}
 <p>全国の有名サウナ施設12件を、施設が公表している料金・サウナ室温度・水風呂温度・外気浴の有無などのスペックで比べる情報サイトです。並び順は公表数値の順序のみで、当サイト独自のおすすめ順は作っていません（2026-11-18確認）。</p>
 </div>
 <div><h4>ランキング</h4><ul>
+<li><a href="/ranking/">目的別ランキング一覧</a></li>
 <li><a href="/ranking/sauna-temp/">サウナ室温度が高い順</a></li>
 <li><a href="/ranking/water-temp/">水風呂が冷たい順</a></li>
 <li><a href="/ranking/price/">料金が安い順</a></li>
@@ -648,7 +657,7 @@ if(ok&&budget&&(+c.dataset.price)>(+budget))ok=false;
 if(ok&&sauna){var s=c.dataset.sauna;if(s===""||(+s)<(+sauna))ok=false;}
 if(ok&&water){var w=c.dataset.water;if(w===""||(+w)>(+water))ok=false;}
 if(ok&&outdoor&&c.dataset.outdoor!==outdoor)ok=false;
-if(ok&&gender&&c.dataset.gender!==gender)ok=false;
+if(ok&&gender==="women"&&c.dataset.gender!=="women")ok=false;
 c.style.display=ok?"":"none";
 if(ok)n++;
 });
