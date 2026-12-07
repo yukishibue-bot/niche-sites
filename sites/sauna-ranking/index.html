@@ -238,10 +238,10 @@ table.compare td.fname{font-size:17px}
 <div class="finder-field"><label for="f-sauna">サウナ室の温度</label><select id="f-sauna"><option value="">指定なし</option><option value="80">80℃以上</option><option value="90">90℃以上</option><option value="100">100℃以上</option><option value="110">110℃以上</option></select></div>
 <div class="finder-field"><label for="f-water">水風呂の温度</label><select id="f-water"><option value="">指定なし</option><option value="15">15℃以下</option><option value="10">10℃以下</option><option value="5">5℃以下</option></select></div>
 <div class="finder-field"><label for="f-outdoor">外気浴</label><select id="f-outdoor"><option value="">指定なし</option><option value="yes">あり</option><option value="no">なし</option></select></div>
-<div class="finder-field"><label for="f-gender">利用区分</label><select id="f-gender"><option value="">指定なし</option><option value="women">女性が利用できる施設</option><option value="men">男性が利用できる施設</option></select></div>
+<div class="finder-field"><label for="f-gender">利用区分</label><select id="f-gender"><option value="">指定なし</option><option value="women">女性が利用できる</option><option value="men">男性専用</option></select></div>
 </div>
 <div class="btn-row" style="margin-top:18px"><button type="button" class="btn dark-ghost" id="finder-reset">条件をリセット</button></div>
-<p class="finder-note" style="margin-top:14px">サウナ室・水風呂の温度が公表されていない施設は、温度の条件を指定したときに表示されません。外気浴の有無が公表されていない施設も、外気浴の条件を指定したときに表示されません。水風呂がない施設（サウナラボ神田）は、水風呂の条件を指定したときに表示されません。料金は各施設ページの基本料金です。出典・確認日（2026-11-18）は各施設ページに明記しています。「女性が利用できる施設」を選ぶと、男女で利用できる6施設と、サウナシアターのみ男女共用のウェルビー栄を表示します。「男性が利用できる施設」を選ぶと全12施設を表示します。北欧・かるまる池袋のレディースデーは不定期のため、通常は男性専用として扱います。神戸サウナ＆スパの女性専用別館（神戸レディススパ）は収録対象外のため、「女性が利用できる」には含めていません。</p>
+<p class="finder-note" style="margin-top:14px">サウナ室・水風呂の温度が公表されていない施設は、温度の条件を指定したときに表示されません。外気浴の有無が公表されていない施設も、外気浴の条件を指定したときに表示されません。水風呂がない施設（サウナラボ神田）は、水風呂の条件を指定したときに表示されません。料金は各施設ページの基本料金です。出典・確認日（2026-11-18）は各施設ページに明記しています。「女性が利用できる」を選ぶと、男女で利用できる6施設と、サウナシアターのみ男女共用のウェルビー栄を表示します。北欧・かるまる池袋のレディースデーは不定期のため、通常は男性専用として扱います。</p>
 </div>
 <p class="finder-count" id="finder-count">該当する施設：12件（全12件中）</p>
 <div class="fac-grid" id="finder-results">
@@ -648,7 +648,7 @@ if(ok&&budget&&(+c.dataset.price)>(+budget))ok=false;
 if(ok&&sauna){var s=c.dataset.sauna;if(s===""||(+s)<(+sauna))ok=false;}
 if(ok&&water){var w=c.dataset.water;if(w===""||(+w)>(+water))ok=false;}
 if(ok&&outdoor&&c.dataset.outdoor!==outdoor)ok=false;
-if(ok&&gender==="women"&&c.dataset.gender!=="women")ok=false;
+if(ok&&gender&&c.dataset.gender!==gender)ok=false;
 c.style.display=ok?"":"none";
 if(ok)n++;
 });
