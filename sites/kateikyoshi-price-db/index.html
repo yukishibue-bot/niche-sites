@@ -115,8 +115,6 @@ table.compare td.price .hourly{display:block;font-weight:700;color:var(--accent-
 table.compare td .sub{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
 .none{color:var(--muted)}
 table.compare tbody tr:last-child td{border-bottom:none}
-.adslot{border:1px dashed #cfdae6;border-radius:18px;color:#9db0c4;text-align:center;
-  padding:18px;margin:36px 0 0;font-size:.82rem;letter-spacing:.08em;background:#fff}
 .company-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
 .ccard{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
   padding:30px 32px;transition:transform .2s,box-shadow .2s}
@@ -157,6 +155,28 @@ footer.site p{font-size:.88rem;margin:8px 0}
 footer.site a{color:#7dd3fc}
 .foot-links{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0}
 .foot-links a{text-decoration:none;font-size:.9rem}
+.sim-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:start}
+.sim-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 30px;box-shadow:var(--shadow)}
+.sim-card h3{font-size:19px;font-weight:800;margin:0 0 6px;color:var(--ink)}
+.sim-field{margin-top:18px}
+.sim-field label{display:block;font-size:14px;font-weight:700;margin-bottom:8px;color:var(--ink)}
+.sim-field select{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;font-family:inherit;color:var(--ink);background:#fff}
+.sim-field select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer;font-family:inherit}
+.chip[aria-pressed="true"]{background:var(--grad);color:#fff;border-color:transparent}
+.sim-note{font-size:13px;color:var(--muted);margin-top:10px}
+.sim-result{background:var(--pale);border:1px solid var(--line);border-radius:20px;padding:24px 26px}
+.sim-result .total{font-size:44px;font-weight:800;line-height:1.2;color:var(--accent-dark);font-variant-numeric:tabular-nums}
+.sim-result .total .u{font-size:16px;color:var(--muted);font-weight:700}
+.sim-lines{margin-top:14px}
+.sim-lines .opt-row{display:flex;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px solid var(--hair);font-size:14px}
+.sim-lines .opt-row span:first-child{color:var(--muted)}
+.sim-lines .opt-row .ov{font-weight:700;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.sim-empty{color:var(--muted);font-size:14px}
+.sim-err{color:#b91c1c;font-size:14px;font-weight:700}
+.sim-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+@media (max-width:720px){.sim-grid{grid-template-columns:1fr}.sim-result .total{font-size:36px}}
 @media (max-width:720px){
   .hero{padding:56px 0 64px}
   .hero-grid{grid-template-columns:1fr;gap:34px}
@@ -189,7 +209,7 @@ footer.site a{color:#7dd3fc}
 <a class="logo" href="/"><small>KATEIKYOSHI PRICE DB</small>家庭教師料金相場DB</a>
 <nav class="main">
 <a href="/#grades">学年別の相場</a>
-<a href="/#companies">会社別料金</a>
+<a href="/#companies">会社別料金</a><a href="/diagnosis/">選び方診断</a>
 <a href="/faq/">FAQ</a>
 <a href="/about/">このサイトについて</a>
 </nav>
@@ -206,6 +226,8 @@ footer.site a{color:#7dd3fc}
 <div class="hero-cta">
 <a class="btn" href="/#grades">学年別の相場を見る</a>
 <a class="btn ghost" href="/#companies">会社別の料金を見る</a>
+<a class="btn ghost" href="/#simulator">月額総額を試算する</a>
+<a class="btn ghost" href="/diagnosis/">選び方診断を受ける</a>
 </div>
 <p class="hero-note">出典は各社の公式サイトのみ／確認日：2026-11-18／推測の金額は掲載しません</p>
 </div>
@@ -232,24 +254,246 @@ footer.site a{color:#7dd3fc}
 <div class="tcard"><p class="num">02</p><b>確認できないものは「公表なし」</b><p>公式サイトで確認できなかった項目は、推測で埋めずに「公表なし」と正直に表示します。見積もり制の会社はその旨を明記します。</p></div>
 <div class="tcard"><p class="num">03</p><b>換算方法を公開する</b><p>月額・コマ単価・時間単価が混在するため、比較用の「1時間あたり」は当サイトの換算です。公式掲載の金額そのものも必ず併記します。</p></div>
 </div>
-<div class="adslot">PR（広告枠）</div>
 </div></section>
 
 <section class="alt" id="grades"><div class="wrap">
 <div class="sec-head"><p class="eyebrow">Price by Grade</p><div class="grule"></div><h2>学年別の<span class="gtext">料金相場</span></h2><p class="intro">各区分の中央値は、収録した公式掲載料金を1時間あたりに換算して算出しています。バーは換算後の価格帯（左端＝最も低い、右端＝最も高い）と中央値の位置を示します。下限表記（〜）の金額は下限のまま換算しています。</p></div>
-<div class="cards"><div class="mcard"><p class="en">ELEMENTARY</p><h3><a href="/grade/shogakusei/">小学生の料金相場</a></h3><p class="median">約3,703円<small> ／ 1時間あたり中央値（6件）</small></p><p class="range">1時間あたり換算の価格帯 2,000円 〜 4,950円</p><div class="bar"><div class="fill"></div><div class="tick" style="left:57.7%"></div></div><div class="bar-labels"><span>2,000円〜</span><span>中央値 約3,703円</span><span>4,950円</span></div></div><div class="mcard"><p class="en">ENTRANCE EXAM</p><h3><a href="/grade/shogakusei/">中学受験の料金相場</a></h3><p class="median">約5,207円<small> ／ 1時間あたり中央値（2件）</small></p><p class="range">1時間あたり換算の価格帯 約4,913円 〜 5,500円</p><div class="bar"><div class="fill"></div><div class="tick" style="left:50.0%"></div></div><div class="bar-labels"><span>約4,913円〜</span><span>中央値 約5,207円</span><span>5,500円</span></div></div><div class="mcard"><p class="en">JUNIOR HIGH</p><h3><a href="/grade/chugakusei/">中学生の料金相場</a></h3><p class="median">4,290円<small> ／ 1時間あたり中央値（6件）</small></p><p class="range">1時間あたり換算の価格帯 2,000円 〜 4,950円</p><div class="bar"><div class="fill"></div><div class="tick" style="left:77.6%"></div></div><div class="bar-labels"><span>2,000円〜</span><span>中央値 4,290円</span><span>4,950円</span></div></div><div class="mcard"><p class="en">HIGH SCHOOL</p><h3><a href="/grade/kokosei/">高校生の料金相場</a></h3><p class="median">約4,913円<small> ／ 1時間あたり中央値（5件）</small></p><p class="range">1時間あたり換算の価格帯 2,250円 〜 5,280円</p><div class="bar"><div class="fill"></div><div class="tick" style="left:87.9%"></div></div><div class="bar-labels"><span>2,250円〜</span><span>中央値 約4,913円</span><span>5,280円</span></div></div></div>
+<div class="cards"><div class="mcard"><p class="en">ELEMENTARY</p><h3><a href="/grade/shogakusei/">小学生の料金相場</a></h3><p class="median">約3,703円<small> ／ 1時間あたり中央値（6件）</small></p><p class="range">1時間あたり換算の価格帯 2,000円 〜 4,950円</p><div class="bar"><div class="fill"></div><div class="tick" style="left:57.7%"></div></div><div class="bar-labels"><span>2,000円〜</span><span>中央値 約3,703円</span><span>4,950円</span></div></div><div class="mcard"><p class="en">ENTRANCE EXAM</p><h3><a href="/grade/juken/">中学受験の料金相場</a></h3><p class="median">約5,207円<small> ／ 1時間あたり中央値（2件）</small></p><p class="range">1時間あたり換算の価格帯 約4,913円 〜 5,500円</p><div class="bar"><div class="fill"></div><div class="tick" style="left:50.0%"></div></div><div class="bar-labels"><span>約4,913円〜</span><span>中央値 約5,207円</span><span>5,500円</span></div></div><div class="mcard"><p class="en">JUNIOR HIGH</p><h3><a href="/grade/chugakusei/">中学生の料金相場</a></h3><p class="median">4,290円<small> ／ 1時間あたり中央値（6件）</small></p><p class="range">1時間あたり換算の価格帯 2,000円 〜 4,950円</p><div class="bar"><div class="fill"></div><div class="tick" style="left:77.6%"></div></div><div class="bar-labels"><span>2,000円〜</span><span>中央値 4,290円</span><span>4,950円</span></div></div><div class="mcard"><p class="en">HIGH SCHOOL</p><h3><a href="/grade/kokosei/">高校生の料金相場</a></h3><p class="median">約4,913円<small> ／ 1時間あたり中央値（5件）</small></p><p class="range">1時間あたり換算の価格帯 2,250円 〜 5,280円</p><div class="bar"><div class="fill"></div><div class="tick" style="left:87.9%"></div></div><div class="bar-labels"><span>2,250円〜</span><span>中央値 約4,913円</span><span>5,280円</span></div></div></div>
 </div></section>
 
 <section><div class="wrap">
 <div class="sec-head"><p class="eyebrow">Compare</p><div class="grule"></div><h2>中学生の料金を<span class="gtext">会社ごとに比較</span></h2><p class="intro">中学生の公式掲載料金を、1時間あたり換算の安い順に並べました。公式の金額と単位（月額・コマ単価・時間単価）は会社ごとに異なるため、あわせてご確認ください。他の学年の比較は学年別ページからご覧ください。</p></div>
 <table class="compare"><thead><tr><th>会社</th><th>コース・学年</th><th>公式掲載料金</th><th>条件・備考</th><th>出典</th></tr></thead><tbody><tr><td data-label="会社"><a href="/company/ganba/">家庭教師のガンバ</a></td><td data-label="コース・学年">中学生</td><td data-label="公式掲載料金" class="price">1,000円／30分<span class="sub">税込・1コマ30分</span><span class="hourly">1時間あたり 2,000円</span></td><td data-label="条件・備考"><span class="sub">1コマ（30分）の指導料。小学生と同単価</span></td><td data-label="出典"><a href="https://xn--u9jwg7dyfm49t3cd8zao40b.jp/fee.html" rel="nofollow noopener" target="_blank">公式ページ</a></td></tr><tr><td data-label="会社"><a href="/company/nohvas/">家庭教師のノーバス</a></td><td data-label="コース・学年">中学1年生（90分コース）</td><td data-label="公式掲載料金" class="price">24,200円／月<span class="sub">税込・90分×月4回（週1回）</span><span class="hourly">1時間あたり 約4,033円</span></td><td data-label="条件・備考"><span class="sub">90分コースの月額</span></td><td data-label="出典"><a href="https://www.nohvas.com/about/price/" rel="nofollow noopener" target="_blank">公式ページ</a></td></tr><tr><td data-label="会社"><a href="/company/nohvas/">家庭教師のノーバス</a></td><td data-label="コース・学年">中学2年生（90分コース）</td><td data-label="公式掲載料金" class="price">25,080円／月<span class="sub">税込・90分×月4回（週1回）</span><span class="hourly">1時間あたり 4,180円</span></td><td data-label="条件・備考"><span class="sub">90分コースの月額</span></td><td data-label="出典"><a href="https://www.nohvas.com/about/price/" rel="nofollow noopener" target="_blank">公式ページ</a></td></tr><tr><td data-label="会社"><a href="/company/nohvas/">家庭教師のノーバス</a></td><td data-label="コース・学年">中学3年生（90分コース）</td><td data-label="公式掲載料金" class="price">26,400円／月<span class="sub">税込・90分×月4回（週1回）</span><span class="hourly">1時間あたり 4,400円</span></td><td data-label="条件・備考"><span class="sub">90分コースの月額</span></td><td data-label="出典"><a href="https://www.nohvas.com/about/price/" rel="nofollow noopener" target="_blank">公式ページ</a></td></tr><tr><td data-label="会社"><a href="/company/try/">家庭教師のトライ</a></td><td data-label="コース・学年">中学生（オンライン個別指導塾）</td><td data-label="公式掲載料金" class="price">17,600円〜／月<span class="sub">税込・60分×月4回（週1回）</span><span class="hourly">1時間あたり 4,400円〜</span></td><td data-label="条件・備考"><span class="sub">公式サイト掲載の目安（下限）。学年・科目・回数で変動</span></td><td data-label="出典"><a href="https://www.try-online.jp/" rel="nofollow noopener" target="_blank">公式ページ</a></td></tr><tr><td data-label="会社"><a href="/company/gakken/">学研の家庭教師</a></td><td data-label="コース・学年">中学生コース</td><td data-label="公式掲載料金" class="price">4,950円〜／時間<span class="sub">税込・1時間あたり</span><span class="hourly">1時間あたり 4,950円〜</span></td><td data-label="条件・備考"><span class="sub">下限表記。実際の単価は見積もりで決定</span></td><td data-label="出典"><a href="https://www.kame.co.jp/lp-service01/ac10/" rel="nofollow noopener" target="_blank">公式ページ</a></td></tr></tbody></table>
 <p class="note-list">※ 「1時間あたり」は当サイトの換算（月額は月あたりの総指導時間で割って算出）。下限表記の金額は下限値で換算しています。料金は確認日（2026-11-18）時点の公式掲載値です。</p>
-<div class="adslot">PR（広告枠）</div>
+<p class="note-list">次の行動：<a href="/#simulator">月額総額を試算する</a> ／ <a href="/diagnosis/">選び方診断を受ける</a> ／ <a href="/#companies">各社の公式情報を確認する</a></p>
 </div></section>
+
+<section id="simulator"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">Monthly Total Simulator</p><div class="grule"></div><h2>シミュレーターで<span class="gtext">月額・年間総額を試算する</span></h2><p class="intro">このシミュレーターは、学年・目的・週の回数・1回の時間・指導形式を選ぶと、掲載データに基づいて月額・初期費用・年間総額・時間換算を表示します。表示は各社データの確認日時点の情報による目安です。入会金・管理費・教材費などは会社により異なるため、実際の請求額は必ず各社の公式情報でご確認ください。</p></div>
+<div class="sim-grid">
+<div class="sim-card">
+<h3>月額・年間総額を試算する</h3>
+<p style="font-size:14px;color:var(--muted)">収録した4社の公式掲載料金だけを使って計算します。推測の金額は使っていません。目的を選ぶと学年・指導形式が自動で切り替わります。</p>
+<div class="sim-field"><label for="sim-grade">学年</label>
+<select id="sim-grade">
+<option value="e12">小学1・2年生</option>
+<option value="e34">小学3・4年生</option>
+<option value="e56">小学5・6年生</option>
+<option value="juken">中学受験</option>
+<option value="j1" selected>中学1年生</option>
+<option value="j2">中学2年生</option>
+<option value="j3">中学3年生</option>
+<option value="h12">高校1・2年生</option>
+<option value="h3">高校3年生</option>
+</select></div>
+<div class="sim-field"><label for="sim-purpose">目的</label>
+<select id="sim-purpose">
+<option value="" selected>指定しない</option>
+<option value="juken">中学受験</option>
+<option value="koukou">高校受験</option>
+<option value="daigaku">大学受験</option>
+<option value="nigate">苦手科目の克服</option>
+<option value="futoko">不登校への配慮</option>
+<option value="online">オンライン指導</option>
+</select>
+<p class="sim-note" id="sim-purpose-note">目的を選ぶと、対応する学年・指導形式に自動で切り替わります。</p></div>
+<div class="sim-field"><label for="sim-company">会社</label>
+<select id="sim-company">
+<option value="nohvas" selected>家庭教師のノーバス</option>
+<option value="ganba">家庭教師のガンバ</option>
+<option value="try">家庭教師のトライ（オンライン個別指導塾）</option>
+<option value="gakken">学研の家庭教師</option>
+</select>
+<p class="sim-note" id="sim-company-note">ノーバスの料金は関東エリアの金額です。90分コース（週1回・月4回）の月額で計算します。</p></div>
+<div class="sim-field"><label for="sim-format">指導形式</label>
+<select id="sim-format">
+<option value="any" selected>こだわらない</option>
+<option value="offline">対面（訪問型）</option>
+<option value="online">オンライン</option>
+</select>
+<p class="sim-note">対面はノーバス・ガンバ・学研、オンラインはトライ・学研の料金が確認できています。</p></div>
+<div class="sim-field"><label>週の回数</label>
+<div class="chips" id="sim-freq">
+<button type="button" class="chip" data-freq="1" aria-pressed="true">週1回（月4回）</button>
+<button type="button" class="chip" data-freq="2" aria-pressed="false">週2回以上</button>
+</div>
+<p class="sim-note">週2回以上の料金は公式に公開されていないため、総額は計算できません（見積もりが必要です）。1回の時間は会社の料金体系によります（ノーバス 90分、ガンバ 60分、トライ・学研 60分）。</p></div>
+<div class="sim-actions">
+<button type="button" class="btn" id="sim-calc">月額総額を計算する</button>
+<button type="button" class="btn small" id="sim-reset" style="background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none">入力をリセット</button>
+</div>
+</div>
+<div class="sim-result" id="sim-result" aria-live="polite">
+<p class="sim-empty">学年と会社を選んで「月額総額を計算する」を押してください。初月総額（指導料＋入会金・登録費＋学習サポート費）と、月々の総額目安、年間総額、月・年の指導時間が表示されます。</p>
+</div>
+</div>
+<div class="trust" style="margin-top:28px">
+<div class="tcard"><p class="num">試算結果の見方</p><b>月額・初期費用・年間総額・時間換算</b><p>初月総額は指導料＋入会金・登録費＋月額サポート費です。年間総額は「月々総額×12＋初期費用（入会金・登録費などの初回費用）」で計算しています。時間換算は月の指導時間と年の指導時間（月×12）を表示します。</p></div>
+<div class="tcard"><p class="num">会社ごとの違い</p><b>入会金・管理費など</b><p>ノーバスはセンター登録費 22,000円と学習サポート費 月3,300円、トライは入会金 11,000円が公式に掲載されています。ガンバ・学研の入会金は公表なしのため加算していません。教材費は学研が「高額教材ローンなし」と明記しているほか、他社は公表なしです。</p></div>
+<div class="tcard"><p class="num">注意点</p><b>中央値からの算術例は作りません</b><p>このシミュレーターは各社の公式掲載料金だけを使います。中央値から作った算術例を実際の請求額として表示することはありません。下限表記（〜）の金額は下限のまま計算し、総額にも「〜」を付けています。</p></div>
+</div>
+<p style="font-size:13px;color:var(--faint);margin-top:16px">※ 計算条件：ノーバスは90分×月4回の月額、トライは60分×月4回の月額（オンライン個別指導塾の目安・下限）、ガンバは1回60分（30分×2コマ）×月4回、学研は1回60分×月4回で計算しています。下限表記（〜）の金額は下限のまま計算し、総額にも「〜」を付けています。教師の交通費は含みません。料金は各社の公式サイトの掲載値（確認日2026-11-18。ノーバス・ガンバ・学研は2026-12-06に公式ページで再確認。トライは公式ページの直接取得ができず、公式を引用する複数の記載と照合）に基づきます。最新の料金は各社の公式サイトでご確認ください。</p>
+</div></section>
+
+<script>
+/* 月額総額シミュレーター（#1898→#2066拡張）。収録データのみを使用。SIMDATAとcomputeSimは
+   Nodeでの計算テスト用にDOM非依存で定義し、DOMへの結び付けは後段で行う。
+   年間総額＝月々総額×12＋初期費用（入会金・登録費などの初回費用）。 */
+var SIMDATA = {
+  grades: {e12:"小学1・2年生", e34:"小学3・4年生", e56:"小学5・6年生", juken:"中学受験",
+           j1:"中学1年生", j2:"中学2年生", j3:"中学3年生", h12:"高校1・2年生", h3:"高校3年生"},
+  purposes: {juken:{grade:"juken", format:"any",
+      note:"中学受験の料金で試算しています。"},
+    koukou:{grade:"j3", format:"any",
+      note:"高校受験対策の専用コース料金は公式に公表されていないため、中学3年生の料金で試算しています。"},
+    daigaku:{grade:"h3", format:"any",
+      note:"大学受験対策の専用コース料金は公式に公表されていないため、高校3年生の料金で試算しています。"},
+    nigate:{grade:null, format:"any",
+      note:"苦手科目に特化したコース料金は公式に公表されていないため、選んだ学年の通常料金で試算しています。"},
+    online:{grade:null, format:"online",
+      note:"オンライン指導の料金で試算しています。"},
+    futoko:{grade:null, format:"any", note:""}},
+  companies: {
+    nohvas: {name:"家庭教師のノーバス", kind:"monthly", lower:false, formats:["offline"],
+      entrance:22000, entranceLabel:"センター登録費（入会金）",
+      support:3300, supportLabel:"学習サポート費",
+      tuition:{e12:20680, e34:22000, e56:22880, juken:29480, j1:24200, j2:25080, j3:26400, h12:29040, h3:29480},
+      cond:"90分×月4回（週1回）の月額", hours:6,
+      note:"ノーバスの料金は関東エリアの金額です。90分コース（週1回・月4回）の月額で計算します。"},
+    ganba: {name:"家庭教師のガンバ", kind:"koma", lower:false, formats:["offline"],
+      entrance:null, entranceLabel:"入会金", support:0, supportLabel:"",
+      tuition:{e12:1000, e34:1000, e56:1000, juken:null, j1:1000, j2:1000, j3:1000, h12:1125, h3:1125},
+      cond:"1コマ30分の単価", hours:8,
+      note:"1回60分（30分×2コマ）×月4回＝8コマとして計算しています。入会金は公式料金ページに記載がなく「公表なし」のため加算していません。地域により単価が異なる場合があります（一部地域では小・中学生1コマ900円）。"},
+    try: {name:"家庭教師のトライ", kind:"monthly", lower:true, formats:["online"],
+      entrance:11000, entranceLabel:"入会金",
+      support:0, supportLabel:"",
+      tuition:{e12:14960, e34:14960, e56:14960, juken:null, j1:17600, j2:17600, j3:17600, h12:21120, h3:21120},
+      cond:"60分×月4回（週1回）の月額（オンライン個別指導塾の目安・下限）", hours:4,
+      note:"オンライン個別指導塾の月謝の目安（下限）で計算しています。訪問型の授業料は見積もり制で公式には金額を公表していません。"},
+    gakken: {name:"学研の家庭教師", kind:"hour", lower:true, formats:["offline","online"],
+      entrance:null, entranceLabel:"入会金", support:0, supportLabel:"",
+      tuition:{e12:4950, e34:4950, e56:4950, juken:5500, j1:4950, j2:4950, j3:4950, h12:4950, h3:4950},
+      cond:"1時間あたりの単価（下限）", hours:4,
+      note:"1回60分×月4回＝4時間として計算しています。入会金は公式のコース・料金案内に記載がなく「公表なし」のため加算していません。実際の単価は見積もりで決定します。"}
+  }
+};
+function computeSim(grade, companyKey, freq, format, purpose) {
+  if (purpose === "futoko") return {status:"nopurpose"};
+  if (freq !== 1) return {status:"estimate"};
+  var c = SIMDATA.companies[companyKey];
+  if (!c) return {status:"error", message:"会社が選択されていません。"};
+  if (format && format !== "any" && c.formats.indexOf(format) === -1) {
+    return {status:"format", company:c.name, format:format};
+  }
+  var raw = c.tuition[grade];
+  if (raw === null || raw === undefined) return {status:"unavailable"};
+  var tuition, hourly;
+  if (c.kind === "monthly") { tuition = raw; hourly = Math.round(raw / c.hours); }
+  else if (c.kind === "koma") { tuition = raw * 8; hourly = raw * 2; }
+  else { tuition = raw * 4; hourly = raw; }
+  var entrance = c.entrance || 0;
+  var support = c.support || 0;
+  var monthly = tuition + support;
+  return {status:"ok", gradeLabel:SIMDATA.grades[grade], company:c.name,
+    tuition:tuition, tuitionCond:c.cond, hourly:hourly, lower:c.lower,
+    entrance:entrance, entranceLabel:c.entranceLabel, support:support,
+    supportLabel:c.supportLabel, first:tuition + entrance + support,
+    monthly:monthly, annual:monthly * 12 + entrance,
+    monthHours:c.hours, yearHours:c.hours * 12, note:c.note,
+    purposeNote:(purpose && SIMDATA.purposes[purpose]) ? SIMDATA.purposes[purpose].note : ""};
+}
+if (typeof document !== "undefined" && document.getElementById) {
+(function(){
+  function $(id){return document.getElementById(id);}
+  function fmt(n){return Math.round(n).toLocaleString("ja-JP");}
+  function chipVal(wrap){var b=wrap.querySelector('[aria-pressed="true"]');return b?parseInt(b.getAttribute("data-freq"),10):1;}
+  function bindChips(wrap){wrap.addEventListener("click",function(e){var t=e.target.closest(".chip");if(!t)return;wrap.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed","false");});t.setAttribute("aria-pressed","true");});}
+  bindChips($("sim-freq"));
+  $("sim-company").addEventListener("change",function(){
+    $("sim-company-note").textContent = SIMDATA.companies[this.value].note;
+  });
+  $("sim-purpose").addEventListener("change",function(){
+    var p = SIMDATA.purposes[this.value];
+    $("sim-purpose-note").textContent = (this.value === "futoko")
+      ? "不登校への配慮について、公式情報で対応が確認できた会社は今のところありません。"
+      : (p ? p.note : "目的を選ぶと、対応する学年・指導形式に自動で切り替わります。");
+    if (!p) return;
+    if (p.grade) $("sim-grade").value = p.grade;
+    if (p.format !== "any") $("sim-format").value = p.format;
+  });
+  $("sim-calc").addEventListener("click",function(){
+    var purpose = $("sim-purpose").value;
+    var r = computeSim($("sim-grade").value, $("sim-company").value, chipVal($("sim-freq")), $("sim-format").value, purpose);
+    var res = $("sim-result");
+    if (r.status === "nopurpose") {
+      res.innerHTML = '<p class="sim-err">不登校への配慮について、公式情報で対応が確認できた会社はありませんでした。</p><p style="font-size:14px;color:var(--muted);margin-top:10px">対応が確認でき次第、<a href="/purpose/futoko/">不登校配慮のページ</a>に追加します。学年別の相場は<a href="/#grades">学年別の相場</a>からご覧ください。</p>';
+      return;
+    }
+    if (r.status === "estimate") {
+      res.innerHTML = '<p class="sim-err">週2回以上の料金は公式に公開されていないため、総額を計算できません。</p><p style="font-size:14px;color:var(--muted);margin-top:10px">週2回以上の金額は各社の公式サイトでも公開されていません。見積もりは各社の公式サイトからお問い合わせください。</p>';
+      return;
+    }
+    if (r.status === "format") {
+      var msg = (r.format === "online")
+        ? "この会社のオンライン指導の料金は公式に公表されていません。対面（訪問型）で試算するか、オンライン料金が確認できているトライ・学研をお試しください。"
+        : "家庭教師のトライの訪問型の授業料は見積もり制で、公式に金額を公表していません。オンライン個別指導塾の料金で試算するには指導形式を「オンライン」にしてください。";
+      res.innerHTML = '<p class="sim-err">' + r.company + 'はこの指導形式の料金を公式に公表していません。</p><p style="font-size:14px;color:var(--muted);margin-top:10px">' + msg + '</p>';
+      return;
+    }
+    if (r.status === "unavailable") {
+      res.innerHTML = '<p class="sim-err">この組み合わせの料金は公式サイトで確認できていません（公表なし）。</p><p style="font-size:14px;color:var(--muted);margin-top:10px">' + SIMDATA.companies[$("sim-company").value].name + 'の' + SIMDATA.grades[$("sim-grade").value] + 'の料金は、公式サイトで確認できませんでした。ほかの会社・学年をお試しください。</p>';
+      return;
+    }
+    if (r.status === "error") { res.innerHTML = '<p class="sim-err">' + r.message + '</p>'; return; }
+    var tilde = r.lower ? "〜" : "";
+    var rows = [];
+    rows.push(["指導料（月額）", fmt(r.tuition) + "円" + tilde + "（" + r.tuitionCond + "）"]);
+    rows.push([r.entranceLabel, r.entrance > 0 ? fmt(r.entrance) + "円" : "公表なしのため加算なし"]);
+    if (r.support > 0) rows.push([r.supportLabel, fmt(r.support) + "円／月"]);
+    rows.push(["月々総額（2か月目以降）", fmt(r.monthly) + "円" + tilde]);
+    rows.push(["年間総額（1年間の目安）", fmt(r.annual) + "円" + tilde + "（月々総額×12＋初期費用）"]);
+    rows.push(["月の指導時間", r.monthHours + "時間 ／ 年の指導時間 " + r.yearHours + "時間"]);
+    var html = '<p style="font-size:13px;font-weight:800;color:var(--accent);letter-spacing:.1em">初月総額（目安）</p>'
+      + '<div class="total">' + fmt(r.first) + '<span class="u">円' + tilde + '（税込）</span></div>'
+      + '<p style="font-size:14px;color:var(--muted);margin-top:6px">' + r.company + ' ／ ' + r.gradeLabel + ' ／ 週1回（月4回）</p>'
+      + '<div class="sim-lines">'
+      + rows.map(function(x){return '<div class="opt-row"><span>' + x[0] + '</span><span class="ov">' + x[1] + '</span></div>';}).join("")
+      + '</div>'
+      + '<p style="font-size:14px;color:var(--muted);margin-top:14px">1時間あたり換算：' + fmt(r.hourly) + '円' + tilde + ' ／ ' + r.note + '</p>'
+      + (r.purposeNote ? '<p style="font-size:14px;color:var(--muted);margin-top:10px">' + r.purposeNote + '</p>' : '')
+      + '<p style="font-size:13px;color:var(--faint);margin-top:10px">年間総額＝月々総額×12＋初期費用（入会金・登録費などの初回費用）。2年目以降は月々総額×12が目安です。計算結果は収録した公式掲載料金に基づく目安です。実際の支払額は見積もり・キャンペーン条件で変わります。</p>';
+    res.innerHTML = html;
+  });
+  $("sim-reset").addEventListener("click",function(){
+    $("sim-grade").value = "j1"; $("sim-company").value = "nohvas";
+    $("sim-purpose").value = ""; $("sim-format").value = "any";
+    $("sim-purpose-note").textContent = "目的を選ぶと、対応する学年・指導形式に自動で切り替わります。";
+    $("sim-company-note").textContent = SIMDATA.companies.nohvas.note;
+    document.querySelectorAll("#sim-freq .chip").forEach(function(c){c.setAttribute("aria-pressed", c.getAttribute("data-freq") === "1" ? "true" : "false");});
+    $("sim-result").innerHTML = '<p class="sim-empty">学年と会社を選んで「月額総額を計算する」を押してください。初月総額（指導料＋入会金・登録費＋学習サポート費）と、月々の総額目安、年間総額、月・年の指導時間が表示されます。</p>';
+  });
+})();
+}
+</script>
 
 <section class="alt" id="companies"><div class="wrap">
 <div class="sec-head"><p class="eyebrow">Companies</p><div class="grule"></div><h2>収録している<span class="gtext">家庭教師センター</span></h2><p class="intro">会社名を選ぶと、その会社の全学年の公式掲載料金、入会金・諸費用、出典を確認できます。公式料金表を確認できなかった大手センターは、確認できるまで収録していません。</p></div>
 <div class="company-grid"><div class="ccard featured"><span class="badge">公式料金表を全学年で公開</span><p class="type">訪問型の家庭教師センター（関東エリア）</p><h3><a href="/company/nohvas/">家庭教師のノーバス</a></h3><p>学年別の指導料を月額で公式サイトに明示している数少ない大手センター。90分コースと120分コースがあり、入会金・学習サポート費も公式料金ページに掲載されています。</p><p class="meta">収録料金：指導料9件／入会金・諸費用3件</p></div><div class="ccard"><p class="type">訪問型の家庭教師センター（全国対応）</p><h3><a href="/company/ganba/">家庭教師のガンバ</a></h3><p>1コマ30分の単価制で、指導を受けた分だけ支払う後払い方式。公式料金ページに小・中学生と高校生の1コマ単価が明示されています。</p><p class="meta">収録料金：指導料3件／入会金・諸費用2件</p></div><div class="ccard"><p class="type">訪問型の家庭教師センター／オンライン個別指導（全国対応）</p><h3><a href="/company/try/">家庭教師のトライ</a></h3><p>訪問型の授業料は見積もり制で公式には金額を公表していません。一方、オンライン個別指導塾では学年別の月謝の目安を公式サイトで公開しています。</p><p class="meta">収録料金：指導料3件／入会金・諸費用3件</p></div><div class="ccard"><p class="type">訪問型の家庭教師センター（対面14都府県／オンライン全国）</p><h3><a href="/company/gakken/">学研の家庭教師</a></h3><p>コースごとに1時間あたりの料金（下限）を公式サイトで公開。月謝制で、高額な教材ローンはないと公式に明記されています。</p><p class="meta">収録料金：指導料5件／入会金・諸費用3件</p></div></div>
+</div></section>
+
+<section id="purpose"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">By Purpose</p><div class="grule"></div><h2>目的別に<span class="gtext">料金を比べる</span></h2><p class="intro">不登校配慮・中学受験・高校受験・大学受験・苦手科目・オンラインの目的別ページです。各ページは、対応が公式情報で確認できた会社のみを掲載し、料金・方式・対応学年・教材費・無料体験の有無を比較しています。</p></div>
+<div class="company-grid">
+<div class="ccard"><p class="type">目的別ページ</p><h3><a href="/purpose/futoko/">不登校に配慮した家庭教師</a></h3><p>不登校への配慮について、公式情報で対応が確認できた会社は現在ありません（0件）。確認でき次第追加します。</p></div>
+<div class="ccard"><p class="type">目的別ページ</p><h3><a href="/purpose/juken/">中学受験の家庭教師</a></h3><p>ノーバス 29,480円／月、学研 5,500円〜／時間を掲載（収録2件）。ガンバ・トライはこの区分の料金を公表していません。</p></div>
+<div class="ccard"><p class="type">目的別ページ</p><h3><a href="/purpose/koukou-juken/">高校受験の家庭教師</a></h3><p>高校受験対策の専用コース料金は公表なしのため、中学3年生の料金で比較しています。</p></div>
+<div class="ccard"><p class="type">目的別ページ</p><h3><a href="/purpose/daigaku-juken/">大学受験の家庭教師</a></h3><p>大学受験対策の専用コース料金は公表なしのため、高校3年生の料金で比較しています。</p></div>
+<div class="ccard"><p class="type">目的別ページ</p><h3><a href="/purpose/nigate/">苦手科目の家庭教師</a></h3><p>苦手科目に特化したコース料金は公表なしのため、学年別の通常料金で比較しています。</p></div>
+<div class="ccard"><p class="type">目的別ページ</p><h3><a href="/purpose/online/">オンラインの家庭教師</a></h3><p>トライのオンライン個別指導塾と学研（オンライン全国）の料金を掲載しています。</p></div>
+</div>
+<p style="text-align:center;margin-top:28px"><a class="btn" href="/diagnosis/">選び方診断を受ける</a></p>
+<p style="text-align:center;margin-top:14px;font-size:.92rem;color:var(--muted)">地域別の料金は<a href="/area/">地域別・形式別の比較</a>からご覧ください。</p>
 </div></section>
 
 <section><div class="wrap">
@@ -278,7 +522,7 @@ footer.site a{color:#7dd3fc}
 <p>運営：家庭教師料金相場データベース運営事務局</p>
 <p>掲載料金は各社の公式サイトで確認した金額（確認日：2026-11-18）です。料金体系（月額・コマ単価・時間単価）は会社ごとに異なり、「1時間あたり」は当サイトが公式掲載金額から換算した目安です。料金は変更される場合があります。お申し込み前に各社の公式サイトで最新の料金をご確認ください。本サイトは料金情報の整理を目的としたもので、特定の会社を推奨するものではありません。</p>
 <div class="foot-links">
-<a href="/">トップ</a><a href="/faq/">FAQ</a><a href="/about/">このサイトについて（出典・算出方法）</a>
+<a href="/">トップ</a><a href="/diagnosis/">選び方診断</a><a href="/purpose/">目的別に比べる</a><a href="/faq/">FAQ</a><a href="/about/">このサイトについて（出典・算出方法）</a>
 </div>
 <p>© 家庭教師料金相場データベース運営事務局</p>
 </div></footer>

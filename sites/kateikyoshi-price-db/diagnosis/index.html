@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMETRK8BX6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BMETRK8BX6');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="_Cl3dykdJT_y5_Ea0K1ZLRhkz50O_8cl7t365VP74uA">
+<title>選び方診断｜家庭教師料金相場DB</title>
+<meta name="description" content="家庭教師の選び方診断。目的・学年・指導形式の3問で、該当する目的別ページと学年別の相場ページをご案内します。">
+<link rel="canonical" href="https://kateikyoshi-price-db.vercel.app/diagnosis/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="家庭教師料金相場データベース">
+<meta property="og:title" content="選び方診断｜家庭教師料金相場DB">
+<meta property="og:description" content="家庭教師の選び方診断。目的・学年・指導形式の3問で、該当する目的別ページと学年別の相場ページをご案内します。">
+<meta property="og:url" content="https://kateikyoshi-price-db.vercel.app/diagnosis/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="選び方診断｜家庭教師料金相場DB">
+<meta name="twitter:description" content="家庭教師の選び方診断。目的・学年・指導形式の3問で、該当する目的別ページと学年別の相場ページをご案内します。">
+<style>
+:root{
+  --ink:#0f172a; --body:#3c4a5e; --muted:#5b6b82; --faint:#8494ab;
+  --line:#e6ecf3; --hair:#eef2f7; --pale:#f4f7fa;
+  --dark:#070d1a; --dark2:#0b1526;
+  --accent:#0284c7; --accent-dark:#0369a1;
+  --grad:linear-gradient(90deg,#2563eb,#0ea5e9);
+  --shadow:0 10px 30px rgba(11,21,38,.07);
+  --shadow-hover:0 16px 38px rgba(11,21,38,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Kaku Gothic ProN",Arial,sans-serif;
+  color:var(--body);font-size:16px;line-height:1.85;background:#fff;-webkit-text-size-adjust:100%}
+a{color:var(--accent-dark)}
+img{max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 26px}
+header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);border-bottom:1px solid var(--hair);backdrop-filter:blur(8px)}
+header.site .wrap{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none;line-height:1.4;letter-spacing:-0.02em}
+.logo small{display:block;font-size:.64rem;letter-spacing:.18em;font-weight:700;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto;align-items:center}
+nav.main a{color:var(--ink);text-decoration:none;font-size:.92rem;padding:8px 12px;border-radius:11px;transition:background .2s}
+nav.main a:hover{background:#f2f6fa}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--grad);color:#fff;border-radius:999px;
+  min-height:52px;padding:12px 30px;font-size:15px;font-weight:700;text-decoration:none;border:none;
+  transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(14,116,233,.28)}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.75)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 2px #fff}
+.btn.small{min-height:48px;padding:10px 24px;font-size:14px}
+.hero{background:radial-gradient(circle at 88% 20%,#12305e 0%,var(--dark2) 42%,var(--dark) 78%);color:#dbe6f3;padding:84px 0 96px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0}
+.hero .eyebrow{color:#38bdf8}
+.grule{width:42px;height:4px;border-radius:99px;background:var(--grad);margin:14px 0 0}
+.sec-head .grule{margin-left:auto;margin-right:auto}
+.hero h1{font-size:clamp(34px,4.2vw,54px);line-height:1.32;margin:22px 0 20px;font-weight:800;letter-spacing:-0.02em;color:#fff}
+.hero h1 .gtext,.sec-head h2 .gtext{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:1.05rem;margin:0 0 34px;color:#b9c9dd;max-width:560px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-note{font-size:.82rem;color:#7e93ad;margin:20px 0 0}
+.hero-card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);color:var(--body)}
+.hero-card img{display:block;width:100%;height:250px;object-fit:cover}
+.hero-card .hc-body{padding:26px 30px 30px}
+.hero-card .hc-label{font-size:.8rem;font-weight:700;color:var(--faint);letter-spacing:.06em;margin:0}
+.hero-card .hc-num{font-size:clamp(46px,5vw,60px);font-weight:800;line-height:1.15;letter-spacing:-0.03em;margin:4px 0 2px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-card .hc-num small{font-size:1.05rem;font-weight:700}
+.hero-card .hc-sub{font-size:.9rem;color:var(--muted);margin:0}
+.hero-card .hc-stats{display:flex;gap:0;margin-top:20px;border-top:1px solid var(--hair);padding-top:18px;flex-wrap:wrap}
+.hero-card .hc-stats div{flex:1;min-width:96px}
+.hero-card .hc-stats b{display:block;font-size:1.25rem;color:var(--ink);font-weight:800;letter-spacing:-0.02em}
+.hero-card .hc-stats span{font-size:.74rem;color:var(--faint)}
+section{padding:96px 0}
+section.alt{background:var(--pale)}
+.sec-head{text-align:center;margin-bottom:44px}
+.sec-head h2{font-size:clamp(28px,3.6vw,40px);margin:16px 0 0;line-height:1.45;font-weight:800;letter-spacing:-0.02em;color:var(--ink)}
+.sec-head p.intro{color:var(--muted);margin:16px auto 0;max-width:780px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tcard{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:28px;transition:transform .2s,box-shadow .2s}
+.tcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.tcard .num{font-size:.85rem;font-weight:800;letter-spacing:.14em;color:var(--accent);margin:0 0 10px}
+.tcard b{display:block;font-size:1.05rem;margin-bottom:8px;font-weight:800;letter-spacing:-0.02em;color:var(--ink)}
+.tcard p{margin:0;color:var(--muted);font-size:.93rem}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.mcard{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+  padding:30px 32px;transition:transform .2s,box-shadow .2s}
+.mcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.mcard .en{font-size:11.5px;font-weight:800;letter-spacing:.16em;color:var(--accent);margin:0}
+.mcard h3{margin:10px 0 6px;font-size:1.3rem;font-weight:800;letter-spacing:-0.02em;color:var(--ink)}
+.mcard h3 a{color:var(--ink);text-decoration:none}
+.mcard h3 a:hover{color:var(--accent-dark)}
+.mcard .median{font-size:clamp(40px,4vw,52px);font-weight:800;letter-spacing:-0.03em;line-height:1.2;margin:8px 0 2px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mcard .median small{font-size:.95rem;font-weight:700}
+.mcard .range{color:var(--muted);font-size:.9rem;margin:4px 0 0}
+.bar{position:relative;height:8px;background:#e3edf7;border-radius:99px;margin:20px 0 8px}
+.bar .fill{position:absolute;top:0;bottom:0;left:0;width:100%;background:var(--grad);border-radius:99px;opacity:.75}
+.bar .tick{position:absolute;top:50%;transform:translate(-50%,-50%);width:15px;height:15px;border-radius:50%;
+  background:var(--grad);border:3px solid #fff;box-shadow:0 1px 5px rgba(11,21,38,.25)}
+.bar-labels{display:flex;justify-content:space-between;font-size:.78rem;color:var(--faint)}
+table.compare{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);
+  border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+table.compare th,table.compare td{padding:15px 18px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+table.compare thead th{background:var(--dark2);color:#fff;font-size:.88rem;font-weight:700;border-bottom:none}
+table.compare td.price{font-weight:800;color:var(--ink);white-space:nowrap}
+table.compare td.price .hourly{display:block;font-weight:700;color:var(--accent-dark);font-size:.92rem}
+table.compare td .sub{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
+.none{color:var(--muted)}
+table.compare tbody tr:last-child td{border-bottom:none}
+.company-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.ccard{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+  padding:30px 32px;transition:transform .2s,box-shadow .2s}
+.ccard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.ccard.featured{border:2px solid #0ea5e9}
+.badge{position:absolute;top:-14px;left:28px;background:var(--grad);color:#fff;font-size:.74rem;font-weight:800;
+  letter-spacing:.06em;padding:5px 14px;border-radius:999px;box-shadow:0 6px 16px rgba(14,116,233,.3)}
+.ccard .type{font-size:.8rem;color:var(--accent-dark);font-weight:700;margin:0}
+.ccard h3{margin:6px 0 4px;font-size:1.25rem;font-weight:800;letter-spacing:-0.02em;color:var(--ink)}
+.ccard h3 a{color:var(--ink);text-decoration:none}
+.ccard h3 a:hover{color:var(--accent-dark)}
+.ccard p{font-size:.92rem;color:var(--muted);margin:8px 0 0}
+.ccard .meta{font-size:.85rem;color:var(--faint)}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  padding:24px 28px;margin-bottom:14px;text-align:left}
+.faq-item h3{margin:0 0 6px;font-size:1.02rem;font-weight:800;letter-spacing:-0.02em;color:var(--ink)}
+.faq-item p{margin:0;color:var(--muted)}
+.crumb{font-size:.85rem;color:var(--faint);padding:22px 0 0}
+.crumb a{color:var(--faint)}
+.page-hero{padding:64px 0 0;text-align:center}
+.page-hero .grule{margin-left:auto;margin-right:auto}
+.page-hero h1{font-size:clamp(28px,3.6vw,42px);margin:18px 0 0;line-height:1.42;font-weight:800;letter-spacing:-0.02em;color:var(--ink)}
+.page-hero p{color:var(--muted);max-width:800px;margin-left:auto;margin-right:auto}
+.page-hero .big-stats{display:flex;gap:44px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.page-hero .big-stats .stat b{display:block;font-size:clamp(38px,4.4vw,54px);line-height:1.2;font-weight:800;letter-spacing:-0.03em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.page-hero .big-stats .stat span{font-size:.82rem;color:var(--faint)}
+.srcbox{background:var(--pale);border:1px solid var(--line);border-radius:18px;padding:24px 28px;font-size:.92rem;text-align:left}
+.srcbox b{color:var(--ink)}
+.note-list{color:var(--muted);font-size:.93rem;text-align:left}
+.closing{background:radial-gradient(circle at 85% 15%,#12305e 0%,var(--dark2) 45%,var(--dark) 80%);color:#dbe6f3;text-align:center}
+.closing h2{color:#fff;font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-0.02em;line-height:1.45;margin:16px 0 0}
+.closing .sec-head p.intro{color:#b9c9dd}
+.closing .grule{margin-left:auto;margin-right:auto}
+footer.site{background:var(--dark);color:#8fa3bb;padding:52px 0 40px}
+footer.site .fname{font-weight:800;color:#fff;font-size:1.05rem;letter-spacing:-0.02em}
+footer.site p{font-size:.88rem;margin:8px 0}
+footer.site a{color:#7dd3fc}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0}
+.foot-links a{text-decoration:none;font-size:.9rem}
+@media (max-width:720px){
+  .hero{padding:56px 0 64px}
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .hero-card img{height:200px}
+  section{padding:60px 0}
+  .page-hero{padding:46px 0 0}
+  .page-hero .big-stats{gap:24px}
+  .trust,.cards,.company-grid{grid-template-columns:1fr}
+  .sec-head{text-align:left}
+  .sec-head .grule{margin-left:0}
+  .closing .sec-head{text-align:center}
+  .closing .grule{margin-left:auto}
+  table.compare{border:none;background:transparent;box-shadow:none;overflow:visible}
+  table.compare,table.compare tbody,table.compare tr,table.compare td{display:block;width:100%}
+  table.compare thead{display:none}
+  table.compare tr{background:#fff;border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);padding:14px 8px;margin-bottom:14px}
+  table.compare td{border-bottom:none;padding:5px 12px}
+  table.compare td::before{content:attr(data-label);display:block;font-size:.75rem;color:var(--faint);font-weight:700}
+  table.compare td.price{font-size:1.12rem;white-space:normal}
+  nav.main a{padding:10px}
+  .btn{width:100%}
+  .hero-cta .btn{width:auto;flex:1}
+}
+
+.sim-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:start}
+
+.sim-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 30px;box-shadow:var(--shadow)}
+
+.sim-card h3{font-size:19px;font-weight:800;margin:0 0 6px;color:var(--ink)}
+
+.sim-field{margin-top:18px}
+
+.sim-field label{display:block;font-size:14px;font-weight:700;margin-bottom:8px;color:var(--ink)}
+
+.sim-field select{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;font-family:inherit;color:var(--ink);background:#fff}
+
+.sim-field select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+
+.chip{min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer;font-family:inherit}
+
+.chip[aria-pressed="true"]{background:var(--grad);color:#fff;border-color:transparent}
+
+.sim-note{font-size:13px;color:var(--muted);margin-top:10px}
+
+.sim-result{background:var(--pale);border:1px solid var(--line);border-radius:20px;padding:24px 26px}
+
+.sim-result .total{font-size:44px;font-weight:800;line-height:1.2;color:var(--accent-dark);font-variant-numeric:tabular-nums}
+
+.sim-result .total .u{font-size:16px;color:var(--muted);font-weight:700}
+
+.sim-lines{margin-top:14px}
+
+.sim-lines .opt-row{display:flex;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px solid var(--hair);font-size:14px}
+
+.sim-lines .opt-row span:first-child{color:var(--muted)}
+
+.sim-lines .opt-row .ov{font-weight:700;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.sim-empty{color:var(--muted);font-size:14px}
+
+.sim-err{color:#b91c1c;font-size:14px;font-weight:700}
+
+.sim-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.sim-grid{grid-template-columns:1fr}
+.sim-result .total{font-size:36px}
+@media (max-width:720px){.sim-grid{grid-template-columns:1fr}.sim-result .total{font-size:36px}}
+
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "家庭教師料金相場データベース", "url": "https://kateikyoshi-price-db.vercel.app/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://kateikyoshi-price-db.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "選び方診断", "item": "https://kateikyoshi-price-db.vercel.app/diagnosis/"}]}</script>
+
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><small>KATEIKYOSHI PRICE DB</small>家庭教師料金相場DB</a>
+<nav class="main">
+<a href="/#grades">学年別の相場</a>
+<a href="/#companies">会社別料金</a><a href="/diagnosis/">選び方診断</a>
+<a href="/faq/">FAQ</a>
+<a href="/about/">このサイトについて</a>
+</nav>
+</div></header>
+<div class="wrap"><p class="crumb"><a href="/">トップ</a> ＞ 選び方診断</p></div>
+<main>
+<div class="wrap"><div class="page-hero">
+<p class="eyebrow">DIAGNOSIS</p><div class="grule"></div>
+<h1>選び方診断：目的・学年・指導形式から探す</h1>
+<p>目的→学年→希望の指導形式の順に3問答えると、該当する目的別ページと学年別の相場ページをご案内します。診断結果は、対応が公式情報で確認できた会社のみを掲載したページへのリンクです。</p>
+</div></div>
+<section><div class="wrap">
+<div class="sim-grid">
+<div class="sim-card">
+<h3>3つの質問に答える</h3>
+<p style="font-size:14px;color:var(--muted)">候補表示は「対応確認済」の会社のみです。候補が0件の場合は「該当なし」と表示し、無理に候補を出しません。</p>
+<div class="sim-field"><label>Q1. 目的は何ですか</label>
+<div class="chips" id="diag-purpose">
+<button type="button" class="chip" data-v="" aria-pressed="true">指定しない</button>
+<button type="button" class="chip" data-v="juken" aria-pressed="false">中学受験</button>
+<button type="button" class="chip" data-v="koukou" aria-pressed="false">高校受験</button>
+<button type="button" class="chip" data-v="daigaku" aria-pressed="false">大学受験</button>
+<button type="button" class="chip" data-v="nigate" aria-pressed="false">苦手科目の克服</button>
+<button type="button" class="chip" data-v="futoko" aria-pressed="false">不登校への配慮</button>
+<button type="button" class="chip" data-v="online" aria-pressed="false">オンライン指導</button>
+</div></div>
+<div class="sim-field"><label for="diag-grade">Q2. 学年は何ですか</label>
+<select id="diag-grade">
+<option value="e12">小学1・2年生</option>
+<option value="e34">小学3・4年生</option>
+<option value="e56">小学5・6年生</option>
+<option value="juken">中学受験</option>
+<option value="j1" selected>中学1年生</option>
+<option value="j2">中学2年生</option>
+<option value="j3">中学3年生</option>
+<option value="h12">高校1・2年生</option>
+<option value="h3">高校3年生</option>
+</select></div>
+<div class="sim-field"><label>Q3. 希望の指導形式は何ですか</label>
+<div class="chips" id="diag-format">
+<button type="button" class="chip" data-v="any" aria-pressed="true">こだわらない</button>
+<button type="button" class="chip" data-v="offline" aria-pressed="false">対面（訪問型）</button>
+<button type="button" class="chip" data-v="online" aria-pressed="false">オンライン</button>
+</div></div>
+<div class="sim-actions">
+<button type="button" class="btn" id="diag-go">診断結果を見る</button>
+<button type="button" class="btn small" id="diag-reset" style="background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none">入力をリセット</button>
+</div>
+</div>
+<div class="sim-result" id="diag-result" aria-live="polite">
+<p class="sim-empty">目的・学年・指導形式を選んで「診断結果を見る」を押してください。該当する目的別ページと学年別の相場ページをご案内します。</p>
+</div>
+</div>
+<p style="font-size:13px;color:var(--faint);margin-top:16px">※ 診断はページの案内のみを行い、料金そのものは表示しません。料金は各ページと月額総額シミュレーターでご確認ください。</p>
+<p class="note-list">次の行動：<a href="/#simulator">月額総額を試算する</a> ／ <a href="/purpose/">目的別ページを見る</a> ／ <a href="/#companies">各社の公式情報を確認する</a></p>
+</div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+<p class="fname">家庭教師料金相場データベース</p>
+<p>運営：家庭教師料金相場データベース運営事務局</p>
+<p>掲載料金は各社の公式サイトで確認した金額（確認日：2026-11-18）です。料金体系（月額・コマ単価・時間単価）は会社ごとに異なり、「1時間あたり」は当サイトが公式掲載金額から換算した目安です。料金は変更される場合があります。お申し込み前に各社の公式サイトで最新の料金をご確認ください。本サイトは料金情報の整理を目的としたもので、特定の会社を推奨するものではありません。</p>
+<div class="foot-links">
+<a href="/">トップ</a><a href="/diagnosis/">選び方診断</a><a href="/purpose/">目的別に比べる</a><a href="/faq/">FAQ</a><a href="/about/">このサイトについて（出典・算出方法）</a>
+</div>
+<p>© 家庭教師料金相場データベース運営事務局</p>
+</div></footer>
+<script>
+/* 選び方診断（#2066）。目的→学年→指導形式の3問で、該当する目的別・学年別ページへ案内する。
+   computeDiagはNodeでのテスト用にDOM非依存で定義する。 */
+var DIAG_GRADES = {e12:"小学1・2年生", e34:"小学3・4年生", e56:"小学5・6年生", juken:"中学受験",
+  j1:"中学1年生", j2:"中学2年生", j3:"中学3年生", h12:"高校1・2年生", h3:"高校3年生"};
+var DIAG_GRADE_PAGES = {e12:"/grade/shogakusei/", e34:"/grade/shogakusei/", e56:"/grade/shogakusei/",
+  juken:"/grade/juken/", j1:"/grade/chugakusei/", j2:"/grade/chugakusei/", j3:"/grade/chugakusei/",
+  h12:"/grade/kokosei/", h3:"/grade/kokosei/"};
+var DIAG_GRADE_NAMES = {e12:"小学生の相場", e34:"小学生の相場", e56:"小学生の相場",
+  juken:"中学受験の相場", j1:"中学生の相場", j2:"中学生の相場", j3:"中学生の相場",
+  h12:"高校生の相場", h3:"高校生の相場"};
+function computeDiag(purpose, grade, format) {
+  if (purpose === "online" && format === "offline") {
+    return {status:"conflict",
+      message:"目的に「オンライン指導」、指導形式に「対面（訪問型）」を選んでいます。どちらかに合わせて選び直してください。"};
+  }
+  var links = [], notes = [];
+  var gp = DIAG_GRADE_PAGES[grade] || "/grade/chugakusei/";
+  var gn = DIAG_GRADE_NAMES[grade] || "中学生の相場";
+  if (purpose === "futoko") {
+    links.push({href:"/purpose/futoko/", label:"不登校配慮のページ"});
+    notes.push("不登校への配慮について、公式情報で対応が確認できた会社は今のところありません。対応が確認でき次第、ページに追加します。");
+  } else if (purpose === "juken") {
+    links.push({href:"/purpose/juken/", label:"中学受験のページ"});
+    links.push({href:"/grade/juken/", label:"中学受験の相場"});
+  } else if (purpose === "koukou") {
+    links.push({href:"/purpose/koukou-juken/", label:"高校受験のページ"});
+    links.push({href:"/grade/chugakusei/", label:"中学生の相場"});
+  } else if (purpose === "daigaku") {
+    links.push({href:"/purpose/daigaku-juken/", label:"大学受験のページ"});
+    links.push({href:"/grade/kokosei/", label:"高校生の相場"});
+  } else if (purpose === "nigate") {
+    links.push({href:"/purpose/nigate/", label:"苦手科目のページ"});
+    links.push({href:gp, label:gn});
+  } else if (purpose === "online") {
+    links.push({href:"/purpose/online/", label:"オンライン指導のページ"});
+    links.push({href:gp, label:gn});
+  } else {
+    links.push({href:gp, label:gn});
+  }
+  if (format === "online") {
+    if (purpose === "juken") {
+      notes.push("中学受験のオンライン料金が確認できているのは学研の家庭教師（5,500円〜／時間）です。トライのオンライン個別指導塾に中学受験の料金は公表されていません。");
+    } else {
+      notes.push("オンラインの料金が確認できているのはトライ（オンライン個別指導塾）と学研（オンライン全国）です。ノーバス・ガンバのオンライン料金は公表なしです。");
+    }
+  } else if (format === "offline") {
+    notes.push("対面（訪問型）の料金が確認できているのはノーバス・ガンバ・学研です。トライの訪問型の授業料は見積もり制で公表なしです。");
+  }
+  return {status:"ok", links:links, notes:notes};
+}
+if (typeof document !== "undefined" && document.getElementById) {
+(function(){
+  function $(id){return document.getElementById(id);}
+  function chipVal(wrap){var b=wrap.querySelector('[aria-pressed="true"]');return b?b.getAttribute("data-v"):"";}
+  function bindChips(wrap){wrap.addEventListener("click",function(e){var t=e.target.closest(".chip");if(!t)return;wrap.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed","false");});t.setAttribute("aria-pressed","true");});}
+  bindChips($("diag-purpose")); bindChips($("diag-format"));
+  $("diag-go").addEventListener("click",function(){
+    var r = computeDiag(chipVal($("diag-purpose")), $("diag-grade").value, chipVal($("diag-format")));
+    var res = $("diag-result");
+    if (r.status === "conflict") {
+      res.innerHTML = '<p class="sim-err">' + r.message + '</p>';
+      return;
+    }
+    var html = '<p style="font-size:13px;font-weight:800;color:var(--accent);letter-spacing:.1em">診断結果</p>'
+      + '<p style="font-size:16px;color:var(--ink);font-weight:700;margin:8px 0 4px">こちらのページから料金を確認してください</p>'
+      + '<div class="sim-lines">'
+      + r.links.map(function(x){return '<div class="opt-row"><span><a href="' + x.href + '">' + x.label + '</a></span><span class="ov">→</span></div>';}).join("")
+      + '</div>'
+      + r.notes.map(function(n){return '<p style="font-size:14px;color:var(--muted);margin-top:12px">' + n + '</p>';}).join("")
+      + '<p style="font-size:13px;color:var(--faint);margin-top:10px">月額・年間総額の目安は<a href="/#simulator">月額総額シミュレーター</a>で試算できます。実際の請求額は各社の公式情報でご確認ください。</p>';
+    res.innerHTML = html;
+  });
+  $("diag-reset").addEventListener("click",function(){
+    document.querySelectorAll("#diag-purpose .chip").forEach(function(c){c.setAttribute("aria-pressed", c.getAttribute("data-v") === "" ? "true" : "false");});
+    $("diag-grade").value = "j1";
+    document.querySelectorAll("#diag-format .chip").forEach(function(c){c.setAttribute("aria-pressed", c.getAttribute("data-v") === "any" ? "true" : "false");});
+    $("diag-result").innerHTML = '<p class="sim-empty">目的・学年・指導形式を選んで「診断結果を見る」を押してください。該当する目的別ページと学年別の相場ページをご案内します。</p>';
+  });
+})();
+}
+</script>
+</body>
+</html>

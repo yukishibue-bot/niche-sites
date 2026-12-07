@@ -1,11 +1,12 @@
 # 家庭教師料金相場データベース
 
 家庭教師料金相場データベースは、大手家庭教師センターの公式サイトに掲載された料金（確認日：2026-11-18）だけを収録した料金相場データベースです。
+月額・年間総額シミュレーター、選び方診断、目的別ページ（不登校配慮・中学受験・高校受験・大学受験・苦手科目・オンライン）、地域別ページも掲載しています。
 収録：4社・指導料データ20件。単位の異なる料金は1時間あたりに換算して比較でき、換算方法を公開しています。確認できない料金は「公表なし」と明示しています。
 運営：家庭教師料金相場データベース運営事務局
 
 ## ページ一覧
-- トップ（学年別相場・中学生の会社別比較）: https://kateikyoshi-price-db.vercel.app/
+- トップ（学年別相場・中学生の会社別比較・月額総額シミュレーター）: https://kateikyoshi-price-db.vercel.app/
 - 家庭教師のノーバスの料金一覧: https://kateikyoshi-price-db.vercel.app/company/nohvas/
 - 家庭教師のガンバの料金一覧: https://kateikyoshi-price-db.vercel.app/company/ganba/
 - 家庭教師のトライの料金一覧: https://kateikyoshi-price-db.vercel.app/company/try/
@@ -13,5 +14,16 @@
 - 小学生の家庭教師料金相場: https://kateikyoshi-price-db.vercel.app/grade/shogakusei/
 - 中学生の家庭教師料金相場: https://kateikyoshi-price-db.vercel.app/grade/chugakusei/
 - 高校生の家庭教師料金相場: https://kateikyoshi-price-db.vercel.app/grade/kokosei/
+- 中学受験の家庭教師料金相場: https://kateikyoshi-price-db.vercel.app/grade/juken/
 - FAQ: https://kateikyoshi-price-db.vercel.app/faq/
 - このサイトについて（出典・算出方法）: https://kateikyoshi-price-db.vercel.app/about/
+- 選び方診断（目的・学年・指導形式から該当ページを案内）: https://kateikyoshi-price-db.vercel.app/diagnosis/
+- 目的別に比べる（6種の一覧）: https://kateikyoshi-price-db.vercel.app/purpose/
+- 不登校に配慮した家庭教師の料金・方式比較: https://kateikyoshi-price-db.vercel.app/purpose/futoko/
+- 中学受験の家庭教師の料金・方式比較: https://kateikyoshi-price-db.vercel.app/purpose/juken/
+- 高校受験の家庭教師の料金・方式比較: https://kateikyoshi-price-db.vercel.app/purpose/koukou-juken/
+- 大学受験の家庭教師の料金・方式比較: https://kateikyoshi-price-db.vercel.app/purpose/daigaku-juken/
+- 苦手科目の家庭教師の料金・方式比較: https://kateikyoshi-price-db.vercel.app/purpose/nigate/
+- オンラインの家庭教師の料金・方式比較: https://kateikyoshi-price-db.vercel.app/purpose/online/
+- 地域別・形式別の家庭教師料金比較: https://kateikyoshi-price-db.vercel.app/area/
+- 関東の家庭教師料金比較: https://kateikyoshi-price-db.vercel.app/area/kanto/
