@@ -138,6 +138,29 @@ section.narrow{padding:40px 0 88px}
 .note-box li{margin:6px 0;font-size:14.5px}
 .prose p{margin:0 0 16px}
 .prose h2{font-size:24px;font-weight:800;margin:36px 0 12px}
+
+.sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.sim-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow)}
+.sim-card h3{margin:0 0 8px;font-size:18px;font-weight:800}
+.sim-field{margin-bottom:18px}
+.sim-field>label{display:block;font-weight:800;font-size:14.5px;margin-bottom:8px}
+.sim-field select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
+.sim-field select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink);font-family:inherit}
+.chip[aria-pressed="true"]{background:var(--dark);color:#fff;border-color:var(--dark)}
+.sim-note{font-size:13px;color:var(--muted);margin:8px 0 0;line-height:1.7}
+.sim-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.btn.plain{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.sim-result{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow)}
+.sim-empty{color:var(--muted);margin:0}
+.sim-total{font-size:15px;color:var(--muted);margin:0}
+.sim-bignum{font-size:44px;font-weight:800;line-height:1.2;margin:4px 0 2px}
+.sim-bignum .unit{font-size:20px}
+.sim-median{font-size:14.5px;margin:10px 0 0;line-height:1.8}
+.sim-result table.data{margin-top:18px}
+.member-box{background:#FDF8F0;border:1.5px dashed #D8B98F;border-radius:16px;padding:18px 22px;margin-top:18px;font-size:14px;line-height:1.8}
+.member-box b{font-size:14.5px}
 @media (max-width:720px){
   body{font-size:16px}
   .wrap{padding:0 18px}
@@ -163,6 +186,14 @@ section.narrow{padding:40px 0 88px}
   table.data tr.median-row{background:#FDF3E7}
   td.price{font-size:19px}
 }
+
+@media (max-width:720px){
+  .sim-grid{grid-template-columns:1fr}
+  .sim-card,.sim-result{padding:22px 20px}
+  .sim-bignum{font-size:34px}
+  .sim-actions .btn{width:100%;text-align:center}
+}
+
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "ペットホテル料金相場データベース", "url": "https://pet-hotel-price-db.vercel.app/", "description": "ペットホテルの料金相場を、ペットホテル・ペットショップチェーン各社の公式サイトに掲載された宿泊料金（1泊・税込）だけから集計したデータベースです。犬のサイズ別・猫・部屋タイプ別の中央値を、出典と確認日つきで公開しています。", "publisher": {"@type": "Organization", "name": "ペットホテル料金相場データベース運営事務局"}}</script>
 </head>
@@ -188,6 +219,7 @@ section.narrow{padding:40px 0 88px}
 <div class="hero-cta">
 <a class="btn" href="#overview">区分別の相場を見る</a>
 <a class="btn ghost" href="#companies">掲載チェーン一覧</a>
+<a class="btn ghost" href="#simulator">総額を計算する</a><a class="btn ghost" href="#companies">掲載チェーン一覧</a>
 </div>
 </div>
 <div class="hero-card">
@@ -205,6 +237,166 @@ section.narrow{padding:40px 0 88px}
 </div>
 </div></div>
 
+
+<section class="pale" id="simulator"><div class="wrap">
+<p class="eyebrow">Overnight Total Simulator</p><div class="bar"></div>
+<h2 class="sec">何泊預けるといくら？<span class="grad-text">繁忙期の加算まで入れた総額</span>で比べる</h2>
+<p class="sec-lead">動物の区分・泊数・繁忙期を選ぶと、収録した公式料金から総額の目安を計算します。チェーンごとに料金と繁忙期の扱いが違うため、チェーン別の総額も並べて表示します。公表されていない区分は「公表なし」とし、推測で埋めることはしません。</p>
+<div class="sim-grid">
+<div class="sim-card">
+<h3>条件を選ぶ</h3>
+<div class="sim-field"><label>動物の区分</label>
+<div class="chips" id="sim-cat">
+<button type="button" class="chip" data-cat="extra-small" aria-pressed="false">超小型犬</button>
+<button type="button" class="chip" data-cat="small" aria-pressed="true">小型犬</button>
+<button type="button" class="chip" data-cat="medium" aria-pressed="false">中型犬</button>
+<button type="button" class="chip" data-cat="large" aria-pressed="false">大型犬</button>
+<button type="button" class="chip" data-cat="cat" aria-pressed="false">猫</button>
+<button type="button" class="chip" data-cat="room" aria-pressed="false">部屋タイプ制</button>
+</div></div>
+<div class="sim-field"><label for="sim-nights">泊数（1〜7泊）</label>
+<select id="sim-nights">
+<option value="1">1泊</option>
+<option value="2">2泊</option>
+<option value="3" selected>3泊</option>
+<option value="4">4泊</option>
+<option value="5">5泊</option>
+<option value="6">6泊</option>
+<option value="7">7泊</option>
+</select></div>
+<div class="sim-field"><label>繁忙期</label>
+<div class="chips" id="sim-peak">
+<button type="button" class="chip" data-peak="0" aria-pressed="true">通常期</button>
+<button type="button" class="chip" data-peak="1" aria-pressed="false">繁忙期（大型連休・年末年始など）</button>
+</div>
+<p class="sim-note">繁忙期の加算はチェーンごとに異なります。ペットフォレストは大型連休に1泊+550円、ひごペットフレンドリーは20%アップ、ワンラブは割増なしです。ペットアミの繁忙期加算は公式ページに記載がありません。</p></div>
+<div class="sim-actions">
+<button type="button" class="btn" id="sim-calc">総額を計算する</button>
+<button type="button" class="btn plain" id="sim-reset">リセット</button>
+</div>
+</div>
+<div class="sim-result" id="sim-result" aria-live="polite">
+<p class="sim-empty">条件を選んで「総額を計算する」を押してください。</p>
+</div>
+</div>
+<p class="src">※ 料金は各社の公式サイトの掲載値に基づきます（確認日 2026-11-18。2026-12-06に公式サイトで再確認済み）。中央値は収録データからの算出です。計算結果は目安であり、実際の支払額は店舗・プラン・キャンペーン条件で変わります。最新の料金は各社の公式サイトでご確認ください。会員価格（ワンラブのプレミアム会員10%OFF・ひごペットの会員5%OFF）は総額に含めていません。</p>
+</div></section>
+
+
+<script>
+(function(){
+var DATA={
+"extra-small":{label:"超小型犬",median:3300,n:1,min:3300,max:3300,chains:[
+{name:"ペットフォレスト（相模原並木店）",price:3300,peak:"plus550",note:"マンションタイプ（〜4kg）"},
+{name:"ペットアミ（弘前店）",price:null,note:"公表なし"},
+{name:"ワンラブ（ららぽーと堺店）",price:null,note:"公表なし"},
+{name:"ひごペットフレンドリー（ベルファII都島店）",price:null,note:"公表なし（部屋タイプ制）"}]},
+"small":{label:"小型犬",median:4400,n:3,min:4400,max:5500,chains:[
+{name:"ペットアミ（弘前店）",price:4400,peak:"ami",multi:{two:7700,plus3:3300},note:"小型犬・猫の共通区分"},
+{name:"ワンラブ（ららぽーと堺店）",price:4400,peak:"none"},
+{name:"ペットフォレスト（相模原並木店）",price:5500,peak:"plus550",note:"個室タイプ（小型犬15kg）"},
+{name:"ひごペットフレンドリー（ベルファII都島店）",price:null,note:"公表なし（部屋タイプ制）"}]},
+"medium":{label:"中型犬",median:5500,n:3,min:4950,max:7150,chains:[
+{name:"ワンラブ（ららぽーと堺店）",price:4950,peak:"none"},
+{name:"ペットアミ（弘前店）",price:5500,peak:"ami",multi:{two:9350,plus3:3850}},
+{name:"ペットフォレスト（相模原並木店）",price:7150,peak:"plus550",note:"個室（大）タイプ（中型犬20kg）"},
+{name:"ひごペットフレンドリー（ベルファII都島店）",price:null,note:"公表なし（部屋タイプ制）"}]},
+"large":{label:"大型犬",median:6600,n:1,min:6600,max:6600,chains:[
+{name:"ペットアミ（弘前店）",price:6600,peak:"ami",multi:{two:11000,plus3:4950}},
+{name:"ワンラブ（ららぽーと堺店）",price:null,note:"要相談（体高・体長により）"},
+{name:"ペットフォレスト（相模原並木店）",price:null,note:"公表なし（料金表は中型犬20kgまで）"},
+{name:"ひごペットフレンドリー（ベルファII都島店）",price:null,note:"公表なし（部屋タイプ制）"}]},
+"cat":{label:"猫",median:4950,n:3,min:4400,max:5500,chains:[
+{name:"ペットアミ（弘前店）",price:4400,peak:"ami",multi:{two:7700,plus3:3300},note:"小型犬・猫の共通区分"},
+{name:"ワンラブ（ららぽーと堺店）",price:4950,peak:"none"},
+{name:"ペットフォレスト（相模原並木店）",price:5500,peak:"plus550",note:"キャットケージ（〜6kg）"},
+{name:"ひごペットフレンドリー（ベルファII都島店）",price:null,note:"公表なし（部屋タイプ制）"}]},
+"room":{label:"部屋タイプ制",median:6000,n:3,min:5000,max:9000,chains:[
+{name:"ひごペットフレンドリー（ベルファII都島店）",rooms:[["小ルーム",5000],["中ルーム",6000],["VIPルーム",9000]],peak:"pct20",note:"サイズではなく部屋で決まる方式"},
+{name:"ペットアミ（弘前店）",price:null,note:"公表なし"},
+{name:"ワンラブ（ららぽーと堺店）",price:null,note:"公表なし"},
+{name:"ペットフォレスト（相模原並木店）",price:null,note:"公表なし"}]}
+};
+function fmt(n){return n.toLocaleString("ja-JP");}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function chainRows(ch,nights,peak){
+  var out=[];
+  if(ch.rooms){
+    ch.rooms.forEach(function(r){
+      var per=peak?Math.round(r[1]*1.2):r[1];
+      out.push({label:ch.name+"（"+r[0]+"）",per:per,total:per*nights,
+        note:(peak?"繁忙期は20%アップ。":"")+(ch.note||"")});
+    });
+    return out;
+  }
+  if(ch.price==null){return [{label:ch.name,per:null,total:null,note:ch.note||"公表なし"}];}
+  var per=ch.price,total,note=ch.note||"";
+  if(ch.multi){
+    if(nights===2){total=ch.multi.two;note=(note?note+"。":"")+"2泊料金（公式料金表）";}
+    else if(nights>=3){per=ch.multi.plus3;total=per*nights;note=(note?note+"。":"")+"3泊以上は1泊あたり"+fmt(per)+"円（公式料金表）";}
+    else{total=per;}
+    if(peak){note+=" 繁忙期加算は公式ページに記載がないため、繁忙期でも同額で表示しています。";}
+  }else{
+    if(peak&&ch.peak==="plus550"){per=ch.price+550;note=(note?note+"。":"")+"繁忙期は1泊+550円";}
+    else if(peak&&ch.peak==="pct20"){per=Math.round(ch.price*1.2);note=(note?note+"。":"")+"繁忙期は20%アップ";}
+    else if(peak&&ch.peak==="none"){note=(note?note+"。":"")+"繁忙期の割増なし";}
+    total=per*nights;
+  }
+  return [{label:ch.name,per:per,total:total,note:note}];
+}
+function state(){
+  var cat=document.querySelector("#sim-cat .chip[aria-pressed='true']").getAttribute("data-cat");
+  var nights=parseInt(document.getElementById("sim-nights").value,10);
+  var peak=document.querySelector("#sim-peak .chip[aria-pressed='true']").getAttribute("data-peak")==="1";
+  return {cat:cat,nights:nights,peak:peak};
+}
+function calc(){
+  var s=state(),d=DATA[s.cat],rows=[],totals=[];
+  d.chains.forEach(function(ch){chainRows(ch,s.nights,s.peak).forEach(function(r){rows.push(r);if(r.total!=null){totals.push(r.total);}});});
+  var medTotal=d.median*s.nights;
+  var big,sub;
+  if(totals.length===0){big="公表なし";sub="この区分の料金を公表している店舗は収録データにありません。";}
+  else{
+    var mn=Math.min.apply(null,totals),mx=Math.max.apply(null,totals);
+    big=(mn===mx)?fmt(mn)+"円":fmt(mn)+"円 〜 "+fmt(mx)+"円";
+    sub="チェーン別の総額（"+(s.peak?"繁忙期加算込み":"通常期")+"）の範囲です。";
+  }
+  var html='<p class="sim-total">'+esc(d.label)+' '+s.nights+'泊の総額目安'+(s.peak?'（繁忙期）':'（通常期）')+'</p>'
+    +'<p class="sim-bignum">'+big+'<span class="unit">'+(totals.length?'（税込）':'')+'</span></p>'
+    +'<p class="sim-median">'+esc(sub)+'<br>中央値ベース：'+fmt(d.median)+'円×'+s.nights+'泊＝<b>'+fmt(medTotal)+'円</b>（収録'+d.n+'件。1泊中央値×泊数の単純計算で、連泊割引は反映していません）</p>'
+    +'<table class="data"><thead><tr><th>チェーン・店舗</th><th>1泊あたり</th><th>総額（'+s.nights+'泊）</th><th>備考</th></tr></thead><tbody>';
+  rows.forEach(function(r){
+    html+='<tr><td data-label="チェーン・店舗"><b>'+esc(r.label)+'</b></td>'
+      +'<td data-label="1泊あたり" class="price">'+(r.per==null?'—':fmt(r.per)+'円')+'</td>'
+      +'<td data-label="総額（'+s.nights+'泊）" class="price">'+(r.total==null?'公表なし':fmt(r.total)+'円')+'</td>'
+      +'<td data-label="備考">'+esc(r.note)+'</td></tr>';
+  });
+  html+='</tbody></table>'
+    +'<div class="member-box"><b>会員価格（参考情報・総額には含めていません）</b><br>ワンラブのプレミアム会員は宿泊料金10%OFF、ひごペットフレンドリーの会員は表示価格より5%OFFです。</div>'
+    +'<p class="src">出典：各社の公式サイト（2026-11-18確認。2026-12-06に再確認済み）。料金はすべて税込です。収録店舗は4店舗のみで、全国網羅ではありません。</p>';
+  document.getElementById("sim-result").innerHTML=html;
+}
+function bind(groupId,attr){
+  var g=document.getElementById(groupId);
+  g.addEventListener("click",function(e){
+    var b=e.target.closest("button");if(!b){return;}
+    g.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed","false");});
+    b.setAttribute("aria-pressed","true");calc();
+  });
+}
+bind("sim-cat");bind("sim-peak");
+document.getElementById("sim-nights").addEventListener("change",calc);
+document.getElementById("sim-calc").addEventListener("click",calc);
+document.getElementById("sim-reset").addEventListener("click",function(){
+  document.querySelectorAll("#sim-cat .chip").forEach(function(c){c.setAttribute("aria-pressed",c.getAttribute("data-cat")==="small"?"true":"false");});
+  document.getElementById("sim-nights").value="3";
+  document.querySelectorAll("#sim-peak .chip").forEach(function(c){c.setAttribute("aria-pressed",c.getAttribute("data-peak")==="0"?"true":"false");});
+  calc();
+});
+calc();
+})();
+</script>
+
 <section id="overview"><div class="wrap">
 <p class="eyebrow">Overview</p><div class="bar"></div>
 <h2 class="sec">区分別の、<span class="grad-text">1泊相場</span>の全体像</h2>
@@ -217,7 +409,24 @@ section.narrow{padding:40px 0 88px}
 <h2 class="sec">チェーン別に、<span class="grad-text">料金を比べる</span></h2>
 <p class="sec-lead">同じ区分でも、部屋のタイプや店舗の形態で料金は変わります。公式料金表に区分がない場合は「公表なし」とし、推測で埋めることはしません。</p>
 <div class="tbl-block" id="menu-extra-small-dog"><h3>超小型犬の料金比較</h3><p class="tbl-note">体重4kg前後までの超小型犬の区分です。多くのチェーンでは小型犬の区分に含まれ、専用の料金区分を公表している店舗は一部に限られます。</p><table class="data"><thead><tr><th>チェーン・店舗</th><th>区分</th><th>1泊料金（税込）</th></tr></thead><tbody><tr><td data-label="チェーン・店舗"><a href="/companies/pet-forest/">ペットフォレスト（相模原並木店）</a><span class="lbl">ペットショップ併設型</span></td><td data-label="区分">マンションタイプ（〜4kg）</td><td class="price" data-label="1泊料金（税込）">3,300円</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/pet-ami/">ペットアミ（弘前店）</a><span class="lbl">ペットショップ併設型</span></td><td data-label="区分">—</td><td data-label="1泊料金（税込）"><span class="none">公表なし</span></td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/one-love/">ワンラブ（ららぽーと堺店）</a><span class="lbl">ペットショップ併設型</span></td><td data-label="区分">—</td><td data-label="1泊料金（税込）"><span class="none">公表なし</span></td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/higo-pet/">ひごペットフレンドリー（ベルファII都島店）</a><span class="lbl">ペットショップ併設型（部屋タイプ制）</span></td><td data-label="区分">—</td><td data-label="1泊料金（税込）"><span class="none">公表なし</span></td></tr><tr class="median-row"><td data-label="チェーン・店舗">中央値（収録1件）</td><td data-label="区分">最安 3,300円 〜 最高 3,300円</td><td class="price" data-label="中央値">3,300円</td></tr></tbody></table><p class="src">出典：各社の公式サイト（2026-11-18確認）。料金はすべて税込・1泊あたりです。</p></div><div class="tbl-block" id="menu-small-dog"><h3>小型犬の料金比較</h3><p class="tbl-note">ペットホテルで最も一般的な区分です。体重や体格の基準は店舗ごとに異なり、個室タイプかどうかでも料金が変わります。</p><table class="data"><thead><tr><th>チェーン・店舗</th><th>区分</th><th>1泊料金（税込）</th></tr></thead><tbody><tr><td data-label="チェーン・店舗"><a href="/companies/pet-ami/">ペットアミ（弘前店）</a><span class="lbl">ペットショップ併設型</span></td><td data-label="区分">小型犬・猫の共通区分</td><td class="price" data-label="1泊料金（税込）">4,400円</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/one-love/">ワンラブ（ららぽーと堺店）</a><span class="lbl">ペットショップ併設型</span></td><td data-label="区分">小型犬</td><td class="price" data-label="1泊料金（税込）">4,400円</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/pet-forest/">ペットフォレスト（相模原並木店）</a><span class="lbl">ペットショップ併設型</span></td><td data-label="区分">個室タイプ（小型犬15kg）</td><td class="price" data-label="1泊料金（税込）">5,500円</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/higo-pet/">ひごペットフレンドリー（ベルファII都島店）</a><span class="lbl">ペットショップ併設型（部屋タイプ制）</span></td><td data-label="区分">—</td><td data-label="1泊料金（税込）"><span class="none">公表なし</span></td></tr><tr class="median-row"><td data-label="チェーン・店舗">中央値（収録3件）</td><td data-label="区分">最安 4,400円 〜 最高 5,500円</td><td class="price" data-label="中央値">4,400円</td></tr></tbody></table><p class="src">出典：各社の公式サイト（2026-11-18確認）。料金はすべて税込・1泊あたりです。</p></div><div class="tbl-block" id="menu-medium-dog"><h3>中型犬の料金比較</h3><p class="tbl-note">15〜20kg前後を目安とする店舗が多い区分です。部屋の広さが必要になるため、小型犬より高めの料金設定が一般的です。</p><table class="data"><thead><tr><th>チェーン・店舗</th><th>区分</th><th>1泊料金（税込）</th></tr></thead><tbody><tr><td data-label="チェーン・店舗"><a href="/companies/one-love/">ワンラブ（ららぽーと堺店）</a><span class="lbl">ペットショップ併設型</span></td><td data-label="区分">中型犬</td><td class="price" data-label="1泊料金（税込）">4,950円</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/pet-ami/">ペットアミ（弘前店）</a><span class="lbl">ペットショップ併設型</span></td><td data-label="区分">中型犬</td><td class="price" data-label="1泊料金（税込）">5,500円</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/pet-forest/">ペットフォレスト（相模原並木店）</a><span class="lbl">ペットショップ併設型</span></td><td data-label="区分">個室（大）タイプ（中型犬20kg）</td><td class="price" data-label="1泊料金（税込）">7,150円</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/higo-pet/">ひごペットフレンドリー（ベルファII都島店）</a><span class="lbl">ペットショップ併設型（部屋タイプ制）</span></td><td data-label="区分">—</td><td data-label="1泊料金（税込）"><span class="none">公表なし</span></td></tr><tr class="median-row"><td data-label="チェーン・店舗">中央値（収録3件）</td><td data-label="区分">最安 4,950円 〜 最高 7,150円</td><td class="price" data-label="中央値">5,500円</td></tr></tbody></table><p class="src">出典：各社の公式サイト（2026-11-18確認）。料金はすべて税込・1泊あたりです。</p></div><div class="tbl-block" id="menu-large-dog"><h3>大型犬の料金比較</h3><p class="tbl-note">受け入れ自体を行っていない店舗や、体格により要相談としている店舗があります。料金を公表している店舗は限られます。</p><table class="data"><thead><tr><th>チェーン・店舗</th><th>区分</th><th>1泊料金（税込）</th></tr></thead><tbody><tr><td data-label="チェーン・店舗"><a href="/companies/pet-ami/">ペットアミ（弘前店）</a><span class="lbl">ペットショップ併設型</span></td><td data-label="区分">大型犬</td><td class="price" data-label="1泊料金（税込）">6,600円</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/one-love/">ワンラブ（ららぽーと堺店）</a><span class="lbl">ペットショップ併設型</span></td><td data-label="区分">—</td><td data-label="1泊料金（税込）"><span class="none">公表なし</span></td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/pet-forest/">ペットフォレスト（相模原並木店）</a><span class="lbl">ペットショップ併設型</span></td><td data-label="区分">—</td><td data-label="1泊料金（税込）"><span class="none">公表なし</span></td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/higo-pet/">ひごペットフレンドリー（ベルファII都島店）</a><span class="lbl">ペットショップ併設型（部屋タイプ制）</span></td><td data-label="区分">—</td><td data-label="1泊料金（税込）"><span class="none">公表なし</span></td></tr><tr class="median-row"><td data-label="チェーン・店舗">中央値（収録1件）</td><td data-label="区分">最安 6,600円 〜 最高 6,600円</td><td class="price" data-label="中央値">6,600円</td></tr></tbody></table><p class="src">出典：各社の公式サイト（2026-11-18確認）。料金はすべて税込・1泊あたりです。</p></div><div class="tbl-block" id="menu-cat"><h3>猫の料金比較</h3><p class="tbl-note">猫専用ケージやキャットルームでの預かり料金です。小型犬と同額に設定しているチェーンもあります。</p><table class="data"><thead><tr><th>チェーン・店舗</th><th>区分</th><th>1泊料金（税込）</th></tr></thead><tbody><tr><td data-label="チェーン・店舗"><a href="/companies/pet-ami/">ペットアミ（弘前店）</a><span class="lbl">ペットショップ併設型</span></td><td data-label="区分">小型犬・猫の共通区分</td><td class="price" data-label="1泊料金（税込）">4,400円</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/one-love/">ワンラブ（ららぽーと堺店）</a><span class="lbl">ペットショップ併設型</span></td><td data-label="区分">猫</td><td class="price" data-label="1泊料金（税込）">4,950円</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/pet-forest/">ペットフォレスト（相模原並木店）</a><span class="lbl">ペットショップ併設型</span></td><td data-label="区分">キャットケージ（〜6kg）</td><td class="price" data-label="1泊料金（税込）">5,500円</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/higo-pet/">ひごペットフレンドリー（ベルファII都島店）</a><span class="lbl">ペットショップ併設型（部屋タイプ制）</span></td><td data-label="区分">—</td><td data-label="1泊料金（税込）"><span class="none">公表なし</span></td></tr><tr class="median-row"><td data-label="チェーン・店舗">中央値（収録3件）</td><td data-label="区分">最安 4,400円 〜 最高 5,500円</td><td class="price" data-label="中央値">4,950円</td></tr></tbody></table><p class="src">出典：各社の公式サイト（2026-11-18確認）。料金はすべて税込・1泊あたりです。</p></div><div class="tbl-block" id="menu-room"><h3>部屋タイプ制の料金比較</h3><p class="tbl-note">動物のサイズではなく部屋の広さ・グレードで料金が決まる方式です。どの部屋になるかは店舗側が決める場合があります。</p><table class="data"><thead><tr><th>チェーン・店舗</th><th>区分</th><th>1泊料金（税込）</th></tr></thead><tbody><tr><td data-label="チェーン・店舗"><a href="/companies/higo-pet/">ひごペットフレンドリー（ベルファII都島店）</a><span class="lbl">ペットショップ併設型（部屋タイプ制）</span></td><td data-label="区分">小ルーム</td><td class="price" data-label="1泊料金（税込）">5,000円</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/higo-pet/">ひごペットフレンドリー（ベルファII都島店）</a><span class="lbl">ペットショップ併設型（部屋タイプ制）</span></td><td data-label="区分">中ルーム</td><td class="price" data-label="1泊料金（税込）">6,000円</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/higo-pet/">ひごペットフレンドリー（ベルファII都島店）</a><span class="lbl">ペットショップ併設型（部屋タイプ制）</span></td><td data-label="区分">VIPルーム</td><td class="price" data-label="1泊料金（税込）">9,000円</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/pet-ami/">ペットアミ（弘前店）</a><span class="lbl">ペットショップ併設型</span></td><td data-label="区分">—</td><td data-label="1泊料金（税込）"><span class="none">公表なし</span></td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/one-love/">ワンラブ（ららぽーと堺店）</a><span class="lbl">ペットショップ併設型</span></td><td data-label="区分">—</td><td data-label="1泊料金（税込）"><span class="none">公表なし</span></td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/pet-forest/">ペットフォレスト（相模原並木店）</a><span class="lbl">ペットショップ併設型</span></td><td data-label="区分">—</td><td data-label="1泊料金（税込）"><span class="none">公表なし</span></td></tr><tr class="median-row"><td data-label="チェーン・店舗">中央値（収録3件）</td><td data-label="区分">最安 5,000円 〜 最高 9,000円</td><td class="price" data-label="中央値">6,000円</td></tr></tbody></table><p class="src">出典：各社の公式サイト（2026-11-18確認）。料金はすべて税込・1泊あたりです。</p></div>
-<div class="pr-band">PR ― 広告枠（準備中）</div>
+</div></section>
+
+
+<section class="pale" id="availability"><div class="wrap">
+<p class="eyebrow">Availability</p><div class="bar"></div>
+<h2 class="sec">大型犬・超小型犬は、<span class="grad-text">預けられる店</span>が限られます</h2>
+<p class="sec-lead">大型犬は1泊料金を公表している店舗が1件、超小型犬も収録1件です。区分ごとに「料金を公表している店舗」と「要相談／公表なし」を分けました。受け入れの可否は体格や店舗設備によるため、要相談の店舗へは直接ご確認ください。</p>
+<table class="data">
+<thead><tr><th>区分</th><th>料金を公表している店舗</th><th>要相談／公表なし</th></tr></thead>
+<tbody>
+<tr><td data-label="区分"><b>超小型犬</b><span class="lbl">〜4kg前後</span></td><td data-label="料金を公表している店舗">ペットフォレスト 3,300円（マンションタイプ）</td><td data-label="要相談／公表なし">ペットアミ・ワンラブ・ひごペットフレンドリーは公表なし</td></tr>
+<tr><td data-label="区分"><b>小型犬</b></td><td data-label="料金を公表している店舗">ペットアミ 4,400円／ワンラブ 4,400円／ペットフォレスト 5,500円</td><td data-label="要相談／公表なし">ひごペットフレンドリーは公表なし（部屋タイプ制）</td></tr>
+<tr><td data-label="区分"><b>中型犬</b></td><td data-label="料金を公表している店舗">ワンラブ 4,950円／ペットアミ 5,500円／ペットフォレスト 7,150円</td><td data-label="要相談／公表なし">ひごペットフレンドリーは公表なし（部屋タイプ制）</td></tr>
+<tr><td data-label="区分"><b>大型犬</b></td><td data-label="料金を公表している店舗">ペットアミ 6,600円</td><td data-label="要相談／公表なし">ワンラブは要相談（体高・体長により）／ペットフォレストは公表なし（料金表は中型犬20kgまで）／ひごペットフレンドリーは公表なし（部屋タイプ制）</td></tr>
+<tr><td data-label="区分"><b>猫</b></td><td data-label="料金を公表している店舗">ペットアミ 4,400円／ワンラブ 4,950円／ペットフォレスト 5,500円</td><td data-label="要相談／公表なし">ひごペットフレンドリーは公表なし（部屋タイプ制）</td></tr>
+<tr><td data-label="区分"><b>部屋タイプ制</b></td><td data-label="料金を公表している店舗">ひごペットフレンドリー 小ルーム5,000円／中ルーム6,000円／VIPルーム9,000円</td><td data-label="要相談／公表なし">ペットアミ・ワンラブ・ペットフォレストは公表なし</td></tr>
+</tbody></table>
+<p class="src">出典：各社の公式サイト（2026-11-18確認。2026-12-06に再確認済み）。料金はすべて税込・1泊あたりです。区分別の詳細は<a href="/#compare">チェーン別の料金比較</a>をご覧ください。</p>
 </div></section>
 
 <section id="companies"><div class="wrap">
@@ -233,6 +442,23 @@ section.narrow{padding:40px 0 88px}
 <p class="sec-lead">宿泊料金とは別に、公式料金表に掲載されている主なオプション料金です。</p>
 <table class="data"><thead><tr><th>チェーン・店舗</th><th>オプション</th><th>料金（税込）</th></tr></thead><tbody><tr><td data-label="チェーン・店舗"><a href="/companies/pet-ami/">ペットアミ（弘前店）</a></td><td data-label="オプション">お散歩（20分/日）<span class="lbl">ワンちゃん向けオプション</span></td><td class="price" data-label="料金（税込）">825円</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/one-love/">ワンラブ（ららぽーと堺店）</a></td><td data-label="オプション">お散歩（小型犬・1回）<span class="lbl">宿泊中の追加散歩</span></td><td class="price" data-label="料金（税込）">550円</td></tr></tbody></table>
 <p class="src">出典：各社の公式サイト（2026-11-18確認）。オプションの内容・対象は店舗により異なります。</p>
+</div></section>
+
+
+<section id="extras"><div class="wrap">
+<p class="eyebrow">Extras &amp; Peak Season</p><div class="bar"></div>
+<h2 class="sec">オプション・連泊割引・<span class="grad-text">繁忙期加算</span>を横断で比べる</h2>
+<p class="sec-lead">宿泊料金のほかにかかる費用と、泊数・時期で変わる料金を1つの表にまとめました。会員価格は相場には含めず、参考情報として別枠で示しています。</p>
+<table class="data">
+<thead><tr><th>チェーン・店舗</th><th>お散歩</th><th>一時預かり</th><th>繁忙期加算</th><th>連泊割引</th></tr></thead>
+<tbody>
+<tr><td data-label="チェーン・店舗"><b>ペットアミ（弘前店）</b></td><td data-label="お散歩">825円（20分/日）</td><td data-label="一時預かり">1,100円〜（〜3時間）</td><td data-label="繁忙期加算">記載なし</td><td data-label="連泊割引">2泊 7,700円〜／3泊以上 1泊あたり3,300円〜（区分により異なる）</td></tr>
+<tr><td data-label="チェーン・店舗"><b>ワンラブ（ららぽーと堺店）</b></td><td data-label="お散歩">550円（小型犬・1回）</td><td data-label="一時預かり">記載なし</td><td data-label="繁忙期加算">割増なし（公式に明記）</td><td data-label="連泊割引">記載なし</td></tr>
+<tr><td data-label="チェーン・店舗"><b>ペットフォレスト（相模原並木店）</b></td><td data-label="お散歩">記載なし</td><td data-label="一時預かり">記載なし</td><td data-label="繁忙期加算">大型連休に1泊+550円</td><td data-label="連泊割引">記載なし</td></tr>
+<tr><td data-label="チェーン・店舗"><b>ひごペットフレンドリー（ベルファII都島店）</b></td><td data-label="お散歩">記載なし</td><td data-label="一時預かり">あり（繁忙期などはお断りする場合あり）</td><td data-label="繁忙期加算">20%アップ</td><td data-label="連泊割引">記載なし</td></tr>
+</tbody></table>
+<div class="member-box"><b>会員価格（参考情報・相場には含めていません）</b><br>ワンラブのプレミアム会員は宿泊料金10%OFF、ひごペットフレンドリーの会員は表示価格より5%OFFです。会員価格は当サイトの相場算出には使わず、通常料金で統一しています。</div>
+<p class="src">出典：各社の公式サイト（2026-11-18確認。2026-12-06に再確認済み）。「記載なし」は今回の収録データに料金の記載がない項目です。収録店舗は青森・大阪・神奈川の4店舗のみで、全国網羅ではありません。料金はすべて税込です。</p>
 </div></section>
 
 <section><div class="wrap">
