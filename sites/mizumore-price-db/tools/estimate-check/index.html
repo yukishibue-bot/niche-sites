@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMETRK8BX6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BMETRK8BX6');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>見積金額チェック｜水漏れ修理相場DB</title>
+<meta name="description" content="見積書の金額を、同じ作業の収録料金と比べて位置関係を参考表示します。適正価格の判定ではありません。">
+<meta name="google-site-verification" content="_Cl3dykdJT_y5_Ea0K1ZLRhkz50O_8cl7t365VP74uA">
+<link rel="canonical" href="https://mizumore-price-db.vercel.app/tools/estimate-check/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="水漏れ修理相場データベース">
+<meta property="og:title" content="見積金額チェック｜水漏れ修理相場DB">
+<meta property="og:description" content="見積書の金額を、同じ作業の収録料金と比べて位置関係を参考表示します。適正価格の判定ではありません。">
+<meta property="og:url" content="https://mizumore-price-db.vercel.app/tools/estimate-check/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="見積金額チェック｜水漏れ修理相場DB">
+<meta name="twitter:description" content="見積書の金額を、同じ作業の収録料金と比べて位置関係を参考表示します。適正価格の判定ではありません。">
+<style>
+:root{
+  --ink:#0d1b26; --muted:#4b6172; --faint:#7d93a3;
+  --line:#dce8ef; --hair:#eaf2f6;
+  --accent:#0369a1; --accent-dark:#075985; --accent-pale:#e8f4fa;
+  --grad:linear-gradient(90deg,#075985,#0284c7 52%,#38bdf8);
+  --shadow:0 8px 28px rgba(7,40,61,.07);
+  --shadow-hover:0 14px 34px rgba(7,40,61,.13);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Kaku Gothic ProN",Arial,sans-serif;
+  color:var(--ink);font-size:16px;line-height:1.9;background:#fff;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);border-bottom:1px solid var(--hair);backdrop-filter:blur(8px)}
+header.site .wrap{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none;line-height:1.4;letter-spacing:-0.02em}
+.logo small{display:block;font-size:.66rem;letter-spacing:.16em;font-weight:700;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.main a{color:var(--ink);text-decoration:none;font-size:.92rem;padding:8px 12px;border-radius:999px;transition:background .2s}
+nav.main a:hover{background:#eef6fa}
+.hero{background:linear-gradient(160deg,#04121d 0%,#062a42 55%,#073a56 100%);padding:72px 0 88px;color:#fff}
+.eyebrow{display:block;background:none;color:#38bdf8;font-size:13px;font-weight:800;
+  letter-spacing:.16em;text-transform:uppercase;padding:0;border-radius:0;margin:0 0 16px}
+.eyebrow::after{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--grad);margin-top:10px}
+section .eyebrow{color:var(--accent)}
+.hero h1{font-size:clamp(32px,4vw,50px);line-height:1.35;margin:0 0 20px;font-weight:800;letter-spacing:-0.03em;text-wrap:balance}
+.hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:1.06rem;max-width:720px;margin:0 0 30px;color:#d7e6ef}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 36px}
+.hero-stats{display:flex;gap:40px;flex-wrap:wrap}
+.hero-stats .stat b{display:block;font-size:clamp(30px,3.4vw,46px);line-height:1.2;font-weight:800;letter-spacing:-0.03em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-stats .stat span{font-size:.82rem;color:#9db8c7}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+.hero-card{background:#fff;border-radius:20px;padding:14px;box-shadow:0 22px 50px rgba(0,0,0,.38);color:var(--ink)}
+.hero-card img{display:block;width:100%;height:300px;object-fit:cover;object-position:center;border-radius:14px}
+.hero-card .hc-body{padding:16px 10px 8px}
+.hero-card .hc-label{font-size:.8rem;color:var(--muted);margin:0}
+.hero-card .hc-num{font-size:clamp(36px,3.6vw,52px);font-weight:800;letter-spacing:-0.03em;line-height:1.25;margin:2px 0 6px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-card .hc-note{font-size:.82rem;color:var(--faint);margin:0}
+.btn{display:inline-block;background:var(--grad);color:#fff;border-radius:999px;padding:14px 28px;
+  font-size:14px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(2,132,199,.32)}
+.btn-ghost{display:inline-block;background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;
+  padding:14px 28px;font-size:14px;font-weight:700;text-decoration:none}
+.btn-ghost.dark{border-color:#c3d5df;color:var(--ink)}
+section{padding:80px 0}
+section.alt{background:#f3f8fb}
+.sec-head{margin-bottom:30px}
+.sec-head h2{font-size:clamp(24px,3vw,32px);margin:0;line-height:1.45;font-weight:800;letter-spacing:-0.03em}
+.sec-head p{color:var(--muted);margin:12px 0 0;max-width:760px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.trust .tcard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:26px;transition:transform .2s,box-shadow .2s}
+.trust .tcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.trust .tcard b{display:block;font-size:1.02rem;margin-bottom:8px;font-weight:800;letter-spacing:-0.02em}
+.trust .tcard p{margin:0;color:var(--muted);font-size:.93rem}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.cards.three{grid-template-columns:repeat(3,1fr)}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:26px 28px;transition:transform .2s,box-shadow .2s}
+.mcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.mcard .en{display:block;background:none;color:var(--accent);letter-spacing:.16em;
+  font-size:11.5px;font-weight:800;padding:0;border-radius:0;margin:0;text-transform:uppercase}
+.mcard .en::after{content:"";display:block;width:32px;height:3px;border-radius:2px;background:var(--grad);margin-top:8px}
+.mcard h3{margin:12px 0 10px;font-size:1.15rem;font-weight:800;letter-spacing:-0.02em}
+.mcard h3 a{color:var(--ink);text-decoration:none}
+.mcard h3 a:hover{color:var(--accent)}
+.mcard .median{font-size:clamp(28px,3vw,40px);font-weight:800;letter-spacing:-0.03em;line-height:1.3;margin:0;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mcard .median small{font-size:.85rem;color:var(--muted);font-weight:600;letter-spacing:0;-webkit-text-fill-color:var(--muted)}
+.mcard .range{color:var(--muted);font-size:.9rem;margin:6px 0 0}
+.mcard p.desc{color:var(--muted);font-size:.9rem;margin:8px 0 0}
+.bar{position:relative;height:8px;background:#d9ebf4;border-radius:99px;margin:18px 0 8px}
+.bar .fill{position:absolute;top:0;bottom:0;left:0;width:100%;background:var(--grad);border-radius:99px;opacity:.75}
+.bar .tick{position:absolute;top:50%;transform:translate(-50%,-50%);width:15px;height:15px;border-radius:50%;
+  background:var(--grad);border:3px solid #fff;box-shadow:0 1px 5px rgba(7,40,61,.25)}
+.bar-labels{display:flex;justify-content:space-between;font-size:.78rem;color:var(--faint)}
+table.compare{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);
+  border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+table.compare th,table.compare td{padding:14px 16px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+table.compare th{background:#eef6fa;font-size:.88rem;font-weight:700}
+table.compare tbody tr:nth-child(even){background:#f7fafc}
+table.compare td.price{font-weight:800;color:var(--accent-dark);white-space:nowrap;font-variant-numeric:tabular-nums;font-size:1.05rem}
+table.compare td.price .unit{display:block;font-weight:600;color:var(--muted);font-size:.78rem}
+table.compare td .sub{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
+table.compare tr:last-child td{border-bottom:none}
+.adslot{border:1px dashed #bfd4df;border-radius:16px;color:#87a0af;text-align:center;
+  padding:18px;margin:32px 0;font-size:.82rem;letter-spacing:.08em;background:#fff}
+.prbox{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:28px}
+.pr-tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.14em;color:#fff;background:var(--accent);padding:3px 12px;border-radius:999px}
+.prbox h2{font-size:1.4rem;font-weight:800;letter-spacing:-.02em;line-height:1.5;margin:14px 0 8px}
+.prbox p{color:var(--muted);font-size:.95rem;margin:0}
+.prbox .pr-link{margin-top:14px}
+.prbox .pr-link a{font-weight:800;font-size:1.05rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:24px 26px;margin-bottom:14px}
+.faq-item h3{margin:0 0 6px;font-size:1.02rem;font-weight:800;letter-spacing:-0.02em}
+.faq-item p{margin:0;color:var(--muted)}
+.crumb{font-size:.85rem;color:var(--faint);padding:22px 0 0}
+.crumb a{color:var(--faint)}
+.page-hero{padding:56px 0 0}
+.page-hero h1{font-size:clamp(28px,3.4vw,40px);margin:0;line-height:1.4;font-weight:800;letter-spacing:-0.03em}
+.page-hero p{color:var(--muted);max-width:780px}
+.page-stats{display:flex;gap:36px;flex-wrap:wrap;margin:26px 0 8px}
+.page-stats .stat b{display:block;font-size:clamp(26px,3vw,38px);line-height:1.25;font-weight:800;letter-spacing:-0.03em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.page-stats .stat span{font-size:.8rem;color:var(--faint)}
+.srcbox{background:#f3f8fb;border:1px solid var(--line);border-radius:16px;padding:22px 26px;font-size:.92rem}
+.srcbox b{color:var(--ink)}
+.note-list{color:var(--muted);font-size:.93rem}
+.closing{background:linear-gradient(160deg,#04121d,#062a42 60%,#073a56);color:#fff;padding:80px 0;text-align:center}
+.closing h2{font-size:clamp(24px,3vw,34px);margin:0 0 14px;font-weight:800;letter-spacing:-0.03em}
+.closing h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.closing p{color:#c3d7e2;max-width:680px;margin:0 auto 28px}
+footer.site{background:#050f16;color:#b7cbd6;padding:48px 0 38px}
+footer.site .fname{font-weight:800;color:#fff;font-size:1.05rem;letter-spacing:-0.02em}
+footer.site p{font-size:.88rem;margin:8px 0}
+footer.site a{color:#38bdf8}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0}
+.foot-links a{text-decoration:none;font-size:.9rem}
+@media (max-width:720px){
+  .hero{padding:48px 0 60px}
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .hero-card img{height:230px}
+  section{padding:54px 0}
+  .page-hero{padding:44px 0 0}
+  .hero-stats,.page-stats{gap:24px}
+  .trust,.cards,.cards.three{grid-template-columns:1fr}
+  table.compare{border:none;background:transparent;box-shadow:none;overflow:visible}
+  table.compare,table.compare tbody,table.compare tr,table.compare td{display:block;width:100%}
+  table.compare thead{display:none}
+  table.compare tr{background:#fff;border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);padding:14px 8px;margin-bottom:14px}
+  table.compare td{border-bottom:none;padding:5px 12px}
+  table.compare td::before{content:attr(data-label);display:block;font-size:.75rem;color:var(--faint);font-weight:700}
+  table.compare td.price{font-size:1.15rem}
+  nav.main a{padding:10px}
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "見積金額チェック｜水漏れ修理相場DB", "url": "https://mizumore-price-db.vercel.app/tools/estimate-check/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://mizumore-price-db.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "トイレのつまり・部品交換", "item": "https://mizumore-price-db.vercel.app"}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><small>PLUMBING PRICE DB</small>水漏れ修理相場DB</a>
+<nav class="main">
+<a href="/category/faucet-parts/">蛇口・水栓の部品交換</a><a href="/category/faucet-replace/">蛇口・水栓の交換</a><a href="/category/toilet/">トイレのつまり・部品交換</a><a href="/category/drain/">排水管・排水口のつまり</a>
+<a href="/sources/">出典</a>
+<a href="/faq/">FAQ</a>
+<a href="/about/">このサイトについて</a>
+</nav>
+</div></header>
+<div class="wrap"><p class="crumb"><a href="/">トップ</a> ＞ トイレのつまり・部品交換</p></div>
+
+<main>
+
+<div class="wrap"><div class="page-hero">
+<p class="eyebrow">TOOL / ESTIMATE CHECK</p>
+<h1>見積金額チェック</h1>
+<p>見積書の金額を、同じ作業の収録料金（大手3社の公式サイト公表値）と比べて位置関係を参考表示します。適正価格を保証するものではありません。料金の内訳、作業範囲、追加費用の有無を業者に確認する際の参考にしてください。</p>
+<div class="page-stats"><div class="stat"><b>45件</b><span>収録した公式料金データ</span></div><div class="stat"><b>7カテゴリ</b><span>蛇口から配管・給湯器まで</span></div><div class="stat"><b>2026-11-19</b><span>データの確認日</span></div></div>
+</div></div>
+
+<section><div class="wrap">
+<div class="sec-head"><h2>見積額と内訳を入力する</h2>
+<p>比べたい作業と、見積書に記載された金額を入力してください。公式料金はすべて税込で表示しています。「〜」と下限のみ表示された料金は、その下限額で計算しています。</p></div>
+<div class="sim-row"><label class="sim-menu" for="ck-cat">修理内容</label><span class="sim-qty"><select id="ck-cat" style="font-size:1rem;padding:7px 10px;border:1px solid #d5d6d9;border-radius:9px;max-width:100%"><option value="faucet-parts">蛇口・水栓の部品交換（5件・中央値 8,800円）</option><option value="faucet-replace">蛇口・水栓の交換（11件・中央値 23,100円）</option><option value="toilet">トイレのつまり・部品交換（6件・中央値 8,800円）</option><option value="drain">排水管・排水口のつまり（8件・中央値 21,450円）</option><option value="pipes">配管の修理・交換（8件・中央値 7,150円）</option><option value="leak-survey">漏水調査（1件・中央値 22,000円）</option><option value="water-heater">給湯器の修理・交換（6件・中央値 28,600円）</option></select></span></div>
+<div class="sim-row"><label class="sim-menu" for="ck-total">見積総額</label><span class="sim-qty"><input id="ck-total" type="number" min="0" inputmode="numeric" placeholder="例：30000" style="font-size:1rem;padding:7px 10px;border:1px solid #d5d6d9;border-radius:9px;width:170px"> 円</span>
+<span class="sim-qty"><select id="ck-tax" style="font-size:1rem;padding:7px 10px;border:1px solid #d5d6d9;border-radius:9px"><option value="in">税込</option><option value="ex">税抜</option></select></span></div>
+<div class="sim-row"><label class="sim-menu" for="ck-travel">出張費</label><span class="sim-qty"><input id="ck-travel" type="number" min="0" inputmode="numeric" placeholder="0" style="font-size:1rem;padding:7px 10px;border:1px solid #d5d6d9;border-radius:9px;width:170px"> 円</span></div>
+<div class="sim-row"><label class="sim-menu" for="ck-parts">部品代</label><span class="sim-qty"><input id="ck-parts" type="number" min="0" inputmode="numeric" placeholder="0" style="font-size:1rem;padding:7px 10px;border:1px solid #d5d6d9;border-radius:9px;width:170px"> 円</span></div>
+<div class="sim-row"><label class="sim-menu" for="ck-labor">作業費</label><span class="sim-qty"><input id="ck-labor" type="number" min="0" inputmode="numeric" placeholder="0" style="font-size:1rem;padding:7px 10px;border:1px solid #d5d6d9;border-radius:9px;width:170px"> 円</span></div>
+<div class="sim-row"><label class="sim-menu" for="ck-night">夜間料金</label><span class="sim-qty"><input id="ck-night" type="number" min="0" inputmode="numeric" placeholder="0" style="font-size:1rem;padding:7px 10px;border:1px solid #d5d6d9;border-radius:9px;width:170px"> 円</span></div>
+<p><button class="btn" id="ck-run" type="button">見積額をチェックする</button></p>
+<div id="ck-result"></div>
+<p class="note-list">計算の前提：公式掲載料金のみで比べています。「〜」と下限のみ表示された料金は、その下限額で計算しています。税抜で入力した場合は消費税10%を加えた税込換算額で比べます。内訳の合計と見積総額が一致しない場合は、内訳に含まれていない費用（事務手数料など）がないか見積書を確認してください。</p>
+</div></section>
+
+
+<section><div class="wrap">
+<div class="sec-head"><h2>修理総額シミュレーター</h2>
+<p>公式掲載料金（確認日：2026-11-19）の中央値だけを使って、内訳ごとの合計目安を計算します。表示は「公式掲載からの参考額・現地確認で変動」です。総額は断定しません。公表されていない項目は「未掲載」と表示し、合計には含めません（0円として計算しません）。</p></div>
+<div class="sim-row"><label class="sim-menu" for="sim-work">症状・作業</label><span class="sim-qty"><select id="sim-work" style="font-size:1rem;padding:7px 10px;border:1px solid #d5d6d9;border-radius:9px;max-width:100%"><option value="8800">蛇口・水栓の部品交換（中央値 8,800円・5,500〜12,100円・5件）</option><option value="23100">蛇口・水栓の交換（中央値 23,100円・8,800〜30,800円・11件）</option><option value="8800">トイレのつまり・部品交換（中央値 8,800円・8,800〜25,300円・6件）</option><option value="21450">排水管・排水口のつまり（中央値 21,450円・8,800〜41,800円・8件）</option><option value="7150">配管の修理・交換（中央値 7,150円・3,300〜49,500円・8件）</option><option value="22000">漏水調査（22,000円・収録1件のため参考値）</option><option value="28600">給湯器の修理・交換（中央値 28,600円・8,800〜47,300円・6件）</option><option value="">該当なし（未掲載）</option></select></span></div>
+<div class="sim-row"><label class="sim-menu" for="sim-time">時間帯</label><span class="sim-qty"><select id="sim-time" style="font-size:1rem;padding:7px 10px;border:1px solid #d5d6d9;border-radius:9px;max-width:100%"><option value="day">日中</option><option value="night">深夜・早朝</option></select></span></div>
+<div class="sim-row"><label class="sim-menu" for="sim-travel">出張費</label><span class="sim-qty"><select id="sim-travel" style="font-size:1rem;padding:7px 10px;border:1px solid #d5d6d9;border-radius:9px;max-width:100%"><option value="0">0円（クラシアン：無料／イースマイル：0円と公表）</option><option value="included">基本料金に含む（生活水道センター：基本料金に含む形で案内）</option><option value="">未掲載（金額不明）</option></select></span></div>
+<div class="sim-row"><label class="sim-menu" for="sim-base">基本料金</label><span class="sim-qty"><select id="sim-base" style="font-size:1rem;padding:7px 10px;border:1px solid #d5d6d9;border-radius:9px;max-width:100%"><option value="5000">5,000円（生活水道センター・基本料金）</option><option value="">未掲載（基本料金の公表なし）</option></select></span></div>
+<div class="sim-row"><label class="sim-menu" for="sim-labor">作業料金</label><span class="sim-qty"><select id="sim-labor" style="font-size:1rem;padding:7px 10px;border:1px solid #d5d6d9;border-radius:9px;max-width:100%"><option value="8800">蛇口・水栓の部品交換（中央値 8,800円）</option><option value="23100">蛇口・水栓の交換（中央値 23,100円）</option><option value="8800">トイレのつまり・部品交換（中央値 8,800円）</option><option value="21450">排水管・排水口のつまり（中央値 21,450円）</option><option value="7150">配管の修理・交換（中央値 7,150円）</option><option value="22000">漏水調査（22,000円・収録1件のため参考値）</option><option value="28600">給湯器の修理・交換（中央値 28,600円）</option><option value="">未掲載</option></select></span></div>
+<div class="sim-row"><label class="sim-menu" for="sim-parts">部品代</label><span class="sim-qty"><input id="sim-parts" type="number" min="0" inputmode="numeric" placeholder="見積書の金額を入力" style="font-size:1rem;padding:7px 10px;border:1px solid #d5d6d9;border-radius:9px;width:170px"> 円</span></div>
+<div class="sim-row"><label class="sim-menu" for="sim-extra">追加作業</label><span class="sim-qty"><select id="sim-extra" style="font-size:1rem;padding:7px 10px;border:1px solid #d5d6d9;border-radius:9px;max-width:100%"><option value="">なし（未掲載）</option><option value="8800">蛇口・水栓の部品交換（中央値 8,800円）</option><option value="23100">蛇口・水栓の交換（中央値 23,100円）</option><option value="8800">トイレのつまり・部品交換（中央値 8,800円）</option><option value="21450">排水管・排水口のつまり（中央値 21,450円）</option><option value="7150">配管の修理・交換（中央値 7,150円）</option><option value="22000">漏水調査（22,000円・収録1件のため参考値）</option><option value="28600">給湯器の修理・交換（中央値 28,600円）</option></select></span></div>
+<p class="note-list">部品代は公式料金表に単価の公表がないため、見積書に記載された金額を入力してください。未入力の場合は「未掲載」として合計から除きます。配管の中央値 7,150円は「収録単価の中央値（単位は工事ごとに異なる）」です。</p>
+<p><button class="btn" id="sim-run" type="button">合計目安を計算する</button></p>
+<div id="sim-result"></div>
+<p class="note-list">公式掲載からの参考額・現地確認で変動。作業料金の中央値は収録した公表価格から算出した値で、支払総額の目安ではありません。「〜」の料金は下限額での計算のため、実際の見積もりは高くなる場合があります。</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<div class="sec-head"><h2>電話前に確認すること（7つの質問）</h2></div>
+<ol><li>①症状と発生場所</li><li>②いつからか</li><li>③基本料金・作業料金・部品代・追加作業・出張費の内訳</li><li>④出張費・見積もり費・深夜割増の有無と金額</li><li>⑤部品代・事務手数料・廃材費など別途費用の有無</li><li>⑥水道局指定工事店かどうか</li><li>⑦見積もりは書面か</li></ol>
+<p>収録データとの比較であり、適正価格を保証するものではありません。</p>
+</div></section>
+
+</main>
+
+<script>
+var DATA = {"drain": [{"item": "排水管・排水口のつまり・水漏れ（場所別料金）", "price": 8800, "label": "8,800円〜", "source": "クラシアン"}, {"item": "排水管詰まり異物除去作業", "price": 8800, "label": "8,800円〜", "source": "イースマイル"}, {"item": "枡清掃作業", "price": 14300, "label": "14,300円", "source": "イースマイル"}, {"item": "排水栓トラップ・パッキン交換", "price": 16500, "label": "16,500円", "source": "イースマイル"}, {"item": "高圧ポンプ使用（つまり除去）", "price": 26400, "label": "26,400円", "source": "生活水道センター"}, {"item": "ドレンクリーナー使用（つまり除去）", "price": 26400, "label": "26,400円", "source": "生活水道センター"}, {"item": "排水管つまり除去", "price": 27500, "label": "27,500円〜", "source": "イースマイル"}, {"item": "高圧洗浄機使用（つまり除去）", "price": 41800, "label": "41,800円", "source": "生活水道センター"}], "faucet-parts": [{"item": "水栓の内部部品交換", "price": 5500, "label": "5,500円", "source": "生活水道センター"}, {"item": "単水栓・2ハンドル水栓の部品交換（消耗部品・吐水口等）", "price": 8800, "label": "8,800円〜", "source": "イースマイル"}, {"item": "シングルレバー部品交換（キッチン）", "price": 8800, "label": "8,800円〜", "source": "イースマイル"}, {"item": "蛇口の水漏れ・故障（場所別料金）", "price": 8800, "label": "8,800円〜", "source": "クラシアン"}, {"item": "シングルレバー（レバー部交換）", "price": 12100, "label": "12,100円", "source": "イースマイル"}], "faucet-replace": [{"item": "既設蛇口の解体・取付", "price": 8800, "label": "8,800円（一か所）", "source": "生活水道センター"}, {"item": "単式水栓の交換", "price": 16500, "label": "16,500円", "source": "生活水道センター"}, {"item": "単水栓交換", "price": 19800, "label": "19,800円", "source": "イースマイル"}, {"item": "分岐水栓の取付（単水栓）", "price": 19800, "label": "19,800円〜", "source": "イースマイル"}, {"item": "壁付水栓の交換", "price": 19800, "label": "19,800円", "source": "生活水道センター"}, {"item": "洗面蛇口交換", "price": 23100, "label": "23,100円", "source": "イースマイル"}, {"item": "壁付2ハンドル混合水栓交換", "price": 24200, "label": "24,200円", "source": "イースマイル"}, {"item": "台所デッキ式水栓の交換", "price": 25300, "label": "25,300円", "source": "生活水道センター"}, {"item": "浴室デッキ式水栓の交換", "price": 25300, "label": "25,300円", "source": "生活水道センター"}, {"item": "2ハンドルバス水栓の交換", "price": 30800, "label": "30,800円", "source": "生活水道センター"}, {"item": "洗面台水栓の交換", "price": 30800, "label": "30,800円", "source": "生活水道センター"}], "leak-survey": [{"item": "漏水調査", "price": 22000, "label": "22,000円〜", "source": "イースマイル"}], "pipes": [{"item": "パイプ保温・固定", "price": 3300, "label": "3,300円（1mあたり）", "source": "生活水道センター"}, {"item": "排水管接続工事", "price": 3300, "label": "3,300円（一か所）", "source": "生活水道センター"}, {"item": "給水・給湯交換工事（HI/HT）", "price": 4400, "label": "4,400円（1mあたり）", "source": "生活水道センター"}, {"item": "タメマス接続工事", "price": 5500, "label": "5,500円（一か所）", "source": "生活水道センター"}, {"item": "銅管・鉄管・架橋ポリ接続", "price": 8800, "label": "8,800円（1mあたり）", "source": "生活水道センター"}, {"item": "排水管交換工事", "price": 8800, "label": "8,800円（1mあたり）", "source": "生活水道センター"}, {"item": "排水タメマス本体工事", "price": 38500, "label": "38,500円（一か所）", "source": "生活水道センター"}, {"item": "汚水インバートマス本体工事", "price": 49500, "label": "49,500円（一か所）", "source": "生活水道センター"}], "toilet": [{"item": "トイレのつまり・水漏れ・故障（場所別料金）", "price": 8800, "label": "8,800円〜", "source": "クラシアン"}, {"item": "便器内つまり異物除去", "price": 8800, "label": "8,800円〜", "source": "イースマイル"}, {"item": "トイレ部品交換", "price": 8800, "label": "8,800円〜", "source": "イースマイル"}, {"item": "トイレストレーナー交換", "price": 8800, "label": "8,800円", "source": "イースマイル"}, {"item": "アングル止水栓交換", "price": 13200, "label": "13,200円", "source": "イースマイル"}, {"item": "ウォシュレット交換", "price": 25300, "label": "25,300円", "source": "イースマイル"}], "water-heater": [{"item": "給湯器の水漏れ・故障（場所別料金）", "price": 8800, "label": "8,800円〜", "source": "クラシアン"}, {"item": "給湯器修理", "price": 14300, "label": "14,300円〜", "source": "イースマイル"}, {"item": "石油給湯器 安全弁交換", "price": 26400, "label": "26,400円", "source": "生活水道センター"}, {"item": "石油給湯器 減圧弁交換", "price": 30800, "label": "30,800円", "source": "生活水道センター"}, {"item": "給湯器交換", "price": 38500, "label": "38,500円〜", "source": "イースマイル"}, {"item": "石油給湯器 本体交換", "price": 47300, "label": "47,300円", "source": "生活水道センター"}]};
+function fmt(n){return n.toLocaleString('ja-JP')+'円';}
+function num(id){var v=parseInt(document.getElementById(id).value,10);return isNaN(v)?0:v;}
+document.getElementById('ck-run').addEventListener('click',function(){
+  var cat=document.getElementById('ck-cat').value;
+  var rows=DATA[cat]||[];
+  var total=num('ck-total');
+  var tax=document.getElementById('ck-tax').value;
+  var totalIn= tax==='ex' ? Math.round(total*1.1) : total;
+  var parts=num('ck-travel')+num('ck-parts')+num('ck-labor')+num('ck-night');
+  var box=document.getElementById('ck-result');
+  if(!total){box.innerHTML='<p class="note-list" style="margin-top:16px"><b>比較できません。</b>見積総額を入力してください。</p>';return;}
+  if(!rows.length){box.innerHTML='<p class="note-list" style="margin-top:16px"><b>条件一致データなし。</b>この作業の収録料金はありません。</p>';return;}
+  var vals=rows.map(function(r){return r.price;}).sort(function(a,b){return a-b;});
+  var med=vals.length%2?vals[(vals.length-1)/2]:Math.round((vals[vals.length/2-1]+vals[vals.length/2])/2);
+  var h='<div style="margin-top:16px">';
+  h+='<p><b>同じ作業の収録料金：'+fmt(vals[0])+'〜'+fmt(vals[vals.length-1])+'（'+rows.length+'件・中央値 '+fmt(med)+'）</b></p>';
+  h+='<p>見積総額（税込換算 '+fmt(totalIn)+'）は、中央値 '+fmt(med)+' と比べて <b>'+(totalIn>med?'+':'')+fmt(totalIn-med)+'</b> です。</p>';
+  if(parts>0){
+    h+='<p>内訳の合計は '+fmt(parts)+' です。見積総額と'+(parts===totalIn?'一致しています。':'一致しません（差額 '+fmt(totalIn-parts)+'）。内訳に含まれていない費用がないか見積書を確認してください。')+'</p>';
+  } else {
+    h+='<p>内訳が未入力です。出張費・部品代・作業費・夜間料金を入力すると、内訳の合計と見積総額が一致するか確認できます。</p>';
+  }
+  h+='<p class="note-list">収録データとの比較であり、適正価格を保証するものではありません。「〜」の料金は下限額での計算のため、実際の見積もりは高くなる場合があります。</p></div>';
+  box.innerHTML=h;
+});
+
+/* --- 修理総額シミュレーター (#2072) --- */
+(function(){
+  var work=document.getElementById('sim-work'), labor=document.getElementById('sim-labor');
+  work.addEventListener('change',function(){ labor.value=work.value; });
+  function fmt2(n){return n.toLocaleString('ja-JP')+'円';}
+  function val(id){var el=document.getElementById(id);return el.value===''?null:parseInt(el.value,10);}
+  document.getElementById('sim-run').addEventListener('click',function(){
+    var rows=[], excluded=[], total=0;
+    function add(label, v, note){
+      if(v===null||isNaN(v)){ rows.push([label,'未掲載']); excluded.push(label+(note?'（'+note+'）':'')); }
+      else { rows.push([label, fmt2(v)]); total+=v; }
+    }
+    var workLabel=work.options[work.selectedIndex].text.split('（')[0];
+    add('基本料金', val('sim-base'));
+    add('作業料金（'+workLabel+'）', val('sim-labor'));
+    var travel=document.getElementById('sim-travel').value;
+    if(travel==='included'){ rows.push(['出張費','基本料金に含む']); }
+    else if(travel===''){ rows.push(['出張費','未掲載']); excluded.push('出張費'); }
+    else { rows.push(['出張費', fmt2(0)]); }
+    var partsEl=document.getElementById('sim-parts');
+    if(partsEl.value===''){ rows.push(['部品代','未掲載']); excluded.push('部品代'); }
+    else { var pv=parseInt(partsEl.value,10); rows.push(['部品代', fmt2(pv)]); total+=pv; }
+    add('追加作業', val('sim-extra'));
+    var time=document.getElementById('sim-time').value;
+    if(time==='day'){ rows.push(['深夜・早朝割増','0円（日中のため割増なし）']); }
+    else { rows.push(['深夜・早朝割増','公表なし']); excluded.push('深夜・早朝割増（イースマイルは0円と公表。クラシアン・生活水道センターは金額の公表なし）'); }
+    var h='<div style="margin-top:16px"><table class="compare"><thead><tr><th>内訳</th><th>金額</th></tr></thead><tbody>';
+    rows.forEach(function(r){ h+='<tr><td data-label="内訳">'+r[0]+'</td><td data-label="金額" class="price">'+r[1]+'</td></tr>'; });
+    h+='</tbody></table>';
+    h+='<p><b>合計目安：'+fmt2(total)+'</b></p>';
+    if(excluded.length){ h+='<p class="note-list">合計に含めていない項目：'+excluded.join('、')+'。未掲載の項目は0円として計算していません。電話で金額を確認してください。</p>'; }
+    h+='<p class="note-list">公式掲載からの参考額・現地確認で変動。総額は断定しません。</p></div>';
+    document.getElementById('sim-result').innerHTML=h;
+  });
+})();
+</script>
+
+<footer class="site"><div class="wrap">
+<p class="fname">水漏れ修理相場データベース</p>
+<p>運営：水漏れ修理相場データベース運営事務局</p>
+<p>掲載している料金は、各社の公式サイトで公表されている作業料金・施工料金の目安です（確認日：2026-11-19）。実際の料金は症状や作業内容によって変わります。依頼の前に、部品代や手数料まで含めた総額の見積もりを確認してください。</p>
+<div class="foot-links">
+<a href="/">トップ</a><a href="/sources/">出典一覧</a><a href="/faq/">FAQ</a><a href="/about/">このサイトについて（出典・算出方法）</a>
+</div>
+<p>© 水漏れ修理相場データベース運営事務局</p>
+</div></footer>
+</body>
+</html>

@@ -16,3 +16,11 @@
 - データの出典: https://mizumore-price-db.vercel.app/sources/
 - FAQ: https://mizumore-price-db.vercel.app/faq/
 - このサイトについて（出典・算出方法）: https://mizumore-price-db.vercel.app/about/
+
+- 症状別ページ:
+  - トイレの水漏れ修理の料金相場: https://mizumore-price-db.vercel.app/symptom/toilet/
+  - 蛇口の水漏れ修理の料金相場: https://mizumore-price-db.vercel.app/symptom/faucet/
+  - キッチン（シンク下）の水漏れ修理の料金相場: https://mizumore-price-db.vercel.app/symptom/kitchen/
+  - お風呂の水漏れ修理の料金相場: https://mizumore-price-db.vercel.app/symptom/bath/
+  - 洗面所の水漏れ修理の料金相場: https://mizumore-price-db.vercel.app/symptom/washroom/
+- 見積金額チェック: https://mizumore-price-db.vercel.app/tools/estimate-check/
