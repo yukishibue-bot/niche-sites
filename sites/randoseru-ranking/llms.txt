@@ -1,12 +1,13 @@
 # ランドセルランキング
 
 ランドセルランキングは、ランドセルメーカーが公式サイト等で公表している価格・重さ・素材・A4フラットファイル対応（確認日：2026-11-18）だけを収録した比較データベースです。
-収録：7メーカー・19モデル。独自の評価による順位付けは行わず、並びは公表価格の安い順・公表重量の軽い順の並べ替えとメーカー別一覧のみです。確認できない項目は「公表なし」と明示しています。
+収録：7メーカー・19モデル。5つの質問で絞る「選び方診断」（トップ）と入学準備ガイド（/guide/when-to-buy/）があります。独自の評価による順位付けは行わず、並びは公表価格の安い順・公表重量の軽い順の並べ替えとメーカー別一覧のみです。確認できない項目は「公表なし」と明示しています。
 運営：ランドセルランキング運営事務局
 
 ## ページ一覧
 - トップ（全モデル比較・価格の安い順）: https://randoseru-ranking.vercel.app/
 - 価格の安い順一覧: https://randoseru-ranking.vercel.app/price/
+- 条件別おすすめランキング（5万円台・1,000g以下の軽量・7万円以下・素材別・A4フラット対応・高価格帯）: https://randoseru-ranking.vercel.app/conditions/
 - 軽い順一覧: https://randoseru-ranking.vercel.app/weight/
 - セイバン（天使のはね）のランドセル一覧: https://randoseru-ranking.vercel.app/makers/seiban/
 - 土屋鞄製造所のランドセル一覧: https://randoseru-ranking.vercel.app/makers/tsuchiya/
@@ -17,3 +18,4 @@
 - 中村鞄製作所のランドセル一覧: https://randoseru-ranking.vercel.app/makers/nakamura/
 - FAQ: https://randoseru-ranking.vercel.app/faq/
 - このサイトについて（出典・算出方法）: https://randoseru-ranking.vercel.app/about/
+- ランドセルはいつ買う？（入学準備ガイド）: https://randoseru-ranking.vercel.app/guide/when-to-buy/
