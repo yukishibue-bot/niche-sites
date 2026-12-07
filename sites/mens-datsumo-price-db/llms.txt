@@ -6,8 +6,20 @@
 - トップ（ヒゲ3部位・6回コースの中央値と料金比較）: https://mens-datsumo-price-db.vercel.app/
 - 会社別料金: https://mens-datsumo-price-db.vercel.app/companies/gorilla-clinic/ , https://mens-datsumo-price-db.vercel.app/companies/mens-rize/ , https://mens-datsumo-price-db.vercel.app/companies/shonan-beauty/ , https://mens-datsumo-price-db.vercel.app/companies/eminal-mens/ , https://mens-datsumo-price-db.vercel.app/companies/rinx/
 - 部位別の比較: https://mens-datsumo-price-db.vercel.app/parts/hige-3-6/ ほか6グループ
+- 初回・体験プラン比較: https://mens-datsumo-price-db.vercel.app/parts/first-time/
+- 条件で絞るプラン探しツールと総額の目安: https://mens-datsumo-price-db.vercel.app/#finder , https://mens-datsumo-price-db.vercel.app/#total-cost
 - よくある質問: https://mens-datsumo-price-db.vercel.app/faq/
 - このサイトについて: https://mens-datsumo-price-db.vercel.app/about/
 
 ## データの方針
 掲載は各社の公式ページで確認できた料金のみで、全データに出典と確認日を明記しています。中央値は収録データからの算出です。医療脱毛とサロン脱毛は方式が異なるため分けて収録し、順位付けはしていません。
+
+## 悩み・部位別の検索ページ（2026-12-08追加）
+- 条件別診断（部位・予算・方式・回数・重視条件で17プランを絞り込み、順位の根拠を表示）: https://mens-datsumo-price-db.vercel.app/diagnosis/
+- ヒゲ相場（収録30件）: https://mens-datsumo-price-db.vercel.app/parts/hige/
+- 全身相場（収録23件）: https://mens-datsumo-price-db.vercel.app/parts/body/
+- VIO相場（収録12件）: https://mens-datsumo-price-db.vercel.app/parts/vio/
+- 青ヒゲ対策（ヒゲ部位の料金データ30件。効果の断定表現なし）: https://mens-datsumo-price-db.vercel.app/parts/aohige/
+- 医療とサロンの比較（医療57件・サロン13件、代表17プランで比較）: https://mens-datsumo-price-db.vercel.app/parts/medical-vs-salon/
+- 10万円以下（表示価格が10万円以下・収録42件）: https://mens-datsumo-price-db.vercel.app/parts/under-100000/
+- 追加料金比較（麻酔・シェービング・キャンセル・追加照射・支払い方法、代表17プラン）: https://mens-datsumo-price-db.vercel.app/parts/additional-fees/
