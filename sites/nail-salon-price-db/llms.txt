@@ -1,6 +1,6 @@
 # ネイルサロン料金相場データベース
 
-大手ネイルサロンチェーンの公式料金表をもとにした、施術別の料金相場データベース。運営：ネイルサロン料金相場データベース運営事務局。確認日：2026-11-18。
+大手ネイルサロンチェーンの公式料金表をもとにした、施術別の料金相場データベース。運営：ネイルサロン料金相場データベース運営事務局。確認日：2026-12-06。
 
 ## 施術別の相場
 - ハンドジェル（ワンカラー）: https://nail-salon-price-db.vercel.app/types/onecolor/ （中央値5,555円）
@@ -9,11 +9,28 @@
 - ジェルオフ（オフのみ）: https://nail-salon-price-db.vercel.app/types/off/ （中央値3,300円）
 - ネイルケア: https://nail-salon-price-db.vercel.app/types/care/ （中央値3,850円）
 
+## デザイン別の相場
+- マグネットネイル: https://nail-salon-price-db.vercel.app/types/magnet/ （定額デザインの料金帯で比較・デザイン単体は公表なし）
+- フレンチネイル: https://nail-salon-price-db.vercel.app/types/french/ （定額デザインの料金帯で比較・デザイン単体は公表なし）
+- グラデーションネイル: https://nail-salon-price-db.vercel.app/types/gradient/ （定額デザインの料金帯で比較・フットはFASTNAIL 5,990円）
+- オフィスネイル: https://nail-salon-price-db.vercel.app/types/office/ （定額デザインの料金帯で比較）
+- 持ち込みデザイン: https://nail-salon-price-db.vercel.app/types/mochikomi/ （はあとねいるは持ち込み不可・その他は公表なし）
+- 長さ出しネイル: https://nail-salon-price-db.vercel.app/types/nagasadashi/ （本数単価は公表なし・はあとねいるは長さ出し不可）
+- オフ込みのネイル総額: https://nail-salon-price-db.vercel.app/types/off-total/ （ワンカラー＋付け替えオフ 4,070円〜8,690円）
+
 ## 収録サロン
 - FASTNAIL（ファストネイル）: https://nail-salon-price-db.vercel.app/salons/fastnail/
 - はあとねいる: https://nail-salon-price-db.vercel.app/salons/heartnail/
 - ネイルクイック: https://nail-salon-price-db.vercel.app/salons/nailquick/
 - NAIL STATION（ネイルステーション）: https://nail-salon-price-db.vercel.app/salons/nailstation/
+
+## 目的別ガイド
+- ネイルの総額の見方: https://nail-salon-price-db.vercel.app/guide/nail-price-total/
+- ジェルオフの料金: https://nail-salon-price-db.vercel.app/guide/gel-off-price/
+- 会員料金とビジター（来店）料金の違い: https://nail-salon-price-db.vercel.app/guide/member-vs-visitor/
+- フットネイルの料金: https://nail-salon-price-db.vercel.app/guide/foot-nail-price/
+- 予算で選ぶネイル: https://nail-salon-price-db.vercel.app/guide/nail-budget/
+- 付け替え総額シミュレーター: https://nail-salon-price-db.vercel.app/#simulator
 
 ## その他
 - よくある質問: https://nail-salon-price-db.vercel.app/faq/
