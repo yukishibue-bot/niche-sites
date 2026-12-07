@@ -12,3 +12,8 @@
 - [ゴールドジムの料金](https://gym-price-db.vercel.app/companies/goldsgym/)
 - [よくある質問](https://gym-price-db.vercel.app/faq/)
 - [このサイトについて](https://gym-price-db.vercel.app/about/)
+- [総合診断・条件別ランキング](https://gym-price-db.vercel.app/ranking/)
+- [種類別に見るジム料金](https://gym-price-db.vercel.app/types/)
+- [ダイエット目的のジム料金](https://gym-price-db.vercel.app/purpose/diet/)
+- [筋トレ向けジムの料金比較](https://gym-price-db.vercel.app/purpose/muscle/)
+- [プール付きジムの料金比較](https://gym-price-db.vercel.app/purpose/pool/)

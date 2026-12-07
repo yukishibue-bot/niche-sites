@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMETRK8BX6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BMETRK8BX6');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="_Cl3dykdJT_y5_Ea0K1ZLRhkz50O_8cl7t365VP74uA">
+<title>総合診断・条件別ランキング｜フィットネスジム料金相場DB</title>
+<meta name="description" content="条件別にジムを並べ替えるランキング。月会費が安い・初期費用が安い・24時間・筋トレ重視・プール付き。確認できた公式料金（確認日2026-11-18）の範囲のみ掲載。">
+<link rel="canonical" href="https://gym-price-db.vercel.app/ranking/">
+<meta property="og:title" content="総合診断・条件別ランキング｜フィットネスジム料金相場DB">
+<meta property="og:description" content="条件別にジムを並べ替えるランキング。月会費が安い・初期費用が安い・24時間・筋トレ重視・プール付き。確認できた公式料金（確認日2026-11-18）の範囲のみ掲載。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gym-price-db.vercel.app/ranking/">
+<style>
+:root{--ink:#0f172a;--muted:#475569;--faint:#64748b;--line:#e5eaf0;--hair:#edf1f5;
+--accent:#ea580c;--accent-dark:#9a3412;--pale:#fff7ed;--bgsoft:#f7f9fb;
+--grad:linear-gradient(90deg,#f59e0b 0%,#ea580c 55%,#dc2626 100%)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;color:var(--ink);font-size:16px;line-height:1.8;background:#fff;-webkit-font-smoothing:antialiased}
+a{color:var(--accent-dark)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:block;color:var(--accent);font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.eyebrow::after{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--grad);margin-top:10px}
+.eyebrow.on-dark{color:#fdba74}
+h2.st{font-size:38px;font-weight:800;line-height:1.4;margin:18px 0 14px}
+.lead{color:var(--muted);max-width:740px}
+section{padding:96px 0}
+section.soft{background:var(--bgsoft)}
+section.dark{background:linear-gradient(160deg,#050a14 0%,#0b0f1e 60%,#0d1530 100%);color:#e2e8f0}
+section.dark .lead{color:#94a3b8}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--grad);color:#fff;font-weight:700;text-decoration:none;font-size:15px;box-shadow:0 10px 24px rgba(234,88,12,.28)}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);box-shadow:none}
+.btn.light{background:#fff;color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+.btn.small{min-height:44px;padding:0 22px;font-size:14px}
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--hair)}
+.hd-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 0}
+.logo{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;line-height:1.3}
+.logo small{display:block;font-size:11px;color:var(--faint);font-weight:600;letter-spacing:.08em}
+nav.main{display:flex;gap:22px;align-items:center}
+nav.main a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600}
+.hero{background:linear-gradient(160deg,#050a14 0%,#0b0f1e 55%,#0d1530 100%);color:#fff;padding:84px 0 96px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:50px;line-height:1.28;font-weight:800;margin:22px 0 18px}
+.hero .lead{color:#cbd5e1;font-size:17px;max-width:560px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.hero-meta{margin-top:28px;color:#94a3b8;font-size:13px}
+.hero-card{background:#fff;color:var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 30px 60px rgba(2,6,23,.45)}
+.hero-card img{display:block;width:100%;height:228px;object-fit:cover}
+.hc-body{padding:26px 28px 28px}
+.hc-label{font-size:13px;font-weight:700;color:var(--faint);letter-spacing:.06em}
+.hc-num{font-size:62px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.hc-unit{font-size:20px;font-weight:700;color:var(--muted);margin-left:6px}
+.hc-rows{margin-top:14px;border-top:1px solid var(--hair)}
+.hc-row{display:flex;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px solid var(--hair);font-size:14px}
+.hc-row span{color:var(--muted)}
+.hc-row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+.mcard{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 28px;box-shadow:0 12px 32px rgba(15,23,42,.05);transition:transform .25s,box-shadow .25s}
+.mcard:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(15,23,42,.1)}
+.mcard.hot{border:2px solid var(--accent)}
+.badge{position:absolute;top:-14px;left:22px;background:var(--grad);color:#fff;font-size:12px;font-weight:800;padding:5px 14px;border-radius:999px;letter-spacing:.06em}
+.mcard h3{font-size:21px;font-weight:800;margin:12px 0 8px}
+.mcard p{font-size:14px;color:var(--muted)}
+.mcard .big{font-size:42px;font-weight:800;line-height:1.2;margin:16px 0 2px;font-variant-numeric:tabular-nums}
+.mcard .big .u{font-size:16px;color:var(--muted);font-weight:700}
+.mcard .range{font-size:13px;color:var(--faint)}
+.mcard .go{margin-top:18px}
+.kind{display:inline-block;background:var(--pale);color:var(--accent-dark);font-size:12px;font-weight:700;padding:3px 12px;border-radius:999px}
+.tbl-card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 12px 32px rgba(15,23,42,.05);margin-top:44px}
+table.ctable{width:100%;border-collapse:collapse;font-size:15px}
+.ctable th{background:#0b0f1e;color:#fff;text-align:left;padding:14px 18px;font-size:13px;letter-spacing:.06em;font-weight:700}
+.ctable td{padding:16px 18px;border-bottom:1px solid var(--hair);vertical-align:top}
+.ctable tbody tr:last-child td{border-bottom:none}
+.ctable tbody tr:nth-child(even){background:#f7f9fb}
+.ctable .co{font-weight:700}
+.ctable .co a{color:var(--ink);text-decoration:none}
+.ctable .p{font-weight:800;font-size:19px;color:var(--accent-dark);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctable .na{color:var(--faint);font-weight:700;white-space:nowrap}
+.ctable .nt{font-size:13px;color:var(--muted)}
+.src{font-size:12px;color:var(--faint);white-space:nowrap}
+.src a{color:var(--faint)}
+.bars{margin-top:36px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 12px 32px rgba(15,23,42,.05)}
+.bar-row{display:grid;grid-template-columns:190px 1fr 130px;gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid var(--hair)}
+.bar-row:last-child{border-bottom:none}
+.bar-name{font-weight:700;font-size:14px}
+.bar-track{background:#eef2f6;border-radius:999px;height:16px;overflow:hidden}
+.bar-fill{height:100%;background:var(--grad);border-radius:999px}
+.bar-val{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.bar-na{color:var(--faint);font-size:13px;font-weight:700}
+.ccards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:48px}
+.ccard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 28px;box-shadow:0 12px 32px rgba(15,23,42,.05);transition:transform .25s,box-shadow .25s}
+.ccard:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(15,23,42,.1)}
+.ccard h3{font-size:21px;font-weight:800;margin:12px 0 8px}
+.ccard h3 a{color:var(--ink);text-decoration:none}
+.ccard p{font-size:14px;color:var(--muted)}
+.ccard .mrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--hair)}
+.ccard .mrow .lab{font-size:13px;color:var(--faint);font-weight:700}
+.ccard .mrow .val{font-size:30px;font-weight:800;color:var(--accent-dark);font-variant-numeric:tabular-nums}
+.ccard .mrow .val.na{font-size:16px;color:var(--faint)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:48px}
+.step{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:28px 24px}
+.step .no{font-size:14px;font-weight:800;color:#fdba74;letter-spacing:.12em}
+.step h3{font-size:17px;font-weight:800;margin:12px 0 8px;color:#fff}
+.step p{font-size:14px;color:#94a3b8}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin-bottom:14px;box-shadow:0 8px 24px rgba(15,23,42,.04)}
+.faq-item h3{font-size:17px;font-weight:800;margin-bottom:8px}
+.faq-item h3 .q{color:var(--accent);margin-right:8px}
+.faq-item p{color:var(--muted);font-size:15px}
+
+.pagehead{background:linear-gradient(160deg,#050a14 0%,#0b0f1e 60%,#0d1530 100%);color:#fff;padding:64px 0 84px}
+.pagehead h1{font-size:42px;line-height:1.35;font-weight:800;margin:20px 0 14px}
+.pagehead .lead{color:#cbd5e1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:-42px;position:relative;z-index:2}
+.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 26px;box-shadow:0 16px 36px rgba(15,23,42,.08)}
+.stat .lab{font-size:12px;font-weight:700;color:var(--faint);letter-spacing:.08em}
+.stat .num{font-size:40px;font-weight:800;line-height:1.25;font-variant-numeric:tabular-nums}
+.stat .num .u{font-size:15px;color:var(--muted);font-weight:700}
+.stat .sub{font-size:13px;color:var(--muted)}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 28px;box-shadow:0 12px 32px rgba(15,23,42,.05);margin-bottom:22px}
+.pcard .en{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.14em}
+.pcard h3{font-size:19px;font-weight:800;margin:6px 0 4px}
+.pcard .price{font-size:46px;font-weight:800;line-height:1.25;color:var(--accent-dark);font-variant-numeric:tabular-nums}
+.pcard .price .u{font-size:16px;color:var(--muted);font-weight:700}
+.pcard .price-na{font-size:24px;font-weight:800;color:var(--faint)}
+.pcard p{font-size:14px;color:var(--muted);margin-top:8px}
+.pcard .src{margin-top:12px}
+.opt-row{display:flex;justify-content:space-between;gap:14px;padding:12px 2px;border-bottom:1px solid var(--hair);font-size:15px}
+.opt-row:last-child{border-bottom:none}
+.opt-row .ov{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note-card{background:var(--pale);border-radius:16px;padding:24px 28px;font-size:14px;color:#7c2d12;margin-top:8px}
+footer{background:#04060d;color:#94a3b8;padding:64px 0 40px;font-size:14px;margin-top:0}
+.foot-title{color:#fff;font-weight:800;font-size:19px;margin-bottom:10px}
+.foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:36px}
+footer a{color:#cbd5e1;text-decoration:none}
+footer ul{list-style:none}
+footer li{margin:6px 0}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:40px;padding-top:22px;font-size:12px;color:#64748b}
+.cta-band{text-align:center}
+.cta-band h2{font-size:36px;font-weight:800;line-height:1.4;margin:18px 0 14px}
+.cta-band .eyebrow{justify-items:center}
+.cta-band .eyebrow::after{margin-left:auto;margin-right:auto}
+.cta-band .lead{margin:0 auto}
+@media (max-width:720px){
+body{font-size:16px}
+section{padding:64px 0}
+h2.st{font-size:28px}
+.hero{padding:56px 0 64px}
+.hero h1{font-size:33px}
+.hero-grid{grid-template-columns:1fr;gap:36px}
+.hc-num{font-size:50px}
+.hero-card img{height:190px}
+.cards3,.ccards,.steps,.stats,.foot-grid{grid-template-columns:1fr}
+.pagehead{padding:48px 0 72px}
+.pagehead h1{font-size:30px}
+.bar-row{grid-template-columns:1fr;gap:6px}
+.bar-val{text-align:left}
+nav.main a:not(.btn){display:none}
+.ctable thead{display:none}
+.ctable,.ctable tbody,.ctable tr,.ctable td{display:block;width:100%}
+.ctable tr{padding:14px 18px;border-bottom:1px solid var(--hair)}
+.ctable tbody tr:nth-child(even){background:#fff}
+.ctable td{border:none;padding:3px 0}
+.ctable td::before{content:attr(data-label);display:block;font-size:11px;font-weight:700;color:var(--faint);letter-spacing:.08em}
+.ctable .p{white-space:normal}
+.src{white-space:normal}
+}
+</style>
+
+</head>
+<body>
+<header class="site"><div class="wrap hd-in">
+<a class="logo" href="/">フィットネスジム料金相場DB<small>FITNESS GYM PRICE DATABASE</small></a>
+<nav class="main">
+<a href="/menus/monthly/">月会費</a>
+<a href="/menus/initial/">入会時の費用</a>
+<a href="/menus/annual/">年額プラン</a>
+<a href="/ranking/">条件別ランキング</a>
+<a href="/faq/">よくある質問</a>
+<a class="btn small" href="/#companies">ジム別に見る</a>
+</nav>
+</div></header>
+
+
+<main>
+<div class="pagehead"><div class="wrap">
+<span class="eyebrow on-dark">CONDITION RANKING</span>
+<h1>総合診断・<span class="grad-text">条件別ランキング</span></h1>
+<p class="lead">月会費が安い順に、当サイトで料金データを確認できたジムを並べています。掲載は確認できた月会費・出典日時の範囲に限り、未確認の店舗や料金は含みません。最新の料金は各公式サイトでご確認ください。</p>
+</div></div>
+<div class="wrap"><div class="stats">
+<div class="stat"><div class="lab">収録ジム</div><div class="num">5<span class="u">社</span></div><div class="sub">料金データ11件＋オプション14件</div></div>
+<div class="stat"><div class="lab">月会費の中央値</div><div class="num">7,414<span class="u">円</span></div><div class="sub">収録4件（税込）</div></div>
+<div class="stat"><div class="lab">選べる条件</div><div class="num">5<span class="u">種類</span></div><div class="sub">確認できたデータの範囲のみ</div></div>
+<div class="stat"><div class="lab">データ確認日</div><div class="num" style="font-size:26px">2026-11-18</div><div class="sub">全件、公式サイトで確認</div></div>
+</div></div>
+<section style="padding-top:56px"><div class="wrap">
+<span class="eyebrow">Choose Conditions</span>
+<h2 class="st">条件を<span class="grad-text">選ぶ</span></h2>
+<p class="lead">条件は複数選べます。選んだ条件をすべて満たすジムだけを並べます。判定に使うデータが未確認のジムは順位に入れず、「データ不足」として別枠に表示します。</p>
+<div class="sim-card" style="margin-top:28px">
+<div class="chips" id="rank-conds" style="gap:12px">
+<button type="button" class="chip" data-cond="monthly" aria-pressed="true">月会費が安い</button>
+<button type="button" class="chip" data-cond="initial" aria-pressed="false">初期費用が安い</button>
+<button type="button" class="chip" data-cond="hours24" aria-pressed="false">24時間</button>
+<button type="button" class="chip" data-cond="muscle" aria-pressed="false">筋トレ重視</button>
+<button type="button" class="chip" data-cond="pool" aria-pressed="false">プール・スタジオ付き</button>
+</div>
+<div class="chips" id="rank-sort" style="margin-top:14px">
+<button type="button" class="chip" data-sort="cheap" aria-pressed="true">料金の安い順</button>
+<button type="button" class="chip" data-sort="name" aria-pressed="false">店舗名順</button>
+</div>
+<p class="sim-note">「初心者向け」「短期間」は条件として出していません。理由は下の「ランキングの見方と注意」をご覧ください。</p>
+</div>
+</div></section>
+<section class="soft"><div class="wrap">
+<span class="eyebrow">Condition Ranking</span>
+<h2 class="st">条件別<span class="grad-text">ランキング</span></h2>
+<div id="rank-result" aria-live="polite"></div>
+<div id="rank-insufficient" style="margin-top:24px"></div>
+<div class="note-card" id="rank-cta" style="margin-top:24px"><b>次の行動</b>：<a href="/#simulator">総額を確認する</a> ／ <a href="/ranking/">条件で診断する</a> ／ <a href="/#companies">公式サイトで最新料金を確認</a></div>
+</div></section>
+<section><div class="wrap">
+<span class="eyebrow">How To Read</span>
+<h2 class="st">ランキングの<span class="grad-text">見方と注意</span></h2>
+<div class="pcard"><p>月会費が安い順のランキングは、確認できた月会費の範囲に限ります。未確認の店舗や料金は含みません。同順位は店舗名順に並べています。</p>
+<p style="margin-top:10px">「初心者向け」は判定基準が未定義のため、条件として出していません。「初心者向け」と断定せず、事実項目（設備・営業時間等）の組み合わせでご覧ください。</p>
+<p style="margin-top:10px">「短期間」は短期プランの有無のデータが未確認のため、条件として出していません。出典が確認でき次第、条件に追加します。</p>
+<p style="margin-top:10px">24時間の判定は、各社の公式サイトにおける24時間営業の表記に基づきます。表記の根拠URLは各行の出典をご覧ください。筋トレ重視の判定は、マシン・フリーウェイト等の設備データに基づきます。設備の詳細な比較は行っていません。詳細は各社の公式サイトでご確認ください。プール・スタジオ付きの判定は、設備の有無のみです。利用条件は記載していません。</p>
+<p style="margin-top:10px">料金は各社の公式サイトの掲載値（確認日 2026-11-18）です。キャンペーン価格は含みません。最新の料金は各社の公式サイトでご確認ください。</p></div>
+<div class="tbl-card"><table class="ctable">
+<thead><tr><th>会社</th><th>料金（公式掲載）</th><th>税区分</th><th>備考</th><th>出典</th></tr></thead>
+<tbody><tr>
+<td data-label="会社"><span class="co"><a href="/companies/chocozap/">chocoZAP（チョコザップ）</a></span><br><span class="kind">24時間・セルフ型</span></td>
+<td data-label="料金"><span class="p">3,278円</span></td>
+<td data-label="税区分">税込（月額2,980円＋税）</td>
+<td data-label="備考"><span class="nt">月額定額プラン。全国の店舗で同額です。</span></td>
+<td data-label="出典"><span class="src"><a href="https://chocozap.jp/price" target="_blank" rel="noopener">公式：出典ページ</a><br>確認日 2026-11-18</span></td>
+</tr><tr>
+<td data-label="会社"><span class="co"><a href="/companies/fit365/">FIT365（フィット365）</a></span><br><span class="kind">24時間・低価格型</span></td>
+<td data-label="料金"><span class="p">3,278円</span></td>
+<td data-label="税区分">税込（月額2,980円＋税）</td>
+<td data-label="備考"><span class="nt">「2,980円会員」の基本料金。店舗によって会費が異なりますので、各店舗ページの確認が必要です（公式注記）。</span></td>
+<td data-label="出典"><span class="src"><a href="https://fit365.jp/menu/" target="_blank" rel="noopener">公式：出典ページ</a><br>確認日 2026-11-18</span></td>
+</tr><tr>
+<td data-label="会社"><span class="co"><a href="/companies/anytime/">エニタイムフィットネス</a></span><br><span class="kind">24時間・全店相互利用型</span></td>
+<td data-label="料金"><span class="na">店舗ごとに異なる</span></td>
+<td data-label="税区分">—</td>
+<td data-label="備考"><span class="nt">公式FAQで「月会費は店舗によって異なる」と案内されており、全国一律の料金は公表されていません。</span></td>
+<td data-label="出典"><span class="src"><a href="https://www.anytimefitness.co.jp/faq/" target="_blank" rel="noopener">公式：出典ページ</a><br>確認日 2026-11-18</span></td>
+</tr><tr>
+<td data-label="会社"><span class="co"><a href="/companies/konami/">コナミスポーツクラブ</a></span><br><span class="kind">総合型（プール・スタジオ・温浴）</span></td>
+<td data-label="料金"><span class="p">12,680円</span></td>
+<td data-label="税区分">税込</td>
+<td data-label="備考"><span class="nt">「好きなだけフリー」（回数制限なし）のカテゴリⅠの料金です。カテゴリⅡは13,980円／Ⅲは16,580円／Ⅳは19,080円です。</span></td>
+<td data-label="出典"><span class="src"><a href="https://www.konami.com/sportsclub/riyo/monthly_plan.html" target="_blank" rel="noopener">公式：出典ページ</a><br>確認日 2026-11-18</span></td>
+</tr><tr>
+<td data-label="会社"><span class="co"><a href="/companies/goldsgym/">ゴールドジム</a></span><br><span class="kind">本格トレーニング型</span></td>
+<td data-label="料金"><span class="p">11,550円</span></td>
+<td data-label="税区分">税込（10,500円＋税）</td>
+<td data-label="備考"><span class="nt">レギュラーメンバー（フルタイム・全営業時間）の料金例です。イースト東京店の公式料金表より。店舗により異なります。</span></td>
+<td data-label="出典"><span class="src"><a href="https://www.goldsgym.jp/shop/east-tokyo/" target="_blank" rel="noopener">公式：出典ページ</a><br>確認日 2026-11-18</span></td>
+</tr></tbody></table></div>
+<p style="font-size:13px;color:var(--faint);margin-top:12px">※ 料金は各社の公式サイトの掲載値です。キャンペーン価格は含みません。店舗や施設カテゴリで料金が異なる場合は、その旨を備考に明記しています。</p>
+<div class="note-card" style="margin-top:24px"><b>次の行動</b>：<a href="/#simulator">総額を確認する</a> ／ <a href="/ranking/">条件で診断する</a> ／ <a href="/#companies">公式サイトで最新料金を確認</a></div>
+</div></section>
+<section class="soft"><div class="wrap">
+<span class="eyebrow">Next Actions</span>
+<h2 class="st">ほかの料金も見る</h2>
+<div class="cards3"><article class="mcard">
+<span class="eyebrow" style="font-size:12px">MONTHLY FEE</span>
+<h3>月会費</h3>
+<p>各社の「回数制限なし」で通える基本プランの月会費です。店舗や施設カテゴリで料金が変わる会社は、その条件を各データに明記しています。</p>
+<div class="big"><span class="grad-text">7,414</span><span class="u">円（中央値）</span></div>
+<div class="range">収録4件 ／ 3,278円〜12,680円</div>
+<div class="go"><a class="btn small light" href="/menus/monthly/">会社別に比べる</a></div>
+</article><article class="mcard">
+<span class="eyebrow" style="font-size:12px">TYPES</span>
+<h3>種類別に見る</h3>
+<p>24時間型・総合型・低価格型・パーソナルの4分類でジム料金を整理しています。業態が違う料金は同じ中央値に混ぜません。</p>
+<div class="big"><span class="grad-text">4</span><span class="u">分類</span></div>
+<div class="range">収録5社 ／ パーソナルは収録なし</div>
+<div class="go"><a class="btn small light" href="/types/">種類別に見る</a></div>
+</article><article class="mcard">
+<span class="eyebrow" style="font-size:12px">SIMULATOR</span>
+<h3>初年度総額を計算する</h3>
+<p>週の利用回数と継続期間（3・6・12か月）から、総額と1回あたりのコストを計算します。「月会費が安い」と「実質お得」を分けて比べられます。</p>
+<div class="go"><a class="btn small light" href="/#simulator">初年度総額を計算する</a></div>
+</article></div>
+</div></section>
+</main>
+
+
+<footer><div class="wrap">
+<div class="foot-grid">
+<div>
+<div class="foot-title">フィットネスジム料金相場データベース</div>
+<p>大手フィットネスジムの公式サイトに掲載された料金だけを集めた、無料の料金相場データベースです。掲載料金は各社の公式情報に基づきます。最新の料金とキャンペーンは各社の公式サイトでご確認ください。</p>
+</div>
+<div><div class="foot-title" style="font-size:15px">料金メニュー</div><ul><li><a href="/menus/monthly/">月会費</a></li><li><a href="/menus/initial/">入会時にかかる費用</a></li><li><a href="/menus/annual/">年額プラン・年額費用</a></li><li><a href="/ranking/">条件別ランキング</a></li><li><a href="/types/">種類別に見る</a></li><li><a href="/faq/">よくある質問</a></li><li><a href="/about/">このサイトについて</a></li></ul></div>
+<div><div class="foot-title" style="font-size:15px">収録ジム</div><ul><li><a href="/companies/chocozap/">chocoZAP（チョコザップ）</a></li><li><a href="/companies/fit365/">FIT365（フィット365）</a></li><li><a href="/companies/anytime/">エニタイムフィットネス</a></li><li><a href="/companies/konami/">コナミスポーツクラブ</a></li><li><a href="/companies/goldsgym/">ゴールドジム</a></li></ul></div>
+</div>
+<div class="ad-slot"><span style="display:inline-block;border:1px solid #8a846e;border-radius:4px;padding:0 6px;margin-right:8px;font-size:11px;">PR</span>パーソナルジムを検討中なら <a href="https://px.a8.net/svt/ejp?a8mat=4BGV64+1H0782+3D3Q+5YJRM" rel="sponsored noopener" target="_blank" style="color:#5a5340;font-weight:700;text-decoration:underline;">RIZAPの無料カウンセリングを見る</a><p style="margin:8px 0 0;font-size:11px;color:#8a846e;">※本ページはプロモーションを含みます</p></div>
+<div class="foot-bottom">運営：フィットネスジム料金相場データベース運営事務局 ／ 料金データ確認日：2026-11-18 ／ 本サイトは各ジムの運営会社とは関係のない独立した情報サイトです。</div>
+</div></footer>
+
+<script>
+(function(){
+var GYMS=[
+{id:'chocozap',name:'chocoZAP（チョコザップ）',nameOrder:4,type:'24時間・セルフ型',monthly:3278,monthlyTax:'税込（月額2,980円＋税）',monthlyNote:'月額定額プラン。全国の店舗で同額です。',initial:0,initialNote:'入会金・事務手数料は不要です（初回入会に限る）。',h24:true,h24Note:'24時間利用できます。',muscle:'トレーニングマシン',muscleNote:'使い放題の対象はトレーニングマシンです。',pool:null,poolNote:'',src:'https://chocozap.jp/price',company:'/companies/chocozap/'},
+{id:'fit365',name:'FIT365（フィット365）',nameOrder:5,type:'24時間・低価格型',monthly:3278,monthlyTax:'税込（月額2,980円＋税）',monthlyNote:'「2,980円会員」の基本料金。店舗によって会費が異なりますので、各店舗ページの確認が必要です（公式注記）。',initial:5500,initialNote:'会員カード発行料。入会時のみ支払います。',h24:true,h24Note:'365日・24時間営業です。',muscle:null,muscleNote:'',pool:null,poolNote:'',src:'https://fit365.jp/menu/',company:'/companies/fit365/'},
+{id:'anytime',name:'エニタイムフィットネス',nameOrder:1,type:'24時間・全店相互利用型',monthly:null,monthlyTax:'—',monthlyNote:'公式FAQで「月会費は店舗によって異なる」と案内されており、全国一律の料金は公表されていません。',initial:5500,initialNote:'セキュリティキー発行手数料。入会金の設定はありません（公式FAQ）。',h24:true,h24Note:'24時間営業のジムです（公式FAQ）。',muscle:null,muscleNote:'',pool:null,poolNote:'',src:'https://www.anytimefitness.co.jp/faq/',company:'/companies/anytime/'},
+{id:'konami',name:'コナミスポーツクラブ',nameOrder:2,type:'総合型（プール・スタジオ・温浴）',monthly:12680,monthlyTax:'税込',monthlyNote:'「好きなだけフリー」（回数制限なし）のカテゴリⅠの料金です。カテゴリⅡは13,980円／Ⅲは16,580円／Ⅳは19,080円です。',initial:5500,initialNote:'登録料。店頭入会の場合は会員証発行手数料1,100円が別途必要です（WEB入会は不要）。',h24:null,h24Note:'',muscle:null,muscleNote:'',pool:true,poolNote:'プール・スタジオ・温浴まで備える総合型です。',src:'https://www.konami.com/sportsclub/riyo/monthly_plan.html',company:'/companies/konami/'},
+{id:'goldsgym',name:'ゴールドジム',nameOrder:3,type:'本格トレーニング型',monthly:11550,monthlyTax:'税込（10,500円＋税）',monthlyNote:'レギュラーメンバー（フルタイム・全営業時間）の料金例です。イースト東京店の公式料金表より。店舗により異なります。',initial:5500,initialNote:'入会登録料。郡山店・フランチャイズ店は入会金が異なります（公式注記）。',h24:null,h24Note:'',muscle:'フリーウエイト・マシン',muscleNote:'フリーウエイトやマシンの充実で知られる本格派のトレーニングジムです。',pool:null,poolNote:'',src:'https://www.goldsgym.jp/shop/east-tokyo/',company:'/companies/goldsgym/'}
+];
+var CONDS={
+monthly:{label:'月会費が安い',match:function(g){return g.monthly!==null;},sort:function(a,b){return (a.monthly-b.monthly)||nameCmp(a,b);},why:function(g){return '月会費 '+fmt(g.monthly)+'円（'+g.monthlyTax+'）。'+g.monthlyNote;},lack:'月会費が未確認のため順位外です。'},
+initial:{label:'初期費用が安い',match:function(g){return g.initial!==null;},sort:function(a,b){return (a.initial-b.initial)||nameCmp(a,b);},why:function(g){return '入会時の費用 '+fmt(g.initial)+'円（税込）。'+g.initialNote;},lack:'入会時の費用が未確認のため順位外です。'},
+hours24:{label:'24時間',match:function(g){return g.h24===true;},sort:null,why:function(g){return g.h24Note;},lack:'24時間営業の表記が収録データでは未確認のため順位外です。'},
+muscle:{label:'筋トレ重視',match:function(g){return g.muscle!==null;},sort:function(a,b){return (a.monthly-b.monthly)||nameCmp(a,b);},why:function(g){return '設備：'+g.muscle+'。'+g.muscleNote;},lack:'筋トレ設備（マシン・フリーウェイト等）の確認データがないため順位外です。'},
+pool:{label:'プール・スタジオ付き',match:function(g){return g.pool===true;},sort:function(a,b){return (a.monthly-b.monthly)||nameCmp(a,b);},why:function(g){return g.poolNote;},lack:'プール・スタジオ付きの確認データがないため順位外です。'}
+};
+function fmt(n){return n.toLocaleString('ja-JP');}
+function nameCmp(a,b){return a.nameOrder-b.nameOrder;}
+function $(id){return document.getElementById(id);}
+function selectedConds(){var out=[];document.querySelectorAll('#rank-conds .chip').forEach(function(c){if(c.getAttribute('aria-pressed')==='true'){out.push(c.getAttribute('data-cond'));}});return out;}
+function selectedSort(){var b=document.querySelector('#rank-sort .chip[aria-pressed="true"]');return b?b.getAttribute('data-sort'):'cheap';}
+function render(){
+var conds=selectedConds();
+var res=$('rank-result'),ins=$('rank-insufficient'),cta=$('rank-cta');
+if(conds.length===0){res.innerHTML='<p class="sim-empty">条件を1つ以上選んでください。</p>';ins.innerHTML='';cta.style.display='none';return;}
+cta.style.display='';
+var list=GYMS.filter(function(g){return conds.every(function(c){return CONDS[c].match(g);});});
+var lack=GYMS.filter(function(g){return !conds.every(function(c){return CONDS[c].match(g);});});
+if(selectedSort()==='name'){list.sort(nameCmp);}
+else{var key=conds.indexOf('monthly')>=0?'monthly':(conds.indexOf('initial')>=0?'initial':null);if(key&&CONDS[key].sort){list.sort(CONDS[key].sort);}}
+if(list.length===0){
+res.innerHTML='<p class="sim-empty">該当なし：選んだ条件をすべて満たすジムは、確認できたデータの範囲にはありませんでした。条件を減らして再度お試しください。</p>';
+cta.style.display='none';
+}else{
+var prevVal=null,prevRank=0;
+var rows=list.map(function(g,i){
+var val=(conds.indexOf('monthly')>=0)?g.monthly:(conds.indexOf('initial')>=0?g.initial:null);
+var rank=(val!==null&&val===prevVal)?prevRank:(i+1);
+if(val!==null){prevVal=val;prevRank=rank;}
+var why=conds.map(function(c){return CONDS[c].why(g);}).join(' ');
+var mcell=g.monthly===null?'<span class="na">店舗ごとに異なる</span>':'<span class="p">'+fmt(g.monthly)+'円</span>';
+var icell=g.initial===null?'<span class="na">未確認</span>':fmt(g.initial)+'円';
+return '<tr><td data-label="順位"><b>'+rank+'位</b></td><td data-label="ジム"><span class="co"><a href="'+g.company+'">'+g.name+'</a></span><br><span class="kind">'+g.type+'</span></td><td data-label="月会費">'+mcell+'<br><span class="nt">'+g.monthlyTax+'</span></td><td data-label="入会時の費用">'+icell+'</td><td data-label="判定の根拠"><span class="nt">'+why+'</span></td><td data-label="出典"><span class="src"><a href="'+g.src+'" target="_blank" rel="noopener">公式：出典ページ</a><br>確認日 2026-11-18</span></td></tr>';
+}).join('');
+res.innerHTML='<div class="tbl-card"><table class="ctable"><thead><tr><th>順位</th><th>ジム</th><th>月会費</th><th>入会時の費用</th><th>判定の根拠</th><th>出典</th></tr></thead><tbody>'+rows+'</tbody></table></div><p style="font-size:13px;color:var(--faint);margin-top:12px">※ 料金は各社の公式サイトの掲載値です。キャンペーン価格は含みません。店舗や施設カテゴリで料金が異なる場合は、その旨を備考に明記しています。条件：'+conds.map(function(c){return CONDS[c].label;}).join(' ＋ ')+' ／ 並び替え：'+(selectedSort()==='name'?'店舗名順':'料金の安い順')+'</p>';
+}
+if(lack.length>0){
+var items=lack.map(function(g){
+var reasons=conds.filter(function(c){return !CONDS[c].match(g);}).map(function(c){return CONDS[c].label+'：'+CONDS[c].lack;}).join(' ');
+return '<li style="margin:6px 0"><b>'+g.name+'</b>（'+g.type+'）— '+reasons+'</li>';
+}).join('');
+ins.innerHTML='<div class="note-card"><b>データ不足（順位外）</b><ul style="margin:8px 0 0 18px">'+items+'</ul><p style="margin-top:8px">判定に使うデータが未確認のジムは順位に入れていません。最新の料金は各社の公式サイトでご確認ください。</p></div>';
+}else{ins.innerHTML='';}
+}
+document.querySelectorAll('#rank-conds .chip').forEach(function(c){c.addEventListener('click',function(){c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')==='true'?'false':'true');render();});});
+document.querySelectorAll('#rank-sort .chip').forEach(function(c){c.addEventListener('click',function(){document.querySelectorAll('#rank-sort .chip').forEach(function(x){x.setAttribute('aria-pressed','false');});c.setAttribute('aria-pressed','true');render();});});
+render();
+})();
+</script>
+
+</body>
+</html>
