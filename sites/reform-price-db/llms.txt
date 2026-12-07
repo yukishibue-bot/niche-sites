@@ -17,3 +17,7 @@
 - FAQ: https://reform-price-db.vercel.app/faq/
 - このサイトについて（出典・算出方法）: https://reform-price-db.vercel.app/about/
 - 費用目安ツール（部位×工事内容・見積チェック）: https://reform-price-db.vercel.app/tools/estimator/
+- 対面キッチン化の費用相場: https://reform-price-db.vercel.app/detail/kitchen-taimen/
+- 食洗機追加の費用相場（費用は公表なし）: https://reform-price-db.vercel.app/detail/dishwasher/
+- ユニットバス交換の費用相場: https://reform-price-db.vercel.app/detail/unit-bath/
+- 見積書の項目チェック（見積もり診断）: https://reform-price-db.vercel.app/tools/estimate-check/
