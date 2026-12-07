@@ -124,7 +124,6 @@ table.cmp td .cond{display:block;font-size:.8rem;color:var(--mut);font-weight:40
 .note-box ul{margin:8px 0 0 1.2em}
 .note-box li{font-size:.95rem;margin-top:6px}
 .src{font-size:.88rem;color:var(--mut);margin-top:18px}
-.ad-slot{border:1.5px dashed #C9D4E0;border-radius:16px;color:#8CA0B5;text-align:center;padding:26px;font-size:.85rem;background:#FBFCFD}
 .crumb{font-size:.85rem;color:var(--mut);padding:22px 0 0}
 .crumb a{color:var(--mut)}
 .page-hero{background:radial-gradient(900px 420px at 85% -10%,rgba(42,157,143,.20),transparent 60%),var(--dark);color:#CBD5E1;padding:64px 0 72px}
@@ -137,6 +136,14 @@ footer.site a{color:#CBD5E1}
 footer.site .f-logo{color:#fff;font-weight:800;font-size:1.05rem}
 footer.site nav{display:flex;gap:22px;flex-wrap:wrap}
 footer.site .copy{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);font-size:.82rem}
+
+.sim-box{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:30px}
+.sim-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--pale2)}
+.sim-row:last-of-type{border-bottom:none}
+.sim-label{font-weight:800;color:var(--ink);min-width:110px}
+.sim-opts{display:flex;gap:10px;flex-wrap:wrap}
+.sim-opts button{height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:.95rem;color:var(--ink);cursor:pointer}
+.sim-opts button.active{background:var(--grad);color:#fff;border-color:transparent}
 @media (max-width:720px){
   html{font-size:16px}
   section{padding:64px 0}
@@ -161,6 +168,7 @@ footer.site .copy{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255
 <nav class="main">
 <a href="/#companies">チェーン別料金</a>
 <a href="/#axes">時間別の比較</a>
+<a href="/#categories">施術別に探す</a>
 <a href="/faq/">よくある質問</a>
 <a href="/about/">このサイトについて</a>
 </nav>
@@ -192,6 +200,37 @@ footer.site .copy{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255
 </div>
 </div></div>
 
+<section id="simulator"><div class="wrap">
+<div class="sec-head">
+<div class="eyebrow">TOTAL SIMULATOR</div><div class="rule"></div>
+<h2>60分3,960円は本当？<span class="grad-text">指名料・延長・オプションまで入れた総額</span>で比べる</h2>
+<p>受けたい時間と、指名・延長・オプションの有無を選ぶと、収録データからチェーン別の総額目安を表示します。コース料金・指名料・延長料金・オプションを分けて示し、時間単価（1時間あたり）も並べます。初回価格は4社いずれの公式ページでも確認できなかったため「公表なし」と表示しています。</p>
+</div>
+<div class="sim-box">
+<div class="sim-row"><span class="sim-label">受けたい時間</span><span class="sim-opts" data-sim-group="time">
+<button type="button" data-sim-value="30">30分</button><button type="button" data-sim-value="45">45分</button><button type="button" data-sim-value="60" class="active">60分</button><button type="button" data-sim-value="75">75分</button><button type="button" data-sim-value="90">90分</button><button type="button" data-sim-value="120">120分</button>
+</span></div>
+<div class="sim-row"><span class="sim-label">指名</span><span class="sim-opts" data-sim-group="nom">
+<button type="button" data-sim-value="0" class="active">なし</button><button type="button" data-sim-value="1">あり</button>
+</span></div>
+<div class="sim-row"><span class="sim-label">延長</span><span class="sim-opts" data-sim-group="ext">
+<button type="button" data-sim-value="0" class="active">なし</button><button type="button" data-sim-value="1">あり</button>
+</span></div>
+<div class="sim-row"><span class="sim-label">オプション</span><span class="sim-opts" data-sim-group="opt">
+<button type="button" data-sim-opt="head">ヘッドスパ30分（+2,530円・ヴィラのみ）</button><button type="button" data-sim-opt="ashi">足つぼリフレ30分（+2,530円・ヴィラのみ）</button>
+</span></div>
+<table class="cmp" style="margin-top:22px"><thead><tr><th>チェーン</th><th>価格区分</th><th>コース料金</th><th>指名料</th><th>延長料金</th><th>オプション</th><th>総額目安</th><th>時間単価</th></tr></thead><tbody id="sim-results"></tbody></table>
+<p class="src">総額目安は収録データからの算出のみです。確認できなかった料金は含めていません。総額 ＝ 基本料金 ＋ 指名料 ＋ 延長料金 ＋ オプション合計。時間単価 ＝ 総額 ÷ 施術時間（分）× 60（円／時間）。アジアンリラクゼーション ヴィラの料金は公式店舗ページの表示価格で、税込の明記がありません。税込表示の3社と同列には比べられません。</p>
+<div class="note-box" style="margin-top:18px"><ul>
+<li>初回価格は、4社いずれの公式ページでも確認できませんでした。初回割引の適用条件も公表なしのため、初回価格の行は「公表なし」と表示しています。最新の初回条件は各社の公式ページでご確認ください。</li>
+<li>オプションは、アジアンリラクゼーション ヴィラの公式ページで確認できたヘッドスパ30分2,530円・足つぼリフレ30分2,530円の2件のみです。どちらも単独では利用できないオプションです。他社のオプション料金は確認できていません。</li>
+<li>指名料は、みんなのてもみのみ金額が確認できています（スタッフにより330〜550円）。もみの匠の指名料は店舗により異なるため金額を出していません。もみかる・ヴィラの指名料は収録していません。</li>
+<li>延長料金は、みんなのてもみ（ボディケア延長10分700円）と、もみの匠（ボディ延長15分1,100円）のみ確認できています。もみかる・ヴィラの延長料金は収録していません。</li>
+<li>その時間のコース料金が収録されていないチェーンは、総額を算出できません（「―」で表示）。</li>
+</ul></div>
+</div>
+</div></section>
+
 <section id="momihogushi60"><div class="wrap">
 <div class="sec-head">
 <div class="eyebrow">FULL BODY 60 MIN</div><div class="rule"></div>
@@ -200,7 +239,6 @@ footer.site .copy{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255
 </div>
 <table class="cmp"><thead><tr><th>会社</th><th>コース</th><th>条件</th><th>料金</th></tr></thead><tbody><tr><td data-label="会社"><a href="/companies/momikaru/">もみかる</a></td><td data-label="コース">全身もみほぐし</td><td data-label="条件">通常料金（税込）</td><td data-label="料金" class=price>3,800円</td></tr><tr><td data-label="会社"><a href="/companies/momi-takumi/">もみの匠</a></td><td data-label="コース">ボディケア</td><td data-label="条件">通常料金（税込）</td><td data-label="料金" class=price>3,960円</td></tr><tr><td data-label="会社"><a href="/companies/asian-villa/">アジアンリラクゼーション ヴィラ</a></td><td data-label="コース">もみほぐし</td><td data-label="条件">通常料金（公式ページ表示価格）</td><td data-label="料金" class=price>3,960円</td></tr><tr><td data-label="会社"><a href="/companies/minna-temomi/">みんなのてもみ</a></td><td data-label="コース">ボディケア</td><td data-label="条件">通常料金（税込）</td><td data-label="料金" class=price>4,200円</td></tr></tbody></table>
 <p class="src">出典：各社の公式料金ページ（2026-11-19確認）。アジアンリラクゼーション ヴィラは宇治小倉店の店舗ページの表示価格です。店舗により料金が異なる場合があります。</p>
-<div class="ad-slot" style="margin-top:28px">広告（PR）</div>
 </div></section>
 
 <section class="pale" id="companies"><div class="wrap">
@@ -236,7 +274,7 @@ footer.site .copy{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255
 <div class="sec-head">
 <div class="eyebrow">COMPARE BY TIME</div><div class="rule"></div>
 <h2>時間の長さで<span class="grad-text">横断比較</span>する</h2>
-<p>30分・45分・60分・90分・120分の時間ごとに、各社の料金を横並びにしました。中央値は収録データから算出しています。</p>
+<p>30分・45分・60分・75分・90分・120分の時間ごとに、各社の料金を横並びにしました。中央値は収録データから算出しています。</p>
 </div>
 <div class="axis-grid"><article class="axis-card">
 <div class="num">01</div>
@@ -268,7 +306,67 @@ footer.site .copy{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255
 <div class="med"><span style="font-size:.85rem;color:var(--mut)">中央値</span><br><b>7,920円</b></div>
 <p>収録 3件／最安 7,300円〜最高 7,920円</p>
 <p style="margin-top:12px"><a class="more" href="/courses/momihogushi-120/" style="font-weight:700">この時間で比較する →</a></p>
+</article>
+<article class="axis-card">
+<div class="num">06</div>
+<h3>もみほぐし 75分</h3>
+<div class="med"><span style="font-size:.85rem;color:var(--mut)">収録2件</span><br><b style="font-size:1.5rem">4,700円〜4,950円</b></div>
+<p>もみかる 4,700円／ヴィラ 4,950円（ヴィラは表示価格・税込の明記なし）。75分コースがあるのは2社のみです。もみの匠は店舗により刻みが異なり、戸塚店ではボディケア40分3,270円（税込）の案内があります。</p>
+<p style="margin-top:12px"><a class="more" href="#simulator" style="font-weight:700">総額シミュレーターで比べる →</a></p>
 </article></div>
+<div class="note-box" style="margin-top:28px">
+<p style="font-weight:700;color:var(--ink)">部分コース・オプションで比較する</p>
+<ul>
+<li><a href="/courses/foot-care/">フットケアの料金比較 →</a>（みんなのてもみ・もみの匠の公式料金）</li>
+<li><a href="/courses/thai/">タイ古式マッサージの料金比較 →</a>（ヴィラ・男女別料金）</li>
+<li><a href="/courses/shoulder/">肩こり・首こりマッサージの料金相場 →</a>（全身もみほぐし・ボディケア、60分4件）</li>
+<li><a href="/courses/ashitsubo/">足つぼマッサージの料金相場 →</a>（もみかる・ヴィラ）</li>
+<li><a href="/courses/oil/">オイルマッサージの料金相場 →</a>（もみかる・アロマリンパ）</li>
+<li><a href="/courses/head-spa/">ヘッドスパの料金相場 →</a>（ヴィラ・30分オプション）</li>
+</ul>
+<p style="margin-top:10px">もみかるのヘッドコース・ハンドコースは、他のコースとの併用のみの案内です（単独では利用できません）。ヴィラのヘッドスパ・足つぼリフレもオプションメニューです。</p>
+</div>
+</div></section>
+
+<section class="pale" id="categories"><div class="wrap">
+<div class="sec-head">
+<div class="eyebrow">BY TREATMENT</div><div class="rule"></div>
+<h2>施術の種類別に<span class="grad-text">料金を比べる</span></h2>
+<p>肩こり・首こり／足つぼ／タイ古式／オイル／ヘッドスパの5つの施術別に、公式料金を並べました。施術の種類を混ぜず、カテゴリごとに分けています。各ページでは30分・60分・90分で絞り込めます。</p>
+</div>
+<div class="cards"><article class="card">
+<span class="type">肩こり・首こり</span>
+<h3>肩こり・首こりマッサージ</h3>
+<p>全身もみほぐし・ボディケアの全身向けコースを、肩こり・首こり目的の代表として整理。60分は4件の収録です。</p>
+<div class="price-line"><span>全身60分（通常）<br><b>3,800円〜4,200円</b></span><a class="more" href="/courses/shoulder/">料金を比べる →</a></div>
+</article><article class="card">
+<span class="type">足つぼ</span>
+<h3>足つぼマッサージ（反射区）</h3>
+<p>施術部位が足のみのコース。もみかるの足つぼコースと、ヴィラの足つぼリフレ（オプション）を並べました。</p>
+<div class="price-line"><span>60分（通常）<br><b>5,200円</b></span><a class="more" href="/courses/ashitsubo/">料金を比べる →</a></div>
+</article><article class="card">
+<span class="type">タイ古式</span>
+<h3>タイ古式マッサージ</h3>
+<p>ストレッチの要素を含む施術。扱うのはヴィラのみで、女性と男性で料金が分かれています。</p>
+<div class="price-line"><span>60分（通常）<br><b>女性4,260円／男性4,950円</b></span><a class="more" href="/courses/thai/">料金を比べる →</a></div>
+</article><article class="card">
+<span class="type">オイル</span>
+<h3>オイルマッサージ（アロマリンパ）</h3>
+<p>確認できたオイル系のコースは、もみかるの至福のアロマリンパコースのみです。</p>
+<div class="price-line"><span>60分（通常）<br><b>5,500円</b></span><a class="more" href="/courses/oil/">料金を比べる →</a></div>
+</article><article class="card">
+<span class="type">ヘッドスパ</span>
+<h3>ヘッドスパ</h3>
+<p>頭部のみの施術。確認できたのはヴィラの30分コース（オプション）のみで、60分・90分の収録はありません。</p>
+<div class="price-line"><span>30分（オプション）<br><b>2,530円</b></span><a class="more" href="/courses/head-spa/">料金を比べる →</a></div>
+</article></div>
+<div class="note-box" style="margin-top:28px">
+<p style="font-weight:700;color:var(--ink)">収録の薄いカテゴリ（60分の件数）</p>
+<ul>
+<li>60分で0〜1件しか収録できていないカテゴリがあります。ヘッドスパ0件・足つぼ1件・オイル1件です。確認できた料金のみを掲載し、未確認の料金は推測で補っていません。公式ページで料金が確認でき次第、追加します。</li>
+<li>地域・店舗別に見る場合は<a href="/areas/">地域別店舗ページ</a>をご覧ください。確認できた店舗は水戸店・戸塚店・宇治小倉店の3店舗のみです。</li>
+</ul>
+</div>
 </div></section>
 
 <section class="dark"><div class="wrap">
@@ -301,11 +399,86 @@ footer.site .copy{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255
 <nav>
 <a href="/#companies">チェーン別料金</a>
 <a href="/#axes">時間別の比較</a>
+<a href="/#categories">施術別に探す</a>
+<a href="/areas/">地域別店舗</a>
 <a href="/faq/">よくある質問</a>
 <a href="/about/">このサイトについて</a>
 </nav>
 </div>
 <div class="copy">運営：マッサージ料金相場データベース運営事務局｜料金データ確認日：2026-11-19｜掲載料金は各社の公式ページで確認したものです。最新情報は各社の公式ページでご確認ください。</div>
 </div></footer>
+<script>
+(function(){
+var DATA=[
+ {name:"みんなのてもみ",url:"/companies/minna-temomi/",course:{30:2100,60:4200,90:6300},tax:"税込",nom:{min:330,max:550},ext:{label:"ボディケア延長10分",fee:700},opts:null},
+ {name:"もみの匠",url:"/companies/momi-takumi/",course:{30:2420,60:3960,90:5940,120:7920},tax:"税込",nom:{note:"店舗により異なる"},ext:{label:"ボディ延長15分",fee:1100},opts:null},
+ {name:"もみかる",url:"/companies/momikaru/",course:{30:2200,45:2890,60:3800,75:4700,90:5600,120:7300},tax:"税込",nom:null,ext:null,opts:null},
+ {name:"アジアンリラクゼーション ヴィラ",url:"/companies/asian-villa/",course:{60:3960,75:4950,90:5940,120:7920},tax:"表示価格（税込の明記なし）",nom:null,ext:null,opts:{head:{label:"ヘッドスパ30分",fee:2530},ashi:{label:"足つぼリフレ30分",fee:2530}}}
+];
+var state={time:60,nom:0,ext:0,opts:{head:false,ashi:false}};
+function fmt(n){return n.toLocaleString("ja-JP")+"円";}
+function fmtRange(a,b){return a===b?fmt(a):fmt(a)+"〜"+fmt(b);}
+function hourly(total,minutes){return Math.round(total/minutes*60);}
+function render(){
+ var tb=document.getElementById("sim-results"); if(!tb) return;
+ var out="";
+ DATA.forEach(function(c){
+  var course=c.course[state.time];
+  var courseCell,nomCell,extCell,optCell,totalCell,hourCell;
+  var optTotal=0;
+  if(c.opts){
+   var parts=[];
+   Object.keys(state.opts).forEach(function(k){
+    if(state.opts[k]){ optTotal+=c.opts[k].fee; parts.push(c.opts[k].label+" +"+fmt(c.opts[k].fee)); }
+   });
+   optCell=parts.length?parts.join("<br>"):"―（なし）";
+  } else {
+   optCell=(state.opts.head||state.opts.ashi)?"対象外<span class=\"cond\">このオプションはヴィラのみ</span>":"―";
+  }
+  if(course==null){
+   courseCell="―"; nomCell="―"; extCell="―"; optCell="―";
+   totalCell="―<span class=\"cond\">この時間のコース料金は収録なし</span>";
+   hourCell="―";
+  } else {
+   courseCell=fmt(course)+"<span class=\"cond\">通常料金（"+c.tax+"）</span>";
+   var total=course, note="";
+   if(state.nom===0){ nomCell="―（なし）"; }
+   else if(c.nom&&c.nom.min!=null){ nomCell=fmt(c.nom.min)+"〜"+fmt(c.nom.max)+"<span class=\"cond\">スタッフにより異なる</span>"; total=[course+c.nom.min,course+c.nom.max]; }
+   else if(c.nom&&c.nom.note){ nomCell="店舗により異なる<span class=\"cond\">金額の案内なし</span>"; note="指名料は含んでいません"; }
+   else { nomCell="収録なし"; note="指名料は収録なしのため含んでいません"; }
+   if(state.ext===0){ extCell="―（なし）"; }
+   else if(c.ext){ extCell=fmt(c.ext.fee)+"<span class=\"cond\">"+c.ext.label+"</span>"; total=Array.isArray(total)?[total[0]+c.ext.fee,total[1]+c.ext.fee]:total+c.ext.fee; }
+   else { extCell="収録なし"; if(!note) note="延長料金は収録なしのため含んでいません"; }
+   if(optTotal>0){ total=Array.isArray(total)?[total[0]+optTotal,total[1]+optTotal]:total+optTotal; }
+   else if((state.opts.head||state.opts.ashi)&&!c.opts){ if(!note) note="オプションはヴィラのみのため含んでいません"; }
+   totalCell=Array.isArray(total)?fmtRange(total[0],total[1]):fmt(total);
+   if(note) totalCell+="<span class=\"cond\">"+note+"</span>";
+   var h=Array.isArray(total)?[hourly(total[0],state.time),hourly(total[1],state.time)]:hourly(total,state.time);
+   hourCell=Array.isArray(h)?fmtRange(h[0],h[1]):fmt(h);
+   hourCell+="<span class=\"cond\">円／時間</span>";
+  }
+  out+="<tr><td data-label=\"チェーン\"><a href=\""+c.url+"\">"+c.name+"</a></td><td data-label=\"価格区分\">通常</td><td data-label=\"コース料金\" class=\"price\">"+courseCell+"</td><td data-label=\"指名料\">"+nomCell+"</td><td data-label=\"延長料金\">"+extCell+"</td><td data-label=\"オプション\">"+optCell+"</td><td data-label=\"総額目安\" class=\"price\">"+totalCell+"</td><td data-label=\"時間単価\" class=\"price\">"+hourCell+"</td></tr>";
+  out+="<tr><td data-label=\"チェーン\"><a href=\""+c.url+"\">"+c.name+"</a></td><td data-label=\"価格区分\">初回</td><td data-label=\"コース料金\">公表なし<span class=\"cond\">公式ページで初回価格を確認できず</span></td><td data-label=\"指名料\">公表なし</td><td data-label=\"延長料金\">公表なし</td><td data-label=\"オプション\">公表なし</td><td data-label=\"総額目安\" class=\"price\">公表なし</td><td data-label=\"時間単価\" class=\"price\">公表なし</td></tr>";
+ });
+ tb.innerHTML=out;
+}
+document.querySelectorAll("#simulator [data-sim-group]").forEach(function(g){
+ g.addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b) return;
+  if(g.getAttribute("data-sim-group")==="opt"){
+   var k=b.getAttribute("data-sim-opt");
+   state.opts[k]=!state.opts[k];
+   b.classList.toggle("active",state.opts[k]);
+  } else {
+   g.querySelectorAll("button").forEach(function(x){x.classList.remove("active");});
+   b.classList.add("active");
+   state[g.getAttribute("data-sim-group")]=parseInt(b.getAttribute("data-sim-value"),10);
+  }
+  render();
+ });
+});
+render();
+})();
+</script>
 </body>
 </html>

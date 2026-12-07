@@ -6,6 +6,10 @@
 - トップ（全身60分の中央値と料金比較）: https://massage-price-db.vercel.app/
 - チェーン別料金: https://massage-price-db.vercel.app/companies/minna-temomi/ , https://massage-price-db.vercel.app/companies/momi-takumi/ , https://massage-price-db.vercel.app/companies/momikaru/ , https://massage-price-db.vercel.app/companies/asian-villa/
 - 時間別の比較: https://massage-price-db.vercel.app/courses/momihogushi-60/ ほか
+- 部分コースの比較: https://massage-price-db.vercel.app/courses/foot-care/ （フットケア）, https://massage-price-db.vercel.app/courses/thai/ （タイ古式マッサージ）
+- 施術の種類別ページ: https://massage-price-db.vercel.app/courses/shoulder/ （肩こり・首こり）, https://massage-price-db.vercel.app/courses/ashitsubo/ （足つぼ）, https://massage-price-db.vercel.app/courses/oil/ （オイル／アロマリンパ）, https://massage-price-db.vercel.app/courses/head-spa/ （ヘッドスパ）
+- 地域別店舗: https://massage-price-db.vercel.app/areas/ （確認できた3店舗のみ：水戸店・戸塚店・宇治小倉店）
+- 総額シミュレーター（トップページ内）：指名料・延長料金・オプション（ヴィラのヘッドスパ／足つぼリフレ）まで入れた総額と時間単価を表示。初回価格は4社とも公式ページで確認できず「公表なし」。
 - よくある質問: https://massage-price-db.vercel.app/faq/
 - このサイトについて: https://massage-price-db.vercel.app/about/
 
