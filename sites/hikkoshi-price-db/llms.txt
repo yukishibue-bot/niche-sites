@@ -13,3 +13,4 @@
 - 会社別データ: https://hikkoshi-price-db.vercel.app/company/nittsu/ / https://hikkoshi-price-db.vercel.app/company/watashi/ / https://hikkoshi-price-db.vercel.app/company/art/ / https://hikkoshi-price-db.vercel.app/company/sakai/ / https://hikkoshi-price-db.vercel.app/company/arisan/ / https://hikkoshi-price-db.vercel.app/company/heart/
 - よくある質問: https://hikkoshi-price-db.vercel.app/faq/
 - このサイトについて: https://hikkoshi-price-db.vercel.app/about/
+- ツール: https://hikkoshi-price-db.vercel.app/search/ / https://hikkoshi-price-db.vercel.app/compare/ / https://hikkoshi-price-db.vercel.app/planner/ / https://hikkoshi-price-db.vercel.app/request/
