@@ -218,7 +218,7 @@ table.compare th{background:#f2f5f8;color:#0f172a}
 <main><div class="wrap">
 <p class="crumb"><a href="/">ホーム</a> ＞ 返済額シミュレーター</p>
 <div class="page-hero"><span class="eyebrow">SIMULATOR</span><h1 style="font-size:clamp(28px,4.4vw,42px);line-height:1.25;margin:14px 0 10px;font-weight:800;letter-spacing:-0.03em">返済額シミュレーター</h1>
-<p style="color:var(--muted);max-width:760px">このデータベースに収録している実際の金利を選んで、毎月返済額と総返済額を試算できます。金利は2026年11月適用・新規借入の公式発表値です。結果は概算で、実際の返済額は金融機関の計算（端数処理・初回利息の扱い）により異なる場合があります。</p></div>
+<p style="color:var(--muted);max-width:760px">このデータベースに収録している実際の金利を選んで、毎月返済額と総返済額を試算できます。金利は2026年11月適用・新規借入の公式発表値です。結果は概算で、実際の返済額は金融機関の計算（端数処理・初回利息の扱い）により異なる場合があります。</p><p>なお、事務手数料・保証料などの諸費用は銀行ごとに別途かかり、この試算には含まれていません。金利の低さだけで比べず、諸費用を含めた総負担もあわせてご確認ください。</p></div>
 
 <section class="section" style="padding-top:8px"><div class="srcbox">
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
@@ -290,11 +290,24 @@ table.compare th{background:#f2f5f8;color:#0f172a}
 <p style="margin:0">適用金利 <b id="outRate">—</b></p>
 </div></div>
 <p style="color:var(--faint);font-size:.82rem;margin:14px 0 0">試算の前提：金利は全期間固定として計算しています（変動金利は将来変動します）。ボーナス返済は年2回（6か月ごと）として計算しています。団信の上乗せ幅は住宅金融支援機構が公表するフラット35の機構団信の幅を目安として使っており、民間銀行の団信上乗せとは異なります。融資手数料・保証料などの諸費用は含みません。</p>
+<div style="margin-top:28px">
+<h3 style="margin:0 0 8px;font-size:1.05rem;font-weight:800">金利が上がったらどうなるか（ストレステスト）</h3>
+<p style="margin:0 0 12px;color:var(--muted);font-size:.93rem">いまの金利から0.5%・1.0%・2.0%上がった場合の試算です。返済方式・ボーナス返済・団信上乗せは上の設定と同じです。</p>
+<div class="tablewrap"><table class="compare">
+<thead><tr><th>適用金利</th><th>毎月返済額</th><th>総返済額</th><th>うち利息</th></tr></thead>
+<tbody>
+<tr><td data-label="適用金利"><b id="st0rate">—</b></td><td data-label="毎月返済額" id="st0monthly">—</td><td data-label="総返済額" id="st0total">—</td><td data-label="うち利息" id="st0interest">—</td></tr>
+<tr><td data-label="適用金利"><b id="st1rate">—</b></td><td data-label="毎月返済額" id="st1monthly">—</td><td data-label="総返済額" id="st1total">—</td><td data-label="うち利息" id="st1interest">—</td></tr>
+<tr><td data-label="適用金利"><b id="st2rate">—</b></td><td data-label="毎月返済額" id="st2monthly">—</td><td data-label="総返済額" id="st2total">—</td><td data-label="うち利息" id="st2interest">—</td></tr>
+<tr><td data-label="適用金利"><b id="st3rate">—</b></td><td data-label="毎月返済額" id="st3monthly">—</td><td data-label="総返済額" id="st3total">—</td><td data-label="うち利息" id="st3interest">—</td></tr>
+</tbody></table></div>
+<p style="color:var(--faint);font-size:.82rem;margin:12px 0 0">単純モデルです。上昇後の金利が全期間固定された場合の試算で、実際の変動金利の動き（段階的な上昇や見直しの時期）は反映していません。諸費用は含みません。</p>
+</div>
 </div></section>
 
 <section class="section" style="padding-top:0"><h2>金利が0.1%違うと、総返済額はどれだけ変わるか</h2>
 <p style="color:var(--muted)">借入3,500万円・35年・元利均等・ボーナス返済なしで試算すると、金利1.195%では総返済額は約4,285万円、1.295%では約4,355万円と、0.1%の差で約70万円変わります（概算）。金利表では、各行の金利で計算した毎月返済額・総返済額もあわせて確認できます。</p>
-<p><a class="btn" href="/variable/">変動金利の表で比べる</a> <a class="btn" href="/fixed/">固定金利・フラット35の表で比べる</a></p></section>
+<p><a class="btn" href="/variable/">変動金利の表で比べる</a> <a class="btn" href="/fixed/">固定金利・フラット35の表で比べる</a> <a class="btn" href="/amount/">借入額別（3,000万／4,000万／5,000万円）で比べる</a></p></section>
 </div></main>
 <script>
 (function(){
@@ -337,6 +350,19 @@ table.compare th{background:#f2f5f8;color:#0f172a}
     $('outTotal').textContent = fmt(total);
     $('outInterest').textContent = fmt(total - P);
     $('outRate').textContent = '年' + rate.toFixed(3).replace(/0+$/, '').replace(/\.$/, '') + '%';
+    // ストレステスト（doc#1560施策2）：現在の金利＋0.5%／+1.0%／+2.0%。返済方式は上の設定に従う（確認事項②のデフォルト決定を待たずに実装できる形）。
+    var deltas = [0, 0.5, 1.0, 2.0];
+    deltas.forEach(function(d, i){
+      var rr = rate + d;
+      var mm = calcLoan(Pm, rr, years * 12, method, 12);
+      var tt = mm.total;
+      if (Pb > 0){ tt += calcLoan(Pb, rr, years * 2, method, 2).total; }
+      var rLabel = rr.toFixed(3).replace(/0+$/, '').replace(/\.$/, '');
+      $('st'+i+'rate').textContent = (d === 0 ? '現在（年' + rLabel + '%）' : '+' + d.toFixed(1) + '%（年' + rLabel + '%）');
+      $('st'+i+'monthly').textContent = fmt(mm.pay) + (method === 'principal' ? '（初回）' : '');
+      $('st'+i+'total').textContent = fmt(tt);
+      $('st'+i+'interest').textContent = fmt(tt - P);
+    });
   }
   ['rate','amount','years','method','bonus','addon'].forEach(function(id){ $(id).addEventListener('input', run); $(id).addEventListener('change', run); });
   $('preset').addEventListener('change', function(){ if (this.value) { $('rate').value = this.value; } run(); });

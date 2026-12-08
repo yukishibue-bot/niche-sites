@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMETRK8BX6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BMETRK8BX6');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>借入額別に比べる｜住宅ローン金利データベース</title>
+<meta name="description" content="借入3,000万円／4,000万円／5,000万円別に、収録金利31件の毎月返済額・総返済額を比べる入口。新規借入と借り換えを分けて案内します。">
+<link rel="canonical" href="https://housing-loan-db.vercel.app/amount/">
+<meta property="og:title" content="借入額別に比べる｜住宅ローン金利データベース">
+<meta property="og:description" content="借入3,000万円／4,000万円／5,000万円別に、収録金利31件の毎月返済額・総返済額を比べる入口。新規借入と借り換えを分けて案内します。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://housing-loan-db.vercel.app/amount/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --ink:#0f172a; --muted:#475569; --faint:#64748b;
+  --line:#e5eaf0; --hair:#edf1f5;
+  --bronze:#1d4ed8; --bronze-dark:#1e3a8a; --bronze-pale:#dbeafe;
+  --grad:linear-gradient(90deg,#60a5fa,#2563eb 52%,#1e40af);
+  --shadow:0 8px 28px rgba(15,23,42,.06);
+  --shadow-hover:0 14px 34px rgba(15,23,42,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Kaku Gothic ProN",Arial,sans-serif;
+  color:var(--ink);font-size:16px;line-height:1.9;background:#fff;-webkit-text-size-adjust:100%}
+a{color:var(--bronze)}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);border-bottom:1px solid var(--hair);backdrop-filter:blur(8px)}
+header.site .wrap{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none;line-height:1.4;letter-spacing:-0.02em}
+.logo small{display:block;font-size:.66rem;letter-spacing:.16em;font-weight:700;color:var(--bronze)}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.main a{color:var(--ink);text-decoration:none;font-size:.92rem;padding:8px 12px;border-radius:11px;transition:background .2s}
+nav.main a:hover{background:#f5f5f5}
+
+header.site-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);border-bottom:1px solid var(--hair);backdrop-filter:blur(8px)}
+.header-in{display:flex;align-items:center;gap:10px 28px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo .logo-sub{display:block;font-size:.66rem;letter-spacing:.16em;font-weight:700;color:var(--bronze)}
+.logo .logo-main{display:block}
+nav.nav{display:flex;gap:2px 4px;flex-wrap:wrap;margin-left:auto;align-items:center}
+nav.nav a{color:var(--ink);text-decoration:none;font-size:.92rem;padding:8px 12px;border-radius:11px;transition:background .2s}
+nav.nav a:hover{background:#f5f5f5;text-decoration:underline;text-underline-offset:3px}
+footer{background:#0b0f1e;color:#cbd5e1;padding:44px 0 36px}
+footer .fname{font-weight:800;color:#fff;font-size:1.05rem;letter-spacing:-0.02em}
+footer p{font-size:.88rem;margin:8px 0}
+footer a{color:#93c5fd}
+footer .disc{color:var(--muted)}
+footer .copy{color:var(--faint);font-size:.82rem}
+.sec-title{font-size:clamp(24px,3vw,32px);margin:0 0 28px;line-height:1.45;font-weight:800;letter-spacing:-0.03em}
+.sec-lead{color:var(--muted);max-width:780px;margin:-12px 0 24px}
+.cat{display:block;background:none;color:var(--bronze);letter-spacing:.16em;font-size:11.5px;font-weight:800;padding:0;border-radius:0;text-transform:uppercase}
+.cat::after{content:"";display:block;width:32px;height:3px;border-radius:2px;background:var(--grad);margin-top:8px}
+.sub{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
+.tablewrap{overflow-x:auto}
+.src-note{color:var(--muted);font-size:.85rem;margin-top:14px}
+.faqitem{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:24px 26px;margin-bottom:14px}
+.faqitem h3{margin:0 0 6px;font-size:1.02rem;font-weight:800;letter-spacing:-0.02em}
+.faqitem p{margin:0;color:var(--muted)}
+.trust .tcard h3{margin:0 0 8px;font-size:1.02rem;font-weight:800;letter-spacing:-0.02em}
+.srcbox h3{margin:0 0 10px;font-size:1rem;font-weight:800}
+.srcbox ul{margin:0;padding-left:1.2em}
+.srcbox li{margin-bottom:6px}
+.hero-note{font-size:.8rem;color:var(--faint);margin:16px 0 0}
+a.mcard{display:block;text-decoration:none;color:var(--ink)}
+.mcard h3,.mcard p{text-wrap:balance}
+.mcard .more{display:inline-block;margin-top:14px;font-weight:700;font-size:.9rem;color:var(--bronze);text-decoration:none}
+.mcard .more:hover{text-decoration:underline;text-underline-offset:3px}
+table.compare th{white-space:nowrap}
+table.compare td{overflow-wrap:break-word}
+table.compare.cols-rate{table-layout:fixed}
+table.compare.cols-rate th:nth-child(1){width:24%}
+table.compare.cols-rate th:nth-child(2){width:24%}
+table.compare.cols-rate th:nth-child(3){width:52%}
+.rank-list{display:grid;gap:14px}
+.rank-row{display:flex;align-items:center;gap:14px 22px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:22px 26px;flex-wrap:wrap}
+.rank-no{font-size:.82rem;font-weight:800;color:#fff;background:var(--grad);border-radius:30px;padding:5px 14px;letter-spacing:.05em;white-space:nowrap}
+.rank-bank{font-weight:800;font-size:1.08rem;letter-spacing:-0.02em;line-height:1.5}
+.rank-rate{margin-left:auto;font-size:2rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-0.03em;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.2}
+.rank-rate small{font-size:.85rem;color:var(--muted);font-weight:600;letter-spacing:0}
+.hero{background:linear-gradient(160deg,#050a14 0%,#0b0f1e 55%,#0d1530 100%);color:#fff;padding:52px 0 56px}
+.eyebrow{display:block;background:none;color:var(--bronze);font-size:13px;font-weight:800;
+  letter-spacing:.16em;text-transform:uppercase;padding:0;border-radius:0;margin:0 0 16px}
+.eyebrow::after{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--grad);margin-top:10px}
+.hero h1{font-size:clamp(32px,4vw,50px);line-height:1.35;margin:0 0 20px;font-weight:800;letter-spacing:-0.03em}
+.hero p.lead{font-size:1.06rem;max-width:720px;margin:0 0 36px;color:#444}
+.hero-stats{display:flex;gap:40px;flex-wrap:wrap}
+.hero-stats .stat b{display:block;font-size:2rem;line-height:1.25;font-weight:800;letter-spacing:-0.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-stats .stat span{font-size:.82rem;color:var(--faint)}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+.hero-photo{margin:0}
+.hero-photo img{display:block;width:100%;height:320px;object-fit:cover;object-position:center;
+  border-radius:16px;box-shadow:0 8px 28px rgba(17,17,17,.08)}
+section{padding:72px 0}
+.sec-head{margin-bottom:28px}
+.sec-head h2{font-size:clamp(24px,3vw,32px);margin:0;line-height:1.45;font-weight:800;letter-spacing:-0.03em}
+.sec-head p{color:var(--muted);margin:12px 0 0;max-width:760px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.trust .tcard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:26px;transition:transform .2s,box-shadow .2s}
+.trust .tcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.trust .tcard b{display:block;font-size:1.02rem;margin-bottom:8px;font-weight:800;letter-spacing:-0.02em}
+.trust .tcard p{margin:0;color:var(--muted);font-size:.93rem}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:26px 28px;transition:transform .2s,box-shadow .2s}
+.mcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.mcard .en{display:block;background:none;color:var(--bronze);letter-spacing:.16em;
+  font-size:11.5px;font-weight:800;padding:0;border-radius:0;margin:0;text-transform:uppercase}
+.mcard .en::after{content:"";display:block;width:32px;height:3px;border-radius:2px;background:var(--grad);margin-top:8px}
+.mcard h3{margin:12px 0 10px;font-size:1.15rem;font-weight:800;letter-spacing:-0.02em}
+.mcard h3 a{color:var(--ink);text-decoration:none}
+.mcard h3 a:hover{color:var(--bronze)}
+.mcard .leadprice{font-size:1.35rem;font-weight:800;letter-spacing:-0.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0}
+.mcard .leadprice small{font-size:.82rem;color:var(--muted);font-weight:600;letter-spacing:0}
+.mcard p.desc{color:var(--muted);font-size:.9rem;margin:8px 0 0}
+table.compare{width:100%;border-collapse:collapse;background:#fff}
+table.compare th,table.compare td{padding:14px 16px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+table.compare th{background:#f2f5f8;font-size:.88rem;font-weight:700;color:#0f172a}
+table.compare td.price{font-weight:800;color:var(--bronze-dark);white-space:nowrap;font-variant-numeric:tabular-nums;font-size:1.05rem}
+table.compare td .sub{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
+table.compare tbody tr:nth-child(even){background:#f7f9fb}
+table.compare tr:last-child td{border-bottom:none}
+.kind{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:30px;background:var(--bronze-pale);color:var(--bronze-dark);white-space:nowrap}
+.kind.actual{background:#eef0e6;color:#4a5a2a}
+.adslot{border:1px dashed #dcdcdc;border-radius:16px;color:#8a8a8a;text-align:center;
+  padding:28px 18px;margin:32px 0;font-size:.9rem;background:#fff}
+.adslot b{display:block;color:#555;font-size:1rem;margin-bottom:6px}
+.adslot p{margin:0;font-size:.85rem}
+.company-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ccard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:26px;transition:transform .2s,box-shadow .2s}
+.ccard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.ccard h3{margin:0 0 4px;font-size:1.05rem;font-weight:800;letter-spacing:-0.02em}
+.ccard h3 a{color:var(--ink);text-decoration:none}
+.ccard h3 a:hover{color:var(--bronze)}
+.ccard .type{font-size:.8rem;color:var(--bronze);font-weight:700;margin:0}
+.ccard p{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:24px 26px;margin-bottom:14px}
+.faq-item h3{margin:0 0 6px;font-size:1.02rem;font-weight:800;letter-spacing:-0.02em}
+.faq-item p{margin:0;color:var(--muted)}
+.btn{display:inline-block;background:var(--grad);color:#fff;border-radius:999px;padding:14px 24px;
+  font-size:14px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(37,99,235,.30)}
+.btn-ghost{display:inline-block;background:#fff;border:1px solid #d5d6d9;color:var(--ink);border-radius:999px;
+  padding:14px 24px;font-size:14px;font-weight:700;text-decoration:none}
+.crumb{font-size:.85rem;color:var(--faint);padding:14px 0 0}
+.crumb a{color:var(--faint)}
+.page-hero{padding:30px 0 0}
+.page-hero h1{font-size:clamp(28px,3.4vw,40px);margin:0;line-height:1.4;font-weight:800;letter-spacing:-0.03em}
+.page-hero p{color:var(--muted);max-width:780px}
+.srcbox{background:#f7f9fb;border:1px solid var(--line);border-radius:16px;padding:22px 26px;font-size:.92rem}
+.srcbox b{color:var(--ink)}
+.note-list{color:var(--muted);font-size:.93rem}
+.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.gcard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px}
+.gcard h3{margin:0 0 10px;font-size:1.05rem;font-weight:800;letter-spacing:-0.02em}
+.gcard ul{margin:0;padding-left:1.2em;color:var(--muted);font-size:.93rem}
+.gcard li{margin-bottom:6px}
+footer.site{background:#0b0f1e;color:#cbd5e1;padding:44px 0 36px}
+footer.site .fname{font-weight:800;color:#fff;font-size:1.05rem;letter-spacing:-0.02em}
+footer.site p{font-size:.88rem;margin:8px 0}
+footer.site a{color:#93c5fd}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0}
+.foot-links a{text-decoration:none;font-size:.9rem}
+::selection{background:var(--bronze-pale)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--bronze);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none !important;animation:none !important}html{scroll-behavior:auto}}
+@media (max-width:720px){
+  .hero{padding:48px 0 60px}
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .hero-photo img{height:240px}
+  section{padding:52px 0}
+  .page-hero{padding:44px 0 0}
+  .hero-stats{gap:24px}
+  .trust,.cards,.company-grid,.guide-grid{grid-template-columns:1fr}
+  table.compare{border:none;background:transparent;overflow:visible}
+  table.compare,table.compare tbody,table.compare tr,table.compare td{display:block;width:100%}
+  table.compare thead{display:none}
+  table.compare tr{background:#fff;border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);padding:14px 8px;margin-bottom:14px}
+  table.compare td{border-bottom:none;padding:5px 12px}
+  table.compare td::before{content:attr(data-label);display:block;font-size:.75rem;color:var(--faint);font-weight:700}
+  table.compare td.price{font-size:1.15rem;white-space:normal}
+  nav.main a{padding:10px}
+  nav.nav{margin-left:0}
+  nav.nav a{padding:10px}
+  .rank-rate{margin-left:0;font-size:1.55rem}
+}
+
+/* Nyle型 2026-11-17 */
+.hero h1{color:#fff}
+.hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:#cbd5e1}
+.hero .eyebrow{color:#93c5fd}
+.hero-stats .stat span{color:#94a3b8}
+.hero-note{color:#94a3b8}
+.hero-photo img{border:6px solid #fff;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+table.compare th{background:#f2f5f8;color:#0f172a}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"住宅ローン金利データベース","url":"https://housing-loan-db.vercel.app/"}</script>
+</head>
+<body>
+<header class="site-header"><div class="wrap header-in">
+<a class="logo" href="/"><span class="logo-sub">HOUSING LOAN RATE DB</span><span class="logo-main">住宅ローン金利データベース</span></a>
+<nav class="nav"><a href="/variable/">変動金利</a><a href="/fixed/">固定・フラット35</a><a href="/guide/">借りる前のガイド</a><a href="/faq/">FAQ</a><a href="/about/">このサイトについて</a></nav>
+</div></header>
+<main><div class="wrap">
+<p class="crumb"><a href="/">ホーム</a> ＞ 借入額別に比べる</p>
+<div class="page-hero"><span class="eyebrow">AMOUNT</span><h1 style="font-size:clamp(28px,4.4vw,42px);line-height:1.25;margin:14px 0 10px;font-weight:800;letter-spacing:-0.03em">借入額別に比べる</h1>
+<p style="color:var(--muted);max-width:760px">借りたい金額から、毎月返済額と総返済額を比べられます。新規借入の金額別一覧と、借り換えの考え方を分けて案内します。</p></div>
+
+<section class="section" style="padding-top:8px">
+<h2>新規借入 — 借入額別クイックリンク</h2>
+<p style="color:var(--muted)">借りたい金額を選ぶと、その金額・35年・元利均等・ボーナス返済なしの条件で、収録金利31件すべての毎月返済額・総返済額・うち利息を比べられます。金利は2026年11月適用・新規借入の公式発表値（確認日：2026-11-17）です。</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:14px 0">
+<div style="border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#fff;box-shadow:var(--shadow)"><h3 style="margin:0 0 6px;font-size:1.15rem;font-weight:800">借入3,000万円</h3><p style="margin:0 0 10px;color:var(--muted);font-size:.93rem">35年・元利均等・ボーナス返済なし。最安（年1.195%・変動）の場合、毎月返済額 87,439円・総返済額 36,724,532円。</p><p style="margin:0"><a class="btn" href="/amount/3000man/">借入3,000万円の表を見る（31件）</a></p></div><div style="border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#fff;box-shadow:var(--shadow)"><h3 style="margin:0 0 6px;font-size:1.15rem;font-weight:800">借入4,000万円</h3><p style="margin:0 0 10px;color:var(--muted);font-size:.93rem">35年・元利均等・ボーナス返済なし。最安（年1.195%・変動）の場合、毎月返済額 116,586円・総返済額 48,966,043円。</p><p style="margin:0"><a class="btn" href="/amount/4000man/">借入4,000万円の表を見る（31件）</a></p></div><div style="border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#fff;box-shadow:var(--shadow)"><h3 style="margin:0 0 6px;font-size:1.15rem;font-weight:800">借入5,000万円</h3><p style="margin:0 0 10px;color:var(--muted);font-size:.93rem">35年・元利均等・ボーナス返済なし。最安（年1.195%・変動）の場合、毎月返済額 145,732円・総返済額 61,207,554円。</p><p style="margin:0"><a class="btn" href="/amount/5000man/">借入5,000万円の表を見る（31件）</a></p></div>
+</div>
+<p style="color:var(--faint);font-size:.82rem;margin:12px 0 0">試算の前提：借入期間35年・元利均等・ボーナス返済なし。金利は2026年11月適用・新規借入の公式発表値（確認日：2026-11-17）です。変動金利・当初固定金利も、表示上は金利が全期間固定された場合の概算です（実際の変動金利の動きや固定期間終了後の金利は反映していません）。融資手数料・保証料などの諸費用は含みません。実際の返済額は金融機関の計算（端数処理・初回利息の扱い）により異なる場合があります。</p></section>
+<section class="section" style="padding-top:0">
+<h2>借り換え — 新規借入とは分けて考える</h2>
+<p style="color:var(--muted)">このデータベースに収録している金利は、すべて新規借入の公式発表値です。借り換えの金利は金融機関によって借り換え専用プランとして別途公表される場合があり、本データベースには借り換え専用金利の収録がありません。そのため借り換えの金額別の一覧表は設けていません。借り換えを検討する場合は、残高・残期間をシミュレーターに入力して試算してください。</p>
+<p><a class="btn" href="/simulator/">シミュレーターで残高・残期間を試算する</a> <a class="btn" href="/guide/">借りる前のガイドを読む</a></p></section>
+</div></main>
+<footer><div class="wrap">
+<p class="fname">住宅ローン金利データベース</p>
+<p>運営：住宅ローン金利データベース運営事務局</p>
+<p class="disc">掲載金利は各銀行・住宅金融支援機構が公式に発表した金利（2026年11月適用分、確認日：2026-11-17）です。住宅ローンの金利は毎月見直され、実際の適用金利は申込内容・審査結果・借入条件によって決まります。手数料・保証料などの費用は金利とは別にかかります。本サイトは金利や融資の可否を保証するものではなく、特定の金融機関・商品を推奨するものでもありません。お申込みの前に、各金融機関の公式サイトと商品説明書で最新情報をご確認ください。</p>
+<div class="foot-links"><a href="/variable/">変動金利</a><a href="/fixed/">固定・フラット35</a><a href="/guide/">借りる前のガイド</a><a href="/faq/">FAQ</a><a href="/about/">このサイトについて</a></div>
+<p class="copy">© 住宅ローン金利データベース運営事務局</p>
+</div></footer>
+</body>
+</html>

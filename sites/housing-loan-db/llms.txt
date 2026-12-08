@@ -9,6 +9,10 @@
 - 借りる前に知ること: https://housing-loan-db.vercel.app/guide/
 - このサイトについて（収録方針・出典一覧）: https://housing-loan-db.vercel.app/about/
 - よくある質問: https://housing-loan-db.vercel.app/faq/
+- 借入額別に比べる（新規借入・借り換えの案内）: https://housing-loan-db.vercel.app/amount/
+- 借入3,000万円の返済額比較: https://housing-loan-db.vercel.app/amount/3000man/
+- 借入4,000万円の返済額比較: https://housing-loan-db.vercel.app/amount/4000man/
+- 借入5,000万円の返済額比較: https://housing-loan-db.vercel.app/amount/5000man/
 
 ## 注意
 金利は毎月見直されます。実際の適用金利は申込内容・審査結果・借入条件によって決まります。手数料・保証料は金利とは別にかかります。
