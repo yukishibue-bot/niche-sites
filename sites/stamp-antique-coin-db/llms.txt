@@ -1,14 +1,16 @@
 # 切手・骨董・コイン買取相場DB
 
-切手・骨董・コイン買取相場DBは、買取各社の公式サイトで公開された相場（上限額・参考価格）と、出典付きで公開された買取実績だけを収録したデータベースです（確認日：2026-11-17）。
-収録：切手7件・古銭8件・古紙幣7件・骨董品（鉄瓶）11件、合計33件。「上限額」と「買取実績」は区分を分けて掲載しています。価格の保証はしません。
+切手・骨董・コイン買取相場DBは、買取各社の公式サイトで公開された相場（上限額・参考価格）と、出典付きで公開された買取実績だけを収録したデータベースです（確認日：既存分2026-11-17／追加分2026-12-07）。
+収録：切手28件・古銭8件・古紙幣11件・旧紙幣7件・金貨・記念硬貨・銀貨28件・骨董品85件（鉄瓶12件・茶道具15件・掛軸42件・陶磁器15件・屏風1件）、合計167件。「上限額」と「買取実績」は区分を分けて掲載しています。価格の保証はしません。
 運営：切手・骨董・コイン買取相場DB運営事務局
 
 ## ページ一覧
-- トップ（カテゴリ入口・高額品TOP10）: https://stamp-antique-coin-db.vercel.app/
+- トップ（カテゴリ入口・区分別高額品TOP5）: https://stamp-antique-coin-db.vercel.app/
+- 品目検索（品名・種類・価格帯）: https://stamp-antique-coin-db.vercel.app/search/
 - 切手の買取相場: https://stamp-antique-coin-db.vercel.app/stamps/
 - 古銭・古紙幣の買取相場: https://stamp-antique-coin-db.vercel.app/coins/
-- 骨董品（鉄瓶）の買取実績: https://stamp-antique-coin-db.vercel.app/antiques/
+- 骨董品の買取実績（鉄瓶・茶道具・掛軸・陶磁器・屏風）: https://stamp-antique-coin-db.vercel.app/antiques/
 - 売る前にやること: https://stamp-antique-coin-db.vercel.app/guide/
+- 査定前チェックリスト（品目・状態・付属品・数量、コピー可）: https://stamp-antique-coin-db.vercel.app/checklist/
 - FAQ: https://stamp-antique-coin-db.vercel.app/faq/
 - このサイトについて（収録方針・出典）: https://stamp-antique-coin-db.vercel.app/about/

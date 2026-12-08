@@ -121,7 +121,7 @@ table.compare tr:last-child td{border-bottom:none}
 .page-hero{padding:56px 0 0}
 .page-hero h1{font-size:clamp(28px,3.4vw,40px);margin:0;line-height:1.4;font-weight:800;letter-spacing:-0.03em}
 .page-hero p{color:var(--muted);max-width:780px}
-.srcbox{background:#f7f9fb;border:1px solid var(--line);border-radius:16px;padding:22px 26px;font-size:.92rem}
+.srcbox{background:#f7f9fb;border:1px solid var(--line);border-radius:16px;padding:22px 26px;font-size:.92rem;overflow-wrap:anywhere}
 .srcbox b{color:var(--ink)}
 .note-list{color:var(--muted);font-size:.93rem}
 .guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -172,7 +172,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bronze);outline-off
 <nav class="main">
 <a href="/stamps/">切手</a>
 <a href="/coins/">古銭・古紙幣</a>
-<a href="/antiques/">骨董品（鉄瓶）</a>
+<a href="/antiques/">骨董品</a>
 <a href="/guide/">売る前のガイド</a>
 <a href="/faq/">FAQ</a>
 <a href="/about/">このサイトについて</a>
@@ -193,17 +193,20 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bronze);outline-off
 <div class="tcard"><b>「上限額」と「買取実績」を混ぜない</b><p>公式相場の上限額は「状態の良い品の目安」、買取実績は「実際に買い取られた金額」です。性質が違うため、区分を分けて表示しています。</p></div>
 </div>
 <div class="srcbox" style="margin-top:22px">
-<b>収録データ（確認日：2026-11-17）</b><br>
-・切手 7件：バイセル公式「古切手買取の相場」（https://buysell-kaitori.com/column/stamp-column-kitte12/）2025年11月時点の参考価格・上限額・未使用新品想定<br>
-・古銭 8件：バイセル公式 古銭買取相場として公開された上限額（二次まとめ経由で確認）<br>
-・古紙幣 7件：バイセル公式 古紙幣の買取相場（https://buysell-kaitori.com/column/coin-old-bill/）で直接確認した未使用品想定の参考価格<br>
-・骨董品（鉄瓶）11件：各社公式の公開買取実績（緑和堂・日晃堂・さすがや）。骨董品買取びよりの出典付き集計で確認し、ウリドキ分は含みません。小泉仁左衛門 霰紋鉄瓶は日晃堂の買取参考価格です<br>
-合計 33件
+<b>収録データ（確認日：既存分2026-11-17／追加分2026-12-07）</b><br>
+・切手 28件：バイセル公式「古切手買取の相場」（https://buysell-kaitori.com/column/stamp-column-kitte12/）2025年11月時点の参考価格・上限額・未使用新品想定 7件＋福ちゃん公式の買取実績15件・参考価格6件（2026-12-07追加）<br>
+・古銭 8件：バイセル公式 古銭買取相場として公開された上限額（二次まとめ経由で確認。2026-12-07時点でバイセル公式ページでの直接確認はできていないため、確認できるまで表記を残します）<br>
+・古紙幣 11件：バイセル公式 古紙幣の買取相場（https://buysell-kaitori.com/column/coin-old-bill/）で直接確認した未使用品想定の参考価格 7件＋同ページで直接確認した追加4件（2026-12-07）<br>
+・旧紙幣 7件：バイセル公式の古紙幣ページで直接確認した条件付き参考価格（AA券・ぞろ目・帯付きなど。条件を満たさないものは額面通り）<br>
+・金貨・記念硬貨・銀貨 28件：福ちゃん公式の買取実績13件・参考価格6件＋なんぼや公式の買取実績9件（2026-12-07追加）<br>
+・骨董品 85件：鉄瓶12件（緑和堂・日晃堂・さすがや・なんぼや公式の公開実績。骨董品買取びよりの出典付き集計で確認し、ウリドキ分は含みません）＋茶道具15件・掛軸42件・陶磁器15件・屏風1件（日晃堂・なんぼや公式。日晃堂の金額は同社サイト上で「買取参考価格」と表記）（2026-12-07追加74件）<br>
+合計 167件
 </div>
 <p class="note-list" style="margin-top:18px">・「上限額」は状態の良い品を前提とした公式相場の上限で、実際の査定額は状態により下がります。<br>
 ・「買取実績」は過去に実際に買い取られた金額で、今後の価格を保証するものではありません。<br>
 ・当サイトは価格を保証しません。売却前に各社の公式サイトと査定で最新の価格をご確認ください。<br>
-・骨董品は鉄瓶（南部鉄器・京鉄瓶）を第1弾とし、茶道具・掛軸・陶磁器は今後拡張予定です。価格を確認できていないジャンルの相場は掲載していません。</p>
+・骨董品は鉄瓶を第1弾とし、2026-12-07に茶道具・掛軸・陶磁器・屏風へ拡張しました。価格を確認できていないジャンルの相場は掲載していません。<br>
+・価格の確認は毎月1回行い、確認日を更新します。確認日は品目ごとに表示しています。福ちゃん公式の相場表は品目名が画像化されており、テキスト抽出では金額と品目の対応付けが確認できなかったため、対応付けが取れた買取実績・参考価格のみを収録しています。おたからや・日晃堂の古銭・切手ページには品目別価格の公表が確認できなかったため、比較表には載せていません。</p>
 </div></section>
 <section><div class="wrap">
 <div class="sec-head"><h2>運営</h2></div>
@@ -217,9 +220,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bronze);outline-off
 <footer class="site"><div class="wrap">
 <p class="fname">切手・骨董・コイン買取相場DB</p>
 <p>運営：切手・骨董・コイン買取相場DB運営事務局</p>
-<p>掲載価格は各社の公式サイトで公開された価格・買取実績（確認日：2026-11-17）です。価格は品物の状態・査定時期により変わります。実際の買取価格を保証するものではありません。売却前に各社の公式サイトと査定でご確認ください。</p>
+<p>掲載価格は各社の公式サイトで公開された価格・買取実績（確認日：2026-11-17／追加分2026-12-07）です。価格は品物の状態・査定時期により変わります。実際の買取価格を保証するものではありません。売却前に各社の公式サイトと査定でご確認ください。</p>
 <div class="foot-links">
-<a href="/">トップ</a><a href="/stamps/">切手の相場</a><a href="/coins/">古銭・古紙幣の相場</a><a href="/antiques/">骨董品（鉄瓶）の実績</a><a href="/guide/">売る前のガイド</a><a href="/faq/">FAQ</a><a href="/about/">このサイトについて</a>
+<a href="/">トップ</a><a href="/stamps/">切手の相場</a><a href="/coins/">古銭・古紙幣の相場</a><a href="/antiques/">骨董品の実績</a><a href="/guide/">売る前のガイド</a><a href="/faq/">FAQ</a><a href="/about/">このサイトについて</a>
 </div>
 <p>© 切手・骨董・コイン買取相場DB運営事務局</p>
 </div></footer>

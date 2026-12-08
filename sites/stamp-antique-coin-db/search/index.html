@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMETRK8BX6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BMETRK8BX6');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>品目検索｜切手・骨董・コイン買取相場DB</title>
+<meta name="description" content="切手・古銭・古紙幣・骨董品167件を品名・種類・価格帯で検索できます。公式公開価格と出典付き買取実績だけを収録。">
+<link rel="canonical" href="https://stamp-antique-coin-db.vercel.app/search/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="切手・骨董・コイン買取相場DB">
+<meta property="og:title" content="切手・骨董・コイン買取相場DB｜公式公開価格で比べる切手・古銭・骨董の買取相場">
+<meta property="og:description" content="切手・古銭・古紙幣・骨董品の買取相場を、買取各社の公式サイト公開価格と出典付き買取実績だけで比較。全データに出典と確認日付き。上限額と買取実績を分けて掲載。">
+<meta property="og:url" content="https://stamp-antique-coin-db.vercel.app/search/">
+<meta property="og:image" content="https://stamp-antique-coin-db.vercel.app/assets/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="切手・骨董・コイン買取相場DB｜公式公開価格で比べる切手・古銭・骨董の買取相場">
+<meta name="twitter:description" content="切手・古銭・古紙幣・骨董品の買取相場を、買取各社の公式サイト公開価格と出典付き買取実績だけで比較。全データに出典と確認日付き。上限額と買取実績を分けて掲載。">
+<style>
+:root{
+  --ink:#0f172a; --muted:#475569; --faint:#64748b;
+  --line:#e5eaf0; --hair:#edf1f5;
+  --bronze:#8a6d2f; --bronze-dark:#6b5520; --bronze-pale:#f7f0dc;
+  --grad:linear-gradient(90deg,#d9a441,#a8842c 52%,#6b5520);
+  --shadow:0 8px 28px rgba(15,23,42,.06);
+  --shadow-hover:0 14px 34px rgba(15,23,42,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Kaku Gothic ProN",Arial,sans-serif;
+  color:var(--ink);font-size:16px;line-height:1.9;background:#fff;-webkit-text-size-adjust:100%}
+a{color:var(--bronze)}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);border-bottom:1px solid var(--hair);backdrop-filter:blur(8px)}
+header.site .wrap{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none;line-height:1.4;letter-spacing:-0.02em}
+.logo small{display:block;font-size:.66rem;letter-spacing:.16em;font-weight:700;color:var(--bronze)}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.main a{color:var(--ink);text-decoration:none;font-size:.92rem;padding:8px 12px;border-radius:11px;transition:background .2s}
+nav.main a:hover{background:#f5f5f5}
+.hero{background:linear-gradient(160deg,#050a14 0%,#0b0f1e 55%,#0d1530 100%);padding:80px 0 96px;color:#fff}
+.eyebrow{display:block;background:none;color:#a8842c;font-size:13px;font-weight:800;
+  letter-spacing:.16em;text-transform:uppercase;padding:0;border-radius:0;margin:0 0 16px}
+.eyebrow::after{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--grad);margin-top:10px}
+.hero h1{font-size:clamp(32px,4vw,50px);line-height:1.35;margin:0 0 20px;font-weight:800;letter-spacing:-0.03em}
+.hero p.lead{font-size:1.06rem;max-width:720px;margin:0 0 36px;color:#444}.catch{font-size:1.35rem;font-weight:800;letter-spacing:.03em;margin:0 0 16px}
+.hero-cta{margin:0 0 34px}
+.hero-stats{display:flex;gap:40px;flex-wrap:wrap}
+.hero-stats .stat b{display:block;font-size:2rem;line-height:1.25;font-weight:800;letter-spacing:-0.03em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-stats .stat span{font-size:.82rem;color:var(--faint)}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+.hero-photo{margin:0}
+.hero-photo img{display:block;width:100%;height:440px;object-fit:cover;object-position:center;
+  border-radius:16px;box-shadow:0 8px 28px rgba(17,17,17,.08)}
+section{padding:88px 0}
+.sec-head{margin-bottom:28px}
+.sec-head h2{font-size:clamp(24px,3vw,32px);margin:0;line-height:1.45;font-weight:800;letter-spacing:-0.03em}
+.sec-head p{color:var(--muted);margin:12px 0 0;max-width:760px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.trust .tcard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:26px;transition:transform .2s,box-shadow .2s}
+.trust .tcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.trust .tcard b{display:block;font-size:1.02rem;margin-bottom:8px;font-weight:800;letter-spacing:-0.02em}
+.trust .tcard p{margin:0;color:var(--muted);font-size:.93rem}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cards.purpose{grid-template-columns:repeat(4,1fr)}
+.cards.purpose .mcard h3 a{display:block;padding:12px 0;min-height:44px}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:26px 28px;transition:transform .2s,box-shadow .2s}
+.mcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.mcard .en{display:block;background:none;color:#a8842c;letter-spacing:.16em;
+  font-size:11.5px;font-weight:800;padding:0;border-radius:0;margin:0;text-transform:uppercase}
+.mcard .en::after{content:"";display:block;width:32px;height:3px;border-radius:2px;background:var(--grad);margin-top:8px}
+.mcard h3{margin:12px 0 10px;font-size:1.15rem;font-weight:800;letter-spacing:-0.02em}
+.mcard h3 a{color:var(--ink);text-decoration:none}
+.mcard h3 a:hover{color:var(--bronze)}
+.mcard .leadprice{font-size:1.5rem;font-weight:800;letter-spacing:-0.03em;margin:0;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mcard .leadprice small{font-size:.82rem;color:var(--muted);font-weight:600;letter-spacing:0}
+.mcard p.desc{color:var(--muted);font-size:.9rem;margin:8px 0 0}
+table.compare{width:100%;border-collapse:collapse;background:#fff}
+table.compare th,table.compare td{padding:14px 16px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+table.compare th{background:#f2f5f8;font-size:.88rem;font-weight:700;color:#0f172a}
+table.compare td.price{font-weight:800;color:var(--bronze-dark);white-space:nowrap;font-variant-numeric:tabular-nums;font-size:1.05rem}
+table.compare td .sub{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
+table.compare tbody tr:nth-child(even){background:#f7f9fb}
+table.compare tr:last-child td{border-bottom:none}
+.kind{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:30px;background:var(--bronze-pale);color:var(--bronze-dark);white-space:nowrap}
+.kind.actual{background:#eef0e6;color:#4a5a2a}
+.adslot{border:1px dashed #dcdcdc;border-radius:16px;color:#8a8a8a;text-align:center;
+  padding:28px 18px;margin:32px 0;font-size:.9rem;background:#fff}
+.adslot b{display:block;color:#555;font-size:1rem;margin-bottom:6px}
+.adslot p{margin:0;font-size:.85rem}
+.company-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ccard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:26px;transition:transform .2s,box-shadow .2s}
+.ccard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.ccard h3{margin:0 0 4px;font-size:1.05rem;font-weight:800;letter-spacing:-0.02em}
+.ccard h3 a{color:var(--ink);text-decoration:none}
+.ccard h3 a:hover{color:var(--bronze)}
+.ccard .type{font-size:.8rem;color:var(--bronze);font-weight:700;margin:0}
+.ccard p{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:24px 26px;margin-bottom:14px}
+.faq-item h3{margin:0 0 6px;font-size:1.02rem;font-weight:800;letter-spacing:-0.02em}
+.faq-item p{margin:0;color:var(--muted)}
+.btn{display:inline-block;background:var(--grad);color:#fff;border-radius:999px;padding:14px 24px;
+  font-size:14px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(107,85,32,.30)}
+.btn-ghost{display:inline-block;background:#fff;border:1px solid #d5d6d9;color:var(--ink);border-radius:999px;
+  padding:14px 24px;font-size:14px;font-weight:700;text-decoration:none}
+.crumb{font-size:.85rem;color:var(--faint);padding:22px 0 0}
+.crumb a{color:var(--faint)}
+.page-hero{padding:56px 0 0}
+.page-hero h1{font-size:clamp(28px,3.4vw,40px);margin:0;line-height:1.4;font-weight:800;letter-spacing:-0.03em}
+.page-hero p{color:var(--muted);max-width:780px}
+.srcbox{background:#f7f9fb;border:1px solid var(--line);border-radius:16px;padding:22px 26px;font-size:.92rem}
+.srcbox b{color:var(--ink)}
+.note-list{color:var(--muted);font-size:.93rem}
+.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.gcard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px}
+.gcard h3{margin:0 0 10px;font-size:1.05rem;font-weight:800;letter-spacing:-0.02em}
+.gcard ul{margin:0;padding-left:1.2em;color:var(--muted);font-size:.93rem}
+.gcard li{margin-bottom:6px}
+footer.site{background:#0b0f1e;color:#cbd5e1;padding:44px 0 36px}
+footer.site .fname{font-weight:800;color:#fff;font-size:1.05rem;letter-spacing:-0.02em}
+footer.site p{font-size:.88rem;margin:8px 0}
+footer.site a{color:#d9a441}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0}
+.foot-links a{text-decoration:none;font-size:.9rem}
+::selection{background:var(--bronze-pale)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--bronze);outline-offset:3px;border-radius:4px}
+/* Nyle型 2026-11-21 */
+.hero h1{color:#fff}
+.hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:#cbd5e1}
+.hero .eyebrow{color:#d9a441}
+.hero-stats .stat span{color:#94a3b8}
+.hero-photo img{border:6px solid #fff;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none !important;animation:none !important}html{scroll-behavior:auto}}
+@media (max-width:720px){
+  .hero{padding:48px 0 60px}
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .hero-photo img{height:240px}
+  section{padding:52px 0}
+  .page-hero{padding:44px 0 0}
+  .hero-stats{gap:24px}
+  .trust,.cards,.company-grid,.guide-grid{grid-template-columns:1fr}
+  table.compare{border:none;background:transparent;overflow:visible}
+  table.compare,table.compare tbody,table.compare tr,table.compare td{display:block;width:100%}
+  table.compare thead{display:none}
+  table.compare tr{background:#fff;border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);padding:14px 8px;margin-bottom:14px}
+  table.compare td{border-bottom:none;padding:5px 12px}
+  table.compare td::before{content:attr(data-label);display:block;font-size:.75rem;color:var(--faint);font-weight:700}
+  table.compare td.price{font-size:1.15rem;white-space:normal}
+  nav.main a{padding:10px}
+}
+
+.vsearch-box{background:#fdf9ec;border:1px solid #eadfc2;border-radius:16px;padding:24px}
+.vsearch-form{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin:18px 0 0}
+.vsearch-field{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:.9rem}
+.vsearch-field input,.vsearch-field select{padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:1rem;background:#fff;min-width:230px}
+.vsearch-note{color:var(--muted);font-size:.92rem}
+.vsearch-count{font-weight:800;margin:18px 0 10px}
+.vsearch-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.vsearch-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;gap:12px;flex-wrap:wrap;align-items:baseline}
+.vsearch-name{font-weight:800;color:inherit}
+.vsearch-cat{font-size:.82rem;color:var(--faint);font-weight:700}
+.vsearch-price{font-weight:800}
+.vsearch-detail{margin-left:auto;font-size:.9rem}
+.vsearch-empty{font-weight:700;margin:18px 0 10px}
+.vsearch-empty-links{display:flex;gap:12px;flex-wrap:wrap}
+@media (max-width:720px){.vsearch-field input,.vsearch-field select{min-width:0;width:100%}.vsearch-field{flex:1 1 100%}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"切手・骨董・コイン買取相場DB","url":"https://stamp-antique-coin-db.vercel.app/"}</script>
+
+<meta name="google-site-verification" content="_Cl3dykdJT_y5_Ea0K1ZLRhkz50O_8cl7t365VP74uA">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"切手・骨董品・古銭の買取相場カテゴリ","itemListElement":[{"@type":"ListItem","position":1,"name":"切手の買取相場","url":"https://stamp-antique-coin-db.vercel.app/stamps/"},{"@type":"ListItem","position":2,"name":"古銭・古紙幣・金貨の買取相場","url":"https://stamp-antique-coin-db.vercel.app/coins/"},{"@type":"ListItem","position":3,"name":"骨董品の買取実績","url":"https://stamp-antique-coin-db.vercel.app/antiques/"}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><small>STAMP / ANTIQUE / COIN PRICE DB</small>切手・骨董・コイン買取相場DB</a>
+<nav class="main">
+<a href="/stamps/">切手</a>
+<a href="/coins/">古銭・古紙幣</a>
+<a href="/antiques/">骨董品</a>
+<a href="/guide/">売る前のガイド</a>
+<a href="/faq/">FAQ</a>
+<a href="/about/">このサイトについて</a>
+</nav>
+</div></header>
+
+<main>
+<div class="wrap"><p class="crumb"><a href="/">トップ</a> ＞ 品目検索</p></div>
+<div class="wrap"><div class="page-hero">
+<p class="eyebrow">SEARCH</p>
+<h1>品目検索</h1>
+<p>収録167件を品名・種類・価格帯で検索できます。品名の一部だけでも検索できます。価格帯は上限額・参考価格・買取実績の表示額（レンジは上限）で判定します。</p>
+</div></div>
+<section><div class="wrap">
+<div class="vsearch-box">
+<form class="vsearch-form" id="vsearch-form">
+<div class="vsearch-field"><label for="vs-name">品名</label><input type="text" id="vs-name" name="name" placeholder="例：見返り美人、鉄瓶、小判金" autocomplete="off"></div>
+<div class="vsearch-field"><label for="vs-cat">種類</label><select id="vs-cat" name="cat"><option value="">すべて</option><option value="切手">切手</option><option value="コイン">コイン</option><option value="骨董">骨董</option></select></div>
+<div class="vsearch-field"><label for="vs-band">価格帯</label><select id="vs-band" name="band"><option value="">すべて</option><option value="u10000">1万円未満</option><option value="10-100k">1万円〜10万円未満</option><option value="100k-1m">10万円〜100万円未満</option><option value="o1m">100万円以上</option></select></div>
+<button class="btn" type="submit">相場を調べる</button>
+</form>
+<div id="vsearch-results" aria-live="polite"><p class="vsearch-note">条件を入れて「相場を調べる」を押すと、収録167件の中から該当する品目を表示します。URLに ?q=品名&amp;cat=種類&amp;band=価格帯 を付けると、その条件で開くこともできます。</p></div>
+</div>
+
+<script>
+(function(){
+var ITEMS=[{"name":"赤猿（バラ）","cat":"切手","url":"/stamps/akazaru-bara/","price":"42,070円","kind":"公開価格（上限額）","max":42070},{"name":"菊切手","cat":"切手","url":"/stamps/kiku/","price":"37,400円","kind":"公開価格（上限額）","max":37400},{"name":"小判切手","cat":"切手","url":"/stamps/koban/","price":"46,750円","kind":"公開価格（上限額）","max":46750},{"name":"毛沢東シリーズ「毛主席の長寿を祝う語録」11種完","cat":"切手","url":"/stamps/mao-zedong-series-11/","price":"163,620円","kind":"公開価格（上限額）","max":163620},{"name":"見返り美人","cat":"切手","url":"/stamps/mikaeri-bijin/","price":"370円","kind":"公開価格（上限額）","max":370},{"name":"竜文切手","cat":"切手","url":"/stamps/ryubun/","price":"46,750円","kind":"公開価格（上限額）","max":46750},{"name":"月に雁","cat":"切手","url":"/stamps/tsuki-ni-kari/","price":"370円","kind":"公開価格（上限額）","max":370},{"name":"地方自治60周年記念 千円銀貨幣プルーフセット47都道府県完品","cat":"コイン","url":"/coins/chihou-jichi-60th-1000yen-proof-set/","price":"130,000円","kind":"公開価格（上限額）","max":130000},{"name":"1984年中国貨幣セット","cat":"コイン","url":"/coins/china-coin-set-1984/","price":"180,000円","kind":"公開価格（上限額）","max":180000},{"name":"大黒札（旧日銀券）","cat":"コイン","url":"/coins/daikoku-satsu/","price":"1,300,000円","kind":"公開価格（参考価格）","max":1300000},{"name":"太政官札・民部省札","cat":"コイン","url":"/coins/dajokan-minbusho-satsu/","price":"4,000円","kind":"公開価格（参考価格）","max":4000},{"name":"藩札","cat":"コイン","url":"/coins/hansatsu/","price":"45,000円","kind":"公開価格（参考価格）","max":45000},{"name":"改造兌換銀行券5円（分銅5円）","cat":"コイン","url":"/coins/kaizo-dakan-5yen-fundo/","price":"100,000円","kind":"公開価格（上限額）","max":100000},{"name":"改造兌換銀行券","cat":"コイン","url":"/coins/kaizo-dakan/","price":"150,000円","kind":"公開価格（参考価格）","max":150000},{"name":"改造紙幣（神功皇后）","cat":"コイン","url":"/coins/kaizo-shihei-jingu/","price":"500,000円","kind":"公開価格（参考価格）","max":500000},{"name":"慶長小判金","cat":"コイン","url":"/coins/keicho-kobankin/","price":"700,000円","kind":"公開価格（上限額）","max":700000},{"name":"旧一圓銀貨 明治3年","cat":"コイン","url":"/coins/kyu-ichien-meiji3/","price":"18,000円","kind":"公開価格（上限額）","max":18000},{"name":"旧国立銀行紙幣","cat":"コイン","url":"/coins/kyu-kokuritsu-ginko-shihei/","price":"8,000,000円","kind":"公開価格（参考価格）","max":8000000},{"name":"明治通宝（ゲルマン紙幣）","cat":"コイン","url":"/coins/meiji-tsuho/","price":"100,000円","kind":"公開価格（参考価格）","max":100000},{"name":"天保小判金","cat":"コイン","url":"/coins/tenpo-kobankin/","price":"90,000円","kind":"公開価格（上限額）","max":90000},{"name":"天保大判金（鑑定書付き）","cat":"コイン","url":"/coins/tenpo-obankin/","price":"3,000,000円","kind":"公開価格（上限額）","max":3000000},{"name":"八咫烏50銭銀貨","cat":"コイン","url":"/coins/yatagarasu-50sen/","price":"1,000,000円","kind":"公開価格（上限額）","max":1000000},{"name":"亀文堂 鉄瓶","cat":"骨董","url":"/antiques/kamebundo-tetsubin/","price":"80,000円","kind":"買取実績","max":80000},{"name":"亀文堂（波多野正平）象嵌鉄瓶","cat":"骨董","url":"/antiques/kamebundo-zogan-tetsubin/","price":"5,000,000円","kind":"買取実績","max":5000000},{"name":"金寿堂 金銀象嵌鉄瓶","cat":"骨董","url":"/antiques/kinjudo-kingin-zogan-tetsubin/","price":"500,000円","kind":"買取実績","max":500000},{"name":"小泉仁左衛門 霰紋鉄瓶","cat":"骨董","url":"/antiques/koizumi-jizaemon-arare-tetsubin/","price":"90,000円","kind":"買取実績","max":90000},{"name":"小泉仁左衛門 鉄瓶","cat":"骨董","url":"/antiques/koizumi-jizaemon-tetsubin/","price":"10,000円","kind":"買取実績","max":10000},{"name":"南部鉄器 鉄瓶（作家名なし）","cat":"骨董","url":"/antiques/nanbu-tekki-tetsubin/","price":"2,500円","kind":"買取実績","max":2500},{"name":"龍文堂 富士型鉄瓶","cat":"骨董","url":"/antiques/ryubundo-fuji-tetsubin/","price":"500,000円","kind":"買取実績","max":500000},{"name":"龍文堂 鉄瓶","cat":"骨董","url":"/antiques/ryubundo-tetsubin/","price":"45,000円","kind":"買取実績","max":45000},{"name":"鈴木盛久工房 鉄瓶","cat":"骨董","url":"/antiques/suzuki-morihisa-kobo-tetsubin/","price":"20,000円","kind":"買取実績","max":20000},{"name":"鈴木盛久 鉄瓶","cat":"骨董","url":"/antiques/suzuki-morihisa-tetsubin-2020/","price":"60,000円","kind":"買取実績","max":60000},{"name":"鈴木盛久 鉄瓶","cat":"骨董","url":"/antiques/suzuki-morihisa-tetsubin-2022/","price":"50,000円","kind":"買取実績","max":50000},{"name":"T37m/J42m 中華人民共和国切手展 雲南のツバキ 小型シート2点セット","cat":"切手","url":"/stamps/fuku-t37-tsubaki/","price":"47,000円","kind":"買取実績","max":47000},{"name":"文7 毛主席 詩詞 10種未完（1967年）","cat":"切手","url":"/stamps/fuku-bun7-mao-shishi/","price":"155,000円","kind":"買取実績","max":155000},{"name":"月に雁／見返り美人 5面シート 計27点","cat":"切手","url":"/stamps/fuku-tsukini-mikaeri-5men/","price":"131,000円","kind":"買取実績","max":131000},{"name":"平和条約調印記念 1951 3種シートセット","cat":"切手","url":"/stamps/fuku-heiwa-joyaku-1951/","price":"9,000円","kind":"買取実績","max":9000},{"name":"第一次昭和［鎌倉大仏］壱圓 100枚×2","cat":"切手","url":"/stamps/fuku-showa-kamakura-daibutsu/","price":"16,000円","kind":"買取実績","max":16000},{"name":"年賀切手「翁の面」小型シート 計20点","cat":"切手","url":"/stamps/fuku-nenga-okina/","price":"13,000円","kind":"買取実績","max":13000},{"name":"日本切手 ボストーク（昭和／産業図案／郵便創始75年／航空／文化人／お年玉／国立公園）","cat":"切手","url":"/stamps/fuku-nippon-bostock/","price":"59,000円","kind":"買取実績","max":59000},{"name":"市川蝦蔵 ビードロを吹く娘 国際文通週間 おまとめセット","cat":"切手","url":"/stamps/fuku-ichikawa-ebizo/","price":"7,000円","kind":"買取実績","max":7000},{"name":"竜文切手 4種完／竜銭切手 計20点","cat":"切手","url":"/stamps/fuku-ryubun-4shu/","price":"167,000円","kind":"買取実績","max":167000},{"name":"琉球切手 新聞週間記念／ペルリ来琉100年 50面シート 他 おまとめ","cat":"切手","url":"/stamps/fuku-ryukyu-kit/","price":"11,000円","kind":"買取実績","max":11000},{"name":"全日本ボーイスカウト大会記念 切手シート 未使用","cat":"切手","url":"/stamps/fuku-boyscout/","price":"12,000円","kind":"買取実績","max":12000},{"name":"立山航空 6種・きじ航空 5種 計11枚","cat":"切手","url":"/stamps/fuku-tateyama-koku/","price":"12,000円","kind":"買取実績","max":12000},{"name":"銭切手 20面シート 大博覧会記念 計3点","cat":"切手","url":"/stamps/fuku-zen-kit/","price":"47,000円","kind":"買取実績","max":47000},{"name":"日本観光地百選 蔵王山 24円 20面シート","cat":"切手","url":"/stamps/fuku-zao/","price":"25,000円","kind":"買取実績","max":25000},{"name":"紀106m「中華人民共和国成立15周年」小型シート","cat":"切手","url":"/stamps/fuku-ki106/","price":"79,000円","kind":"買取実績","max":79000},{"name":"紀94m「梅蘭芳舞台芸術」小型シート 未使用","cat":"切手","url":"/stamps/fuku-ki94m-bairan/","price":"720,000円","kind":"参考価格","max":720000},{"name":"ボストーク 計1冊（中国切手）","cat":"切手","url":"/stamps/fuku-bostock-china/","price":"441,000円","kind":"参考価格","max":441000},{"name":"イギリス ペニー ブラック エンタイア 一部証明書付","cat":"切手","url":"/stamps/fuku-penny-black/","price":"390,000円","kind":"参考価格","max":390000},{"name":"紀94i「梅蘭芳舞台芸術」8種完","cat":"切手","url":"/stamps/fuku-ki94i-bairan/","price":"379,000円","kind":"参考価格","max":379000},{"name":"日本観光地百選 日本平 20面シート","cat":"切手","url":"/stamps/fuku-nihondaira/","price":"248,000円","kind":"参考価格","max":248000},{"name":"韓国切手 ボストーク 1946年〜2000年 計3点","cat":"切手","url":"/stamps/fuku-korea-bostock/","price":"213,000円","kind":"参考価格","max":213000},{"name":"新20円金貨 大正元年（約16.67g）","cat":"コイン","url":"/coins/fuku-shin20en-kinka/","price":"320,000円","kind":"買取実績","max":320000},{"name":"2010年 バッファロー金貨 50ドル 1オンス","cat":"コイン","url":"/coins/fuku-buffalo-2010/","price":"657,000円","kind":"買取実績","max":657000},{"name":"東京オリンピック1964 千円銀貨 計127点","cat":"コイン","url":"/coins/fuku-tokyo1964-1000en/","price":"457,000円","kind":"買取実績","max":457000},{"name":"大清銀幣 宣統三年 壹圓銀貨（約26.76g）","cat":"コイン","url":"/coins/fuku-daisei-ginpei/","price":"120,000円","kind":"買取実績","max":120000},{"name":"元文小判金（真文小判 約13.08g）","cat":"コイン","url":"/coins/fuku-genbun-koban/","price":"182,000円","kind":"買取実績","max":182000},{"name":"明治通宝 金壹圓／半圓／二十銭／拾銭 計27点","cat":"コイン","url":"/coins/fuku-meiji-tsuho-27/","price":"44,000円","kind":"買取実績","max":44000},{"name":"シドニーオリンピック2000 1kg銀貨（箱付き）","cat":"コイン","url":"/coins/fuku-sydney-2000/","price":"250,000円","kind":"買取実績","max":250000},{"name":"東京2020パラリンピック 一万円金貨幣プルーフ貨幣セット","cat":"コイン","url":"/coins/fuku-paralympic-2020/","price":"320,000円","kind":"買取実績","max":320000},{"name":"天保一分金／天保二朱金 計21点","cat":"コイン","url":"/coins/fuku-tenpo-ichibukin/","price":"139,000円","kind":"買取実績","max":139000},{"name":"咸豊元宝 背當百（約49.7g）","cat":"コイン","url":"/coins/fuku-kanpo-genpo/","price":"190,000円","kind":"買取実績","max":190000},{"name":"旧10円金貨 明治4年 有輪（約16.67g）","cat":"コイン","url":"/coins/fuku-kyu10en-kinka/","price":"420,000円","kind":"買取実績","max":420000},{"name":"孫文 壹圓銀貨（三羽烏）","cat":"コイン","url":"/coins/fuku-sonbun-ginpei/","price":"344,000円","kind":"買取実績","max":344000},{"name":"外貨兌換券 1979年・1988年 計20点","cat":"コイン","url":"/coins/fuku-gaika-dakan/","price":"19,000円","kind":"買取実績","max":19000},{"name":"咸豊元宝 背當百","cat":"コイン","url":"/coins/fuku-kanpo-genpo-ref/","price":"713,000円","kind":"参考価格","max":713000},{"name":"東インド会社 モハール金貨 1841年","cat":"コイン","url":"/coins/fuku-mohur-1841/","price":"556,000円","kind":"参考価格","max":556000},{"name":"1両銀貨3枚・半圜銀貨大型 計4枚","cat":"コイン","url":"/coins/fuku-ichiryo-ginka/","price":"494,000円","kind":"参考価格","max":494000},{"name":"満州中央銀行 様本見本札 計14点","cat":"コイン","url":"/coins/fuku-manshu-mihon/","price":"449,000円","kind":"参考価格","max":449000},{"name":"新1円銀貨 明治34年×2","cat":"コイン","url":"/coins/fuku-shin1en-meiji34/","price":"378,000円","kind":"参考価格","max":378000},{"name":"享保小判金（裏刻印「久・井」）","cat":"コイン","url":"/coins/fuku-kyoho-koban/","price":"338,200円","kind":"参考価格","max":338200},{"name":"純金 皇太子殿下御成婚記念（平成5年）5万円金貨 4点セット","cat":"コイン","url":"/coins/nanboya-seikon-5man/","price":"400,000円","kind":"買取実績","max":400000},{"name":"天皇陛下御在位六十年金貨 3点","cat":"コイン","url":"/coins/nanboya-zaichi60/","price":"300,000円","kind":"買取実績","max":300000},{"name":"クック諸島政府発行 秋篠宮家親王殿下御誕生記念 100ドル金貨","cat":"コイン","url":"/coins/nanboya-cook100/","price":"164,830円","kind":"買取実績","max":164830},{"name":"ツバル政府発行 手塚治虫生誕80周年記念 100ドル金貨","cat":"コイン","url":"/coins/nanboya-tuvalu-tezuka/","price":"161,720円","kind":"買取実績","max":161720},{"name":"リベリア共和国発行 終戦60周年記念 戦艦大和 500ドル金貨","cat":"コイン","url":"/coins/nanboya-liberia-yamato/","price":"164,830円","kind":"買取実績","max":164830},{"name":"中国貨幣 パンダ銀貨10元 1985年","cat":"コイン","url":"/coins/nanboya-panda-1985/","price":"100,000円","kind":"買取実績","max":100000},{"name":"干支30ドル銀貨","cat":"コイン","url":"/coins/nanboya-etoshi-30/","price":"50,000円","kind":"買取実績","max":50000},{"name":"Sv925 ソウルオリンピック記念硬貨 12点セット","cat":"コイン","url":"/coins/nanboya-seoul-12/","price":"15,000円","kind":"買取実績","max":15000},{"name":"新1円銀貨 明治11年（浅彫）","cat":"コイン","url":"/coins/nanboya-shin1en-meiji11/","price":"55,000円","kind":"買取実績","max":55000},{"name":"大正・昭和初期紙幣","cat":"コイン","url":"/coins/buysell-taisho-showa/","price":"〜60,000円","kind":"参考価格","max":60000},{"name":"西郷札（1円札）","cat":"コイン","url":"/coins/buysell-saigo/","price":"〜40,000円","kind":"参考価格","max":40000},{"name":"朝鮮銀行券","cat":"コイン","url":"/coins/buysell-chosen/","price":"〜1,000円","kind":"参考価格","max":1000},{"name":"台湾銀行券","cat":"コイン","url":"/coins/buysell-taiwan/","price":"〜20,000円","kind":"参考価格","max":20000},{"name":"10,000円札（D・E号）福沢諭吉","cat":"コイン","url":"/coins/buysell-fukuzawa-10000/","price":"〜200,000円","kind":"参考価格","max":200000},{"name":"5,000円札（C号）聖徳太子","cat":"コイン","url":"/coins/buysell-shotoku-5000/","price":"〜120,000円","kind":"参考価格","max":120000},{"name":"1,000円札（B号）伊藤博文","cat":"コイン","url":"/coins/buysell-ito-1000/","price":"150,000円","kind":"参考価格","max":150000},{"name":"100円札（B号）板垣退助","cat":"コイン","url":"/coins/buysell-itagaki-100/","price":"〜40,000円","kind":"参考価格","max":40000},{"name":"100円札（聖徳太子）","cat":"コイン","url":"/coins/buysell-shotoku-100/","price":"〜15,000円","kind":"参考価格","max":15000},{"name":"A号10円札（国会議事堂）","cat":"コイン","url":"/coins/buysell-a10en/","price":"〜25,000円","kind":"参考価格","max":25000},{"name":"A号5円札（彩紋）","cat":"コイン","url":"/coins/buysell-a5en/","price":"〜25,000円","kind":"参考価格","max":25000},{"name":"表千家十三代 即中斎「無事」（茶掛）","cat":"骨董","url":"/antiques/sokuchusai-muji/","price":"70,000円","kind":"買取参考価格","max":70000},{"name":"饕餮文三足銅香炉（白井半七）","cat":"骨董","url":"/antiques/shirai-koro/","price":"200,000円","kind":"買取参考価格","max":200000},{"name":"白井半七 秋草絵 水指","cat":"骨董","url":"/antiques/shirai-mizusashi/","price":"65,000円","kind":"買取参考価格","max":65000},{"name":"水月焼蟹紋茶器揃（煎茶道具）","cat":"骨董","url":"/antiques/suigetsu-chaki/","price":"70,000円","kind":"買取参考価格","max":70000},{"name":"清風与平 湯呑 各種セット（煎茶道具）","cat":"骨董","url":"/antiques/seifu-yunomi/","price":"100,000円","kind":"買取参考価格","max":100000},{"name":"沈壽官 薩摩 翔鶴皿揃","cat":"骨董","url":"/antiques/shin-jukan-sara/","price":"15,000円","kind":"買取参考価格","max":15000},{"name":"濱田庄司 地釉茶碗","cat":"骨董","url":"/antiques/hamada-chawan/","price":"30,000円","kind":"買取参考価格","max":30000},{"name":"黄釉盃洗","cat":"骨董","url":"/antiques/kiyu-haiarai/","price":"35,000円","kind":"買取参考価格","max":35000},{"name":"高麗茶碗","cat":"骨董","url":"/antiques/korai-chawan/","price":"30,000円","kind":"買取参考価格","max":30000},{"name":"高麗青磁象嵌花紋茶碗（雲林院寶山）","cat":"骨董","url":"/antiques/korai-seiji-chawan/","price":"30,000円","kind":"買取参考価格","max":30000},{"name":"楽了入 鯉香合 即中斎書付","cat":"骨董","url":"/antiques/raku-nyu-koigo/","price":"100,000円","kind":"買取実績","max":100000},{"name":"永楽保全 寶槌香合 竹翠書付","cat":"骨董","url":"/antiques/eiraku-kogo/","price":"70,000円","kind":"買取実績","max":70000},{"name":"十一代三輪休雪 白釉かけ花入","cat":"骨董","url":"/antiques/miwa-kakehanaire/","price":"200,000円","kind":"買取実績","max":200000},{"name":"荒川豊蔵 志野茶碗","cat":"骨董","url":"/antiques/arakawa-shino/","price":"1,300,000円","kind":"買取実績","max":1300000},{"name":"川喜田半泥子 色絵香合","cat":"骨董","url":"/antiques/kawakita-kogo/","price":"290,000円","kind":"買取実績","max":290000},{"name":"光玉堂 玉摘鉄瓶","cat":"骨董","url":"/antiques/kokyokudo-tama-tetsubin/","price":"700,000円","kind":"買取実績","max":700000},{"name":"横山大観 屏風 墨彩「長江の舟」二曲一隻","cat":"骨董","url":"/antiques/yokoyama-taikan-byobu/","price":"5,600,000円","kind":"買取実績","max":5600000},{"name":"王个簃 梅花図","cat":"骨董","url":"/antiques/okoi-baika/","price":"100,000円","kind":"買取参考価格","max":100000},{"name":"呉石僊 春江煙雨図","cat":"骨董","url":"/antiques/go-sekisen/","price":"30,000円","kind":"買取参考価格","max":30000},{"name":"黄鉄 芝蘭図","cat":"骨董","url":"/antiques/ko-tetsu-shiran/","price":"10,000円","kind":"買取参考価格","max":10000},{"name":"円山應挙 寿老山賢人図","cat":"骨董","url":"/antiques/maruyama-juro/","price":"100,000円","kind":"買取参考価格","max":100000},{"name":"浮世絵 風俗図絵巻物","cat":"骨董","url":"/antiques/ukiyoe-fuzoku-emaki/","price":"30,000円","kind":"買取参考価格","max":30000},{"name":"川端龍子 舞鶴","cat":"骨董","url":"/antiques/kawabata-maizuru/","price":"100,000円","kind":"買取参考価格","max":100000},{"name":"胎蔵界曼荼羅","cat":"骨董","url":"/antiques/taizokai-mandara/","price":"100,000円","kind":"買取参考価格","max":100000},{"name":"川合玉堂 東方朔","cat":"骨董","url":"/antiques/kawai-toho/","price":"63,000円","kind":"買取参考価格","max":63000},{"name":"伊藤若冲 伏見人形図","cat":"骨董","url":"/antiques/ito-jakuchu-fushimi/","price":"1,148,000円","kind":"買取参考価格","max":1148000},{"name":"河鍋暁斎 狂言の図","cat":"骨董","url":"/antiques/kawanabe-kyogen/","price":"198,000円","kind":"買取参考価格","max":198000},{"name":"橋本雅邦 千山萬獄図","cat":"骨董","url":"/antiques/hashimoto-senzan/","price":"200,000円","kind":"買取参考価格","max":200000},{"name":"福田平八郎 河豚","cat":"骨董","url":"/antiques/fukuda-fugu/","price":"100,000円","kind":"買取参考価格","max":100000},{"name":"平福百穂 渓山白雲","cat":"骨董","url":"/antiques/hirafuku-keizan/","price":"90,000円","kind":"買取参考価格","max":90000},{"name":"時代物「掛軸」幽霊図（作家なし）","cat":"骨董","url":"/antiques/yurei-zu/","price":"30,000円","kind":"買取参考価格","max":30000},{"name":"三代目 歌川国貞（香朝楼） 浮世絵 勧進帳","cat":"骨董","url":"/antiques/kunisada-kanjincho/","price":"8,000円","kind":"買取参考価格","max":8000},{"name":"富岡鉄斎／野口小蘋識 帰去来図","cat":"骨董","url":"/antiques/tetsusai-kikyorai/","price":"100,000円","kind":"買取参考価格","max":100000},{"name":"伊東深水 紙 彩色 少女像","cat":"骨董","url":"/antiques/ito-shinsui-shojo/","price":"500,000円","kind":"買取実績","max":500000},{"name":"堂本印象 紙 彩色「朴の路」","cat":"骨董","url":"/antiques/domoto-honoroji/","price":"325,000円","kind":"買取実績","max":325000},{"name":"山口華楊 絹本・彩色「浅春」","cat":"骨董","url":"/antiques/yamaguchi-senshun/","price":"190,000円","kind":"買取実績","max":190000},{"name":"棟方志功 掛軸（紙本）木版「妙興施無畏図」","cat":"骨董","url":"/antiques/munakata-myoko/","price":"1,900,000円","kind":"買取実績","max":1900000},{"name":"棟方志功 掛軸（紙本）木版「釈迦十大弟子羅睺羅の柵」","cat":"骨董","url":"/antiques/munakata-shaka/","price":"2,500,000円","kind":"買取実績","max":2500000},{"name":"竹内栖鳳 掛軸（紙本）水墨「高砂画賛」","cat":"骨董","url":"/antiques/takeuchi-takasago/","price":"53,000円","kind":"買取実績","max":53000},{"name":"竹内栖鳳 掛軸（紙本）水墨","cat":"骨董","url":"/antiques/takeuchi-suiboku/","price":"50,000円","kind":"買取実績","max":50000},{"name":"竹内栖鳳 掛軸（紙本）彩色「松魚」","cat":"骨董","url":"/antiques/takeuchi-shogyo/","price":"130,000円","kind":"買取実績","max":130000},{"name":"竹内栖鳳 掛軸（紙本）彩色「田家小夏」","cat":"骨董","url":"/antiques/takeuchi-denka/","price":"40,000円","kind":"買取実績","max":40000},{"name":"竹内栖鳳 掛軸（絹本）彩色「海上風静」","cat":"骨董","url":"/antiques/takeuchi-kaijo/","price":"100,000円","kind":"買取実績","max":100000},{"name":"谷文晁 掛軸（絹本）墨彩「山水」","cat":"骨董","url":"/antiques/tani-sansui/","price":"90,000円","kind":"買取実績","max":90000},{"name":"谷文晁 掛軸（絹本）彩色「山水」","cat":"骨董","url":"/antiques/tani-sansui-saishoku/","price":"12,000円","kind":"買取実績","max":12000},{"name":"谷文晁 掛軸（絹本）彩色「孔雀図」","cat":"骨董","url":"/antiques/tani-kujaku/","price":"28,000円","kind":"買取実績","max":28000},{"name":"谷文晁 掛軸（絹本）彩色「蝦蟇仙人」","cat":"骨董","url":"/antiques/tani-gama/","price":"180,000円","kind":"買取実績","max":180000},{"name":"山口華楊 掛軸（紙本）水墨「羊」","cat":"骨董","url":"/antiques/yamaguchi-hitsuji/","price":"25,300円","kind":"買取実績","max":25300},{"name":"横山大観 絹本・墨彩「雨中喜鵠」","cat":"骨董","url":"/antiques/yokoyama-uchu/","price":"1,550,000円","kind":"買取実績","max":1550000},{"name":"川合玉堂 掛軸（絹本）彩色「春秋山水」双幅","cat":"骨董","url":"/antiques/kawai-shunju/","price":"2,000,000円","kind":"買取実績","max":2000000},{"name":"伊東深水 絹本 彩色「ゆく春」","cat":"骨董","url":"/antiques/ito-yukuharu/","price":"520,000円","kind":"買取実績","max":520000},{"name":"山口華楊 紙 水彩・鉛筆「素描牡丹」","cat":"骨董","url":"/antiques/yamaguchi-botan/","price":"50,000円","kind":"買取実績","max":50000},{"name":"円山応挙 掛軸（絹本）彩色「鴨・鷺」双幅","cat":"骨董","url":"/antiques/maruyama-kamo/","price":"1,300,000円","kind":"買取実績","max":1300000},{"name":"横山大観 掛軸（絹本）彩色「寒牡丹」","cat":"骨董","url":"/antiques/yokoyama-kanbotan/","price":"2,080,000円","kind":"買取実績","max":2080000},{"name":"橋本雅邦 掛軸（紙本）水墨「雨鷺」","cat":"骨董","url":"/antiques/hashimoto-ame-sagi/","price":"50,000円","kind":"買取実績","max":50000},{"name":"伊東深水 紙 彩色「浴後」","cat":"骨董","url":"/antiques/ito-yokugo/","price":"530,000円","kind":"買取実績","max":530000},{"name":"山口華楊 掛軸（絹本）彩色「冬光」","cat":"骨董","url":"/antiques/yamaguchi-toko/","price":"100,000円","kind":"買取実績","max":100000},{"name":"橋本雅邦 掛軸（絹本）彩色「海辺富嶽図」","cat":"骨董","url":"/antiques/hashimoto-umibe-fugaku/","price":"105,000円","kind":"買取実績","max":105000},{"name":"山口華楊 紙 彩色「芥子」","cat":"骨董","url":"/antiques/yamaguchi-keshi/","price":"260,000円","kind":"買取実績","max":260000},{"name":"三代徳田八十吉 耀彩壺","cat":"骨董","url":"/antiques/tokuda-yosai-tsubo/","price":"210,000円","kind":"買取実績","max":210000},{"name":"河井寛次郎 扁壺草花圖","cat":"骨董","url":"/antiques/kawai-henko/","price":"293,000円","kind":"買取実績","max":293000},{"name":"ヘレンド シノワズリ 花文蓋付飾り壺","cat":"骨董","url":"/antiques/herend-tsubo/","price":"71,000円","kind":"買取実績","max":71000},{"name":"セーブルスタイル 恋人文蓋付き飾り壺 1対","cat":"骨董","url":"/antiques/sevres-tsubo/","price":"170,000円","kind":"買取実績","max":170000},{"name":"徳田正彦 碧彩釉小紋壺","cat":"骨董","url":"/antiques/tokuda-hekisai/","price":"120,000円","kind":"買取実績","max":120000},{"name":"銅製 饕餮文壺","cat":"骨董","url":"/antiques/do-totetsumon-tsubo/","price":"30,000円","kind":"買取実績","max":30000},{"name":"島岡達三 鉄砂釉象嵌草花文壺","cat":"骨董","url":"/antiques/shimaoka-tsubo/","price":"80,000円","kind":"買取実績","max":80000},{"name":"大清康熈年製小壺","cat":"骨董","url":"/antiques/daisei-kotubo/","price":"60,000円","kind":"買取実績","max":60000},{"name":"松井康成 練上嘯裂文壺","cat":"骨董","url":"/antiques/matsui-tsubo/","price":"100,000円","kind":"買取実績","max":100000},{"name":"十二代三輪休雪 金彩シルクロード壺","cat":"骨董","url":"/antiques/miwa-kin-tsubo/","price":"950,000円","kind":"買取実績","max":950000},{"name":"十代三輪休雪 萩焼花入","cat":"骨董","url":"/antiques/miwa-hagi-hanaire/","price":"80,000円","kind":"買取実績","max":80000},{"name":"十二代坂倉新兵衛 惺斎好萩焼稔梅水指","cat":"骨董","url":"/antiques/sakakura-mizusashi/","price":"190,000円","kind":"買取実績","max":190000},{"name":"十三代今泉今右衛門 色鍋島薄墨草花更砂文・花瓶","cat":"骨董","url":"/antiques/imaizumi-kabin/","price":"300,000円","kind":"買取実績","max":300000},{"name":"十三代今泉今右衛門 鍋島染付兎絵皿 5点セット","cat":"骨董","url":"/antiques/imaizumi-sara5/","price":"280,000円","kind":"買取実績","max":280000},{"name":"十三代今泉今右衛門 色鍋島薄墨珠樹文鉢","cat":"骨董","url":"/antiques/imaizumi-hachi/","price":"250,000円","kind":"買取実績","max":250000}];
+var form=document.getElementById('vsearch-form');
+var nameEl=document.getElementById('vs-name');
+var catEl=document.getElementById('vs-cat');
+var bandEl=document.getElementById('vs-band');
+var out=document.getElementById('vsearch-results');
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function bandOk(it,bd){
+if(bd==='u10000') return it.max<10000;
+if(bd==='10-100k') return it.max>=10000 && it.max<100000;
+if(bd==='100k-1m') return it.max>=100000 && it.max<1000000;
+if(bd==='o1m') return it.max>=1000000;
+return true;
+}
+function render(list){
+if(!list.length){out.innerHTML='<p class="vsearch-empty">条件に合う品目が見つかりませんでした。</p>';return;}
+var h='<p class="vsearch-count">'+list.length+'件見つかりました。</p><ul class="vsearch-list">';
+for(var i=0;i<list.length;i++){var it=list[i];
+h+='<li class="vsearch-item"><a class="vsearch-name" href="'+esc(it.url)+'">'+esc(it.name)+'</a>'
++'<span class="vsearch-cat">'+esc(it.cat)+'</span>'
++'<span class="vsearch-price">'+esc(it.kind)+' '+esc(it.price)+'</span>'
++'<a class="vsearch-detail" href="'+esc(it.url)+'">状態条件・注意点を見る</a></li>';}
+out.innerHTML=h+'</ul>';
+}
+function run(){
+var q=nameEl.value.trim();var c=catEl.value;var bd=bandEl.value;
+var list=ITEMS.filter(function(it){
+if(c && it.cat!==c) return false;
+if(q && it.name.indexOf(q)===-1) return false;
+return bandOk(it,bd);
+});
+render(list);
+}
+form.addEventListener('submit',function(e){e.preventDefault();run();});
+var params=new URLSearchParams(location.search);
+if(params.get('q')) nameEl.value=params.get('q');
+if(params.get('cat')) catEl.value=params.get('cat');
+if(params.get('band')) bandEl.value=params.get('band');
+if(params.get('q')||params.get('cat')||params.get('band')) run();
+})();
+</script>
+
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+<p class="fname">切手・骨董・コイン買取相場DB</p>
+<p>運営：切手・骨董・コイン買取相場DB運営事務局</p>
+<p>掲載価格は各社の公式サイトで公開された価格・買取実績（確認日：2026-11-17／追加分2026-12-07）です。価格は品物の状態・査定時期により変わります。実際の買取価格を保証するものではありません。売却前に各社の公式サイトと査定でご確認ください。</p>
+<div class="foot-links">
+<a href="/">トップ</a><a href="/stamps/">切手の相場</a><a href="/coins/">古銭・古紙幣の相場</a><a href="/antiques/">骨董品の実績</a><a href="/guide/">売る前のガイド</a><a href="/faq/">FAQ</a><a href="/about/">このサイトについて</a>
+</div>
+<p>© 切手・骨董・コイン買取相場DB運営事務局</p>
+</div></footer>
+</body>
+</html>
