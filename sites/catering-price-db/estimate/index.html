@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMETRK8BX6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BMETRK8BX6');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ケータリング総額見積もり｜人数と予算から総額目安を計算</title>
+<meta name="description" content="人数と1人あたり予算を入れると、ケータリング18社の公式サイト掲載レンジから会社別のフード総額目安を表示します。データ取得日：2026-11-13。">
+<link rel="canonical" href="https://catering-price-db.vercel.app/estimate/">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "ケータリング総額見積もり", "url": "https://catering-price-db.vercel.app/estimate/", "description": "人数と1人あたり予算から、ケータリング各社の公式サイト掲載レンジに基づくフード総額目安を表示します。"}</script>
+<style>
+.calc{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}
+.calc label{display:block;font-weight:700;margin:10px 0 4px}
+.calc input{width:220px;max-width:100%;padding:10px 12px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.calc .unit{color:var(--muted);font-size:13px;margin-left:6px}
+.calc .btn-pill{margin-top:16px}
+.out{font-weight:700}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">ケータリング料金相場データベース<small>各社公式サイトの掲載料金を出典明記で比較</small></a>
+<nav class="main"><a href="/">料金比較表</a><a href="/companies/">会社一覧</a><a href="/faq/">よくある質問</a><a href="/about/">このサイトについて</a></nav>
+<a class="btn-pill sm" href="/#compare">料金比較表を見る</a>
+</div></header>
+<main><div class="wrap">
+
+<div class="hero">
+<h1>ケータリング総額見積もり</h1>
+<p class="lead">人数と1人あたり予算を入れると、収録18社の公式サイト掲載レンジから会社別のフード総額目安を表示します。データ取得日：2026-11-13。税込・税抜は各社の表記どおりです。</p>
+</div>
+
+<div class="calc">
+<label for="people">人数</label>
+<input id="people" type="number" min="1" max="10000" step="1" value="30"><span class="unit">名</span>
+<label for="budget">1人あたり予算の上限（任意）</label>
+<input id="budget" type="number" min="0" step="100" placeholder="例：4000"><span class="unit">円／人（空欄なら全社表示）</span>
+<br>
+<button class="btn-pill" type="button" onclick="calc()">総額目安を計算する</button>
+<p class="meta">エリアでの絞り込みは、公式サイトの対応エリア表記が都道府県単位で公表されていない会社が多いため、このツールでは行いません。対応エリアは<a href="/#compare">料金比較表</a>・各社の会社別ページでご確認ください。</p>
+</div>
+
+<div id="result"></div>
+
+<h2 class="sec">総額目安の見方</h2>
+<ul class="plain">
+<li>フード総額目安は「人数 × 1人あたりフード単価の公表レンジ」で算出しています。出典のない数値は使っていません。</li>
+<li>ドリンク・配送費・設営スタッフが別料金の会社が多いため、フード総額目安がそのまま請求総額ではありません。ドリンク目安は公表されている場合のみ表示します。</li>
+<li>最低人数・最低金額の条件に合わない会社は「条件外」として理由つきで表示します。最低金額は「低価格プランでは届かない場合あり」と注記する場合があります。</li>
+<li>nonpi foodboxはサービス終了のため見積もり対象外です。ごちくるはフード単価を公表していないため総額を算出できません。</li>
+<li>料金は変更される場合があります。発注前に各社公式サイト・見積もりで最新情報を確認してください。</li>
+</ul>
+<p class="meta">参考：フード単価の中央値は3,960円／人（掲載プラン67件）。30名の場合、中央値でのフード総額目安は118,800円です。</p>
+<p><a class="btn" href="/#compare">料金比較表に戻る</a></p>
+
+</div></main>
+<section class="ctaband"><div class="wrap">
+<h2>各社の条件は、会社別ページで出典つきで確認できます</h2>
+<p>料金プラン・ドリンク料金・最低人数・配送費まで、公式サイトの掲載内容を会社ごとにまとめています。</p>
+<div class="cta-row">
+<a class="btn-pill" href="/#compare">料金比較表を見る</a>
+<a class="btn-pill ghost" href="/companies/">会社一覧を見る</a>
+<a class="btn-pill ghost" href="/faq/">よくある質問</a>
+</div>
+</div></section>
+<footer class="site"><div class="wrap">
+<p>運営：ケータリング料金相場データベース運営事務局<br>
+掲載データは2026-11-13時点で各社公式サイトに公表されていた内容です。最新情報は各社の公式サイトでご確認ください。<br>
+<a href="/about/">データの出典と更新方針</a> ／ <a href="/companies/">会社一覧</a> ／ <a href="/faq/">よくある質問</a></p>
+</div></footer>
+<script>
+// 料金データ：すべてトップページ「全社の料金比較表」（2026-11-13取得）の公表値から転記。推測・補完なし。
+// food: [最安, 最高]（円／人）。tax: 税区分の表記どおり。drinkMin: ドリンク最安（円／人）、nullは公表なし。
+// minP: 最低人数（ケータリング基準、公表なしはnull）。minAmt: 最低金額（円、公表なしはnull）。
+var DATA = [
+{name:"ケータリングセレクション", slug:"catering-selection", type:"マーケットプレイス型", food:[1100,7000], tax:"税表記なし", drinkMin:null, drinkTax:"", drinkNote:"公表なし（店舗により異なる）", minP:null, minAmt:null, minAmtText:""},
+{name:"2ndTable（セカンドテーブル）", slug:"2ndtable", type:"直接型", food:[1500,5500], tax:"税抜", drinkMin:1800, drinkTax:"税抜", drinkNote:"", minP:20, minAmt:null, minAmtText:""},
+{name:"シェフコレ（Chef Colle）", slug:"chef-colle", type:"マーケットプレイス型", food:[1950,12000], tax:"税表記なし", drinkMin:null, drinkTax:"", drinkNote:"公表なし（店舗により異なる）", minP:20, minAmt:null, minAmtText:""},
+{name:"フィンガーフードケータリング", slug:"fingerfood-catering", type:"直接型", food:[1980,8400], tax:"税込", drinkMin:null, drinkTax:"", drinkNote:"公表なし（未確認）", minP:30, minAmt:null, minAmtText:""},
+{name:"L for You", slug:"lforyou", type:"直接型", food:[2000,6000], tax:"税表記なし", drinkMin:600, drinkTax:"", drinkNote:"", minP:10, minAmt:null, minAmtText:""},
+{name:"ケータリングSEASON", slug:"catering-season", type:"直接型", food:[2000,5200], tax:"税抜", drinkMin:890, drinkTax:"税抜", drinkNote:"", minP:15, minAmt:null, minAmtText:""},
+{name:"ケータリングジャパン（CATERING JAPAN）", slug:"catering-japan", type:"直接型", food:[2200,7480], tax:"税込", drinkMin:990, drinkTax:"税込・2時間", drinkNote:"", minP:null, minAmt:null, minAmtText:""},
+{name:"オレンジケータリング", slug:"orange-catering", type:"直接型", food:[2200,7480], tax:"税込", drinkMin:990, drinkTax:"税込・2時間", drinkNote:"ケータリングジャパンと同一価格表", minP:null, minAmt:null, minAmtText:""},
+{name:"SIRCARS", slug:"sircars", type:"直接型", food:[2200,5000], tax:"税表記なし", drinkMin:null, drinkTax:"", drinkNote:"公表なし（最低金額に条件あり）", minP:30, minAmt:100000, minAmtText:"ケータリング10万円〜（税抜、ドリンクありの場合は15万円〜）"},
+{name:"Mr.BUFFET（ミスタービュッフェ）", slug:"mr-buffet", type:"直接型", food:[2700,6600], tax:"税込", drinkMin:null, drinkTax:"", drinkNote:"公表なし", minP:10, minAmt:150000, minAmtText:"ケータリング15万円〜、デリバリー3万円〜（23区）"},
+{name:"NEO DINING.（ネオダイニング）", slug:"neodining", type:"直接型", food:[2800,5300], tax:"税込", drinkMin:700, drinkTax:"税込・2時間", drinkNote:"", minP:10, minAmt:120000, minAmtText:"地域別（都心部12万円〜、西部・多摩17万円、埼玉20万円、千葉22万円）"},
+{name:"East Catering Tokyo", slug:"east-catering-tokyo", type:"直接型", food:[3000,6600], tax:"税込／税別（プランにより異なる）", drinkMin:null, drinkTax:"", drinkNote:"オールインワンに2時間フリードリンク込み", minP:30, minAmt:150000, minAmtText:"最低15万円（税別）＋配送費"},
+{name:"CBSケータリング（CBケータリング）", slug:"cbs-catering", type:"直接型", food:[3500,7000], tax:"税込", drinkMin:2000, drinkTax:"税別表記", drinkNote:"飲み放題", minP:10, minAmt:null, minAmtText:""},
+{name:"ボンディッシュ（BONDISH）", slug:"bondish", type:"直接型", food:[3500,5000], tax:"税別", drinkMin:1800, drinkTax:"税別・2時間", drinkNote:"", minP:20, minAmt:null, minAmtText:""},
+{name:"DEAN & DELUCA catering", slug:"dean-and-deluca", type:"直接型（フードデリバリー型）", food:[3560,7520], tax:"税込", drinkMin:null, drinkTax:"", drinkNote:"公表なし", minP:15, minAmt:null, minAmtText:""},
+{name:"うちChef", slug:"uchi-chef", type:"出張シェフ型", food:[7300,15000], tax:"税込", drinkMin:null, drinkTax:"", drinkNote:"公表なし", minP:2, minAmt:null, minAmtText:""},
+{name:"ごちくる（ごちクル）", slug:"gochikuru", type:"プラットフォーム型", food:null, tax:"", drinkMin:null, drinkTax:"", drinkNote:"公表なし", minP:null, minAmt:200000, minAmtText:"スタッフ派遣ケータリングは最低20万円（別サイト経由）"}
+];
+function fmt(n){ return n.toLocaleString("ja-JP"); }
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function calc(){
+  var people = parseInt(document.getElementById("people").value, 10);
+  var b = document.getElementById("budget").value;
+  var budget = b === "" ? null : parseInt(b, 10);
+  var out = document.getElementById("result");
+  if(!people || people < 1){ out.innerHTML = '<div class="note">人数を1名以上で入力してください。</div>'; return; }
+  if(budget !== null && (isNaN(budget) || budget < 0)){ out.innerHTML = '<div class="note">1人あたり予算は0円以上で入力してください。</div>'; return; }
+  var ok = [], ng = [];
+  DATA.forEach(function(c){
+    if(!c.food){ ng.push({c:c, reason:"フード単価公表なしのため総額を算出できません"}); return; }
+    if(c.minP && people < c.minP){ ng.push({c:c, reason:"最低人数" + c.minP + "名〜のため、" + people + "名では条件外"}); return; }
+    if(budget !== null && c.food[0] > budget){ ng.push({c:c, reason:"最安単価" + fmt(c.food[0]) + "円が予算" + fmt(budget) + "円を上回ります"}); return; }
+    if(c.minAmt && people * c.food[1] < c.minAmt){ ng.push({c:c, reason:"最低金額" + fmt(c.minAmt) + "円に、最高単価でも届きません（" + c.minAmtText + "）"}); return; }
+    ok.push(c);
+  });
+  ok.sort(function(a,b){ return a.food[0]-b.food[0]; });
+  var h = '<h2 class="sec">見積もり結果（' + people + '名' + (budget!==null ? '・1人あたり予算' + fmt(budget) + '円まで' : '') + '）</h2>';
+  h += '<p class="meta">フード総額目安は人数 × 1人あたりフード単価の公表レンジです。税区分は各社の表記どおり（' + '税抜の会社は税抜のまま表示し、換算はしません' + '）。</p>';
+  if(ok.length){
+    h += '<div class="tablewrap"><table class="cmp"><thead><tr><th>会社</th><th>フード総額目安</th><th>ドリンク目安</th><th>条件・注意</th></tr></thead><tbody>';
+    ok.forEach(function(c){
+      var food = fmt(people*c.food[0]) + "円〜" + fmt(people*c.food[1]) + "円（" + c.tax + "）";
+      var drink = c.drinkNote === "オールインワンに2時間フリードリンク込み" ? "フリードリンク込み" : (c.drinkMin ? fmt(people*c.drinkMin) + "円〜／" + people + "名（" + c.drinkTax + "）" : esc(c.drinkNote || "公表なし"));
+      var note = c.minAmtText ? "最低金額：" + esc(c.minAmtText) : "";
+      if(c.minAmt && people*c.food[0] < c.minAmt){ note += (note ? "／" : "") + "低価格プランでは最低金額に届かない場合があります"; }
+      h += '<tr><td class="co"><a href="/companies/' + c.slug + '/">' + esc(c.name) + '</a><br><span class="meta">' + esc(c.type) + '</span></td><td class="price" data-label="フード総額目安">' + food + '</td><td data-label="ドリンク目安">' + drink + '</td><td data-label="条件・注意">' + (note || "—") + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+  } else {
+    h += '<div class="note">条件に合う会社がありませんでした。人数・予算を変えてお試しください。</div>';
+  }
+  if(ng.length){
+    h += '<h2 class="sec">条件外の会社（' + ng.length + '社）</h2><ul class="plain">';
+    ng.forEach(function(x){ h += '<li><a href="/companies/' + x.c.slug + '/">' + esc(x.c.name) + '</a>：' + esc(x.reason) + '</li>'; });
+    h += '</ul>';
+  }
+  h += '<div class="note">nonpi foodboxはサービス終了のため見積もり対象外です。総額目安はフードのみで、ドリンク・配送費・設営スタッフは別料金の会社が多い点にご注意ください。データ取得日：2026-11-13。</div>';
+  out.innerHTML = h;
+}
+calc();
+</script>
+</body>
+</html>

@@ -1,32 +1,38 @@
 # ケータリング料金相場データベース
 
-ケータリング各社の公式サイトに掲載された料金プラン・ドリンク料金・最低人数・最低金額・配送条件を、出典明記で横断比較できるデータベースです。
+> ケータリング17社の公式価格を比較できる料金相場データベースです。フード単価・飲み放題・最低人数・最低注文金額・配送費・設営スタッフを、各社公式サイト・公式資料のみをもとに2026-12-07時点で再実測しました。
 
-運営: ケータリング料金相場データベース運営事務局
-データ取得日: 2026-11-13
+- サイトURL: https://catering-price-db.vercel.app/
+- 掲載社数: 17社（価格データあり13社、価格未確認4社）（2026-12-07時点）
+- 自社参考：East Catering Tokyoの価格を掲載しています。
 
-## ページ
-- [料金比較表](https://catering-price-db.vercel.app/)
+## 主要ページ
+
+- [料金比較表（トップ）](https://catering-price-db.vercel.app/)
 - [会社一覧](https://catering-price-db.vercel.app/companies/)
+- [出典・このサイトについて](https://catering-price-db.vercel.app/about/)
 - [よくある質問](https://catering-price-db.vercel.app/faq/)
-- [このサイトについて](https://catering-price-db.vercel.app/about/)
 
-## 収録会社
-- [NEO DINING.（ネオダイニング）](https://catering-price-db.vercel.app/companies/neodining/): フード単価 2,800円〜5,300円（税込）、最低人数 10名
-- [L for You](https://catering-price-db.vercel.app/companies/lforyou/): フード単価 2,000円〜6,000円（税表記なし）、最低人数 10名
-- [2ndTable（セカンドテーブル）](https://catering-price-db.vercel.app/companies/2ndtable/): フード単価 1,500円〜5,500円（税抜）、最低人数 ケータリング20名、デリバリー5名
-- [ケータリングジャパン（CATERING JAPAN）](https://catering-price-db.vercel.app/companies/catering-japan/): フード単価 2,200円〜7,480円（税込）、最低人数 公表なし
-- [ケータリングSEASON](https://catering-price-db.vercel.app/companies/catering-season/): フード単価 2,000円〜5,200円（税抜）、最低人数 ケータリング15〜24名（プラン別）、デリバリー10名〜
-- [Mr.BUFFET（ミスタービュッフェ）](https://catering-price-db.vercel.app/companies/mr-buffet/): フード単価 2,700円〜6,600円（税込）、最低人数 10名〜
-- [シェフコレ（Chef Colle）](https://catering-price-db.vercel.app/companies/chef-colle/): フード単価 1,950円〜12,000円（税表記なし）、最低人数 デリバリー5名〜、ケータリング20名〜
-- [ケータリングセレクション](https://catering-price-db.vercel.app/companies/catering-selection/): フード単価 1,100円〜7,000円（税表記なし）、最低人数 公表なし
-- [オレンジケータリング](https://catering-price-db.vercel.app/companies/orange-catering/): フード単価 2,200円〜7,480円（税込）、最低人数 公表なし
-- [CBSケータリング（CBケータリング）](https://catering-price-db.vercel.app/companies/cbs-catering/): フード単価 3,500円〜7,000円（税込）、最低人数 10名〜
-- [SIRCARS](https://catering-price-db.vercel.app/companies/sircars/): フード単価 2,200円〜5,000円（税表記なし）、最低人数 30名〜
-- [うちChef](https://catering-price-db.vercel.app/companies/uchi-chef/): フード単価 7,300円〜15,000円（税込）、最低人数 2名〜
-- [DEAN & DELUCA catering](https://catering-price-db.vercel.app/companies/dean-and-deluca/): フード単価 3,560円〜7,520円（税込）、最低人数 15名〜（デリバリー10名〜）
-- [ごちくる（ごちクル）](https://catering-price-db.vercel.app/companies/gochikuru/): フード単価 公表なし、最低人数 公表なし
-- [ボンディッシュ（BONDISH）](https://catering-price-db.vercel.app/companies/bondish/): フード単価 3,500円〜5,000円（税別）、最低人数 20名（最大10,000名）
-- [フィンガーフードケータリング](https://catering-price-db.vercel.app/companies/fingerfood-catering/): フード単価 1,980円〜8,400円（税込）、最低人数 想定規模 30〜150名のパーティー
-- [nonpi foodbox](https://catering-price-db.vercel.app/companies/nonpi-foodbox/): フード単価 公表なし、最低人数 公表なし
-- [East Catering Tokyo](https://catering-price-db.vercel.app/companies/east-catering-tokyo/): フード単価 3,000円〜6,600円（税込／税別（プランにより異なる））、最低人数 オールインワン30名〜
+## 会社ページ
+
+- [ケータリングジャパン](https://catering-price-db.vercel.app/companies/catering-japan/)
+- [オレンジケータリング](https://catering-price-db.vercel.app/companies/orange-catering/)
+- [2ndTable](https://catering-price-db.vercel.app/companies/2ndtable/)
+- [ケータリングSeason](https://catering-price-db.vercel.app/companies/catering-season/)
+- [NEO DINING.](https://catering-price-db.vercel.app/companies/neo-dining/)
+- [Mr.BUFFET（東京）](https://catering-price-db.vercel.app/companies/mr-buffet/)
+- [CBSケータリング（現・CBケータリング）](https://catering-price-db.vercel.app/companies/cbs-catering/)
+- [ボンディッシュ（BONDISH）](https://catering-price-db.vercel.app/companies/bondish/)
+- [SIRCARS CATERING（サーカス ケータリング）](https://catering-price-db.vercel.app/companies/sircars/)
+- [L for You](https://catering-price-db.vercel.app/companies/l-for-you/)
+- [フォリクラッセ ケータリング（Fuoriclasse）](https://catering-price-db.vercel.app/companies/fuoriclasse/)
+- [ごちクル](https://catering-price-db.vercel.app/companies/gochikuru/)
+- [PLUS style](https://catering-price-db.vercel.app/companies/plus-style/)
+- [DEAN & DELUCA ケータリング／デリセット](https://catering-price-db.vercel.app/companies/dean-and-deluca/)
+- [シェフコレ](https://catering-price-db.vercel.app/companies/chef-colle/)
+- [ケータリングセレクション](https://catering-price-db.vercel.app/companies/catering-selection/)
+- [うちChef](https://catering-price-db.vercel.app/companies/uchichef/)
+
+## 情報源の方針
+
+各掲載には各社公式サイト・公式資料への出典URLを明記しています。確認できない項目は「公表なし」、公式価格ページを特定できなかった社は「価格未確認」としています。CBSケータリングの資料は適用期間が2025-09-01〜2025-11-30で期限切れ、フォリクラッセは版により価格差があります。ごちクル／シェフコレ／ケータリングセレクションはプラットフォーム型のため代表プランの価格帯のみ、DEAN & DELUCAは店舗受け取りセットの価格で1名あたりは換算です。
