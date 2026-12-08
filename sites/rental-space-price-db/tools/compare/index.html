@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMETRK8BX6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BMETRK8BX6');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用途と人数で、レンタルスペースの相場を比べる｜レンタルスペース相場DB</title>
+<meta name="description" content="用途と人数を選ぶと、収録データのある条件の相場を一覧で表示します。表示される料金は、各スペースの確認日と出典つきです。収録データのない組合せは「データ不足」と表示し、推測の数値は出しません。">
+<meta name="google-site-verification" content="_Cl3dykdJT_y5_Ea0K1ZLRhkz50O_8cl7t365VP74uA">
+<link rel="canonical" href="https://rental-space-price-db.vercel.app/tools/compare/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="レンタルスペース相場データベース">
+<meta property="og:title" content="用途と人数で、レンタルスペースの相場を比べる｜レンタルスペース相場DB">
+<meta property="og:description" content="用途と人数を選ぶと、収録データのある条件の相場を一覧で表示します。表示される料金は、各スペースの確認日と出典つきです。収録データのない組合せは「データ不足」と表示し、推測の数値は出しません。">
+<meta property="og:url" content="https://rental-space-price-db.vercel.app/tools/compare/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="用途と人数で、レンタルスペースの相場を比べる｜レンタルスペース相場DB">
+<meta name="twitter:description" content="用途と人数を選ぶと、収録データのある条件の相場を一覧で表示します。表示される料金は、各スペースの確認日と出典つきです。収録データのない組合せは「データ不足」と表示し、推測の数値は出しません。">
+<style>
+:root{
+  --ink:#0f172a; --muted:#475569; --faint:#7c8aa0;
+  --line:#e5eaf0; --hair:#eef2f6;
+  --pale:#f2f5f8;
+  --accent:#0284c7; --accent-dark:#075985; --accent-pale:#e8f4fa;
+  --grad:linear-gradient(90deg,#0d9488,#0284c7 55%,#2563eb);
+  --shadow:0 8px 28px rgba(11,21,38,.06);
+  --shadow-hover:0 14px 34px rgba(11,21,38,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Kaku Gothic ProN",Arial,sans-serif;
+  color:var(--ink);font-size:16px;line-height:1.9;background:#fff;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);border-bottom:1px solid var(--hair);backdrop-filter:blur(8px)}
+header.site .wrap{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none;line-height:1.4;letter-spacing:-0.02em}
+.logo small{display:block;font-size:.66rem;letter-spacing:.16em;font-weight:700;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto;align-items:center}
+nav.main a{color:var(--ink);text-decoration:none;font-size:.92rem;padding:8px 12px;border-radius:999px;transition:background .2s}
+nav.main a:hover{background:var(--pale)}
+nav.main a.cta{background:var(--grad);color:#fff;font-weight:700;padding:9px 18px}
+nav.main a.cta:hover{opacity:.92;background:var(--grad)}
+.hero{background:linear-gradient(160deg,#050a14 0%,#0b1526 55%,#0d2138 100%);padding:72px 0 88px;color:#fff}
+.eyebrow{display:block;background:none;color:#2dd4bf;font-size:13px;font-weight:800;
+  letter-spacing:.16em;text-transform:uppercase;padding:0;border-radius:0;margin:0 0 16px}
+.eyebrow::after{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--grad);margin-top:10px}
+section .eyebrow{color:#0d9488}
+.hero h1{font-size:clamp(32px,4vw,50px);line-height:1.35;margin:0 0 20px;font-weight:800;letter-spacing:-0.03em;text-wrap:balance}
+.hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:1.06rem;max-width:720px;margin:0 0 30px;color:#cbd5e1}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 36px}
+.hero-stats{display:flex;gap:40px;flex-wrap:wrap}
+.hero-stats .stat b{display:block;font-size:clamp(30px,3.4vw,46px);line-height:1.2;font-weight:800;letter-spacing:-0.03em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-stats .stat span{font-size:.82rem;color:#94a3b8}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+.hero-card{background:#fff;color:var(--ink);border-radius:20px;padding:16px 16px 20px;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.hero-card img{display:block;width:100%;height:250px;object-fit:cover;object-position:center;border-radius:12px}
+.hero-card figcaption{font-size:.72rem;color:var(--faint);margin-top:8px}
+.hero-card .hc-body{padding:14px 8px 0}
+.hero-card .hc-label{font-size:.8rem;color:var(--muted);margin:0}
+.hero-card .hc-big{font-size:clamp(34px,3.6vw,50px);font-weight:800;letter-spacing:-0.03em;line-height:1.25;margin:2px 0 4px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-card .hc-big small{font-size:1rem;font-weight:700}
+.hero-card .hc-note{font-size:.82rem;color:var(--muted);margin:0 0 12px}
+.hero-card ul.hc-list{list-style:none;margin:0;padding:12px 0 0;border-top:1px solid var(--hair)}
+.hero-card ul.hc-list li{display:flex;justify-content:space-between;font-size:.9rem;padding:4px 0}
+.hero-card ul.hc-list li b{font-variant-numeric:tabular-nums}
+.btn{display:inline-block;background:var(--grad);color:#fff;border-radius:999px;padding:14px 28px;
+  font-size:14px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(2,132,199,.30)}
+.btn-ghost{display:inline-block;background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;
+  padding:14px 28px;font-size:14px;font-weight:700;text-decoration:none}
+.btn-ghost.dark{border-color:#cbd5e1;color:var(--ink)}
+section{padding:80px 0}
+section.alt{background:var(--pale)}
+section.dark{background:linear-gradient(160deg,#050a14,#0b1526);color:#fff}
+section.dark .eyebrow{color:#2dd4bf}
+section.dark p{color:#cbd5e1}
+.sec-head{margin-bottom:30px}
+.sec-head h2{font-size:clamp(24px,3vw,32px);margin:0;line-height:1.45;font-weight:800;letter-spacing:-0.03em}
+.sec-head p{color:var(--muted);margin:12px 0 0;max-width:760px}
+section.dark .sec-head p{color:#cbd5e1}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.trust .tcard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:26px;transition:transform .2s,box-shadow .2s}
+.trust .tcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.trust .tcard b{display:block;font-size:1.02rem;margin-bottom:8px;font-weight:800;letter-spacing:-0.02em}
+.trust .tcard .step{display:block;font-size:.78rem;font-weight:800;letter-spacing:.14em;margin-bottom:10px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.trust .tcard p{margin:0;color:var(--muted);font-size:.93rem}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.cards.three{grid-template-columns:repeat(3,1fr)}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:26px 28px;transition:transform .2s,box-shadow .2s}
+.mcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.mcard .en{display:block;background:none;color:#0d9488;letter-spacing:.16em;
+  font-size:11.5px;font-weight:800;padding:0;border-radius:0;margin:0;text-transform:uppercase}
+.mcard .en::after{content:"";display:block;width:32px;height:3px;border-radius:2px;background:var(--grad);margin-top:8px}
+.mcard h3{margin:12px 0 10px;font-size:1.15rem;font-weight:800;letter-spacing:-0.02em}
+.mcard h3 a{color:var(--ink);text-decoration:none}
+.mcard h3 a:hover{color:var(--accent)}
+.mcard .median{font-size:clamp(28px,3vw,40px);font-weight:800;letter-spacing:-0.03em;line-height:1.3;margin:0;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mcard .median small{font-size:.85rem;color:var(--muted);font-weight:600;letter-spacing:0;-webkit-text-fill-color:var(--muted)}
+.mcard .range{color:var(--muted);font-size:.9rem;margin:6px 0 0}
+.mcard p.desc{color:var(--muted);font-size:.9rem;margin:8px 0 0}
+.bar{position:relative;height:8px;background:#e2e8f0;border-radius:99px;margin:18px 0 8px}
+.bar .fill{position:absolute;top:0;bottom:0;left:0;width:100%;background:var(--grad);border-radius:99px;opacity:.75}
+.bar .tick{position:absolute;top:50%;transform:translate(-50%,-50%);width:15px;height:15px;border-radius:50%;
+  background:var(--grad);border:3px solid #fff;box-shadow:0 1px 5px rgba(11,21,38,.25)}
+.bar-labels{display:flex;justify-content:space-between;font-size:.78rem;color:var(--faint)}
+table.compare{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);
+  border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+table.compare th,table.compare td{padding:14px 16px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+table.compare th{background:#eef6fa;font-size:.88rem;font-weight:700}
+table.compare tbody tr:nth-child(even){background:#f8fafc}
+table.compare td.price{font-weight:800;color:var(--accent-dark);white-space:nowrap;font-variant-numeric:tabular-nums;font-size:1.02rem}
+table.compare td .sub{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
+table.compare tr:last-child td{border-bottom:none}
+.adslot{border:1px dashed #cbd5e1;border-radius:16px;color:#94a3b8;text-align:center;
+  padding:18px;margin:32px 0;font-size:.82rem;letter-spacing:.08em;background:#fff}
+.affbox{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px 28px}
+.affbox .pr{display:inline-block;background:#f0f0f0;color:#777;border-radius:6px;font-size:.7rem;font-weight:700;letter-spacing:.08em;padding:2px 8px;margin-bottom:12px}
+.affbox h3{margin:0 0 8px;font-size:1.12rem;font-weight:800;letter-spacing:-0.02em}
+.affbox p{margin:0 0 18px;color:var(--muted);font-size:.94rem}
+.affbox a{display:inline-block;background:var(--grad);color:#fff;border-radius:999px;padding:13px 26px;font-size:.95rem;font-weight:700;text-decoration:none;margin:0 10px 10px 0}
+.affbox a:hover{color:#fff}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:24px 26px;margin-bottom:14px}
+.faq-item h3{margin:0 0 6px;font-size:1.02rem;font-weight:800;letter-spacing:-0.02em}
+.faq-item p{margin:0;color:var(--muted)}
+.crumb{font-size:.85rem;color:var(--faint);padding:22px 0 0}
+.crumb a{color:var(--faint)}
+.page-hero{padding:56px 0 0}
+.page-hero h1{font-size:clamp(28px,3.4vw,40px);margin:0;line-height:1.4;font-weight:800;letter-spacing:-0.03em}
+.page-hero p{color:var(--muted);max-width:780px}
+.page-stats{display:flex;gap:36px;flex-wrap:wrap;margin:26px 0 8px}
+.page-stats .stat b{display:block;font-size:clamp(26px,3vw,38px);line-height:1.25;font-weight:800;letter-spacing:-0.03em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.page-stats .stat span{font-size:.8rem;color:var(--faint)}
+.srcbox{background:var(--pale);border:1px solid var(--line);border-radius:16px;padding:22px 26px;font-size:.92rem}
+.srcbox b{color:var(--ink)}
+.note-list{color:var(--muted);font-size:.93rem}
+.closing{text-align:center}
+.closing h2{font-size:clamp(26px,3.4vw,38px);margin:0 0 14px;font-weight:800;letter-spacing:-0.03em;line-height:1.4}
+.closing p{max-width:640px;margin:0 auto 28px}
+footer.site{background:#050a14;color:#94a3b8;padding:48px 0 38px}
+footer.site .fname{font-weight:800;color:#fff;font-size:1.05rem;letter-spacing:-0.02em}
+footer.site p{font-size:.88rem;margin:8px 0}
+footer.site a{color:#2dd4bf}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0}
+.foot-links a{text-decoration:none;font-size:.9rem}
+@media (max-width:720px){
+  .hero{padding:48px 0 60px}
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .hero-card img{height:200px}
+  section{padding:54px 0}
+  .page-hero{padding:44px 0 0}
+  .hero-stats,.page-stats{gap:24px}
+  .trust,.cards,.cards.three{grid-template-columns:1fr}
+  table.compare{border:none;background:transparent;box-shadow:none;overflow:visible}
+  table.compare,table.compare tbody,table.compare tr,table.compare td{display:block;width:100%}
+  table.compare thead{display:none}
+  table.compare tr{background:#fff;border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);padding:14px 8px;margin-bottom:14px}
+  table.compare td{border-bottom:none;padding:5px 12px}
+  table.compare td::before{content:attr(data-label);display:block;font-size:.75rem;color:var(--faint);font-weight:700}
+  table.compare td.price{font-size:1.12rem}
+  nav.main a{padding:10px}
+}
+
+.sim-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:0 0 16px}
+.sim-menu{font-weight:700;min-width:150px}
+.sim-row input,.sim-row select{font-size:1rem;padding:9px 12px;border:1px solid #cbd5e1;border-radius:9px;max-width:100%}
+.sim-result{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px 28px;margin-top:20px}
+.sim-result .big{font-size:clamp(28px,3vw,38px);font-weight:800;letter-spacing:-0.03em;line-height:1.3;margin:4px 0;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sim-result table{width:100%;border-collapse:collapse;margin-top:8px}
+.sim-result th,.sim-result td{padding:8px 4px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+.sim-result th{color:var(--muted);font-weight:600;width:42%}
+.sim-result td.num{font-weight:800;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+
+.compare-note{color:var(--muted);font-size:.93rem}
+.missing{background:#fff7ed;border:1px solid #fdba74;border-radius:16px;padding:22px 26px}
+.missing b{color:#9a3412}
+.next-actions{background:var(--pale);border:1px solid var(--line);border-radius:16px;padding:22px 26px;margin-top:20px}
+.next-actions h3{margin:0 0 10px;font-size:1.02rem;font-weight:800}
+.next-actions .btn{margin:0 10px 10px 0}
+.next-actions .btn-ghost.dark{margin:0 10px 10px 0}
+.checklist{list-style:none;margin:0;padding:0}
+.checklist li{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:14px 18px;margin-bottom:10px;font-size:.95rem}
+.checklist li b{display:block;font-size:1rem}
+.checklist li .sub{color:var(--muted);font-size:.88rem}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "用途と人数で、レンタルスペースの相場を比べる｜レンタルスペース相場DB", "url": "https://rental-space-price-db.vercel.app/tools/compare/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://rental-space-price-db.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "用途と人数で比べる", "item": "https://rental-space-price-db.vercel.app/tools/compare/"}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><small>RENTAL SPACE PRICE DB</small>レンタルスペース相場DB</a>
+<nav class="main">
+<a href="/category/meeting/">会議・セミナー</a><a href="/category/photo/">撮影スタジオ</a><a href="/category/party/">パーティー・イベント</a><a href="/category/dance/">ダンス・レッスン</a>
+<a href="/capacity/">人数別</a>
+<a href="/sources/">出典</a>
+<a href="/faq/">FAQ</a><a href="/tools/budget-simulator/">予算シミュレーター</a><a href="/tools/compare/">用途×人数で比べる</a>
+<a href="/#categories" class="cta">用途別の相場を見る</a>
+</nav>
+</div></header>
+
+<main>
+<div class="wrap"><p class="crumb"><a href="/">トップ</a> ＞ 用途と人数で比べる</p></div>
+<div class="wrap"><div class="page-hero">
+<p class="eyebrow">COMPARE BY PURPOSE &amp; SIZE</p>
+<h1>用途と人数で、レンタルスペースの相場を比べる</h1>
+<p>用途と人数を選ぶと、収録データのある条件の相場を一覧で表示します。表示される料金は、各スペースの確認日と出典つきです。収録データのない組合せは「データ不足」と表示し、推測の数値は出しません。</p>
+<div class="page-stats"><div class="stat"><b>31件</b><span>収録した公式料金データ</span></div><div class="stat"><b>5用途</b><span>用途・人数で絞り込み</span></div><div class="stat"><b>2026-11-19</b><span>データの確認日</span></div></div>
+</div></div>
+
+<section><div class="wrap">
+<div class="sec-head"><h2>用途と人数を選ぶ</h2>
+<p>まず用途を選んでください。用途を選ぶと人数の選択ができるようになります。人数は、収容人数が公表されているスペースの上限と照らして絞り込みます。</p></div>
+<div class="sim-row"><label class="sim-menu" for="cp-purpose">用途</label><span><select id="cp-purpose"><option value="">用途を選択してください</option>
+<option value="meeting">会議・セミナー（中央値 3,850円/時・13件）</option>
+<option value="photo">撮影スタジオ（中央値 5,100円/時・6件）</option>
+<option value="party">パーティー・イベント（中央値 11,000円/時・5件）</option>
+<option value="dance">ダンス・レッスン（中央値 1,350円/時・5件）</option>
+<option value="kitchen">キッチン・料理教室（中央値 3,300円/時・2件）</option>
+</select></span></div>
+<div class="sim-row"><label class="sim-menu" for="cp-people">人数</label><span><select id="cp-people" disabled><option value="">用途を先に選択してください</option><option value="5">5名</option><option value="10">10名</option><option value="15">15名</option><option value="20">20名</option><option value="30">30名</option><option value="40">40名</option><option value="50">50名</option><option value="60">60名</option><option value="80">80名</option><option value="100">100名</option><option value="150">150名</option></select></span></div>
+<div id="cp-result"></div>
+<p class="note-list">掲載順は1時間あたり料金（下限）の安い順です。料金は各事業者の公式サイト・公式料金表の公表値で、確認日はすべて2026-11-19です。税込・税抜の区別はレコードごとに表示しています。旧価格を現行価格として表示することはありません。</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<div class="sec-head"><h2>この比較について</h2></div>
+<ul><li>収容人数が「公表なし」のスペースは、人数での絞り込みができません。人数にかかわらず一覧の下に表示しますので、収容人数は公式ページで確認してください。</li><li>収容人数は、出典元が公表している上限の値です。下限の人数は、どのスペースも公表していません。</li><li>料金は曜日・時間帯・利用条件で変わります。予約の前に、公式ページで最新の料金を確認してください。</li><li>参考：全用途の中央値は4,950円/時（31件）です。用途ごとの差が大きいため、比較の主役にはしていません。</li></ul>
+</div></section>
+</main>
+
+
+<script>
+var CP_DATA = [{"id": "m-tkp-h1", "cat": "meeting", "name": "ホール1（TKP品川カンファレンスセンタANNEX）", "min": 23100, "max": 29700, "tax": "税抜", "cap": 171, "area": "東京・品川／176㎡", "note": "2026年5月1日改定後の基本室料。変動価格制のため、季節と申込時期で料金が変わります。収容人数はスクール形式3名掛の場合です", "src": "TKP貸会議室", "url": "https://www.kashikaigishitsu.net/lp/facilitys/cc-shinagawa-annex/pdf/price.pdf", "minH": null}, {"id": "m-tkp-h2", "cat": "meeting", "name": "ホール2（TKP品川カンファレンスセンタANNEX）", "min": 16900, "max": 21800, "tax": "税抜", "cap": 115, "area": "東京・品川／132㎡", "note": "2026年5月1日改定後の基本室料。変動価格制のため、季節と申込時期で料金が変わります。収容人数はスクール形式3名掛の場合です", "src": "TKP貸会議室", "url": "https://www.kashikaigishitsu.net/lp/facilitys/cc-shinagawa-annex/pdf/price.pdf", "minH": null}, {"id": "m-tkp-h3", "cat": "meeting", "name": "ホール3（TKP品川カンファレンスセンタANNEX）", "min": 17200, "max": 22200, "tax": "税抜", "cap": 123, "area": "東京・品川／152㎡", "note": "2026年5月1日改定後の基本室料。変動価格制のため、季節と申込時期で料金が変わります。収容人数はスクール形式3名掛の場合です", "src": "TKP貸会議室", "url": "https://www.kashikaigishitsu.net/lp/facilitys/cc-shinagawa-annex/pdf/price.pdf", "minH": null}, {"id": "m-tkp-c4", "cat": "meeting", "name": "カンファレンスルーム4（TKP品川カンファレンスセンタANNEX）", "min": 9500, "max": 12300, "tax": "税抜", "cap": 63, "area": "東京・品川／80㎡", "note": "2026年5月1日改定後の基本室料（変動価格制）。カンファレンスルーム5（80㎡）・6（85㎡）も同じ料金です。収容人数はスクール形式3名掛の場合です", "src": "TKP貸会議室", "url": "https://www.kashikaigishitsu.net/lp/facilitys/cc-shinagawa-annex/pdf/price.pdf", "minH": null}, {"id": "m-tkp-c8", "cat": "meeting", "name": "カンファレンスルーム8（TKP品川カンファレンスセンタANNEX）", "min": 15100, "max": 19400, "tax": "税抜", "cap": 99, "area": "東京・品川／119㎡", "note": "2026年5月1日改定後の基本室料。変動価格制のため、季節と申込時期で料金が変わります。収容人数はスクール形式3名掛の場合です", "src": "TKP貸会議室", "url": "https://www.kashikaigishitsu.net/lp/facilitys/cc-shinagawa-annex/pdf/price.pdf", "minH": null}, {"id": "m-tkp-m9", "cat": "meeting", "name": "ミーティングルーム9（TKP品川カンファレンスセンタANNEX）", "min": 3300, "max": 4400, "tax": "税抜", "cap": 6, "area": "東京・品川／13.8㎡", "note": "2026年5月1日改定後の基本室料。変動価格制のため、季節と申込時期で料金が変わります。収容人数はスクール形式3名掛の場合です", "src": "TKP貸会議室", "url": "https://www.kashikaigishitsu.net/lp/facilitys/cc-shinagawa-annex/pdf/price.pdf", "minH": null}, {"id": "m-fur-shibuya", "cat": "meeting", "name": "渋谷No.181（ふれあい貸し会議室）", "min": 4980, "max": 6980, "tax": "公式ページに税の内訳の明示なし", "cap": 112, "area": "東京・渋谷", "note": "公式サイトの会議室一覧に掲載された1時間あたりの室料です。時期・時間帯によって変動する場合があります。Wi-Fi・プロジェクターなどの備品は無料と案内されています", "src": "ふれあい貸し会議室", "url": "https://fureai.space/", "minH": null}, {"id": "m-fur-sendai", "cat": "meeting", "name": "仙台No.171（ふれあい貸し会議室）", "min": 1480, "max": 1980, "tax": "公式ページに税の内訳の明示なし", "cap": 48, "area": "宮城・仙台", "note": "公式サイトの会議室一覧に掲載された1時間あたりの室料です。時期・時間帯によって変動する場合があります", "src": "ふれあい貸し会議室", "url": "https://fureai.space/", "minH": null}, {"id": "m-fur-namba", "cat": "meeting", "name": "なんばNo.165（ふれあい貸し会議室）", "min": 1380, "max": 1480, "tax": "公式ページに税の内訳の明示なし", "cap": 36, "area": "大阪・難波", "note": "公式サイトの会議室一覧に掲載された1時間あたりの室料です。時期・時間帯によって変動する場合があります", "src": "ふれあい貸し会議室", "url": "https://fureai.space/", "minH": null}, {"id": "m-fur-hakata174", "cat": "meeting", "name": "博多No.174（ふれあい貸し会議室）", "min": 1980, "max": 2480, "tax": "公式ページに税の内訳の明示なし", "cap": 32, "area": "福岡・博多", "note": "公式サイトの会議室一覧に掲載された1時間あたりの室料です。時期・時間帯によって変動する場合があります", "src": "ふれあい貸し会議室", "url": "https://fureai.space/", "minH": null}, {"id": "m-fur-sapporo", "cat": "meeting", "name": "札幌No.167（ふれあい貸し会議室）", "min": 1180, "max": 1380, "tax": "公式ページに税の内訳の明示なし", "cap": 24, "area": "北海道・札幌", "note": "公式サイトの会議室一覧に掲載された1時間あたりの室料です。時期・時間帯によって変動する場合があります", "src": "ふれあい貸し会議室", "url": "https://fureai.space/", "minH": null}, {"id": "m-fur-hakata177", "cat": "meeting", "name": "博多No.177（ふれあい貸し会議室）", "min": 1080, "max": 1180, "tax": "公式ページに税の内訳の明示なし", "cap": 10, "area": "福岡・博多", "note": "公式サイトの会議室一覧に掲載された1時間あたりの室料です。時期・時間帯によって変動する場合があります", "src": "ふれあい貸し会議室", "url": "https://fureai.space/", "minH": null}, {"id": "m-fur-hakata173", "cat": "meeting", "name": "博多No.173（ふれあい貸し会議室）", "min": 780, "max": 880, "tax": "公式ページに税の内訳の明示なし", "cap": 4, "area": "福岡・博多", "note": "公式サイトの会議室一覧に掲載された1時間あたりの室料です。時期・時間帯によって変動する場合があります", "src": "ふれあい貸し会議室", "url": "https://fureai.space/", "minH": null}, {"id": "p-belukha-2h", "cat": "photo", "name": "studio belukha（2時間プラン）", "min": 5900, "max": 5900, "tax": "税抜", "cap": null, "area": "東京・新宿／代々木／60㎡", "note": "2時間11,800円（税抜）の1時間あたりです。背景紙12色・照明機材・プロップのレンタル料込み。天井高3.1m、最大引き8m。無人運営のスタジオです", "src": "studio belukha（スタジオベルカ）", "url": "https://studio-belukha.com/", "minH": null}, {"id": "p-belukha-4h", "cat": "photo", "name": "studio belukha（4時間パック）", "min": 5200, "max": 5200, "tax": "税抜", "cap": null, "area": "東京・新宿／代々木／60㎡", "note": "4時間20,800円（税抜）の1時間あたりです。長く借りるほど1時間あたりの料金が下がる設計です", "src": "studio belukha（スタジオベルカ）", "url": "https://studio-belukha.com/", "minH": null}, {"id": "p-belukha-8h", "cat": "photo", "name": "studio belukha（8時間パック）", "min": 3800, "max": 3800, "tax": "税抜", "cap": null, "area": "東京・新宿／代々木／60㎡", "note": "8時間30,400円（税抜）の1時間あたりです", "src": "studio belukha（スタジオベルカ）", "url": "https://studio-belukha.com/", "minH": null}, {"id": "p-cyk", "cat": "photo", "name": "CYK Studios 白ホリスタジオ", "min": 5000, "max": 5000, "tax": "税抜", "cap": null, "area": "東京・中野", "note": "最低利用は3時間からです。基本照明プラン（A）は別途1,000円／時、全機材プラン（B）は別途3,500円／時。土日祝と深夜・早朝（21:00〜9:00）は20％増しです", "src": "CYK Studios", "url": "https://cyk.jp/", "minH": 3}, {"id": "p-rs-a", "cat": "photo", "name": "RSスタジオ A studio", "min": 8000, "max": 8000, "tax": "税抜", "cap": null, "area": "白ホリゾント2面アール 12×14×高さ5m", "note": "最低利用は3時間からです。電気使用料は別途（1kwあたり100円・税抜）。税込では8,800円です", "src": "RSスタジオ", "url": "https://www.rs-web.co.jp/kakaku.pdf", "minH": 3}, {"id": "p-rs-b", "cat": "photo", "name": "RSスタジオ B studio", "min": 2000, "max": 2000, "tax": "税抜", "cap": null, "area": "3.8×6×高さ3m", "note": "5時間10,000円（税抜）のプランを1時間あたりに換算した金額です", "src": "RSスタジオ", "url": "https://www.rs-web.co.jp/kakaku.pdf", "minH": null}, {"id": "pt-shib-1f-p", "cat": "party", "name": "1F リビング（営利団体）", "min": 38000, "max": 38000, "tax": "公式ページに税の内訳の明示なし", "cap": 80, "area": "東京・芝浦／100㎡・天井高5.2m", "note": "1時間あたりのレンタル料金です（最低利用2時間）。終日（9:00〜21:00）は300,000円〜。収容人数は立食の場合の目安です。キッチン設備があり飲食が可能です", "src": "SHIBAURA HOUSE", "url": "https://shibaurahouse.jp/Space/Floors_for_space_rental", "minH": 2}, {"id": "pt-shib-1f-np", "cat": "party", "name": "1F リビング（非営利団体）", "min": 11000, "max": 11000, "tax": "公式ページに税の内訳の明示なし", "cap": 80, "area": "東京・芝浦／100㎡・天井高5.2m", "note": "1時間あたりのレンタル料金です（最低利用2時間）。終日（9:00〜21:00）は88,000円〜。料金は利用団体の区分（営利／非営利）で変わります", "src": "SHIBAURA HOUSE", "url": "https://shibaurahouse.jp/Space/Floors_for_space_rental", "minH": 2}, {"id": "pt-shib-2f-p", "cat": "party", "name": "2F ラウンジ（営利団体）", "min": 10000, "max": 10000, "tax": "公式ページに税の内訳の明示なし", "cap": 30, "area": "東京・芝浦", "note": "1時間あたりのレンタル料金です（最低利用2時間）。終日（9:00〜21:00）は70,000円〜。小さな展示会にも向くフロアです", "src": "SHIBAURA HOUSE", "url": "https://shibaurahouse.jp/Space/Floors_for_space_rental", "minH": 2}, {"id": "pt-shib-2f-np", "cat": "party", "name": "2F ラウンジ（非営利団体）", "min": 6000, "max": 6000, "tax": "公式ページに税の内訳の明示なし", "cap": 30, "area": "東京・芝浦", "note": "1時間あたりのレンタル料金です（最低利用2時間）。終日（9:00〜21:00）は38,000円〜", "src": "SHIBAURA HOUSE", "url": "https://shibaurahouse.jp/Space/Floors_for_space_rental", "minH": 2}, {"id": "pt-shib-3f", "cat": "party", "name": "3F ラウンジ（営利団体のみ）", "min": 16000, "max": 16000, "tax": "公式ページに税の内訳の明示なし", "cap": 30, "area": "東京・芝浦／2スペース（各15名程度）", "note": "1時間あたりのレンタル料金です。終日（9:00〜21:00）は149,000円〜。コワーキングスペース併設のフロアで、レンタルは要相談と案内されています", "src": "SHIBAURA HOUSE", "url": "https://shibaurahouse.jp/Space/Floors_for_space_rental", "minH": 2}, {"id": "d-demachiyanagi", "cat": "dance", "name": "Dancers 出町柳スタジオ", "min": 1200, "max": 2000, "tax": "税込", "cap": 20, "area": "京都・出町柳／50㎡", "note": "15分単位の料金を1時間あたりに換算した金額です（公式ページの換算表記どおり）。下限は平日昼間、上限は土日祝の夜間。早朝・深夜帯を除きます。公式LINEからの予約料金で、2026年11月16日時点の公表値です", "src": "レンタルスタジオDancers", "url": "https://studio-dancers.com/en/kyoto/", "minH": null}, {"id": "d-sanjo", "cat": "dance", "name": "Dancers 京都三条スタジオ", "min": 1100, "max": 1600, "tax": "税込", "cap": null, "area": "京都・三条／33㎡", "note": "15分単位の料金を1時間あたりに換算した金額です。下限は平日昼間、上限は土日祝。早朝・深夜帯を除きます", "src": "レンタルスタジオDancers", "url": "https://studio-dancers.com/en/kyoto/", "minH": null}, {"id": "d-kawaramachi", "cat": "dance", "name": "Dancers 河原町スタジオ", "min": 800, "max": 1400, "tax": "税込", "cap": null, "area": "京都・河原町／16〜20㎡（Room A／B）", "note": "15分単位の料金を1時間あたりに換算した金額です。下限は平日昼間、上限は土日祝の夜間。早朝・深夜帯を除きます", "src": "レンタルスタジオDancers", "url": "https://studio-dancers.com/en/kyoto/", "minH": null}, {"id": "d-shijo", "cat": "dance", "name": "Dancers 四条烏丸スタジオ", "min": 600, "max": 1300, "tax": "税込", "cap": null, "area": "京都・四条烏丸／12㎡", "note": "15分単位の料金を1時間あたりに換算した金額です。下限は平日昼間、上限は土日祝。早朝・深夜帯を除きます", "src": "レンタルスタジオDancers", "url": "https://studio-dancers.com/en/kyoto/", "minH": null}, {"id": "d-star", "cat": "dance", "name": "Kyoto Rental Studio Star（丸太町）", "min": 1400, "max": 2100, "tax": "税込", "cap": null, "area": "京都・丸太町", "note": "1時間利用の場合の料金です。下限は平日7:00〜12:00、上限は平日18:00〜22:00と土日祝。2時間以上の利用では1時間あたりの料金が下がります", "src": "Kyoto Rental Studio Star", "url": "https://studiostar-kyoto.com/en/", "minH": null}, {"id": "k-ds-kitchen", "cat": "kitchen", "name": "DS KITCHEN キッチンのみ", "min": 1100, "max": 2200, "tax": "税込", "cap": null, "area": "名古屋・堀田", "note": "下限は平日、上限は土日祝日です。2時間以上の利用から。菓子製造・飲食店営業など5つの営業許可付きキッチンです。2025年11月1日施行の価格です", "src": "DS KITCHEN", "url": "http://dskitchen-horita.shopinfo.jp/", "minH": 2}, {"id": "k-ds-whole", "cat": "kitchen", "name": "DS KITCHEN 店丸ごとレンタル", "min": 3300, "max": 6600, "tax": "税込", "cap": null, "area": "名古屋・堀田", "note": "キッチンとカフェスペースの両方を借りるプランです。下限は平日、上限は土日祝日。2時間以上の利用から", "src": "DS KITCHEN", "url": "http://dskitchen-horita.shopinfo.jp/", "minH": 2}];
+var CP_CATS = {meeting:'会議・セミナー',photo:'撮影スタジオ',party:'パーティー・イベント',dance:'ダンス・レッスン',kitchen:'キッチン・料理教室'};
+function cpFmt(n){return n.toLocaleString('ja-JP') + '円';}
+function cpPrice(r){return r.min === r.max ? cpFmt(r.min) : r.min.toLocaleString('ja-JP') + '〜' + cpFmt(r.max);}
+function cpRow(r){
+  var h = '<tr>';
+  h += '<td data-label="スペース・プラン">' + r.name + '<span class="sub">' + r.note + '</span></td>';
+  h += '<td data-label="1時間あたり料金" class="price">' + cpPrice(r) + '<span class="sub">' + r.tax + '</span></td>';
+  h += '<td data-label="収容人数">' + (r.cap === null ? '公表なし' : '〜' + r.cap + '名') + '</td>';
+  h += '<td data-label="エリア・広さ">' + r.area + '</td>';
+  h += '<td data-label="確認日">2026-11-19</td>';
+  h += '<td data-label="出典"><a href="' + r.url + '" rel="nofollow noopener" target="_blank">' + r.src + '</a></td>';
+  h += '</tr>';
+  return h;
+}
+function cpTable(rows){
+  var h = '<table class="compare"><thead><tr><th>スペース・プラン</th><th>1時間あたり料金</th><th>収容人数</th><th>エリア・広さ</th><th>確認日</th><th>出典</th></tr></thead><tbody>';
+  for(var i=0;i<rows.length;i++){h += cpRow(rows[i]);}
+  h += '</tbody></table>';
+  return h;
+}
+function cpNextActions(){
+  var h = '<div class="next-actions"><h3>次の行動</h3>';
+  h += '<a class="btn" href="/tools/budget-simulator/">総額を試算する</a>';
+  h += '<a class="btn-ghost dark" href="/sources/">出典一覧を見る</a>';
+  h += '<p class="note-list" style="margin:8px 0 0">公式サイトで確認する：上の表の「出典」リンクから、各スペースの公式ページで最新の料金を確認してください。<br>条件を指定して問い合わせる：提携確認後のため、現在は掲載していません。</p></div>';
+  return h;
+}
+function cpRender(){
+  var cat = document.getElementById('cp-purpose').value;
+  var ppl = parseInt(document.getElementById('cp-people').value, 10);
+  var box = document.getElementById('cp-result');
+  if(!cat || !ppl){box.innerHTML = ''; return;}
+  var fit = [], unknown = [];
+  for(var i=0;i<CP_DATA.length;i++){
+    var r = CP_DATA[i];
+    if(r.cat !== cat){continue;}
+    if(r.cap === null){unknown.push(r);}
+    else if(r.cap >= ppl){fit.push(r);}
+  }
+  fit.sort(function(a,b){return a.min - b.min;});
+  var h = '';
+  if(fit.length === 0 && unknown.length === 0){
+    h += '<div class="missing" style="margin-top:20px"><b>データ不足</b><p style="margin:8px 0 0">' + CP_CATS[cat] + 'で' + ppl + '名に対応できるスペースは、収録データにありません。近い条件の値で代用はしません。人数を減らすか、別の用途をお試しください。</p></div>';
+  } else {
+    if(fit.length === 0){
+      h += '<div class="missing" style="margin-top:20px"><b>データ不足</b><p style="margin:8px 0 0">収容人数が確認できたスペースで' + ppl + '名に対応できるものは、収録データにありません。収容人数が公表されていないスペースは下に表示しますので、公式ページで収容人数を確認してください。</p></div>';
+    } else {
+      h += '<p class="note-list" style="margin-top:20px">' + CP_CATS[cat] + '・' + ppl + '名に対応できるスペースが' + fit.length + '件見つかりました。</p>';
+      h += cpTable(fit);
+    }
+    if(unknown.length){
+      h += '<p class="note-list" style="margin-top:20px"><b>収容人数が公表されていないスペース（' + unknown.length + '件）</b><br>収容人数が公表されていないため、人数での絞り込みができません。収容人数は公式ページで確認してください。</p>';
+      h += cpTable(unknown);
+    }
+  }
+  h += cpNextActions();
+  box.innerHTML = h;
+}
+document.getElementById('cp-purpose').addEventListener('change', function(){
+  var sel = document.getElementById('cp-people');
+  sel.disabled = !this.value;
+  if(!this.value){sel.value = '';}
+  cpRender();
+});
+document.getElementById('cp-people').addEventListener('change', cpRender);
+</script>
+
+<footer class="site"><div class="wrap">
+<p class="fname">レンタルスペース相場データベース</p>
+<p>運営：レンタルスペース相場データベース運営事務局</p>
+<p>掲載している料金は、各事業者の公式サイト・公式料金表で公表されている1時間あたりの料金です（確認日：2026-11-19）。税込・税抜の区別はレコードごとに表示しています。実際の料金は曜日・時間帯・利用条件で変わるため、予約の前に公式ページで最新の料金を確認してください。</p>
+<div class="foot-links">
+<a href="/">トップ</a><a href="/capacity/">人数別の相場</a><a href="/sources/">出典一覧</a><a href="/faq/">FAQ</a><a href="/tools/budget-simulator/">予算シミュレーター</a><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a>
+</div>
+<p>© レンタルスペース相場データベース運営事務局</p>
+</div></footer>
+</body>
+</html>

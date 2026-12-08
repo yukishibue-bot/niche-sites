@@ -2,10 +2,11 @@
 
 レンタルスペース相場データベースは、事業者の公式サイトと公式料金表に掲載された1時間あたり料金（確認日：2026-11-19）だけを収録したレンタルスペースの料金相場データベースです。
 収録：5用途・料金データ31件・出典9件。確認できない項目は「公表なし」と分かる形にしています。
+主要予約サービス5件の参考料金例（確認日：2026-11-26）もトップページに掲載しています。
 運営：レンタルスペース相場データベース運営事務局
 
 ## ページ一覧
-- トップ（用途別相場・人数別要約・早見表）: https://rental-space-price-db.vercel.app/
+- トップ（用途別相場・人数別要約・早見表・主要予約サービスの料金例）: https://rental-space-price-db.vercel.app/
 - 会議・セミナーのレンタルスペース料金相場: https://rental-space-price-db.vercel.app/category/meeting/
 - 撮影スタジオのレンタルスペース料金相場: https://rental-space-price-db.vercel.app/category/photo/
 - パーティー・イベントのレンタルスペース料金相場: https://rental-space-price-db.vercel.app/category/party/
@@ -16,3 +17,10 @@
 - FAQ: https://rental-space-price-db.vercel.app/faq/
 - このサイトについて（出典・算出方法）: https://rental-space-price-db.vercel.app/about/
 - プライバシーポリシー: https://rental-space-price-db.vercel.app/privacy/
+- 会場予算シミュレーター: https://rental-space-price-db.vercel.app/tools/budget-simulator/
+- 用途と人数で比べる（用途×人数の比較・確認日・出典付き）: https://rental-space-price-db.vercel.app/tools/compare/
+- 20人規模の忘年会に使えるレンタルスペースの選び方: https://rental-space-price-db.vercel.app/guides/bonenkai-20/
+- 研修・会議向けレンタルスペースの選び方: https://rental-space-price-db.vercel.app/guides/training-meeting/
+- 商品撮影向けレンタルスペースの選び方: https://rental-space-price-db.vercel.app/guides/product-photo/
+- 料理教室向けレンタルスペースの選び方: https://rental-space-price-db.vercel.app/guides/cooking-class/
+- ダンス練習向けレンタルスペースの選び方: https://rental-space-price-db.vercel.app/guides/dance-practice/
