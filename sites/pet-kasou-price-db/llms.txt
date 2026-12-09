@@ -16,3 +16,5 @@
 - おみおくりペット火葬の料金表: https://pet-kasou-price-db.vercel.app/companies/omiokuri-pet/
 - FAQ: https://pet-kasou-price-db.vercel.app/faq/
 - このサイトについて（出典・算出方法・運営者情報）: https://pet-kasou-price-db.vercel.app/about/
+- 体重・火葬方法別の料金検索（収録事業者の公表料金を体重区分と方法で検索）: https://pet-kasou-price-db.vercel.app/search/
+- お別れの方法を選ぶ比較ガイド（方法別の立ち会い・拾骨・返骨と料金の目安）: https://pet-kasou-price-db.vercel.app/tools/compare-guide/
