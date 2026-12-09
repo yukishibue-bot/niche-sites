@@ -194,7 +194,7 @@ footer.site a{color:#34d399}
 <div class="stat"><b>23件</b><span>収録した公式料金データ</span></div>
 <div class="stat"><b>6項目</b><span>手数料率から清掃単価まで</span></div>
 <div class="stat"><b>6社</b><span>公式サイトの公表値のみ</span></div>
-<div class="stat"><b>2026-11-20</b><span>データの確認日</span></div>
+<div class="stat"><b>2026-12-09</b><span>データの確認日</span></div>
 </div>
 </div>
 <div class="hero-card">
@@ -208,24 +208,6 @@ footer.site a{color:#34d399}
 </div>
 </div></div>
 
-
-<section id="fee-check"><div class="wrap">
-<h2>手取りシミュレーター｜代行手数料と清掃費を差し引く</h2>
-<p>あなたの民泊、いくら残る？ 月間売上に公表手数料率と清掃費・固定費を当てはめて試算します。料率をかける対象は会社ごとに違うため、条件もあわせてご確認ください。</p>
-<div style="border:1px solid #e5e0d8;border-radius:12px;padding:20px;margin:16px 0;background:#fff">
-<label>月間宿泊売上（円） <input id="fc-sales" type="number" value="300000" min="0" step="1000"></label><br>
-<label>運営代行手数料率 <select id="fc-rate"><option value="8">8%（公表値）</option><option value="10">10%（公表値）</option><option value="15" selected>15%（公表4件の中央値）</option><option value="20">20%（公表値）</option></select></label><br>
-<label>清掃費 1回（円） <input id="fc-clean" type="number" value="8000" min="0" step="500"> × 月 <input id="fc-times" type="number" value="8" min="0" step="1"> 回</label><br>
-<label>月額固定費（円） <input id="fc-fixed" type="number" value="10000" min="0" step="1000"></label>
-<p id="fc-result" style="font-weight:700;font-size:1.15em;margin-top:14px">条件を選ぶと目安を表示します。</p>
-<p style="font-size:.85em;color:#666">※このサイトに収録した公式公表料金から算出した目安です。実際の料金は条件・見積もりで変わります。出典と確認日は各料金表をご覧ください。</p>
-</div>
-<script>
-function fc(){const s=+document.getElementById("fc-sales").value||0,r=+document.getElementById("fc-rate").value||0,cl=(+document.getElementById("fc-clean").value||0)*(+document.getElementById("fc-times").value||0),fx=+document.getElementById("fc-fixed").value||0;const fee=Math.round(s*r/100);const net=s-fee-cl-fx;document.getElementById("fc-result").textContent="手取り目安： 月 "+net.toLocaleString()+"円（手数料 "+fee.toLocaleString()+"円・清掃費 "+cl.toLocaleString()+"円・固定費 "+fx.toLocaleString()+"円を差し引き）／年 "+(net*12).toLocaleString()+"円";}
-["fc-sales","fc-rate","fc-clean","fc-times","fc-fixed"].forEach(id=>{document.getElementById(id).addEventListener("input",fc);document.getElementById(id).addEventListener("change",fc);});fc();
-</script>
-</div></section>
-
 <section><div class="wrap">
 <div class="sec-head"><p class="eyebrow">OUR PROMISE</p><h2>このデータベースの3つの約束</h2></div>
 <div class="trust">
@@ -233,8 +215,139 @@ function fc(){const s=+document.getElementById("fc-sales").value||0,r=+document.
 <div class="tcard"><b>宿泊料金は扱わない</b><p>1泊の宿泊料金は立地・季節・曜日で毎日変動し、固定した相場として出典付きで示せません。固定できる料金項目（手数料率・初期費用・月額費用・清掃単価）に絞っています。</p></div>
 <div class="tcard"><b>確認できないものは「公表なし」</b><p>公式サイトに金額の記載がない項目は、推測で補わず「公表なし」と正直に表示します。たとえばSEKAI STAYとPREMIER HOSTの初期費用は、公式ページに金額の公表がありません。</p></div>
 </div>
-<div class="ad-slot"><span style="display:inline-block;border:1px solid #8a846e;border-radius:4px;padding:0 6px;margin-right:8px;font-size:11px;">PR</span>一棟貸しの宿を探すなら <a href="https://px.a8.net/svt/ejp?a8mat=4BGWQ8+G3XBCA+5WNK+5YJRM" rel="sponsored noopener" target="_blank" style="color:#5a5340;font-weight:700;text-decoration:underline;">TABILMOの一棟貸し予約を見る</a><p style="margin:8px 0 0;font-size:11px;color:#8a846e;">※本ページはプロモーションを含みます</p></div>
+<div class="adslot">PR（広告枠）</div>
 </div></section>
+
+<style>
+#fee-check .mp-opts{display:flex;flex-wrap:wrap;gap:10px}
+#fee-check .mp-opt input{position:absolute;opacity:0;pointer-events:none}
+#fee-check .mp-opt span{display:inline-block;padding:10px 16px;border:1.5px solid #d9e8df;border-radius:999px;font-size:.92rem;font-weight:700;color:var(--ink);cursor:pointer;background:#fff;transition:border-color .2s,background .2s}
+#fee-check .mp-opt span small{display:block;font-size:.76rem;font-weight:500;color:var(--muted)}
+#fee-check .mp-opt input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}
+#fee-check .mp-opt input:checked+span small{color:#d7e6e2}
+#fee-check .mp-opt input:focus-visible+span{outline:2px solid var(--accent-dark);outline-offset:2px}
+#fee-check .tool-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:28px}
+#fee-check .tool-step{font-size:.82rem;font-weight:800;letter-spacing:.12em;color:var(--accent);margin:26px 0 12px}
+#fee-check .tool-step:first-child{margin-top:0}
+#fee-check input[type=number],#fee-check select{font:inherit;font-size:1rem;padding:12px 14px;border:1.5px solid #d9e8df;border-radius:12px;background:#fff;color:var(--ink);width:100%;max-width:340px}
+#fee-check input[type=number]:focus,#fee-check select:focus{outline:2px solid var(--accent-dark);outline-offset:1px;border-color:var(--accent)}
+#fee-check .mp-field{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#fee-check .mp-field .unit{font-weight:700;color:var(--muted)}
+#fee-check .mp-result{margin-top:24px;background:var(--accent-pale);border:1px solid #cfddd8;border-radius:16px;padding:22px 24px}
+#fee-check .mp-result .mp-label{font-size:.8rem;font-weight:800;letter-spacing:.12em;color:var(--accent);margin:0 0 6px}
+#fee-check .mp-result .mp-amount{font-size:clamp(30px,4vw,40px);font-weight:800;letter-spacing:-0.02em;color:var(--ink);line-height:1.2}
+#fee-check .mp-result .mp-amount small{font-size:.55em}
+#fee-check .mp-breakdown{margin:14px 0 0;padding:0;list-style:none;font-size:.92rem;color:var(--ink)}
+#fee-check .mp-breakdown li{display:flex;justify-content:space-between;gap:16px;padding:6px 0;border-top:1px dashed #cfddd8}
+#fee-check .mp-breakdown li:first-child{border-top:none}
+#fee-check .mp-breakdown li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+#fee-check .mp-note{font-size:.88rem;color:var(--muted);margin:10px 0 0}
+#fee-check .mp-warn{font-size:.88rem;color:var(--muted);margin:8px 0 0}
+#fee-check .mp-foot{font-size:.84rem;color:var(--muted);margin:14px 0 0;line-height:1.7}
+#fee-check .mp-sub{margin-top:16px}
+</style>
+<section id="fee-check"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">TAKE-HOME SIMULATOR</p><h2>あなたの民泊、いくら残る？<br>代行手数料・清掃費を差し引いた手取り試算</h2><p>月の宿泊売上と代行手数料率、清掃費の扱いを入れるだけ。公式に公表された料率・単価から、手取りの目安をその場で試算します。</p></div>
+<div class="tool-card">
+<p class="tool-step">STEP 1 ― 月の宿泊売上を入力する</p>
+<div class="mp-field"><input type="number" id="mp-sales" value="300000" min="0" step="10000" inputmode="numeric" aria-label="月の宿泊売上"><span class="unit">円 ／ 月</span></div>
+<p class="mp-note">※ 宿泊料金は稼働率・季節・曜日で変動するため、ここに入れるのは「その月の売上想定」です。目安としてFAQの例では月30万円を使っています。</p>
+<p class="tool-step">STEP 2 ― 代行手数料率を選ぶ</p>
+<div class="mp-opts" role="radiogroup" aria-label="代行手数料率">
+<label class="mp-opt"><input type="radio" name="mp-rate" value="8"><span>8%<small>SEKAI STAY／売上の8%</small></span></label>
+<label class="mp-opt"><input type="radio" name="mp-rate" value="10"><span>10%<small>PREMIER HOST／諸費用控除後の10%</small></span></label>
+<label class="mp-opt"><input type="radio" name="mp-rate" value="15" checked><span>15%<small>完全代行の中央値（4件）</small></span></label>
+<label class="mp-opt"><input type="radio" name="mp-rate" value="20"><span>20%<small>PIRIKA BASE・ネクストクリエイツ／売上の20%</small></span></label>
+</div>
+<p class="mp-warn" id="mp-rate-warn" hidden>※ PREMIER HOSTの10%は「清掃などの諸費用を差し引いた金額」にかかる料率です。売上そのものにかける他社と同じ土俵では比べられません。見積もりでは「手数料の対象になる売上は何か」を必ず確認してください。</p>
+<p class="tool-step">STEP 3 ― 清掃費の差し引きを選ぶ</p>
+<div class="mp-opts" role="radiogroup" aria-label="清掃費の扱い">
+<label class="mp-opt"><input type="radio" name="mp-clean" value="none" checked><span>差し引かない<small>ゲスト負担などでオーナー負担なし</small></span></label>
+<label class="mp-opt"><input type="radio" name="mp-clean" value="per"><span>回数 × 単価で差し引く<small>月契約の公表単価（税込）</small></span></label>
+<label class="mp-opt"><input type="radio" name="mp-clean" value="fixed"><span>月額固定で差し引く<small>月額の清掃費・固定費を入力</small></span></label>
+</div>
+<div id="mp-clean-per" hidden>
+<p class="tool-step">清掃の間取りと月の回数</p>
+<div class="mp-field"><select id="mp-layout" aria-label="清掃の間取り">
+<option value="1r">1R／1K（50㎡未満）― 5,500円〜／回</option>
+<option value="1ldk">1DK／1LDK（50㎡未満）― 6,600円〜／回</option>
+<option value="2ldk" selected>2DK／2LDK（70㎡未満）― 9,680円〜／回</option>
+<option value="house1">戸建て（平屋／1階建て）― 11,000円〜／回</option>
+<option value="3ldk">3DK／3LDK（80㎡未満）― 12,760円〜／回</option>
+<option value="house2">戸建て（2階建て）― 14,300円〜／回</option>
+</select>
+<input type="number" id="mp-count" value="8" min="0" step="1" inputmode="numeric" aria-label="月の清掃回数"><span class="unit">回 ／ 月</span></div>
+</div>
+<div id="mp-clean-fixed" hidden>
+<p class="tool-step">月に差し引く固定額</p>
+<div class="mp-field"><input type="number" id="mp-fixed" value="10000" min="0" step="1000" inputmode="numeric" aria-label="月額固定の清掃費"><span class="unit">円 ／ 月</span></div>
+</div>
+<div class="mp-result" aria-live="polite">
+<p class="mp-label" id="mp-result-label">月300,000円・手数料率15%・清掃費なしの手取り想定</p>
+<p class="mp-amount" id="mp-result-amount">255,000<small>円 ／ 月</small></p>
+<ul class="mp-breakdown">
+<li><span>宿泊売上</span><b id="mp-b-sales">300,000円</b></li>
+<li><span>代行手数料（15%）</span><b id="mp-b-fee">−45,000円</b></li>
+<li><span>清掃費</span><b id="mp-b-clean">0円</b></li>
+</ul>
+<p class="mp-note" id="mp-result-note">手数料は売上にかかる前提の試算です。料率の対象は会社ごとに異なります。</p>
+</div>
+<p class="mp-foot">※ 料率・単価は、各社の公式サイトに公表された値（確認日：2026-12-09）だけを使っています。清掃単価は「〜」付きの下限値で、間取り・ベッド数・エリアにより追加料金がかかる場合があります。月額固定費（システム利用料など）がある会社は、見積もりで別途確認してください。実際の契約条件は各社の見積もりでご確認ください。</p>
+<p class="mp-sub"><a class="btn-ghost dark" href="#categories">運営代行会社を料率・条件で比べる</a></p>
+</div>
+</div></section>
+<script>
+(function(){
+  /* 出典：当サイト収録の公表値（確認日 2026-12-09）。
+     手数料率：完全代行 8% SEKAI STAY／10% PREMIER HOST（諸費用控除後の金額）／20% PIRIKA BASE・ネクストクリエイツ、中央値15%（4件）。
+     清掃単価（月契約・1回あたり・税込・Hoan Clean Hokkaido）：1R/1K 5,500円〜／1DK/1LDK 6,600円〜／2DK/2LDK 9,680円〜／戸建て平屋 11,000円〜／3DK/3LDK 12,760円〜／戸建て2階建て 14,300円〜。 */
+  var CLEAN = {
+    "1r":    {label:"1R／1K（50㎡未満）", price:5500},
+    "1ldk":  {label:"1DK／1LDK（50㎡未満）", price:6600},
+    "2ldk":  {label:"2DK／2LDK（70㎡未満）", price:9680},
+    "house1":{label:"戸建て（平屋／1階建て）", price:11000},
+    "3ldk":  {label:"3DK／3LDK（80㎡未満）", price:12760},
+    "house2":{label:"戸建て（2階建て）", price:14300}
+  };
+  var RATE_LABEL = {8:"8%（SEKAI STAY）", 10:"10%（PREMIER HOST）", 15:"15%（完全代行の中央値）", 20:"20%（PIRIKA BASE・ネクストクリエイツ）"};
+  function fmt(n){ return n.toLocaleString("ja-JP"); }
+  function num(id){ var v=parseFloat(document.getElementById(id).value); return (isNaN(v)||v<0)?0:v; }
+  function current(name){ var el=document.querySelector('input[name="'+name+'"]:checked'); return el?el.value:null; }
+  function render(){
+    var sales=num("mp-sales");
+    var rate=parseFloat(current("mp-rate"))||15;
+    var fee=Math.round(sales*rate/100);
+    var cleanMode=current("mp-clean");
+    var clean=0, cleanText="0円", cleanLabel="清掃費なし";
+    if(cleanMode==="per"){
+      var lay=document.getElementById("mp-layout").value;
+      var count=num("mp-count");
+      clean=CLEAN[lay].price*count;
+      cleanText="−"+fmt(clean)+"円〜";
+      cleanLabel="清掃費 "+CLEAN[lay].label+" "+fmt(CLEAN[lay].price)+"円〜 × "+count+"回";
+    } else if(cleanMode==="fixed"){
+      clean=num("mp-fixed");
+      cleanText="−"+fmt(clean)+"円";
+      cleanLabel="清掃費 月額固定"+fmt(clean)+"円";
+    }
+    var take=sales-fee-clean;
+    document.getElementById("mp-result-label").textContent = "月"+fmt(sales)+"円・手数料率"+rate+"%・"+cleanLabel+"の手取り想定";
+    document.getElementById("mp-result-amount").innerHTML = fmt(take)+"<small>円 ／ 月</small>";
+    document.getElementById("mp-b-sales").textContent = fmt(sales)+"円";
+    document.getElementById("mp-b-fee").textContent = "−"+fmt(fee)+"円（"+rate+"%）";
+    document.getElementById("mp-b-clean").textContent = cleanText;
+    document.getElementById("mp-result-note").textContent = (rate===10)
+      ? "PREMIER HOSTの10%は諸費用控除後の金額にかかるため、この試算は売上に10%をかけた参考値です。料率の対象は会社ごとに異なります。"
+      : "手数料は売上にかかる前提の試算です。料率の対象は会社ごとに異なります。";
+    document.getElementById("mp-rate-warn").hidden = (rate!==10);
+    document.getElementById("mp-clean-per").hidden = (cleanMode!=="per");
+    document.getElementById("mp-clean-fixed").hidden = (cleanMode!=="fixed");
+  }
+  var inputs=document.querySelectorAll('#fee-check input, #fee-check select');
+  for(var i=0;i<inputs.length;i++){ inputs[i].addEventListener("change", render); inputs[i].addEventListener("input", render); }
+  render();
+})();
+</script>
 
 <section class="alt" id="categories"><div class="wrap">
 <div class="sec-head"><p class="eyebrow">PRICE BY ITEM</p><h2>料金項目別の相場</h2>
@@ -247,27 +360,27 @@ function fc(){const s=+document.getElementById("fc-sales").value||0,r=+document.
 <p>全23件の収録データの要約です。月額費用の中央値は性質の異なる金額を並べた参考値、初期費用の中央値は「金額を公表している会社」の中での値です。各項目のページで前提を確認してください。</p></div>
 <table class="compare"><thead><tr><th>料金項目</th><th>中央値</th><th>収録レンジ</th><th>件数</th><th>出典</th></tr></thead>
 <tbody><tr><td data-label="料金項目"><a href="/category/management-full/">完全代行の手数料率</a></td><td data-label="中央値" class="price">15%</td><td data-label="収録レンジ">8%〜20%</td><td data-label="件数">4件</td><td data-label="出典">PIRIKA BASE（株式会社PIRIKA BASE）、PREMIER HOST（株式会社むらさき）、SEKAI STAY（株式会社セカイチ）、株式会社ネクストクリエイツ（運営代行サービス）</td></tr><tr><td data-label="料金項目"><a href="/category/management-partial/">部分代行・レベニューマネジメントの手数料率</a></td><td data-label="中央値" class="price">3%</td><td data-label="収録レンジ">3%〜3%</td><td data-label="件数">1件</td><td data-label="出典">民泊RevRise（合同会社グッドネイバーズ）</td></tr><tr><td data-label="料金項目"><a href="/category/monthly-fees/">月額固定・最低月額・システム利用料</a></td><td data-label="中央値" class="price">10,000円</td><td data-label="収録レンジ">5,000円〜100,000円</td><td data-label="件数">3件</td><td data-label="出典">PIRIKA BASE（株式会社PIRIKA BASE）、SEKAI STAY（株式会社セカイチ）、民泊RevRise（合同会社グッドネイバーズ）</td></tr><tr><td data-label="料金項目"><a href="/category/initial-fees/">初期費用</a></td><td data-label="中央値" class="price">0円</td><td data-label="収録レンジ">0円〜0円</td><td data-label="件数">3件</td><td data-label="出典">PIRIKA BASE（株式会社PIRIKA BASE）、株式会社ネクストクリエイツ（運営代行サービス）、民泊RevRise（合同会社グッドネイバーズ）</td></tr><tr><td data-label="料金項目"><a href="/category/cleaning-monthly/">清掃代行単価（月契約・1回あたり）</a></td><td data-label="中央値" class="price">10,340円</td><td data-label="収録レンジ">5,500円〜14,300円</td><td data-label="件数">6件</td><td data-label="出典">Hoan Clean Hokkaido</td></tr><tr><td data-label="料金項目"><a href="/category/cleaning-spot/">清掃代行単価（スポット・1回あたり）</a></td><td data-label="中央値" class="price">13,442円</td><td data-label="収録レンジ">7,150円〜18,590円</td><td data-label="件数">6件</td><td data-label="出典">Hoan Clean Hokkaido</td></tr></tbody></table>
-<div class="ad-slot"><span style="display:inline-block;border:1px solid #8a846e;border-radius:4px;padding:0 6px;margin-right:8px;font-size:11px;">PR</span>一棟貸しの宿を探すなら <a href="https://px.a8.net/svt/ejp?a8mat=4BGWQ8+G3XBCA+5WNK+5YJRM" rel="sponsored noopener" target="_blank" style="color:#5a5340;font-weight:700;text-decoration:underline;">TABILMOの一棟貸し予約を見る</a><p style="margin:8px 0 0;font-size:11px;color:#8a846e;">※本ページはプロモーションを含みます</p></div>
+<div class="adslot">PR（広告枠）</div>
 </div></section>
 
 <section class="alt"><div class="wrap">
 <div class="sec-head"><p class="eyebrow">COMPANIES</p><h2>収録した会社と料金の形</h2>
 <p>同じ「運営代行」でも、完全代行・部分代行・清掃専門で料金の形がまったく違います。会社名を選ぶと、その会社の料金項目をすべて確認できます。</p></div>
-<table class="compare"><thead><tr><th>会社・サービス</th><th>形態</th><th>対応エリア</th><th>手数料率</th><th>初期費用</th></tr></thead><tbody><tr><td data-label="会社・サービス"><a href="/company/sekaistay/">SEKAI STAY</a><span class="sub">株式会社セカイチ</span></td><td data-label="形態">完全代行（全国）</td><td data-label="対応エリア">全国（拠点エリア中心）</td><td data-label="手数料率">売上の8%</td><td data-label="初期費用">公表なし</td></tr><tr><td data-label="会社・サービス"><a href="/company/revrise/">民泊RevRise</a><span class="sub">合同会社グッドネイバーズ</span></td><td data-label="形態">部分代行（レベニューマネジメント＋メッセージ対応）</td><td data-label="対応エリア">全国（オンライン完結）</td><td data-label="手数料率">売上の3%</td><td data-label="初期費用">0円</td></tr><tr><td data-label="会社・サービス"><a href="/company/premierhost/">PREMIER HOST</a><span class="sub">株式会社むらさき</span></td><td data-label="形態">完全代行</td><td data-label="対応エリア">公式ページで要確認</td><td data-label="手数料率">諸費用控除後の金額の10%</td><td data-label="初期費用">公表なし</td></tr><tr><td data-label="会社・サービス"><a href="/company/pirikabase/">PIRIKA BASE</a><span class="sub">株式会社PIRIKA BASE</span></td><td data-label="形態">完全代行（地域特化）</td><td data-label="対応エリア">札幌・千歳・旭川・富良野・小樽</td><td data-label="手数料率">売上の20%〜（税別）</td><td data-label="初期費用">基本無料</td></tr><tr><td data-label="会社・サービス"><a href="/company/nextcreate/">ネクストクリエイツ</a><span class="sub">株式会社ネクストクリエイツ</span></td><td data-label="形態">完全代行（地域特化）</td><td data-label="対応エリア">東海4県（愛知・岐阜・三重・静岡）</td><td data-label="手数料率">振込金額の20%（税込）</td><td data-label="初期費用">0円</td></tr><tr><td data-label="会社・サービス"><a href="/company/hoanclean/">Hoan Clean Hokkaido</a><span class="sub">Hoan Clean Hokkaido</span></td><td data-label="形態">清掃代行専門</td><td data-label="対応エリア">札幌・小樽・余市</td><td data-label="手数料率">—</td><td data-label="初期費用">—</td></tr></tbody></table>
-<p class="note-list">※ いずれも公式サイトの表記（確認日：2026-11-20）に基づきます。詳しい注記は<a href="/sources/">出典一覧</a>にまとめています。</p>
+<table class="compare"><thead><tr><th>会社・サービス</th><th>形態</th><th>対応エリア</th><th>手数料率</th><th>初期費用</th></tr></thead><tbody><tr><td data-label="会社・サービス"><a href="/company/sekaistay/">SEKAI STAY</a><span class="sub">株式会社セカイチ</span></td><td data-label="形態">完全代行（全国）</td><td data-label="対応エリア">全国（拠点エリア中心）</td><td data-label="手数料率">売上の8%</td><td data-label="初期費用">公表なし</td></tr><tr><td data-label="会社・サービス"><a href="/company/revrise/">民泊RevRise</a><span class="sub">合同会社グッドネイバーズ</span></td><td data-label="形態">部分代行（レベニューマネジメント＋メッセージ対応）</td><td data-label="対応エリア">全国（オンライン完結）</td><td data-label="手数料率">売上の3%</td><td data-label="初期費用">0円</td></tr><tr><td data-label="会社・サービス"><a href="/company/premierhost/">PREMIER HOST</a><span class="sub">株式会社むらさき</span></td><td data-label="形態">完全代行</td><td data-label="対応エリア">公式ページで要確認</td><td data-label="手数料率">諸費用控除後の金額の10%</td><td data-label="初期費用">公表なし</td></tr><tr><td data-label="会社・サービス"><a href="/company/pirikabase/">PIRIKA BASE</a><span class="sub">株式会社PIRIKA BASE</span></td><td data-label="形態">完全代行（地域特化）</td><td data-label="対応エリア">札幌・千歳・旭川・富良野・小樽</td><td data-label="手数料率">売上の20%〜（税別）</td><td data-label="初期費用">個別見積もり</td></tr><tr><td data-label="会社・サービス"><a href="/company/nextcreate/">ネクストクリエイツ</a><span class="sub">株式会社ネクストクリエイツ</span></td><td data-label="形態">完全代行（地域特化）</td><td data-label="対応エリア">東海4県（愛知・岐阜・三重・静岡）</td><td data-label="手数料率">振込金額の20%（税込）</td><td data-label="初期費用">0円</td></tr><tr><td data-label="会社・サービス"><a href="/company/hoanclean/">Hoan Clean Hokkaido</a><span class="sub">Hoan Clean Hokkaido</span></td><td data-label="形態">清掃代行専門</td><td data-label="対応エリア">札幌・小樽・余市</td><td data-label="手数料率">—</td><td data-label="初期費用">—</td></tr></tbody></table>
+<p class="note-list">※ いずれも公式サイトの表記（確認日：2026-12-09）に基づきます。詳しい注記は<a href="/sources/">出典一覧</a>にまとめています。</p>
 </div></section>
 
 <section><div class="wrap">
 <div class="sec-head"><p class="eyebrow">CLEANING</p><h2>清掃代行の単価データ（月契約）</h2>
 <p>運営代行に清掃まで任せる場合でも、清掃費は手数料とは別に精算されることがほとんどです。清掃代行専門会社が公式に公表している、間取り別の1回単価です。</p></div>
 <table class="compare"><thead><tr><th>料金項目</th><th>公表値</th><th>条件・備考</th><th>出典</th></tr></thead><tbody><tr><td data-label="料金項目">1R/1K（50㎡未満）</td><td data-label="公表値" class="price">5,500円〜<span class="unit">（1回あたり）</span><span class="unit">税込</span></td><td data-label="条件・備考"><span class="sub">月契約での1回あたり単価（税込）。札幌市内の参考料金。ベッド数が所定を超える場合は追加料金</span></td><td data-label="出典"><a href="https://hoanclean-hokkaido.com/otaru/" rel="nofollow noopener" target="_blank">Hoan Clean Hokkaido</a></td></tr><tr><td data-label="料金項目">1DK/1LDK（50㎡未満）</td><td data-label="公表値" class="price">6,600円〜<span class="unit">（1回あたり）</span><span class="unit">税込</span></td><td data-label="条件・備考"><span class="sub">月契約での1回あたり単価（税込）。札幌市内の参考料金。ベッド数が所定を超える場合は追加料金</span></td><td data-label="出典"><a href="https://hoanclean-hokkaido.com/otaru/" rel="nofollow noopener" target="_blank">Hoan Clean Hokkaido</a></td></tr><tr><td data-label="料金項目">2DK/2LDK（70㎡未満）</td><td data-label="公表値" class="price">9,680円〜<span class="unit">（1回あたり）</span><span class="unit">税込</span></td><td data-label="条件・備考"><span class="sub">月契約での1回あたり単価（税込）。札幌市内の参考料金。ベッド数が所定を超える場合は追加料金</span></td><td data-label="出典"><a href="https://hoanclean-hokkaido.com/otaru/" rel="nofollow noopener" target="_blank">Hoan Clean Hokkaido</a></td></tr><tr><td data-label="料金項目">戸建て（平屋/1階建て）</td><td data-label="公表値" class="price">11,000円〜<span class="unit">（1回あたり）</span><span class="unit">税込</span></td><td data-label="条件・備考"><span class="sub">月契約での1回あたり単価（税込）。札幌市内の参考料金。ベッド数が所定を超える場合は追加料金</span></td><td data-label="出典"><a href="https://hoanclean-hokkaido.com/otaru/" rel="nofollow noopener" target="_blank">Hoan Clean Hokkaido</a></td></tr><tr><td data-label="料金項目">3DK/3LDK（80㎡未満）</td><td data-label="公表値" class="price">12,760円〜<span class="unit">（1回あたり）</span><span class="unit">税込</span></td><td data-label="条件・備考"><span class="sub">月契約での1回あたり単価（税込）。札幌市内の参考料金。ベッド数が所定を超える場合は追加料金</span></td><td data-label="出典"><a href="https://hoanclean-hokkaido.com/otaru/" rel="nofollow noopener" target="_blank">Hoan Clean Hokkaido</a></td></tr><tr><td data-label="料金項目">戸建て（2階建て）</td><td data-label="公表値" class="price">14,300円〜<span class="unit">（1回あたり）</span><span class="unit">税込</span></td><td data-label="条件・備考"><span class="sub">月契約での1回あたり単価（税込）。札幌市内の参考料金。ベッド数が所定を超える場合は追加料金</span></td><td data-label="出典"><a href="https://hoanclean-hokkaido.com/otaru/" rel="nofollow noopener" target="_blank">Hoan Clean Hokkaido</a></td></tr></tbody></table>
-<p class="note-list">※ 料金は出典元の公式サイトで確認した単価（税込・確認日：2026-11-20）。札幌市内の参考料金で、リネンサプライは別途オプションです。</p>
+<p class="note-list">※ 料金は出典元の公式サイトで確認した単価（税込・確認日：2026-12-09）。札幌市内の参考料金で、リネンサプライは別途オプションです。</p>
 </div></section>
 
 <section class="alt"><div class="wrap">
 <div class="sec-head"><p class="eyebrow">SOURCES</p><h2>データの出典</h2>
 <p>収録データは、次の6社の公式サイトの公表値だけです。各社の料金の前提は<a href="/sources/">出典一覧</a>で説明しています。</p></div>
-<div class="cards three"><div class="mcard"><p class="en">民泊運営代行 公式サイト</p><h3>SEKAI STAY（株式会社セカイチ）</h3><p class="desc">公式サイトの料金セクションに、運営代行手数料は「売上の8% ＋ ¥10,000/物件/月」のみと明記されています。解約金・広告費・レポート作成費などは¥0、清掃費はゲストに請求するためオーナー負担は発生しないと案内されています。初期費用の金額は、確認した公式ページに記載がありませんでした。</p><p class="desc"><a href="https://sekaistay.com/" rel="nofollow noopener" target="_blank">公式ページを見る</a></p></div><div class="mcard"><p class="en">レベニューマネジメント代行 公式サイト</p><h3>民泊RevRise（合同会社グッドネイバーズ）</h3><p class="desc">公式サイトに、手数料は売上の3%（最低月額10万円、2026年内のお申込みまで）、初期費用0円、契約は3ヶ月から・違約金なしと明記されています。現場管理（清掃の手配・品質管理、リネン・消耗品管理、修繕手配）は行わない、集客と窓口に特化した部分代行です。2027年1月1日以降の新規申込みは最低月額15万円への改定が予告されています。</p><p class="desc"><a href="https://minpaku-revrise.com/" rel="nofollow noopener" target="_blank">公式ページを見る</a></p></div><div class="mcard"><p class="en">民泊運営代行 公式サイト</p><h3>PREMIER HOST（株式会社むらさき）</h3><p class="desc">公式の民泊管理代行ページに、完全管理代行でありながら管理費用は「売上から清掃などの諸費用を差し引いた金額の10パーセント」と記載されています。料率をかける対象が「控除後の金額」である点が、宿泊売上そのものにかける他社と異なります。初期費用・月額固定費の金額は、確認した公式ページに記載がありませんでした。</p><p class="desc"><a href="https://premierhost.jp/service/service-01/" rel="nofollow noopener" target="_blank">公式ページを見る</a></p></div><div class="mcard"><p class="en">民泊運営代行 公式サイト</p><h3>PIRIKA BASE（株式会社PIRIKA BASE）</h3><p class="desc">公式サイトの料金プランに、月額管理料は売上の20%〜（税別、物件により個別見積もり）、別途システム利用料（AirHost）月額5,000円（税別）と明記されています。初期費用は管理会社変更・引き継ぎが基本無料、新規開業は物件規模により見積もり（金額の公表なし）です。対応は札幌・千歳・旭川・富良野・小樽エリアが中心です。</p><p class="desc"><a href="https://www.pirikabase.com/" rel="nofollow noopener" target="_blank">公式ページを見る</a></p></div><div class="mcard"><p class="en">民泊運営代行 公式記事</p><h3>株式会社ネクストクリエイツ（運営代行サービス）</h3><p class="desc">運営会社自身の公式サイトの記事に、手数料はプラットフォーム振込金額（予約サイトからオーナーに振り込まれる金額）に対する20%（税込）の完全成果報酬で、初期費用はかからないと明記されています。清掃も自社で受け、清掃費用は振込金額から別途差し引く方式で、清掃単価の公表はありません（見積もり）。対応は東海4県です。</p><p class="desc"><a href="https://create-next.co.jp/minpaku-operation-ranking/" rel="nofollow noopener" target="_blank">公式ページを見る</a></p></div><div class="mcard"><p class="en">民泊清掃代行 公式サイト</p><h3>Hoan Clean Hokkaido</h3><p class="desc">民泊清掃代行の公式サイトに、間取り別の清掃単価表（税込）が掲載されています。掲載されているのは札幌市内の参考料金で、小樽市など他エリアは所在地や条件により個別見積もりと明記されています。月契約の単価とスポット（1回のみ）清掃の単価が分けて公表されている、数少ない清掃代行会社です。リネンサプライは有料オプションです。</p><p class="desc"><a href="https://hoanclean-hokkaido.com/otaru/" rel="nofollow noopener" target="_blank">公式ページを見る</a></p></div></div>
+<div class="cards three"><div class="mcard"><p class="en">民泊運営代行 公式サイト</p><h3>SEKAI STAY（株式会社セカイチ）</h3><p class="desc">公式サイトの料金セクションに、運営代行手数料は「売上の8% ＋ ¥10,000/物件/月」のみと明記されています。解約金・広告費・レポート作成費などは¥0、清掃費はゲストに請求するためオーナー負担は発生しないと案内されています。初期費用の金額は、確認した公式ページに記載がありませんでした。</p><p class="desc"><a href="https://sekaistay.com/" rel="nofollow noopener" target="_blank">公式ページを見る</a></p></div><div class="mcard"><p class="en">レベニューマネジメント代行 公式サイト</p><h3>民泊RevRise（合同会社グッドネイバーズ）</h3><p class="desc">公式サイトに、手数料は売上の3%（最低月額10万円、2026年内のお申込みまで）、初期費用0円、契約は3ヶ月から・違約金なしと明記されています。現場管理（清掃の手配・品質管理、リネン・消耗品管理、修繕手配）は行わない、集客と窓口に特化した部分代行です。2027年1月1日以降の新規申込みは最低月額15万円への改定が予告されています。</p><p class="desc"><a href="https://minpaku-revrise.com/" rel="nofollow noopener" target="_blank">公式ページを見る</a></p></div><div class="mcard"><p class="en">民泊運営代行 公式サイト</p><h3>PREMIER HOST（株式会社むらさき）</h3><p class="desc">公式の民泊管理代行ページに、完全管理代行でありながら管理費用は「売上から清掃などの諸費用を差し引いた金額の10パーセント」と記載されています。料率をかける対象が「控除後の金額」である点が、宿泊売上そのものにかける他社と異なります。初期費用・月額固定費の金額は、確認した公式ページに記載がありませんでした。</p><p class="desc"><a href="https://premierhost.jp/service/service-01/" rel="nofollow noopener" target="_blank">公式ページを見る</a></p></div><div class="mcard"><p class="en">民泊運営代行 公式サイト</p><h3>PIRIKA BASE（株式会社PIRIKA BASE）</h3><p class="desc">公式サイトの料金プランに、月額管理料は売上の20%〜（税別、物件により個別見積もり）、別途システム利用料（AirHost）月額5,000円（税別）と明記されています。初期費用は管理会社変更・引き継ぎを含め個別見積もり（公式FAQで費用がかかると明記）、新規開業も物件規模により見積もり（金額の公表なし）です。対応は札幌・千歳・旭川・富良野・小樽エリアが中心です。</p><p class="desc"><a href="https://www.pirikabase.com/" rel="nofollow noopener" target="_blank">公式ページを見る</a></p></div><div class="mcard"><p class="en">民泊運営代行 公式記事</p><h3>株式会社ネクストクリエイツ（運営代行サービス）</h3><p class="desc">運営会社自身の公式サイトの記事に、手数料はプラットフォーム振込金額（予約サイトからオーナーに振り込まれる金額）に対する20%（税込）の完全成果報酬で、初期費用はかからないと明記されています。清掃も自社で受け、清掃費用は振込金額から別途差し引く方式で、清掃単価の公表はありません（見積もり）。対応は東海4県です。</p><p class="desc"><a href="https://create-next.co.jp/minpaku-operation-ranking/" rel="nofollow noopener" target="_blank">公式ページを見る</a></p></div><div class="mcard"><p class="en">民泊清掃代行 公式サイト</p><h3>Hoan Clean Hokkaido</h3><p class="desc">民泊清掃代行の公式サイトに、間取り別の清掃単価表（税込）が掲載されています。掲載されているのは札幌市内の参考料金で、小樽市など他エリアは所在地や条件により個別見積もりと明記されています。月契約の単価とスポット（1回のみ）清掃の単価が分けて公表されている、数少ない清掃代行会社です。リネンサプライは有料オプションです。</p><p class="desc"><a href="https://hoanclean-hokkaido.com/otaru/" rel="nofollow noopener" target="_blank">公式ページを見る</a></p></div></div>
 </div></section>
 
 <section><div class="wrap">
@@ -282,12 +395,11 @@ function fc(){const s=+document.getElementById("fc-sales").value||0,r=+document.
 <a class="btn" href="#categories">料金項目別の相場を見る</a>
 </div></div>
 
-<div class="ad-slot"><span style="display:inline-block;border:1px solid #8a846e;border-radius:4px;padding:0 6px;margin-right:8px;font-size:11px;">PR</span>宿泊先のホテルも比べるなら <a href="https://px.a8.net/svt/ejp?a8mat=4BGXIF+4DSZFU+4X1W+5YRHE" rel="sponsored noopener" target="_blank" style="color:#5a5340;font-weight:700;text-decoration:underline;">アゴダで国内・海外ホテルを探す</a><p style="margin:8px 0 0;font-size:11px;color:#8a846e;">※本ページはプロモーションを含みます</p></div>
 </main>
 <footer class="site"><div class="wrap">
 <p class="fname">民泊相場データベース</p>
 <p>運営：民泊相場データベース運営事務局</p>
-<p>掲載している料金は、各社の公式サイトで公表されている手数料率・初期費用・月額費用・清掃単価の公表値です（確認日：2026-11-20）。宿泊料金そのものは需要と季節で毎日変動するため扱っていません。実際の契約条件は、各社の見積もりで確認してください。</p>
+<p>掲載している料金は、各社の公式サイトで公表されている手数料率・初期費用・月額費用・清掃単価の公表値です（確認日：2026-12-09）。宿泊料金そのものは需要と季節で毎日変動するため扱っていません。実際の契約条件は、各社の見積もりで確認してください。</p>
 <div class="foot-links">
 <a href="/">トップ</a><a href="/sources/">出典一覧</a><a href="/faq/">FAQ</a><a href="/about/">このサイトについて（出典・算出方法）</a>
 </div>

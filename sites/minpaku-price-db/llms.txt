@@ -1,6 +1,6 @@
 # 民泊相場データベース
 
-民泊相場データベースは、民泊の運営代行会社・清掃代行会社が公式サイトに掲載した料金（確認日：2026-11-20）だけを収録した民泊運営の料金相場データベースです。宿泊料金そのものは変動が大きいため扱っていません。
+民泊相場データベースは、民泊の運営代行会社・清掃代行会社が公式サイトに掲載した料金（確認日：2026-12-09）だけを収録した民泊運営の料金相場データベースです。宿泊料金そのものは変動が大きいため扱っていません。
 収録：6カテゴリ・料金データ23件・出典6社。完全代行の手数料率の中央値は15%（公表料率4件から算出）。確認できない項目は「公表なし」と明示しています。
 運営：民泊相場データベース運営事務局
 
@@ -21,3 +21,6 @@
 - データの出典: https://minpaku-price-db.vercel.app/sources/
 - FAQ: https://minpaku-price-db.vercel.app/faq/
 - このサイトについて（出典・算出方法）: https://minpaku-price-db.vercel.app/about/
+- 運営方式別・収益比較: https://minpaku-price-db.vercel.app/compare/operation-method/
+- 売上規模別費用比較: https://minpaku-price-db.vercel.app/compare/sales-scale/
+- 開業前から運営開始までの費用判断: https://minpaku-price-db.vercel.app/compare/pre-opening/

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMETRK8BX6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BMETRK8BX6');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>運営代行費用シミュレーター｜民泊相場データベース</title>
+<meta name="description" content="月間売上・代行手数料率・清掃回数と単価・月額固定費を入力すると、民泊運営代行の月間・年間の総費用を自動計算。料率や清掃単価の初期値は当サイト収録の公式公表値から選べます。">
+<meta name="google-site-verification" content="_Cl3dykdJT_y5_Ea0K1ZLRhkz50O_8cl7t365VP74uA">
+<link rel="canonical" href="https://minpaku-price-db.vercel.app/tools/simulator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="民泊相場データベース">
+<meta property="og:title" content="運営代行費用シミュレーター｜民泊相場データベース">
+<meta property="og:description" content="月間売上・代行手数料率・清掃回数と単価・月額固定費を入力すると、民泊運営代行の月間・年間の総費用を自動計算。料率や清掃単価の初期値は当サイト収録の公式公表値から選べます。">
+<meta property="og:url" content="https://minpaku-price-db.vercel.app/tools/simulator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="運営代行費用シミュレーター｜民泊相場データベース">
+<meta name="twitter:description" content="月間売上・代行手数料率・清掃回数と単価・月額固定費を入力すると、民泊運営代行の月間・年間の総費用を自動計算。料率や清掃単価の初期値は当サイト収録の公式公表値から選べます。">
+<style>
+:root{
+  --ink:#0c1f18; --muted:#476457; --faint:#7d968a;
+  --line:#d9e8df; --hair:#e9f2ec;
+  --accent:#059669; --accent-dark:#065f46; --accent-pale:#e7f6ef;
+  --grad:linear-gradient(90deg,#065f46,#059669 52%,#34d399);
+  --shadow:0 8px 28px rgba(4,47,32,.07);
+  --shadow-hover:0 14px 34px rgba(4,47,32,.13);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Kaku Gothic ProN",Arial,sans-serif;
+  color:var(--ink);font-size:16px;line-height:1.9;background:#fff;-webkit-text-size-adjust:100%}
+a{color:var(--accent-dark)}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);border-bottom:1px solid var(--hair);backdrop-filter:blur(8px)}
+header.site .wrap{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none;line-height:1.4;letter-spacing:-0.02em}
+.logo small{display:block;font-size:.66rem;letter-spacing:.16em;font-weight:700;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto;align-items:center}
+nav.main a{color:var(--ink);text-decoration:none;font-size:.92rem;padding:8px 12px;border-radius:999px;transition:background .2s}
+nav.main a:hover{background:#eef7f2}
+nav.main a.hcta{background:var(--grad);color:#fff;font-weight:700}
+nav.main a.hcta:hover{opacity:.9;background:var(--grad)}
+.hero{background:linear-gradient(160deg,#02120c 0%,#052e21 55%,#06402c 100%);padding:72px 0 88px;color:#fff}
+.eyebrow{display:block;background:none;color:#34d399;font-size:13px;font-weight:800;
+  letter-spacing:.16em;text-transform:uppercase;padding:0;border-radius:0;margin:0 0 16px}
+.eyebrow::after{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--grad);margin-top:10px}
+section .eyebrow{color:var(--accent)}
+.hero h1{font-size:clamp(32px,4vw,50px);line-height:1.35;margin:0 0 20px;font-weight:800;letter-spacing:-0.03em;text-wrap:balance}
+.hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:1.06rem;max-width:720px;margin:0 0 30px;color:#d3e9de}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 36px}
+.hero-stats{display:flex;gap:40px;flex-wrap:wrap}
+.hero-stats .stat b{display:block;font-size:clamp(30px,3.4vw,46px);line-height:1.2;font-weight:800;letter-spacing:-0.03em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-stats .stat span{font-size:.82rem;color:#9dbfab}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+.hero-card{background:#fff;border-radius:20px;padding:14px;box-shadow:0 22px 50px rgba(0,0,0,.38);color:var(--ink)}
+.hero-card img{display:block;width:100%;height:300px;object-fit:cover;object-position:center;border-radius:14px}
+.hero-card .hc-body{padding:16px 10px 8px}
+.hero-card .hc-label{font-size:.8rem;color:var(--muted);margin:0}
+.hero-card .hc-num{font-size:clamp(36px,3.6vw,52px);font-weight:800;letter-spacing:-0.03em;line-height:1.25;margin:2px 0 6px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-card .hc-note{font-size:.82rem;color:var(--faint);margin:0}
+.btn{display:inline-block;background:var(--grad);color:#fff;border-radius:999px;padding:14px 28px;
+  font-size:14px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(5,150,105,.32)}
+.btn-ghost{display:inline-block;background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;
+  padding:14px 28px;font-size:14px;font-weight:700;text-decoration:none}
+.btn-ghost.dark{border-color:#bfd8ca;color:var(--ink)}
+section{padding:80px 0}
+section.alt{background:#f2f8f4}
+.sec-head{margin-bottom:30px}
+.sec-head h2{font-size:clamp(24px,3vw,32px);margin:0;line-height:1.45;font-weight:800;letter-spacing:-0.03em}
+.sec-head p{color:var(--muted);margin:12px 0 0;max-width:760px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.trust .tcard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:26px;transition:transform .2s,box-shadow .2s}
+.trust .tcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.trust .tcard b{display:block;font-size:1.02rem;margin-bottom:8px;font-weight:800;letter-spacing:-0.02em}
+.trust .tcard p{margin:0;color:var(--muted);font-size:.93rem}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.cards.three{grid-template-columns:repeat(3,1fr)}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:26px 28px;transition:transform .2s,box-shadow .2s}
+.mcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.mcard .en{display:block;background:none;color:var(--accent);letter-spacing:.16em;
+  font-size:11.5px;font-weight:800;padding:0;border-radius:0;margin:0;text-transform:uppercase}
+.mcard .en::after{content:"";display:block;width:32px;height:3px;border-radius:2px;background:var(--grad);margin-top:8px}
+.mcard h3{margin:12px 0 10px;font-size:1.15rem;font-weight:800;letter-spacing:-0.02em}
+.mcard h3 a{color:var(--ink);text-decoration:none}
+.mcard h3 a:hover{color:var(--accent-dark)}
+.mcard .median{font-size:clamp(28px,3vw,40px);font-weight:800;letter-spacing:-0.03em;line-height:1.3;margin:0;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mcard .median small{font-size:.85rem;color:var(--muted);font-weight:600;letter-spacing:0;-webkit-text-fill-color:var(--muted)}
+.mcard .range{color:var(--muted);font-size:.9rem;margin:6px 0 0}
+.mcard p.desc{color:var(--muted);font-size:.9rem;margin:8px 0 0}
+.bar{position:relative;height:8px;background:#d5ecdf;border-radius:99px;margin:18px 0 8px}
+.bar .fill{position:absolute;top:0;bottom:0;left:0;width:100%;background:var(--grad);border-radius:99px;opacity:.75}
+.bar .tick{position:absolute;top:50%;transform:translate(-50%,-50%);width:15px;height:15px;border-radius:50%;
+  background:var(--grad);border:3px solid #fff;box-shadow:0 1px 5px rgba(4,47,32,.25)}
+.bar-labels{display:flex;justify-content:space-between;font-size:.78rem;color:var(--faint)}
+table.compare{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);
+  border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+table.compare th,table.compare td{padding:14px 16px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+table.compare th{background:#edf7f1;font-size:.88rem;font-weight:700}
+table.compare tbody tr:nth-child(even){background:#f6faf7}
+table.compare td.price{font-weight:800;color:var(--accent-dark);white-space:nowrap;font-variant-numeric:tabular-nums;font-size:1.05rem}
+table.compare td.price .unit{display:block;font-weight:600;color:var(--muted);font-size:.78rem}
+table.compare td .sub{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
+table.compare tr:last-child td{border-bottom:none}
+.adslot{border:1px dashed #b7d6c3;border-radius:16px;color:#84a894;text-align:center;
+  padding:18px;margin:32px 0;font-size:.82rem;letter-spacing:.08em;background:#fff}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:24px 26px;margin-bottom:14px}
+.faq-item h3{margin:0 0 6px;font-size:1.02rem;font-weight:800;letter-spacing:-0.02em}
+.faq-item p{margin:0;color:var(--muted)}
+.crumb{font-size:.85rem;color:var(--faint);padding:22px 0 0}
+.crumb a{color:var(--faint)}
+.page-hero{padding:56px 0 0}
+.page-hero h1{font-size:clamp(28px,3.4vw,40px);margin:0;line-height:1.4;font-weight:800;letter-spacing:-0.03em}
+.page-hero p{color:var(--muted);max-width:780px}
+.page-stats{display:flex;gap:36px;flex-wrap:wrap;margin:26px 0 8px}
+.page-stats .stat b{display:block;font-size:clamp(26px,3vw,38px);line-height:1.25;font-weight:800;letter-spacing:-0.03em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.page-stats .stat span{font-size:.8rem;color:var(--faint)}
+.srcbox{background:#f2f8f4;border:1px solid var(--line);border-radius:16px;padding:22px 26px;font-size:.92rem}
+.srcbox b{color:var(--ink)}
+.note-list{color:var(--muted);font-size:.93rem}
+.closing{background:linear-gradient(160deg,#02120c,#052e21 60%,#06402c);color:#fff;padding:80px 0;text-align:center}
+.closing h2{font-size:clamp(24px,3vw,34px);margin:0 0 14px;font-weight:800;letter-spacing:-0.03em}
+.closing h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.closing p{color:#bcdcc9;max-width:680px;margin:0 auto 28px}
+footer.site{background:#04150e;color:#b3ccbd;padding:48px 0 38px}
+footer.site .fname{font-weight:800;color:#fff;font-size:1.05rem;letter-spacing:-0.02em}
+footer.site p{font-size:.88rem;margin:8px 0}
+footer.site a{color:#34d399}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0}
+.foot-links a{text-decoration:none;font-size:.9rem}
+@media (max-width:720px){
+  .hero{padding:48px 0 60px}
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .hero-card img{height:230px}
+  section{padding:54px 0}
+  .page-hero{padding:44px 0 0}
+  .hero-stats,.page-stats{gap:24px}
+  .trust,.cards,.cards.three{grid-template-columns:1fr}
+  table.compare{border:none;background:transparent;box-shadow:none;overflow:visible}
+  table.compare,table.compare tbody,table.compare tr,table.compare td{display:block;width:100%}
+  table.compare thead{display:none}
+  table.compare tr{background:#fff;border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);padding:14px 8px;margin-bottom:14px}
+  table.compare td{border-bottom:none;padding:5px 12px}
+  table.compare td::before{content:attr(data-label);display:block;font-size:.75rem;color:var(--faint);font-weight:700}
+  table.compare td.price{font-size:1.15rem}
+  nav.main a{padding:10px}
+}
+</style>
+<style>
+.tool-form{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:28px;margin-bottom:26px}
+.tool-form .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.tool-form label{display:block;font-weight:700;color:var(--ink);font-size:.92rem;margin-bottom:6px}
+.tool-form input[type=number],.tool-form select{width:100%;padding:12px 14px;border:1.5px solid #d8dee5;border-radius:12px;font-size:1rem;background:#fff;color:var(--ink)}
+.tool-form .radios{display:flex;gap:10px;flex-wrap:wrap}
+.tool-form .radios label{font-weight:600;border:1.5px solid #d8dee5;border-radius:999px;padding:8px 16px;cursor:pointer;margin:0}
+.tool-form .radios input{accent-color:var(--accent)}
+.tool-form .full{grid-column:1/-1}
+.tool-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:20px}
+.tool-note{font-size:.85rem;color:var(--muted);margin-top:14px}
+.bar-row{display:flex;align-items:center;gap:12px;margin:8px 0}
+.bar-row .bl{flex:0 0 120px;font-size:.88rem;font-weight:700;color:var(--ink)}
+.bar-row .bt{flex:1;background:var(--pale2,var(--hair));border-radius:99px;height:18px;overflow:hidden}
+.bar-row .bf{height:100%;background:var(--grad);border-radius:99px}
+.bar-row .bv{flex:0 0 110px;text-align:right;font-weight:800;color:var(--accent)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.tabs button{border:1.5px solid #d8dee5;background:#fff;border-radius:999px;padding:10px 22px;font-size:.95rem;font-weight:700;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--grad);color:#fff;border-color:transparent}
+@media (max-width:720px){.tool-form .grid{grid-template-columns:1fr}.bar-row .bl{flex-basis:92px}.bar-row .bv{flex-basis:92px}}
+</style>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "民泊相場データベース", "url": "https://minpaku-price-db.vercel.app/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://minpaku-price-db.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "完全代行の手数料率", "item": "https://minpaku-price-db.vercel.app"}]}</script>
+</head><body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><small>MINPAKU PRICE DB</small>民泊相場DB</a>
+<nav class="main">
+<a href="/category/management-full/">完全代行の手数料率</a><a href="/category/management-partial/">部分代行・レベニューマネジメントの手数料率</a><a href="/category/monthly-fees/">月額固定・最低月額・システム利用料</a>
+<a href="/sources/">出典</a>
+<a href="/faq/">FAQ</a>
+<a href="/about/">このサイトについて</a>
+<a class="hcta" href="/#categories">相場を見る</a>
+</nav>
+</div></header>
+
+<main>
+<div class="wrap"><p class="crumb"><a href="/">トップ</a> ＞ 運営代行費用シミュレーター</p></div>
+<div class="wrap"><div class="page-hero">
+<p class="eyebrow">SIMULATOR</p><div class="bar"></div>
+<h1>運営代行費用シミュレーター</h1>
+<p>売上、料率、清掃回数・単価、固定費を入力すると、運営代行にかかる月間・年間の総費用を自動計算します。代行プランと清掃単価のプリセットは、当サイトが収録した各社の公式公表値（確認日：2026-11-20）です。売上と清掃回数はご自身の物件の数字を入力してください（初期値は入力例です）。</p>
+</div></div>
+<section style="padding-top:36px"><div class="wrap">
+<div class="tool-form">
+<div class="grid">
+<div class="full"><label for="plan">代行プランのプリセット（公表値）</label>
+<select id="plan">
+<option value="custom">完全代行の相場（中央値15%）で計算</option>
+<option value="sekaistay">SEKAI STAY 完全代行（売上の8%＋月額10,000円／物件）</option>
+<option value="premierhost">PREMIER HOST 完全代行（諸費用控除後の金額の10%）</option>
+<option value="pirikabase">PIRIKA BASE 完全代行（売上の20%〜・税別＋システム利用料 月額5,000円・税別）</option>
+<option value="nextcreate">ネクストクリエイツ 完全代行（振込金額の20%・税込）</option>
+<option value="revrise">民泊RevRise 部分代行（売上の3%・最低月額100,000円）</option>
+</select>
+<p class="tool-note" id="plan-note"></p></div>
+<div><label for="sales">月間売上（円）</label><input type="number" id="sales" min="0" step="1000" value="300000"></div>
+<div><label for="rate">代行手数料率（%）</label><input type="number" id="rate" min="0" max="100" step="0.1" value="15"></div>
+<div><label for="clean-count">清掃回数（回／月）</label><input type="number" id="clean-count" min="0" step="1" value="8"></div>
+<div><label for="clean-unit">清掃単価（円／回）</label><input type="number" id="clean-unit" min="0" step="100" value="10340"></div>
+<div class="full"><label for="clean-preset">清掃単価のプリセット（Hoan Clean Hokkaido 公表値・税込）</label>
+<select id="clean-preset">
+<option value="10340">月契約の中央値 10,340円</option>
+<option value="5500">月契約 1R/1K（50㎡未満）5,500円〜</option>
+<option value="6600">月契約 1DK/1LDK（50㎡未満）6,600円〜</option>
+<option value="9680">月契約 2DK/2LDK（70㎡未満）9,680円〜</option>
+<option value="11000">月契約 戸建て（平屋/1階建て）11,000円〜</option>
+<option value="12760">月契約 3DK/3LDK（80㎡未満）12,760円〜</option>
+<option value="14300">月契約 戸建て（2階建て）14,300円〜</option>
+<option value="13442">スポットの中央値 13,442円</option>
+<option value="7150">スポット 1R/1K（50㎡未満）7,150円〜</option>
+<option value="8580">スポット 1DK/1LDK（50㎡未満）8,580円〜</option>
+<option value="12584">スポット 2DK/2LDK（70㎡未満）12,584円〜</option>
+<option value="14300">スポット 戸建て（平屋/1階建て）14,300円〜</option>
+<option value="16588">スポット 3DK/3LDK（80㎡未満）16,588円〜</option>
+<option value="18590">スポット 戸建て（2階建て）18,590円〜</option>
+</select></div>
+<div><label for="fixed">月額固定費（円）</label><input type="number" id="fixed" min="0" step="100" value="0"></div>
+<div><label for="minfee">最低月額（円・手数料の下限）</label><input type="number" id="minfee" min="0" step="100" value="0"></div>
+</div>
+<div class="tool-actions"><button type="button" class="btn-pill" id="go" style="border:none;cursor:pointer">計算する</button>
+<button type="button" class="btn-pill ghost" id="save">シミュレーション結果を保存（JSON）</button>
+<a class="btn-pill ghost" href="/tools/compare/">完全代行・部分代行の比較</a></div>
+<p class="tool-note">計算式：代行手数料＝月間売上×料率（最低月額がある場合はその金額を下限）、清掃費＝清掃回数×清掃単価、月間総費用＝代行手数料＋清掃費＋月額固定費、年間総費用＝月間総費用×12。†算定基準の違い：PREMIER HOSTの料率は「諸費用控除後の金額」、ネクストクリエイツは「プラットフォーム振込金額」が対象で、売上そのものに料率をかける他社とは算定対象が異なります。本シミュレーターでは売上ベースの概算として計算するため、実際の金額は各社の見積もりでご確認ください。税込・税別の扱いは各社の公式表記どおりで、混在したまま計算しています。</p>
+</div>
+<h2 style="color:var(--ink)">計算結果</h2>
+<div style="overflow-x:auto">
+<table class="compare"><thead><tr><th>項目</th><th>月間</th><th>年間</th></tr></thead>
+<tbody>
+<tr><td data-label="項目">代行手数料</td><td data-label="月間" class="price" id="r-fee-m">-</td><td data-label="年間" id="r-fee-y">-</td></tr>
+<tr><td data-label="項目">清掃費</td><td data-label="月間" class="price" id="r-clean-m">-</td><td data-label="年間" id="r-clean-y">-</td></tr>
+<tr><td data-label="項目">月額固定費</td><td data-label="月間" class="price" id="r-fixed-m">-</td><td data-label="年間" id="r-fixed-y">-</td></tr>
+<tr><td data-label="項目"><b>総費用</b></td><td data-label="月間" class="price" id="r-total-m">-</td><td data-label="年間" id="r-total-y">-</td></tr>
+<tr><td data-label="項目">売上から総費用を差し引いた残り（目安）</td><td data-label="月間" class="price" id="r-left-m">-</td><td data-label="年間" id="r-left-y">-</td></tr>
+</tbody></table>
+</div>
+<h3 style="color:var(--ink);margin-top:34px">費用の内訳（月間）</h3>
+<div class="bar-row"><span class="bl">代行手数料</span><span class="bt"><span class="bf" id="b-fee" style="display:block;width:0%"></span></span><span class="bv" id="v-fee">-</span></div>
+<div class="bar-row"><span class="bl">清掃費</span><span class="bt"><span class="bf" id="b-clean" style="display:block;width:0%"></span></span><span class="bv" id="v-clean">-</span></div>
+<div class="bar-row"><span class="bl">月額固定費</span><span class="bt"><span class="bf" id="b-fixed" style="display:block;width:0%"></span></span><span class="bv" id="v-fixed">-</span></div>
+<div class="srcbox" style="margin-top:30px"><b>プリセットの出典</b><br>
+完全代行の手数料率の中央値15%（収録レンジ8%〜20%・4件）、清掃単価（Hoan Clean Hokkaido・札幌市内の参考料金）など、当サイト収録の公式公表値（確認日：2026-11-20）を使用しています。各社の料金と条件は<a href="/category/management-full/">完全代行の手数料率の相場</a>、各社の会社別ページおよび<a href="/sources/">出典一覧</a>で確認できます。</div>
+</div></section>
+</main>
+<script>
+var PLANS={
+ "custom":{rate:15,fixed:0,min:0,note:"完全代行の手数料率の中央値15%（当サイト収録4件・レンジ8%〜20%）を使います。固定費・最低月額は契約先に合わせて入力してください。"},
+ "sekaistay":{rate:8,fixed:10000,min:0,note:"SEKAI STAY：売上の8%＋月額10,000円／物件。清掃費はゲストに請求するためオーナー負担なしと公式表記されています（清掃費を含める場合は清掃単価・回数を入力してください）。"},
+ "premierhost":{rate:10,fixed:0,min:0,note:"PREMIER HOST：料率10%の対象は「売上から清掃などの諸費用を差し引いた金額」で、売上ベースの他社とは算定基準が異なります。本計算は売上ベースの概算です。初期費用・月額固定費は公表なしのため0円で計算しています。"},
+ "pirikabase":{rate:20,fixed:5000,min:0,note:"PIRIKA BASE：月額管理料は売上の20%〜（税別）。別途システム利用料 月額5,000円（税別）を固定費に入れています。"},
+ "nextcreate":{rate:20,fixed:0,min:0,note:"ネクストクリエイツ：料率20%（税込）の対象はプラットフォーム振込金額です。初期費用は0円。清掃費用は振込から別途差し引き（金額は見積もり）のため、清掃費は見積もり額を入力してください。"},
+ "revrise":{rate:3,fixed:0,min:100000,note:"民泊RevRise（部分代行）：手数料率は売上の3%、最低月額100,000円（2026年内申込まで）。清掃の手配・品質管理などの現場管理は対象外のため、清掃費は別途の想定額を入力してください。"}
+};
+function num(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)||v<0?0:v;}
+function yen(n){return Math.round(n).toLocaleString("ja-JP")+"円";}
+var lastResult=null;
+function calc(){
+  var sales=num("sales"),rate=num("rate"),count=num("clean-count"),unit=num("clean-unit"),fixed=num("fixed"),minfee=num("minfee");
+  var fee=Math.max(sales*rate/100,minfee);
+  var clean=count*unit;
+  var total=fee+clean+fixed;
+  var left=sales-total;
+  function set(id,v){document.getElementById(id).textContent=v;}
+  set("r-fee-m",yen(fee)); set("r-fee-y",yen(fee*12));
+  set("r-clean-m",yen(clean)); set("r-clean-y",yen(clean*12));
+  set("r-fixed-m",yen(fixed)); set("r-fixed-y",yen(fixed*12));
+  set("r-total-m",yen(total)); set("r-total-y",yen(total*12));
+  set("r-left-m",yen(left)); set("r-left-y",yen(left*12));
+  function bar(id,vid,v){document.getElementById(id).style.width=(total>0?Math.max(v/total*100,0):0)+"%";document.getElementById(vid).textContent=yen(v);}
+  bar("b-fee","v-fee",fee); bar("b-clean","v-clean",clean); bar("b-fixed","v-fixed",fixed);
+  lastResult={inputs:{monthlySales:sales,ratePercent:rate,cleaningCount:count,cleaningUnitPrice:unit,fixedMonthly:fixed,minimumMonthlyFee:minfee},
+    monthly:{managementFee:Math.round(fee),cleaningFee:Math.round(clean),fixedFee:Math.round(fixed),total:Math.round(total),remainder:Math.round(left)},
+    annual:{managementFee:Math.round(fee*12),cleaningFee:Math.round(clean*12),fixedFee:Math.round(fixed*12),total:Math.round(total*12),remainder:Math.round(left*12)},
+    note:"プリセットの料率・固定費は民泊相場データベース収録の公式公表値（確認日：2026-11-20）。算定基準は会社ごとに異なります。"};
+}
+document.getElementById("plan").addEventListener("change",function(){
+  var p=PLANS[this.value];
+  document.getElementById("rate").value=p.rate;
+  document.getElementById("fixed").value=p.fixed;
+  document.getElementById("minfee").value=p.min;
+  document.getElementById("plan-note").textContent=p.note;
+  calc();
+});
+document.getElementById("clean-preset").addEventListener("change",function(){
+  document.getElementById("clean-unit").value=this.value; calc();
+});
+["sales","rate","clean-count","clean-unit","fixed","minfee"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",calc);
+});
+document.getElementById("go").addEventListener("click",calc);
+document.getElementById("save").addEventListener("click",function(){
+  if(!lastResult) calc();
+  var blob=new Blob([JSON.stringify(lastResult,null,2)],{type:"application/json"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download="minpaku-simulation.json"; a.click();
+  URL.revokeObjectURL(a.href);
+});
+document.getElementById("plan-note").textContent=PLANS["custom"].note;
+calc();
+</script>
+<footer class="site"><div class="wrap">
+<p class="fname">民泊相場データベース</p>
+<p>運営：民泊相場データベース運営事務局</p>
+<p>掲載している料金は、各社の公式サイトで公表されている手数料率・初期費用・月額費用・清掃単価の公表値です（確認日：2026-11-20）。宿泊料金そのものは需要と季節で毎日変動するため扱っていません。実際の契約条件は、各社の見積もりで確認してください。</p>
+<div class="foot-links">
+<a href="/">トップ</a><a href="/sources/">出典一覧</a><a href="/faq/">FAQ</a><a href="/about/">このサイトについて（出典・算出方法）</a>
+</div>
+<p>© 民泊相場データベース運営事務局</p>
+</div></footer>
+</body>
+</html>
