@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMETRK8BX6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BMETRK8BX6');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="_Cl3dykdJT_y5_Ea0K1ZLRhkz50O_8cl7t365VP74uA">
+<title>家事代行の月額シミュレーター｜定期・スポットの月額と年間費用を計算</title>
+<meta name="description" content="家事代行の月額を計算。利用時間と月間回数を選ぶと、公式料金から月額概算と年間費用が出ます。定期中央値4,290円・スポット5,830円（税込）。">
+<link rel="canonical" href="https://kaji-daiko-price-db.vercel.app/simulator/">
+<meta property="og:title" content="家事代行の月額シミュレーター｜定期・スポットの月額と年間費用を計算">
+<meta property="og:description" content="家事代行の月額を計算。利用時間と月間回数を選ぶと、公式料金から月額概算と年間費用が出ます。定期中央値4,290円・スポット5,830円（税込）。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaji-daiko-price-db.vercel.app/simulator/"><meta property="og:image" content="https://kaji-daiko-price-db.vercel.app/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://kaji-daiko-price-db.vercel.app/og.jpg">
+<style>
+:root{--ink:#0f172a;--muted:#475569;--faint:#64748b;--line:#e5eaf0;--hair:#edf1f5;
+--accent:#059669;--accent-dark:#065f46;--pale:#ecfdf5;--bgsoft:#f7f9fb;
+--grad:linear-gradient(90deg,#34d399 0%,#059669 55%,#0d9488 100%)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;color:var(--ink);font-size:16px;line-height:1.8;background:#fff;-webkit-font-smoothing:antialiased}
+a{color:var(--accent-dark)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:block;color:var(--accent);font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.eyebrow::after{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--grad);margin-top:10px}
+.eyebrow.on-dark{color:#6ee7b7}
+h2.st{font-size:38px;font-weight:800;line-height:1.4;margin:18px 0 14px}
+.lead{color:var(--muted);max-width:740px}
+section{padding:96px 0}
+section.soft{background:var(--bgsoft)}
+section.dark{background:linear-gradient(160deg,#050a14 0%,#0b0f1e 60%,#0d1530 100%);color:#e2e8f0}
+section.dark .lead{color:#94a3b8}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--grad);color:#fff;font-weight:700;text-decoration:none;font-size:15px;box-shadow:0 10px 24px rgba(5,150,105,.28)}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);box-shadow:none}
+.btn.light{background:#fff;color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+.btn.small{min-height:44px;padding:0 22px;font-size:14px}
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--hair)}
+.hd-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 0}
+.logo{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;line-height:1.3}
+.logo small{display:block;font-size:11px;color:var(--faint);font-weight:600;letter-spacing:.08em}
+nav.main{display:flex;gap:22px;align-items:center}
+nav.main a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600}
+.hero{background:linear-gradient(160deg,#050a14 0%,#0b0f1e 55%,#0d1530 100%);color:#fff;padding:84px 0 96px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:50px;line-height:1.28;font-weight:800;margin:22px 0 18px}
+.hero .lead{color:#cbd5e1;font-size:17px;max-width:560px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.hero-meta{margin-top:28px;color:#94a3b8;font-size:13px}
+.hero-card{background:#fff;color:var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 30px 60px rgba(2,6,23,.45)}
+.hero-card img{display:block;width:100%;height:228px;object-fit:cover}
+.hc-body{padding:26px 28px 28px}
+.hc-label{font-size:13px;font-weight:700;color:var(--faint);letter-spacing:.06em}
+.hc-num{font-size:62px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.hc-unit{font-size:20px;font-weight:700;color:var(--muted);margin-left:6px}
+.hc-rows{margin-top:14px;border-top:1px solid var(--hair)}
+.hc-row{display:flex;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px solid var(--hair);font-size:14px}
+.hc-row span{color:var(--muted)}
+.hc-row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cards2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:48px}
+.mcard{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 28px;box-shadow:0 12px 32px rgba(15,23,42,.05);transition:transform .25s,box-shadow .25s}
+.mcard:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(15,23,42,.1)}
+.mcard.hot{border:2px solid var(--accent)}
+.badge{position:absolute;top:-14px;left:22px;background:var(--grad);color:#fff;font-size:12px;font-weight:800;padding:5px 14px;border-radius:999px;letter-spacing:.06em}
+.mcard h3{font-size:21px;font-weight:800;margin:12px 0 8px}
+.mcard p{font-size:14px;color:var(--muted)}
+.mcard .big{font-size:42px;font-weight:800;line-height:1.2;margin:16px 0 2px;font-variant-numeric:tabular-nums}
+.mcard .big .u{font-size:16px;color:var(--muted);font-weight:700}
+.mcard .range{font-size:13px;color:var(--faint)}
+.mcard .go{margin-top:18px}
+.kind{display:inline-block;background:var(--pale);color:var(--accent-dark);font-size:12px;font-weight:700;padding:3px 12px;border-radius:999px}
+.tbl-card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 12px 32px rgba(15,23,42,.05);margin-top:44px}
+table.ctable{width:100%;border-collapse:collapse;font-size:15px}
+.ctable th{background:#0b0f1e;color:#fff;text-align:left;padding:14px 18px;font-size:13px;letter-spacing:.06em;font-weight:700}
+.ctable td{padding:16px 18px;border-bottom:1px solid var(--hair);vertical-align:top}
+.ctable tbody tr:last-child td{border-bottom:none}
+.ctable tbody tr:nth-child(even){background:#f7f9fb}
+.ctable .co{font-weight:700}
+.ctable .co a{color:var(--ink);text-decoration:none}
+.ctable .p{font-weight:800;font-size:19px;color:var(--accent-dark);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctable .na{color:var(--faint);font-weight:700;white-space:nowrap}
+.ctable .nt{font-size:13px;color:var(--muted)}
+.src{font-size:12px;color:var(--faint);white-space:nowrap}
+.src a{color:var(--faint)}
+.bars{margin-top:36px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 12px 32px rgba(15,23,42,.05)}
+.bar-row{display:grid;grid-template-columns:190px 1fr 130px;gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid var(--hair)}
+.bar-row:last-child{border-bottom:none}
+.bar-name{font-weight:700;font-size:14px}
+.bar-track{background:#eef2f6;border-radius:999px;height:16px;overflow:hidden}
+.bar-fill{height:100%;background:var(--grad);border-radius:999px}
+.bar-val{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.bar-na{color:var(--faint);font-size:13px;font-weight:700}
+.ccards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:48px}
+.ccard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 28px;box-shadow:0 12px 32px rgba(15,23,42,.05);transition:transform .25s,box-shadow .25s}
+.ccard:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(15,23,42,.1)}
+.ccard h3{font-size:21px;font-weight:800;margin:12px 0 8px}
+.ccard h3 a{color:var(--ink);text-decoration:none}
+.ccard p{font-size:14px;color:var(--muted)}
+.ccard .mrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--hair)}
+.ccard .mrow .lab{font-size:13px;color:var(--faint);font-weight:700}
+.ccard .mrow .val{font-size:30px;font-weight:800;color:var(--accent-dark);font-variant-numeric:tabular-nums}
+.ccard .mrow .val.na{font-size:16px;color:var(--faint)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:48px}
+.step{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:28px 24px}
+.step .no{font-size:14px;font-weight:800;color:#6ee7b7;letter-spacing:.12em}
+.step h3{font-size:17px;font-weight:800;margin:12px 0 8px;color:#fff}
+.step p{font-size:14px;color:#94a3b8}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin-bottom:14px;box-shadow:0 8px 24px rgba(15,23,42,.04)}
+.faq-item h3{font-size:17px;font-weight:800;margin-bottom:8px}
+.faq-item h3 .q{color:var(--accent);margin-right:8px}
+.faq-item p{color:var(--muted);font-size:15px}
+.adslot{border:1.5px dashed #cbd5e1;border-radius:16px;color:#94a3b8;text-align:center;padding:26px;font-size:13px;letter-spacing:.15em;margin-top:48px}
+.pagehead{background:linear-gradient(160deg,#050a14 0%,#0b0f1e 60%,#0d1530 100%);color:#fff;padding:64px 0 84px}
+.pagehead h1{font-size:42px;line-height:1.35;font-weight:800;margin:20px 0 14px}
+.pagehead .lead{color:#cbd5e1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:-42px;position:relative;z-index:2}
+.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 26px;box-shadow:0 16px 36px rgba(15,23,42,.08)}
+.stat .lab{font-size:12px;font-weight:700;color:var(--faint);letter-spacing:.08em}
+.stat .num{font-size:40px;font-weight:800;line-height:1.25;font-variant-numeric:tabular-nums}
+.stat .num .u{font-size:15px;color:var(--muted);font-weight:700}
+.stat .sub{font-size:13px;color:var(--muted)}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 28px;box-shadow:0 12px 32px rgba(15,23,42,.05);margin-bottom:22px}
+.pcard .en{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.14em}
+.pcard h3{font-size:19px;font-weight:800;margin:6px 0 4px}
+.pcard .price{font-size:46px;font-weight:800;line-height:1.25;color:var(--accent-dark);font-variant-numeric:tabular-nums}
+.pcard .price .u{font-size:16px;color:var(--muted);font-weight:700}
+.pcard .price-na{font-size:24px;font-weight:800;color:var(--faint)}
+.pcard p{font-size:14px;color:var(--muted);margin-top:8px}
+.pcard .src{margin-top:12px}
+.opt-row{display:flex;justify-content:space-between;gap:14px;padding:12px 2px;border-bottom:1px solid var(--hair);font-size:15px}
+.opt-row:last-child{border-bottom:none}
+.opt-row .ov{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note-card{background:var(--pale);border-radius:16px;padding:24px 28px;font-size:14px;color:#064e3b;margin-top:8px}
+footer{background:#04060d;color:#94a3b8;padding:64px 0 40px;font-size:14px;margin-top:0}
+.foot-title{color:#fff;font-weight:800;font-size:19px;margin-bottom:10px}
+.foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:36px}
+footer a{color:#cbd5e1;text-decoration:none}
+footer ul{list-style:none}
+footer li{margin:6px 0}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:40px;padding-top:22px;font-size:12px;color:#64748b}
+.cta-band{text-align:center}
+.cta-band h2{font-size:36px;font-weight:800;line-height:1.4;margin:18px 0 14px}
+.cta-band .eyebrow{justify-items:center}
+.cta-band .eyebrow::after{margin-left:auto;margin-right:auto}
+.cta-band .lead{margin:0 auto}
+@media (max-width:720px){
+body{font-size:16px}
+section{padding:64px 0}
+h2.st{font-size:28px}
+.hero{padding:56px 0 64px}
+.hero h1{font-size:33px}
+.hero-grid{grid-template-columns:1fr;gap:36px}
+.hc-num{font-size:50px}
+.hero-card img{height:190px}
+.cards2,.ccards,.steps,.stats,.foot-grid{grid-template-columns:1fr}
+.pagehead{padding:48px 0 72px}
+.pagehead h1{font-size:30px}
+.bar-row{grid-template-columns:1fr;gap:6px}
+.bar-val{text-align:left}
+nav.main a:not(.btn){display:none}
+.ctable thead{display:none}
+.ctable,.ctable tbody,.ctable tr,.ctable td{display:block;width:100%}
+.ctable tr{padding:14px 18px;border-bottom:1px solid var(--hair)}
+.ctable tbody tr:nth-child(even){background:#fff}
+.ctable td{border:none;padding:3px 0}
+.ctable td::before{content:attr(data-label);display:block;font-size:11px;font-weight:700;color:var(--faint);letter-spacing:.08em}
+.ctable .p{white-space:normal}
+.src{white-space:normal}
+}
+</style>
+<style>
+.fv-copy{font-size:22px;font-weight:800;margin:18px 0 0}
+.fld{margin-bottom:18px}
+.fld label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.fld input,.fld select{width:100%;max-width:420px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:16px;background:#fff;color:var(--ink)}
+.fld .hint{font-size:13px;color:var(--faint);margin-top:4px}
+.radio-row{display:flex;gap:16px;flex-wrap:wrap}
+.radio-row label{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px}
+.radio-row input{width:auto;accent-color:var(--accent)}
+.check-row{display:flex;gap:8px;align-items:flex-start;margin-bottom:10px}
+.check-row input{width:18px;height:18px;margin-top:2px;accent-color:var(--accent)}
+.check-row .cb-note{font-size:13px;color:var(--muted)}
+.result{background:var(--pale);border-radius:20px;padding:28px;margin-top:28px}
+.result .total{font-size:40px;font-weight:800;line-height:1.2}
+.result .per{font-size:20px;font-weight:800;margin-top:8px}
+.err{color:#b91c1c;font-weight:700;margin-top:16px}
+.calc-note{font-size:13px;color:var(--muted);margin-top:10px}
+.tblwrap{overflow-x:auto;margin-top:28px}
+.scene{margin-top:48px}
+.scene h3{font-size:22px;margin:0 0 8px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap hd-in">
+<a class="logo" href="/">家事代行料金相場DB<small>HOUSEKEEPING PRICE DATABASE</small></a>
+<nav class="main">
+<a href="/menus/regular/">定期の料金</a>
+<a href="/menus/spot/">スポットの料金</a>
+<a href="/faq/">よくある質問</a>
+<a href="/simulator/">月額シミュレーター</a>
+<a href="/scenes/">シーン別に選ぶ</a>
+<a class="btn small" href="/#companies">会社別に見る</a>
+</nav>
+</div></header>
+
+<main>
+<div class="pagehead"><div class="wrap">
+<span class="kind">Monthly Simulator</span>
+<h1>家事代行の<span class="grad-text">月額シミュレーター</span></h1>
+<p class="lead">利用時間と月の回数を選ぶと、家事代行の月額の目安がわかります。表示される金額は、各社の公式料金と選択条件から算出した概算です。実際の請求額は、各社の最低利用時間、交通費、指名料、キャンセル条件により変わることがあります。</p>
+<p class="lead" style="font-size:14px;margin-top:10px"><b>家事代行、月にいくらあれば頼める？</b> 定期の中央値は1時間4,290円、スポットは5,830円（税込・4社）。2時間×月4回なら定期は月34,320円、スポットは月46,640円が目安です。</p>
+<div class="hero-cta">
+<a class="btn" href="/menus/regular/">定期の相場を見る</a>
+<a class="btn ghost" href="/scenes/">シーン別に選ぶ</a>
+</div>
+</div></div>
+<section style="padding-top:56px"><div class="wrap">
+<span class="eyebrow">Simulator</span>
+<h2 class="st">月にいくらかかるか<span class="grad-text">計算する</span></h2>
+<div style="margin-top:40px;max-width:640px">
+<div class="fld"><label>利用形態</label>
+<div class="radio-row"><label><input type="radio" name="plan" value="reg" checked> 定期</label><label><input type="radio" name="plan" value="spot"> スポット</label></div>
+<p class="hint">定期は決まった間隔で続ける利用、スポットは必要なときだけの1回利用です。定期のほうが1時間あたりの料金は低く設定されています。</p></div>
+<div class="fld"><label for="simCompany">会社</label>
+<select id="simCompany"><option value="median" selected>中央値で計算（定期4,290円／スポット5,830円・4社）</option><option value="casy">CaSy（カジー）</option><option value="taskaji">タスカジ</option><option value="bears">ベアーズ</option><option value="kajitaku">カジタク（掃除代行）</option><option value="duskin">ダスキン メリーメイド</option></select>
+<p class="hint">タスカジは担当者ごとに単価が異なるため、範囲で表示します。</p></div>
+<div class="fld"><label for="simHours">1回あたりの利用時間</label>
+<select id="simHours"><option value="1">1時間</option><option value="2" selected>2時間</option><option value="3">3時間</option><option value="4">4時間</option></select>
+<p class="hint">各社の最低利用時間：CaSyはお掃除2時間〜（週1回定期は1時間〜）／お料理3時間〜、タスカジは1回3時間固定、ベアーズは定期2時間〜／スポット3時間〜、カジタク・ダスキンは1回2時間〜です。</p></div>
+<div class="fld"><label for="simTimes">月間回数</label>
+<select id="simTimes"><option value="1">月1回</option><option value="2">月2回（隔週）</option><option value="3">月3回</option><option value="4" selected>月4回（週1回）</option><option value="5">月5回</option><option value="6">月6回</option><option value="8">月8回（週2回）</option></select></div>
+<div class="fld"><label>追加費用</label>
+<div class="check-row"><input type="checkbox" id="addTransport"><div><b>交通費を加算する</b><div class="cb-note" id="transportNote">会社ごとに扱いが異なります。CaSyは1回880円・別途、タスカジは実費・別途、ベアーズは料金に含む、カジタクは料金に含む、ダスキンは公式に明記なしです。</div></div></div>
+<div class="check-row"><input type="checkbox" id="addDesignation"><div><b>指名料を加算する</b><div class="cb-note" id="designationNote">指名料はCaSyのみ公式に明記があります（1時間440円）。ほかの会社は公式料金に指名料の明記がありません。</div></div></div>
+</div>
+<div class="err" id="simErr" style="display:none"></div>
+<div class="result" id="simResult">
+<div>月額概算</div>
+<div class="total" id="simTotal">—</div>
+<div class="per" id="simAnnual">—</div>
+<div class="calc-note">概算です。実際の請求額は、各社の最低利用時間、交通費、指名料、キャンセル条件により変わることがあります。</div>
+<div style="margin-top:16px" id="simBreak"></div>
+</div>
+<div class="note-card" style="margin-top:28px"><b>計算式</b><br>月額概算 ＝ 時間単価 × 1回の利用時間 × 月間回数 ＋ 選択した追加費用。年間費用 ＝ 月額概算 × 12。時間単価の既定値は定期中央値4,290円／時、スポット中央値5,830円／時です。会社を選ぶと、その会社の公式単価に切り替わります。</div>
+<div class="note-card" style="margin-top:16px"><b>検算例（中央値・税込）</b><br>定期・2時間・月4回・追加費用なし：4,290円 × 2時間 × 4回 ＝ 34,320円。スポット・2時間・月4回・追加費用なし：5,830円 × 2時間 × 4回 ＝ 46,640円。CaSy（2026年12月1日改定後）・定期・2時間・月4回：2,950円 × 2時間 × 4回 ＝ 23,600円、交通費（880円 × 4回）を加えると27,120円、指名料（440円 × 2時間 × 4回）をさらに加えると30,640円。</div>
+<div class="note-card" style="margin-top:16px"><b>CaSyの料金改定（2026年12月1日）について</b><br>CaSyの定期・週1回は1時間2,950円、スポットは3,650円に改定されました（公式サイトで2026-12-02に確認）。2週に1回は3,050円、4週に1回は3,350円です。本ページの計算には改定後の料金を使っています。中央値（定期4,290円・スポット5,830円）は改定の前後で変わりません。</div>
+</div>
+</div></section>
+<section><div class="wrap">
+<span class="eyebrow">Annual Comparison</span>
+<h2 class="st">定期とスポットの<span class="grad-text">年間負担を比べる</span></h2>
+<p class="lead">同じ使い方で1年間続けた場合の負担です。定期は2時間×月4回、スポットは3時間×月4回（各社の最低利用時間を満たす条件）で計算しています。金額は時間単価のみで、交通費・指名料は含みません。</p>
+<div class="tblwrap"><div class="tbl-card" style="margin-top:0"><table class="ctable">
+<thead><tr><th>会社</th><th class="num">定期単価</th><th class="num">定期・月額</th><th class="num">定期・年額</th><th class="num">スポット単価</th><th class="num">スポット・月額</th><th class="num">スポット・年額</th><th>備考</th></tr></thead>
+<tbody><tr><td data-label="会社"><span class="co">中央値（4社）</span></td><td class="num" data-label="定期単価">4,290円</td><td class="num" data-label="定期・月額">34,320円</td><td class="num" data-label="定期・年額">411,840円</td><td class="num" data-label="スポット単価">5,830円</td><td class="num" data-label="スポット・月額">69,960円</td><td class="num" data-label="スポット・年額">839,520円</td><td data-label="備考"><span class="nt">定期は2時間×月4回、スポットは3時間×月4回で計算（単価のみ・交通費別）。</span></td></tr><tr><td data-label="会社"><span class="co">CaSy（カジー）</span></td><td class="num" data-label="定期単価">2,950円</td><td class="num" data-label="定期・月額">23,600円</td><td class="num" data-label="定期・年額">283,200円</td><td class="num" data-label="スポット単価">3,650円</td><td class="num" data-label="スポット・月額">43,800円</td><td class="num" data-label="スポット・年額">525,600円</td><td data-label="備考"><span class="nt">交通費込：定期27,120円／月・325,440円／年、スポット47,320円／月・567,840円／年。</span></td></tr><tr><td data-label="会社"><span class="co">タスカジ</span></td><td class="num" data-label="定期単価">1,500〜4,190円</td><td class="num" data-label="定期・月額">12,000〜33,520円</td><td class="num" data-label="定期・年額">144,000〜402,240円</td><td class="num" data-label="スポット単価">1,800〜4,510円</td><td class="num" data-label="スポット・月額">21,600〜54,120円</td><td class="num" data-label="スポット・年額">259,200〜649,440円</td><td data-label="備考"><span class="nt">担当者ごとに単価が異なるため範囲で表示。交通費は実費・別途。</span></td></tr><tr><td data-label="会社"><span class="co">ベアーズ</span></td><td class="num" data-label="定期単価">4,840円</td><td class="num" data-label="定期・月額">38,720円</td><td class="num" data-label="定期・年額">464,640円</td><td class="num" data-label="スポット単価">5,060円</td><td class="num" data-label="スポット・月額">60,720円</td><td class="num" data-label="スポット・年額">728,640円</td><td data-label="備考"><span class="nt">定期は2時間の場合（3時間以上なら4,180円：月33,440円・年401,280円）。スポットは交通費込：月64,680円・年776,160円。</span></td></tr><tr><td data-label="会社"><span class="co">カジタク（掃除代行）</span></td><td class="num" data-label="定期単価">4,950（換算）円</td><td class="num" data-label="定期・月額">39,600円</td><td class="num" data-label="定期・年額">475,200円</td><td class="num" data-label="スポット単価">7,260（換算）円</td><td class="num" data-label="スポット・月額">87,120円</td><td class="num" data-label="スポット・年額">1,045,440円</td><td data-label="備考"><span class="nt">1回料金からの換算値。交通費は料金に含む。</span></td></tr><tr><td data-label="会社"><span class="co">ダスキン メリーメイド</span></td><td class="num" data-label="定期単価">4,400円</td><td class="num" data-label="定期・月額">35,200円</td><td class="num" data-label="定期・年額">422,400円</td><td class="num" data-label="スポット単価">6,600円</td><td class="num" data-label="スポット・月額">79,200円</td><td class="num" data-label="スポット・年額">950,400円</td><td data-label="備考"><span class="nt">定期はA・Bエリア（Sエリアは1時間5,500円）。交通費は公式に明記なし。</span></td></tr></tbody>
+</table></div></div>
+<noscript><p class="calc-note">月額シミュレーターの表示にはJavaScriptが必要です。年間比較表は上の表で確認できます。</p></noscript>
+<div class="note-card" style="margin-top:28px"><b>キャンセル条件について</b><br>キャンセル条件は各社で異なります。CaSyはサービス前々日の18時まで無料、それ以降は全額負担です（公式サイト・確認日2026-12-02）。ほかの会社のキャンセル条件は当サイトでは未確認のため、各社の公式サイトでご確認ください。定期とスポットの比較表（<a href="/menus/regular/">定期</a>・<a href="/menus/spot/">スポット</a>）にもキャンセル条件の列を追加しています。</div>
+<div class="note-card" style="margin-top:16px"><b>出典と確認日</b><br>料金は各社の公式サイトの掲載値（税込）です。CaSyの料金は公式サイト（https://casy.co.jp/price）で2026-12-02に確認した改定後の料金です。ほかの会社は確認日2026-11-19の公式料金です。カジタクは公式が1回料金の表示のため、1時間あたりへの換算値であることを明記しています。タスカジは担当者ごとに単価が異なるため範囲で表示し、中央値の計算には入れていません。</div>
+<div class="hero-cta" style="margin-top:28px"><a class="btn" href="/scenes/">生活シーン別に選ぶ</a><a class="btn ghost" href="/menus/regular/">定期の相場を見る</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div class="foot-grid">
+<div>
+<div class="foot-title">家事代行料金相場データベース</div>
+<p>家事代行各社の公式サイトに掲載された料金だけを集めた、無料の料金相場データベースです。掲載料金は各社の公式情報に基づきます。最新の料金と条件は各社の公式サイトでご確認ください。</p>
+</div>
+<div><div class="foot-title" style="font-size:15px">料金の見方</div><ul><li><a href="/menus/regular/">定期の1時間あたり料金</a></li><li><a href="/menus/spot/">スポットの1時間あたり料金</a></li><li><a href="/faq/">よくある質問</a>
+<a href="/simulator/">月額シミュレーター</a>
+<a href="/scenes/">シーン別に選ぶ</a></li><li><a href="/about/">このサイトについて</a></li><li><a href="/privacy/">プライバシーポリシー</a></li></ul></div>
+<div><div class="foot-title" style="font-size:15px">収録している会社</div><ul><li><a href="/companies/casy/">CaSy（カジー）</a></li><li><a href="/companies/taskaji/">タスカジ</a></li><li><a href="/companies/bears/">ベアーズ</a></li><li><a href="/companies/kajitaku/">カジタク（掃除代行）</a></li><li><a href="/companies/duskin/">ダスキン メリーメイド</a></li></ul></div>
+</div>
+<div class="ad-slot"><span style="display:inline-block;border:1px solid #8a846e;border-radius:4px;padding:0 6px;margin-right:8px;font-size:11px;">PR</span>家事代行サービスなら <a href="https://px.a8.net/svt/ejp?a8mat=4BGV64+2RG5T6+3CIM+BWVTE" rel="sponsored noopener" target="_blank" style="color:#5a5340;font-weight:700;text-decoration:underline;">CaSy（カジー）の公式サイトを見る</a><p style="margin:8px 0 0;font-size:11px;color:#8a846e;">※本ページはプロモーションを含みます</p></div>
+<div class="foot-bottom">運営：家事代行料金相場データベース運営事務局 ／ 料金データ確認日：2026-11-19 ／ 本サイトは各社の運営会社とは関係のない独立した情報サイトです。</div>
+</div></footer>
+<script>
+var MED_REG=4290;var MED_SPOT=5830;
+var COMPANIES=[{"id": "casy", "name": "CaSy（カジー）", "type": "マッチング型", "reg": 2950, "reg_note": "週1回・2時間〜（1時間のみ3,350円／2週に1回3,050円／4週に1回3,350円）", "spot": 3650, "min_reg": 1, "min_spot": 2, "min_text": "お掃除2時間〜（週1回定期は1時間〜）／お料理3時間〜", "transport": 880, "transport_note": "1回880円（税込）・料金とは別途", "designation": 440, "cancel": "前々日18時まで無料・以降全額", "url": "https://casy.co.jp/price", "page": "/companies/casy/"}, {"id": "taskaji", "name": "タスカジ", "type": "マッチング型（個人間契約）", "reg_range": [1500, 4190], "spot_range": [1800, 4510], "range": true, "min_reg": 3, "min_spot": 3, "min_text": "1回3時間固定（短くしても値引きなし）", "transport": null, "transport_note": "実費・料金とは別途（依頼画面で自動計算して表示）", "designation": null, "cancel": "公式サイトでご確認ください（当サイト未確認）", "url": "https://taskaji.jp/plus/kyujin/9878/", "page": "/companies/taskaji/"}, {"id": "bears", "name": "ベアーズ", "type": "派遣型（専任スタッフ）", "reg": 4180, "reg_2h": 4840, "reg_note": "デラックスプラン・1回3時間以上の場合（2時間以上3時間未満は4,840円）", "spot": 5060, "spot_note": "3時間の合計16,170円（交通費990円込）", "min_reg": 2, "min_spot": 3, "min_text": "定期2時間〜／スポット3時間〜", "transport": 990, "transport_note": "1回990円（税込）・料金に含む（最寄り駅から1.3km以上はバス利用料440円が別途加算）", "designation": null, "cancel": "公式サイトでご確認ください（当サイト未確認）", "url": "https://www.happy-bears.com/kaji/price", "page": "/companies/bears/"}, {"id": "kajitaku", "name": "カジタク（掃除代行）", "type": "派遣型（イオングループ）", "reg": 4950, "reg_note": "毎週プラン・平日の1回料金9,900円（2時間・交通費1,100円込）の換算値", "spot": 7260, "spot_note": "スポットプラン・平日の1回料金14,520円（2時間・交通費1,100円込）の換算値", "min_reg": 2, "min_spot": 2, "min_text": "1回2時間〜（30分単位）", "transport": 1100, "transport_note": "1回1,100円・料金に含む", "designation": null, "cancel": "公式サイトでご確認ください（当サイト未確認）", "url": "https://www.kajitaku.com/house-work/cleaning/", "page": "/companies/kajitaku/"}, {"id": "duskin", "name": "ダスキン メリーメイド", "type": "派遣型（全国店舗）", "reg": 4400, "reg_note": "A・Bエリアの標準料金（Sエリアは1時間5,500円）", "spot": 6600, "min_reg": 2, "min_spot": 2, "min_text": "1回2時間〜", "transport": null, "transport_note": "公式ページに交通費の明記なし（駐車料金などの実費は別途の場合あり）", "designation": null, "cancel": "公式サイトでご確認ください（当サイト未確認）", "url": "https://www.duskin.jp/merrymaids/tetsudai/mm000070/", "page": "/companies/duskin/"}];
+
+function fmt(n){return n.toLocaleString('ja-JP')+'円';}
+function byId(id){for(var i=0;i<COMPANIES.length;i++){if(COMPANIES[i].id===id)return COMPANIES[i];}return null;}
+function rateOf(c,plan,hours){
+  if(c.range){return null;}
+  if(plan==='reg'){
+    if(c.id==='casy'){return hours<=1?3350:2950;}
+    if(c.id==='bears'){return hours<=2?4840:4180;}
+    return c.reg;
+  }
+  return c.spot;
+}
+function rangeOf(c,plan){
+  if(!c.range){return null;}
+  return plan==='reg'?c.reg_range:c.spot_range;
+}
+function minHours(c,plan){return plan==='reg'?c.min_reg:c.min_spot;}
+function calcMonthly(c,plan,hours,times,addTransport,addDesignation){
+  var minH=minHours(c,plan);
+  var effH=Math.max(hours,minH);
+  var warn=hours<minH?('最低利用時間は'+minH+'時間のため、'+minH+'時間で計算しています。'):'';
+  var res={warn:warn,effH:effH};
+  var r=rateOf(c,plan,effH);
+  if(r===null){
+    var rg=rangeOf(c,plan);
+    res.range=true;
+    res.monthMin=rg[0]*effH*times;
+    res.monthMax=rg[1]*effH*times;
+    res.baseMin=rg[0]*effH*times;
+    res.baseMax=rg[1]*effH*times;
+    res.rateText=fmt(rg[0])+'〜'+fmt(rg[1])+'／時間';
+  }else{
+    res.range=false;
+    res.rate=r;
+    res.rateText=fmt(r)+'／時間';
+    res.base=r*effH*times;
+    res.month=res.base;
+  }
+  var tAdd=0,tNote='';
+  if(addTransport){
+    if(c.transport!==null&&c.transport_note.indexOf('別途')>=0){tAdd=c.transport*times;tNote='交通費 '+fmt(c.transport)+'×'+times+'回';}
+    else if(c.transport!==null){tNote='交通費は料金に含むため加算しません。';}
+    else{tNote='交通費は実費・明記なしのため計算に含めていません。';}
+  }
+  var dAdd=0,dNote='';
+  if(addDesignation){
+    if(c.designation!==null){dAdd=c.designation*effH*times;dNote='指名料 '+fmt(c.designation)+'／時間×'+effH+'時間×'+times+'回';}
+    else{dNote='指名料はこの会社の公式料金に明記がないため計算に含めていません。';}
+  }
+  res.tAdd=tAdd;res.tNote=tNote;res.dAdd=dAdd;res.dNote=dNote;
+  if(res.range){res.monthMin+=tAdd+dAdd;res.monthMax+=tAdd+dAdd;}
+  else{res.month+=tAdd+dAdd;}
+  return res;
+}
+function fmtRange(r){
+  if(r.range){return fmt(r.monthMin)+'〜'+fmt(r.monthMax);}
+  return fmt(r.month);
+}
+
+function medianCompany(){return {id:'median',name:'中央値（4社）',reg:MED_REG,spot:MED_SPOT,min_reg:1,min_spot:1,transport:null,transport_note:'中央値のため交通費は含めていません。',designation:null,cancel:''};}
+function currentCompany(){var v=document.getElementById('simCompany').value;if(v==='median')return medianCompany();return byId(v);}
+function numVal(id){var v=document.getElementById(id).value;return Number(v);}
+function recalc(){
+  var plan=document.querySelector('input[name="plan"]:checked').value;
+  var c=currentCompany();
+  var hours=numVal('simHours');
+  var times=numVal('simTimes');
+  var r=calcMonthly(c,plan,hours,times,document.getElementById('addTransport').checked,document.getElementById('addDesignation').checked);
+  var err=document.getElementById('simErr');
+  if(r.warn){err.style.display='block';err.textContent=r.warn;}
+  else{err.style.display='none';}
+  document.getElementById('simTotal').textContent=fmtRange(r);
+  var annual=r.range?('年間 '+fmt(r.monthMin*12)+'〜'+fmt(r.monthMax*12)):('年間 '+fmt(r.month*12));
+  document.getElementById('simAnnual').textContent=annual;
+  var rows=[['時間単価',r.rateText],['利用時間',r.effH+'時間／回'],['月間回数',times+'回']];
+  if(r.range){rows.push(['月額の内訳（最小）',fmt(r.baseMin)],['月額の内訳（最大）',fmt(r.baseMax)]);}
+  else{rows.push(['月額の内訳',fmt(r.base)]);}
+  if(r.tAdd){rows.push(['交通費',fmt(r.tAdd)]);}
+  if(r.dAdd){rows.push(['指名料',fmt(r.dAdd)]);}
+  var h='<table class="ctable"><tbody>';
+  rows.forEach(function(x){h+='<tr><td>'+x[0]+'</td><td class="num">'+x[1]+'</td></tr>';});
+  h+='</tbody></table>';
+  if(r.tNote){h+='<p class="calc-note">'+r.tNote+'</p>';}
+  if(r.dNote){h+='<p class="calc-note">'+r.dNote+'</p>';}
+  h+='<p class="calc-note">出典：'+c.name+'の公式料金。'+(c.url?'<a href="'+c.url+'" target="_blank" rel="noopener">公式：出典ページ</a>':'')+' 中央値の算出根拠は<a href="/about/">このサイトについて</a>で公開しています。</p>';
+  document.getElementById('simBreak').innerHTML=h;
+}
+function initSim(){
+  document.querySelectorAll('input[name="plan"]').forEach(function(el){el.addEventListener('change',recalc);});
+  ['simCompany','simHours','simTimes'].forEach(function(id){document.getElementById(id).addEventListener('change',recalc);});
+  ['addTransport','addDesignation'].forEach(function(id){document.getElementById(id).addEventListener('change',recalc);});
+  recalc();
+}
+if(typeof document!=='undefined'){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initSim);}else{initSim();}}
+
+</script>
+</body>
+</html>
