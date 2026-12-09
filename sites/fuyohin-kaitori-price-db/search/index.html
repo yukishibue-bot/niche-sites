@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMETRK8BX6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BMETRK8BX6');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="_Cl3dykdJT_y5_Ea0K1ZLRhkz50O_8cl7t365VP74uA">
+
+
+
+
+
+
+
+
+
+
+
+<style>
+:root{
+  --ink:#0F172A; --body:#334155; --muted:#64748B; --faint:#94A3B8;
+  --line:#E8EDF2; --pale:#F2F5F8; --pale2:#F7F9FB;
+  --dark:#070D1A; --dark2:#0B1220;
+  --grad:linear-gradient(120deg,#4ADE80,#10B981 52%,#0E9F8A);
+  --teal:#0B8A76;
+  --shadow:0 10px 30px rgba(7,20,40,.07);
+  --shadow-hover:0 18px 40px rgba(7,20,40,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Kaku Gothic ProN",Arial,sans-serif;
+  color:var(--body);font-size:16px;line-height:1.85;background:#fff;-webkit-text-size-adjust:100%}
+a{color:var(--teal)}
+img{max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 26px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+header.site .wrap{display:flex;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.02rem;color:var(--ink);text-decoration:none;line-height:1.35;letter-spacing:-0.02em}
+.logo small{display:block;font-size:.64rem;letter-spacing:.18em;font-weight:800;color:var(--teal)}
+nav.main{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+nav.main a{color:var(--ink);text-decoration:none;font-size:.92rem;padding:8px 11px;border-radius:11px;transition:background .2s}
+nav.main a:hover{background:var(--pale)}
+.btn-pill{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 28px;border-radius:999px;
+  background:var(--grad);color:#fff;font-size:.95rem;font-weight:800;text-decoration:none;white-space:nowrap;
+  box-shadow:0 12px 26px rgba(14,159,138,.30);transition:transform .2s,box-shadow .2s}
+.btn-pill:hover{transform:translateY(-1px);color:#fff}
+.btn-pill.ghost{background:#fff;color:var(--ink);border:1.5px solid #D7DEE7;box-shadow:none}
+.btn-pill.ghost:hover{border-color:var(--ink)}
+.btn-pill.sm{height:42px;padding:0 20px;font-size:.88rem}
+.btn-pill.on-dark-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4);box-shadow:none}
+.btn-pill.on-dark-ghost:hover{border-color:#fff;color:#fff}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.hero{background:radial-gradient(1100px 520px at 88% -10%,#12332B 0%,var(--dark2) 46%,var(--dark) 100%);color:#E2E8F0;padding:72px 0 88px}
+.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:54px;align-items:center}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin:0}
+.eyebrow.on-dark{color:#5EEAD4}
+.underline{width:44px;height:4px;border-radius:99px;background:var(--grad);margin:14px 0 0}
+.hero .underline{margin-bottom:26px}
+.hero h1{font-size:clamp(34px,4.4vw,54px);line-height:1.32;margin:0 0 20px;font-weight:800;letter-spacing:-0.03em;color:#fff}
+.hero p.lead{font-size:1.05rem;max-width:600px;margin:0;color:#B6C2D2}
+.hero-stats{display:flex;gap:36px;flex-wrap:wrap;margin-top:34px}
+.hero-stats .stat b{display:block;font-size:1.55rem;line-height:1.25;font-weight:800;letter-spacing:-0.02em;color:#fff}
+.hero-stats .stat b em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-stats .stat span{font-size:.8rem;color:#8FA1B8}
+.hero-card{background:#fff;border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.35);overflow:hidden;color:var(--body)}
+.hero-card img{display:block;width:100%;height:230px;object-fit:cover}
+.hero-card .hc-body{padding:24px 28px 28px}
+.hero-card .hc-label{font-size:.8rem;font-weight:700;color:var(--muted);margin:0}
+.hero-card .hc-num{font-size:clamp(46px,5vw,60px);font-weight:800;line-height:1.1;letter-spacing:-0.03em;margin:4px 0 2px}
+.hero-card .hc-num small{font-size:1.05rem;font-weight:800;color:var(--muted);letter-spacing:0}
+.hero-card .hc-sub{font-size:.88rem;color:var(--muted);margin:0}
+section{padding:88px 0}
+section.pale{background:var(--pale2)}
+.sec-head{max-width:760px;margin:0 auto 40px;text-align:center}
+.sec-head .underline{margin-left:auto;margin-right:auto}
+.sec-head h2{font-size:clamp(27px,3.4vw,40px);margin:16px 0 0;line-height:1.4;font-weight:800;letter-spacing:-0.03em;color:var(--ink)}
+.sec-head p{color:var(--muted);margin:14px 0 0}
+.sec-head.left{margin-left:0;text-align:left}
+.sec-head.left .underline{margin-left:0}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tcard{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:28px;transition:transform .2s,box-shadow .2s}
+.tcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+.tcard .num{font-weight:800;font-size:.95rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.1em}
+.tcard b{display:block;font-size:1.05rem;margin:8px 0 8px;font-weight:800;letter-spacing:-0.02em;color:var(--ink)}
+.tcard p{margin:0;color:var(--muted);font-size:.93rem}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.mcard{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+  padding:28px 30px;transition:transform .2s,box-shadow .2s}
+.mcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+.mcard.featured{border:2px solid #10B981}
+.mcard .badge{position:absolute;top:-13px;left:26px;background:var(--grad);color:#fff;font-size:.72rem;font-weight:800;
+  letter-spacing:.1em;padding:4px 14px;border-radius:999px}
+.mcard .en{font-size:11.5px;font-weight:800;letter-spacing:.16em;color:var(--teal);margin:0}
+.mcard h3{margin:10px 0 8px;font-size:1.18rem;font-weight:800;letter-spacing:-0.02em;color:var(--ink)}
+.mcard h3 a{color:var(--ink);text-decoration:none}
+.mcard h3 a:hover{color:var(--teal)}
+.mcard .median{font-size:2rem;font-weight:800;letter-spacing:-0.03em;margin:0;line-height:1.2}
+.mcard .median small{font-size:.85rem;color:var(--muted);font-weight:600;letter-spacing:0}
+.mcard .range{color:var(--muted);font-size:.9rem;margin:4px 0 0}
+.bar{position:relative;height:8px;background:#E7EEF0;border-radius:99px;margin:18px 0 8px}
+.bar .fill{position:absolute;top:0;bottom:0;left:0;width:100%;background:var(--grad);border-radius:99px;opacity:.75}
+.bar .tick{position:absolute;top:50%;transform:translate(-50%,-50%);width:15px;height:15px;border-radius:50%;
+  background:var(--grad);border:3px solid #fff;box-shadow:0 1px 5px rgba(7,20,40,.25)}
+.bar-labels{display:flex;justify-content:space-between;font-size:.78rem;color:var(--faint)}
+table.compare{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);
+  border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+table.compare th,table.compare td{padding:14px 16px;border-bottom:1px solid #EEF2F6;text-align:left;vertical-align:top}
+table.compare th{background:var(--dark2);color:#fff;font-size:.88rem;font-weight:700}
+table.compare td.price{font-weight:800;color:var(--teal);white-space:nowrap;font-size:1.02rem}
+table.compare td .sub{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
+table.compare tr:last-child td{border-bottom:none}
+.note-list{color:var(--muted);font-size:.92rem}
+.company-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.ccard{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+  padding:28px;transition:transform .2s,box-shadow .2s}
+.ccard:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+.ccard h3{margin:0 0 4px;font-size:1.06rem;font-weight:800;letter-spacing:-0.02em;color:var(--ink)}
+.ccard h3 a{color:var(--ink);text-decoration:none}
+.ccard h3 a:hover{color:var(--teal)}
+.ccard .type{font-size:.8rem;color:var(--teal);font-weight:700;margin:0}
+.ccard p{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  padding:24px 26px;margin-bottom:14px}
+.faq-item h3{margin:0 0 6px;font-size:1.02rem;font-weight:800;letter-spacing:-0.02em;color:var(--ink)}
+.faq-item p{margin:0;color:var(--muted)}
+.btn-text{display:inline-block;font-weight:800;color:var(--teal);text-decoration:none;margin-top:10px}
+.ctaband{background:radial-gradient(900px 400px at 85% -20%,#12332B 0%,var(--dark2) 50%,var(--dark) 100%);color:#CBD5E1}
+.ctaband .wrap{padding-top:64px;padding-bottom:64px;text-align:center}
+.ctaband h2{color:#fff;margin:0 0 10px;font-size:clamp(23px,3vw,32px);font-weight:800;letter-spacing:-0.03em;line-height:1.45}
+.ctaband p{color:#9FB0C6;max-width:640px;margin:0 auto}
+.ctaband .cta-row{justify-content:center}
+.crumb{font-size:.85rem;color:var(--faint);padding:22px 0 0}
+.crumb a{color:var(--faint)}
+.page-hero{padding:56px 0 8px}
+.page-hero h1{font-size:clamp(28px,3.4vw,40px);margin:14px 0 0;line-height:1.4;font-weight:800;letter-spacing:-0.03em;color:var(--ink)}
+.page-hero p{color:var(--muted);max-width:780px}
+.page-stats{display:flex;gap:38px;flex-wrap:wrap;margin:26px 0 6px}
+.page-stats .stat b{display:block;font-size:clamp(34px,4vw,48px);line-height:1.15;font-weight:800;letter-spacing:-0.03em}
+.page-stats .stat span{font-size:.82rem;color:var(--muted)}
+.srcbox{background:var(--pale2);border:1px solid var(--line);border-radius:18px;padding:22px 26px;font-size:.92rem}
+.srcbox b{color:var(--ink)}
+footer.site{background:var(--dark);color:#94A3B8;padding:48px 0 38px}
+footer.site .fname{font-weight:800;color:#fff;font-size:1.05rem;letter-spacing:-0.02em}
+footer.site p{font-size:.88rem;margin:8px 0}
+footer.site a{color:#5EEAD4}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0}
+.foot-links a{text-decoration:none;font-size:.9rem}
+@media (max-width:720px){
+  .hero{padding:52px 0 64px}
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .hero-card img{height:200px}
+  section{padding:56px 0}
+  .page-hero{padding:44px 0 0}
+  .hero-stats{gap:22px}
+  .page-stats{gap:22px}
+  .trust,.cards,.company-grid{grid-template-columns:1fr}
+  table.compare{border:none;background:transparent;box-shadow:none;overflow:visible}
+  table.compare,table.compare tbody,table.compare tr,table.compare td{display:block;width:100%}
+  table.compare thead{display:none}
+  table.compare tr{background:#fff;border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);padding:14px 8px;margin-bottom:14px}
+  table.compare td{border-bottom:none;padding:5px 12px}
+  table.compare td::before{content:attr(data-label);display:block;font-size:.75rem;color:var(--faint);font-weight:700}
+  table.compare td.price{font-size:1.15rem}
+  nav.main a{padding:10px}
+}
+</style>
+<title>ブランド・商品・型番検索｜不用品買取相場データベース</title>
+<meta name="description" content="ブランド名・商品名・型番のフリーワードと状態ランクで、公式公表の買取実績・買取価格表を検索できます。買取実績日と情報確認日を区別して表示します。">
+<link rel="canonical" href="https://fuyohin-kaitori-price-db.vercel.app/search/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="不用品買取相場データベース">
+<meta property="og:title" content="ブランド・商品・型番検索｜不用品買取相場データベース">
+<meta property="og:description" content="ブランド名・商品名・型番のフリーワードと状態ランクで、公式公表の買取実績・買取価格表を検索できます。買取実績日と情報確認日を区別して表示します。">
+<meta property="og:url" content="https://fuyohin-kaitori-price-db.vercel.app/search/"><meta property="og:image" content="https://fuyohin-kaitori-price-db.vercel.app/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://fuyohin-kaitori-price-db.vercel.app/og.jpg">
+<style>
+.search-box{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:26px 28px;margin:26px 0 8px}
+.search-box label{display:block;font-weight:800;color:var(--ink);font-size:.92rem;margin:14px 0 6px}
+.search-box label:first-child{margin-top:0}
+.search-box input[type="text"],.search-box select{width:100%;padding:13px 15px;border:1.5px solid #D7DEE7;border-radius:12px;font-size:1rem;font-family:inherit;color:var(--ink);background:#fff}
+.search-box input[type="text"]:focus,.search-box select:focus{outline:none;border-color:var(--teal)}
+.filter-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{border:1.5px solid #D7DEE7;background:#fff;border-radius:999px;padding:7px 15px;font-size:.86rem;font-weight:700;color:var(--ink);cursor:pointer;font-family:inherit}
+.chip:hover{border-color:var(--teal);color:var(--teal)}
+.chip.on{background:var(--grad);color:#fff;border-color:transparent}
+.result-meta{color:var(--muted);font-size:.92rem;margin:18px 0 12px}
+td .dates{display:block;font-size:.82rem;color:var(--muted)}
+.group-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+@media (max-width:720px){.filter-grid,.group-cards{grid-template-columns:1fr}}
+.step-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media (max-width:720px){.step-flow{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "ブランド・商品・型番検索｜不用品買取相場データベース", "url": "https://fuyohin-kaitori-price-db.vercel.app/search/"}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><small>FUYOHIN KAITORI PRICE DB</small>不用品買取相場DB</a>
+<nav class="main">
+<a href="/search/">ブランド・商品・型番検索</a>
+<a href="/guide/">売る・処分する判断ナビ</a>
+<a href="/#categories">カテゴリ別の相場</a>
+<a href="/#companies">収録会社</a>
+<a href="/faq/">FAQ</a>
+<a href="/about/">このサイトについて</a>
+</nav>
+<a class="btn-pill sm" href="/search/">買取実績を検索</a>
+</div></header>
+<main>
+
+<div class="wrap"><p class="crumb"><a href="/">トップ</a> ＞ ブランド・商品・型番検索</p></div>
+<div class="wrap"><div class="page-hero">
+<p class="eyebrow">SEARCH</p>
+<div class="underline"></div>
+<h1>ブランド・商品・型番検索</h1>
+<p>収録している公式公表の買取実績・買取価格表（全86件）を、ブランド名・商品名・型番（モデル番号）などのフリーワードと、状態ランクで絞り込んで検索できます。各実績には「買取実績日」と「情報確認日」を区別して表示します。買取実績日は、公式ページに買取日が公表されている実績だけに表示し、記載がない実績では無理に表示しません。情報確認日は、当サイトが各社の公式サイトで情報を確認した日（2026-11-21）です。</p>
+</div>
+<div class="search-box">
+<label for="q">フリーワード（ブランド・商品名・型番など）</label>
+<input type="text" id="q" placeholder="例：エルメス バーキン、iPhone 15、M58916" autocomplete="off">
+<div class="filter-grid">
+<div><label for="cond">状態で絞り込み</label>
+<select id="cond"><option value="">すべての状態</option><option value="記載なし">記載なし</option><option value="Aランク">Aランク</option><option value="Bランク">Bランク</option><option value="ABランク">ABランク</option><option value="中古Aランク（買取価格表）">中古Aランク（買取価格表）</option><option value="SAランク">SAランク</option></select></div>
+<div><label for="cat">カテゴリで絞り込み</label>
+<select id="cat"><option value="">すべてのカテゴリ</option><option value="ブランドバッグ">ブランドバッグ</option><option value="ブランド時計">ブランド時計</option><option value="ブランド服">ブランド服</option><option value="アクセサリー">アクセサリー</option><option value="スマートフォン">スマートフォン</option></select></div>
+</div>
+<label>ブランドから探す</label>
+<div class="chips" id="brandChips"><button type="button" class="chip on" data-brand="">すべて</button><button type="button" class="chip" data-brand="エルメス">エルメス</button><button type="button" class="chip" data-brand="シャネル">シャネル</button><button type="button" class="chip" data-brand="iPhone">iPhone</button><button type="button" class="chip" data-brand="ルイ・ヴィトン">ルイ・ヴィトン</button><button type="button" class="chip" data-brand="ロレックス">ロレックス</button><button type="button" class="chip" data-brand="モンクレール">モンクレール</button><button type="button" class="chip" data-brand="カルティエ">カルティエ</button><button type="button" class="chip" data-brand="ブルガリ">ブルガリ</button><button type="button" class="chip" data-brand="クリスチャンディオール">クリスチャンディオール</button><button type="button" class="chip" data-brand="プラダ">プラダ</button><button type="button" class="chip" data-brand="カナダグース">カナダグース</button><button type="button" class="chip" data-brand="ヴァンクリーフ＆アーペル">ヴァンクリーフ＆アーペル</button><button type="button" class="chip" data-brand="ウブロ">ウブロ</button><button type="button" class="chip" data-brand="オメガ">オメガ</button><button type="button" class="chip" data-brand="グッチ">グッチ</button><button type="button" class="chip" data-brand="ティファニー">ティファニー</button><button type="button" class="chip" data-brand="バレンシアガ">バレンシアガ</button><button type="button" class="chip" data-brand="ノーブランド">ノーブランド</button><button type="button" class="chip" data-brand="バーバリー">バーバリー</button><button type="button" class="chip" data-brand="ミュウミュウ">ミュウミュウ</button></div>
+</div>
+<p class="result-meta" id="meta"></p>
+<div style="overflow-x:auto"><table class="compare"><thead><tr><th>品目</th><th>公表買取価格</th><th>会社</th><th>状態</th><th>買取実績日</th><th>情報確認日</th><th>出典</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note-list" style="margin-top:16px">・「買取実績日」は公式ページに買取日が公表されている実績（エコリングの実績など）のみ表示しています。なんぼやの実績は公式ページに買取日の記載がないため「記載なし」と表示しています。<br>・イオシスの金額は買取実績ではなく、公式買取価格表（価格表の更新日は備考に記載）の上限額です。そのため買取実績日は表示していません。<br>・掲載価格は公表当時の実績・上限額であり、同じ価格で買い取られる保証はありません。実際の査定額は各社にご確認ください。</p>
+</div>
+<section class="pale"><div class="wrap">
+<div class="sec-head left"><p class="eyebrow">ITEM RECORDS</p><div class="underline"></div>
+<h2>同じ品目の買取実績をまとめて見る</h2>
+<p>複数の買取実績が収録されている品目は、品目ごとに実績を集約して確認できます。品目名を押すと、その品目の実績だけが検索結果に表示されます。</p></div>
+<div class="group-cards"><div class="mcard"><p class="en">ITEM RECORDS</p><h3><a href="/search/?q=ロレックス（ブランド時計）">ロレックス（ブランド時計）</a></h3><p class="range">収録実績：6件／公表買取価格の範囲：335,000円〜2,500,000円</p><p class="range">同じ品目の実績をまとめて確認できます。</p><a class="btn-text" href="/search/?q=ロレックス（ブランド時計）">この品目の実績を見る</a></div><div class="mcard"><p class="en">ITEM RECORDS</p><h3><a href="/search/?q=エルメス（ブランドバッグ）">エルメス（ブランドバッグ）</a></h3><p class="range">収録実績：5件／公表買取価格の範囲：240,000円〜2,000,000円</p><p class="range">同じ品目の実績をまとめて確認できます。</p><a class="btn-text" href="/search/?q=エルメス（ブランドバッグ）">この品目の実績を見る</a></div><div class="mcard"><p class="en">ITEM RECORDS</p><h3><a href="/search/?q=シャネル（ブランドバッグ）">シャネル（ブランドバッグ）</a></h3><p class="range">収録実績：3件／公表買取価格の範囲：80,000円〜100,000円</p><p class="range">同じ品目の実績をまとめて確認できます。</p><a class="btn-text" href="/search/?q=シャネル（ブランドバッグ）">この品目の実績を見る</a></div><div class="mcard"><p class="en">ITEM RECORDS</p><h3><a href="/search/?q=シャネル（アクセサリー）">シャネル（アクセサリー）</a></h3><p class="range">収録実績：3件／公表買取価格の範囲：3,000円〜40,000円</p><p class="range">同じ品目の実績をまとめて確認できます。</p><a class="btn-text" href="/search/?q=シャネル（アクセサリー）">この品目の実績を見る</a></div><div class="mcard"><p class="en">ITEM RECORDS</p><h3><a href="/search/?q=エルメス（アクセサリー）">エルメス（アクセサリー）</a></h3><p class="range">収録実績：2件／公表買取価格の範囲：38,000円〜90,000円</p><p class="range">同じ品目の実績をまとめて確認できます。</p><a class="btn-text" href="/search/?q=エルメス（アクセサリー）">この品目の実績を見る</a></div><div class="mcard"><p class="en">ITEM RECORDS</p><h3><a href="/search/?q=カナダグース（洋服）">カナダグース（洋服）</a></h3><p class="range">収録実績：2件／公表買取価格の範囲：40,000円〜45,000円</p><p class="range">同じ品目の実績をまとめて確認できます。</p><a class="btn-text" href="/search/?q=カナダグース（洋服）">この品目の実績を見る</a></div></div>
+</div></section>
+<script>
+var DATA=[{"item": "ロレックス（ブランド時計）", "price": "2,500,000円", "priceNum": 2500000, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：大塚店／買取日：2018年7月9日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/watch/shop/tokyo/toshima/", "category": "ブランド時計", "categoryUrl": "/categories/brand-watch/", "condition": "記載なし", "date": "2018-07-09", "kind": "実績", "brand": "ロレックス", "confirm": "2026-11-21"}, {"item": "エルメス バーキン30 ルトゥルネ トゴ べトン シルバー金具", "price": "2,300,000円", "priceNum": 2300000, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "大井町駅前店の買取実績／状態：Aランク", "source": "https://nanboya.com/bag-kaitori/shop/oimachi-ekimae-brandshop/", "category": "ブランドバッグ", "categoryUrl": "/categories/brand-bag/", "condition": "Aランク", "date": null, "kind": "実績", "brand": "エルメス", "confirm": "2026-11-21"}, {"item": "エルメス（ブランドバッグ）", "price": "2,000,000円", "priceNum": 2000000, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：名古屋藤が丘店／買取日：2021年3月6日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/brand-bag/shop/aichi/nagoya-meito/", "category": "ブランドバッグ", "categoryUrl": "/categories/brand-bag/", "condition": "記載なし", "date": "2021-03-06", "kind": "実績", "brand": "エルメス", "confirm": "2026-11-21"}, {"item": "エルメス（ブランドバッグ）", "price": "1,500,000円", "priceNum": 1500000, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：名古屋香流店／買取日：2020年1月6日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/brand-bag/shop/aichi/nagoya-meito/", "category": "ブランドバッグ", "categoryUrl": "/categories/brand-bag/", "condition": "記載なし", "date": "2020-01-06", "kind": "実績", "brand": "エルメス", "confirm": "2026-11-21"}, {"item": "ロレックス（ブランド時計）", "price": "1,398,500円", "priceNum": 1398500, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：夙川店／買取日：2018年5月5日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/watch/shop/hyogo/nishinomiya/", "category": "ブランド時計", "categoryUrl": "/categories/brand-watch/", "condition": "記載なし", "date": "2018-05-05", "kind": "実績", "brand": "ロレックス", "confirm": "2026-11-21"}, {"item": "エルメス（ブランドバッグ）", "price": "1,350,000円", "priceNum": 1350000, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：名古屋藤が丘店／買取日：2018年12月9日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/brand-bag/shop/aichi/nagoya-meito/", "category": "ブランドバッグ", "categoryUrl": "/categories/brand-bag/", "condition": "記載なし", "date": "2018-12-09", "kind": "実績", "brand": "エルメス", "confirm": "2026-11-21"}, {"item": "ロレックス（ブランド時計）", "price": "1,350,000円", "priceNum": 1350000, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：大塚店／買取日：2019年7月9日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/watch/shop/tokyo/toshima/", "category": "ブランド時計", "categoryUrl": "/categories/brand-watch/", "condition": "記載なし", "date": "2019-07-09", "kind": "実績", "brand": "ロレックス", "confirm": "2026-11-21"}, {"item": "エルメス（ブランドバッグ）", "price": "1,150,000円", "priceNum": 1150000, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：名古屋香流店／買取日：2020年1月6日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/brand-bag/shop/aichi/nagoya-meito/", "category": "ブランドバッグ", "categoryUrl": "/categories/brand-bag/", "condition": "記載なし", "date": "2020-01-06", "kind": "実績", "brand": "エルメス", "confirm": "2026-11-21"}, {"item": "ロレックス（ブランド時計）", "price": "1,100,000円", "priceNum": 1100000, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：西宮北口店／買取日：2021年1月11日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/watch/shop/hyogo/nishinomiya/", "category": "ブランド時計", "categoryUrl": "/categories/brand-watch/", "condition": "記載なし", "date": "2021-01-11", "kind": "実績", "brand": "ロレックス", "confirm": "2026-11-21"}, {"item": "シャネル シャネル25 ミニ デニム チェーンショルダーバッグ ブルー ゴールド金具", "price": "1,030,000円", "priceNum": 1030000, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "大井町駅前店の買取実績／状態：Aランク", "source": "https://nanboya.com/bag-kaitori/shop/oimachi-ekimae-brandshop/", "category": "ブランドバッグ", "categoryUrl": "/categories/brand-bag/", "condition": "Aランク", "date": null, "kind": "実績", "brand": "シャネル", "confirm": "2026-11-21"}, {"item": "カルティエ（ブランド時計）", "price": "850,000円", "priceNum": 850000, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：大塚店／買取日：2020年6月5日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/watch/shop/tokyo/toshima/", "category": "ブランド時計", "categoryUrl": "/categories/brand-watch/", "condition": "記載なし", "date": "2020-06-05", "kind": "実績", "brand": "カルティエ", "confirm": "2026-11-21"}, {"item": "エルメス サック ヴァンキャトル 24/24 ミニ21 ヴォー ヴォリュプト ブラック ゴールド金具", "price": "824,068円", "priceNum": 824068, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "大井町駅前店の買取実績／状態：Bランク", "source": "https://nanboya.com/bag-kaitori/shop/oimachi-ekimae-brandshop/", "category": "ブランドバッグ", "categoryUrl": "/categories/brand-bag/", "condition": "Bランク", "date": null, "kind": "実績", "brand": "エルメス", "confirm": "2026-11-21"}, {"item": "ヴァンクリーフ＆アーペル（アクセサリー）", "price": "800,000円", "priceNum": 800000, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：名古屋瑞穂店／買取日：2021年1月8日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/accesory/shop/aichi/nagoya-mizuho/", "category": "アクセサリー", "categoryUrl": "/categories/accessory/", "condition": "記載なし", "date": "2021-01-08", "kind": "実績", "brand": "ヴァンクリーフ＆アーペル", "confirm": "2026-11-21"}, {"item": "シャネル マトラッセ25 キャビアスキン ダブルフラップ ダブルチェーンバッグ ブラック シルバー金具", "price": "767,191円", "priceNum": 767191, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "大井町駅前店の買取実績／状態：Bランク", "source": "https://nanboya.com/bag-kaitori/shop/oimachi-ekimae-brandshop/", "category": "ブランドバッグ", "categoryUrl": "/categories/brand-bag/", "condition": "Bランク", "date": null, "kind": "実績", "brand": "シャネル", "confirm": "2026-11-21"}, {"item": "ロレックス（ブランド時計）", "price": "760,000円", "priceNum": 760000, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：西宮北口店／買取日：2018年10月15日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/watch/shop/hyogo/nishinomiya/", "category": "ブランド時計", "categoryUrl": "/categories/brand-watch/", "condition": "記載なし", "date": "2018-10-15", "kind": "実績", "brand": "ロレックス", "confirm": "2026-11-21"}, {"item": "ウブロ（ブランド時計）", "price": "752,875円", "priceNum": 752875, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：西宮北口店／買取日：2020年10月3日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/watch/shop/hyogo/nishinomiya/", "category": "ブランド時計", "categoryUrl": "/categories/brand-watch/", "condition": "記載なし", "date": "2020-10-03", "kind": "実績", "brand": "ウブロ", "confirm": "2026-11-21"}, {"item": "オメガ（ブランド時計）", "price": "750,000円", "priceNum": 750000, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：大塚店／買取日：2019年4月5日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/watch/shop/tokyo/toshima/", "category": "ブランド時計", "categoryUrl": "/categories/brand-watch/", "condition": "記載なし", "date": "2019-04-05", "kind": "実績", "brand": "オメガ", "confirm": "2026-11-21"}, {"item": "シャネル ミニマトラッセ20 ラムスキン シングルフラップ シングルチェーンバッグ マルチカラー ゴールド金具", "price": "611,556円", "priceNum": 611556, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "大井町駅前店の買取実績／状態：Aランク", "source": "https://nanboya.com/bag-kaitori/shop/oimachi-ekimae-brandshop/", "category": "ブランドバッグ", "categoryUrl": "/categories/brand-bag/", "condition": "Aランク", "date": null, "kind": "実績", "brand": "シャネル", "confirm": "2026-11-21"}, {"item": "ブルガリ（ブランド時計）", "price": "600,000円", "priceNum": 600000, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：大塚店／買取日：2020年5月10日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/watch/shop/tokyo/toshima/", "category": "ブランド時計", "categoryUrl": "/categories/brand-watch/", "condition": "記載なし", "date": "2020-05-10", "kind": "実績", "brand": "ブルガリ", "confirm": "2026-11-21"}, {"item": "シャネル デカマトラッセ30 ラージ キャビアスキン ダブルフラップ ダブルチェーンバッグ ホワイト シルバー金具", "price": "401,904円", "priceNum": 401904, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "大井町駅前店の買取実績／状態：Bランク", "source": "https://nanboya.com/bag-kaitori/shop/oimachi-ekimae-brandshop/", "category": "ブランドバッグ", "categoryUrl": "/categories/brand-bag/", "condition": "Bランク", "date": null, "kind": "実績", "brand": "シャネル", "confirm": "2026-11-21"}, {"item": "エルメス インザループ 18 トリヨンクレマンス ブラック シルバー金具", "price": "350,000円", "priceNum": 350000, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "大井町駅前店の買取実績／状態：Bランク", "source": "https://nanboya.com/bag-kaitori/shop/oimachi-ekimae-brandshop/", "category": "ブランドバッグ", "categoryUrl": "/categories/brand-bag/", "condition": "Bランク", "date": null, "kind": "実績", "brand": "エルメス", "confirm": "2026-11-21"}, {"item": "ロレックス（ブランド時計）", "price": "335,000円", "priceNum": 335000, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：大塚店／買取日：2020年6月12日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/watch/shop/tokyo/toshima/", "category": "ブランド時計", "categoryUrl": "/categories/brand-watch/", "condition": "記載なし", "date": "2020-06-12", "kind": "実績", "brand": "ロレックス", "confirm": "2026-11-21"}, {"item": "シャネル ココマーク キャビアスキン 2WAYボストンバッグ ブラック ゴールド金具", "price": "290,000円", "priceNum": 290000, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "大井町駅前店の買取実績／状態：ABランク", "source": "https://nanboya.com/bag-kaitori/shop/oimachi-ekimae-brandshop/", "category": "ブランドバッグ", "categoryUrl": "/categories/brand-bag/", "condition": "ABランク", "date": null, "kind": "実績", "brand": "シャネル", "confirm": "2026-11-21"}, {"item": "ルイ・ヴィトン（ブランドバッグ）", "price": "282,000円", "priceNum": 282000, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：高槻店／買取日：2020年11月29日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/brand-bag/shop/osaka/takatsuki/", "category": "ブランドバッグ", "categoryUrl": "/categories/brand-bag/", "condition": "記載なし", "date": "2020-11-29", "kind": "実績", "brand": "ルイ・ヴィトン", "confirm": "2026-11-21"}, {"item": "エルメス ピコタンロック18 PM カザック トリヨンクレマンス ローズエクストリーム シルバー金具", "price": "280,000円", "priceNum": 280000, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "大井町駅前店の買取実績／状態：ABランク", "source": "https://nanboya.com/bag-kaitori/shop/oimachi-ekimae-brandshop/", "category": "ブランドバッグ", "categoryUrl": "/categories/brand-bag/", "condition": "ABランク", "date": null, "kind": "実績", "brand": "エルメス", "confirm": "2026-11-21"}, {"item": "エルメス ピコタンロック18 PM エクラ トリヨンクレマンス オレンジポピー シルバー金具", "price": "270,000円", "priceNum": 270000, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "大井町駅前店の買取実績／状態：ABランク", "source": "https://nanboya.com/bag-kaitori/shop/oimachi-ekimae-brandshop/", "category": "ブランドバッグ", "categoryUrl": "/categories/brand-bag/", "condition": "ABランク", "date": null, "kind": "実績", "brand": "エルメス", "confirm": "2026-11-21"}, {"item": "エルメス（ブランドバッグ）", "price": "240,000円", "priceNum": 240000, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：高槻店／買取日：2020年6月2日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/brand-bag/shop/osaka/takatsuki/", "category": "ブランドバッグ", "categoryUrl": "/categories/brand-bag/", "condition": "記載なし", "date": "2020-06-02", "kind": "実績", "brand": "エルメス", "confirm": "2026-11-21"}, {"item": "エルメス ピコタンロック18 PM トリヨンクレマンス ベトン シルバー金具", "price": "230,000円", "priceNum": 230000, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "大井町駅前店の買取実績／状態：Bランク", "source": "https://nanboya.com/bag-kaitori/shop/oimachi-ekimae-brandshop/", "category": "ブランドバッグ", "categoryUrl": "/categories/brand-bag/", "condition": "Bランク", "date": null, "kind": "実績", "brand": "エルメス", "confirm": "2026-11-21"}, {"item": "クリスチャンディオール マイレディディオール レザー 2WAYハンドバッグ ピンク", "price": "213,647円", "priceNum": 213647, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "大井町駅前店の買取実績／状態：Bランク", "source": "https://nanboya.com/bag-kaitori/shop/oimachi-ekimae-brandshop/", "category": "ブランドバッグ", "categoryUrl": "/categories/brand-bag/", "condition": "Bランク", "date": null, "kind": "実績", "brand": "クリスチャンディオール", "confirm": "2026-11-21"}, {"item": "クリスチャンディオール カナージュ レディディオール レザー 2WAYハンドバッグ ブラウン", "price": "195,039円", "priceNum": 195039, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "大井町駅前店の買取実績／状態：Bランク", "source": "https://nanboya.com/bag-kaitori/shop/oimachi-ekimae-brandshop/", "category": "ブランドバッグ", "categoryUrl": "/categories/brand-bag/", "condition": "Bランク", "date": null, "kind": "実績", "brand": "クリスチャンディオール", "confirm": "2026-11-21"}, {"item": "ルイ・ヴィトン モノグラム アンプラント プティ パレ PM M58916 ブラック", "price": "170,000円", "priceNum": 170000, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "大井町駅前店の買取実績／状態：Bランク", "source": "https://nanboya.com/bag-kaitori/shop/oimachi-ekimae-brandshop/", "category": "ブランドバッグ", "categoryUrl": "/categories/brand-bag/", "condition": "Bランク", "date": null, "kind": "実績", "brand": "ルイ・ヴィトン", "confirm": "2026-11-21"}, {"item": "iPhone 17 Pro Max 256GB", "price": "169,000円", "priceNum": 169000, "company": "イオシス", "companyUrl": "/companies/iosys/", "note": "公式買取価格表（2026年5月18日更新）の中古Aランク上限額", "source": "https://d1f240ybpal6pn.cloudfront.net/pdf/20260518_214116_purchase.pdf", "category": "スマートフォン", "categoryUrl": "/categories/smartphone/", "condition": "中古Aランク（買取価格表）", "date": null, "kind": "価格表", "brand": "iPhone", "confirm": "2026-11-21"}, {"item": "シャネル マトラッセ キャビアスキン クラッチバッグ がま口 ブラック シルバー金具", "price": "168,741円", "priceNum": 168741, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "大井町駅前店の買取実績／状態：Bランク", "source": "https://nanboya.com/bag-kaitori/shop/oimachi-ekimae-brandshop/", "category": "ブランドバッグ", "categoryUrl": "/categories/brand-bag/", "condition": "Bランク", "date": null, "kind": "実績", "brand": "シャネル", "confirm": "2026-11-21"}, {"item": "グッチ ニュージャッキー 550152 パイソン ショルダーバッグ グリーン", "price": "160,000円", "priceNum": 160000, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "大井町駅前店の買取実績／状態：Aランク", "source": "https://nanboya.com/bag-kaitori/shop/oimachi-ekimae-brandshop/", "category": "ブランドバッグ", "categoryUrl": "/categories/brand-bag/", "condition": "Aランク", "date": null, "kind": "実績", "brand": "グッチ", "confirm": "2026-11-21"}, {"item": "iPhone 17 Pro 256GB", "price": "139,000円", "priceNum": 139000, "company": "イオシス", "companyUrl": "/companies/iosys/", "note": "公式買取価格表（2026年5月18日更新）の中古Aランク上限額", "source": "https://d1f240ybpal6pn.cloudfront.net/pdf/20260518_214116_purchase.pdf", "category": "スマートフォン", "categoryUrl": "/categories/smartphone/", "condition": "中古Aランク（買取価格表）", "date": null, "kind": "価格表", "brand": "iPhone", "confirm": "2026-11-21"}, {"item": "iPhone 16 Pro Max 256GB", "price": "132,000円", "priceNum": 132000, "company": "イオシス", "companyUrl": "/companies/iosys/", "note": "公式買取価格表（2026年5月18日更新）の中古Aランク上限額", "source": "https://d1f240ybpal6pn.cloudfront.net/pdf/20260518_214116_purchase.pdf", "category": "スマートフォン", "categoryUrl": "/categories/smartphone/", "condition": "中古Aランク（買取価格表）", "date": null, "kind": "価格表", "brand": "iPhone", "confirm": "2026-11-21"}, {"item": "ルイ・ヴィトン ポリエステル×ポリウレタン ステンカラーコート 21AW シルバー", "price": "120,000円", "priceNum": 120000, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "名古屋サンロード店の買取実績／状態：ABランク", "source": "https://nanboya.com/fuku-kaitori/shop/nagoya-brandshop/", "category": "ブランド服", "categoryUrl": "/categories/brand-clothing/", "condition": "ABランク", "date": null, "kind": "実績", "brand": "ルイ・ヴィトン", "confirm": "2026-11-21"}, {"item": "iPhone 16 Pro 128GB", "price": "108,000円", "priceNum": 108000, "company": "イオシス", "companyUrl": "/companies/iosys/", "note": "公式買取価格表（2026年5月18日更新）の中古Aランク上限額", "source": "https://d1f240ybpal6pn.cloudfront.net/pdf/20260518_214116_purchase.pdf", "category": "スマートフォン", "categoryUrl": "/categories/smartphone/", "condition": "中古Aランク（買取価格表）", "date": null, "kind": "価格表", "brand": "iPhone", "confirm": "2026-11-21"}, {"item": "iPhone Air 256GB", "price": "106,000円", "priceNum": 106000, "company": "イオシス", "companyUrl": "/companies/iosys/", "note": "公式買取価格表（2026年5月18日更新）の中古Aランク上限額", "source": "https://d1f240ybpal6pn.cloudfront.net/pdf/20260518_214116_purchase.pdf", "category": "スマートフォン", "categoryUrl": "/categories/smartphone/", "condition": "中古Aランク（買取価格表）", "date": null, "kind": "価格表", "brand": "iPhone", "confirm": "2026-11-21"}, {"item": "シャネル（ブランドバッグ）", "price": "100,000円", "priceNum": 100000, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：高槻店／買取日：2020年5月1日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/brand-bag/shop/osaka/takatsuki/", "category": "ブランドバッグ", "categoryUrl": "/categories/brand-bag/", "condition": "記載なし", "date": "2020-05-01", "kind": "実績", "brand": "シャネル", "confirm": "2026-11-21"}, {"item": "ルイ・ヴィトン コットン ノースリーブワンピース 21SS 34 ブルー", "price": "100,000円", "priceNum": 100000, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "恵比寿店の買取実績／状態：ABランク", "source": "https://nanboya.com/fuku-kaitori/shop/ebisu-brandshop/", "category": "ブランド服", "categoryUrl": "/categories/brand-clothing/", "condition": "ABランク", "date": null, "kind": "実績", "brand": "ルイ・ヴィトン", "confirm": "2026-11-21"}, {"item": "iPhone 17 256GB", "price": "100,000円", "priceNum": 100000, "company": "イオシス", "companyUrl": "/companies/iosys/", "note": "公式買取価格表（2026年5月18日更新）の中古Aランク上限額", "source": "https://d1f240ybpal6pn.cloudfront.net/pdf/20260518_214116_purchase.pdf", "category": "スマートフォン", "categoryUrl": "/categories/smartphone/", "condition": "中古Aランク（買取価格表）", "date": null, "kind": "価格表", "brand": "iPhone", "confirm": "2026-11-21"}, {"item": "プラダ トライアングルロゴ コットン シャツ 21年 XS ブラウン", "price": "95,000円", "priceNum": 95000, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "恵比寿店の買取実績／状態：ABランク", "source": "https://nanboya.com/fuku-kaitori/shop/ebisu-brandshop/", "category": "ブランド服", "categoryUrl": "/categories/brand-clothing/", "condition": "ABランク", "date": null, "kind": "実績", "brand": "プラダ", "confirm": "2026-11-21"}, {"item": "エルメス コットン ワンピース 25SS 38 ホワイト", "price": "90,000円", "priceNum": 90000, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "名古屋サンロード店の買取実績／状態：Aランク", "source": "https://nanboya.com/fuku-kaitori/shop/nagoya-brandshop/", "category": "ブランド服", "categoryUrl": "/categories/brand-clothing/", "condition": "Aランク", "date": null, "kind": "実績", "brand": "エルメス", "confirm": "2026-11-21"}, {"item": "エルメス（アクセサリー）", "price": "90,000円", "priceNum": 90000, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：名古屋瑞穂店／買取日：2020年12月10日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/accesory/shop/aichi/nagoya-mizuho/", "category": "アクセサリー", "categoryUrl": "/categories/accessory/", "condition": "記載なし", "date": "2020-12-10", "kind": "実績", "brand": "エルメス", "confirm": "2026-11-21"}, {"item": "シャネル（ブランドバッグ）", "price": "85,000円", "priceNum": 85000, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：高槻店／買取日：2020年5月2日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/brand-bag/shop/osaka/takatsuki/", "category": "ブランドバッグ", "categoryUrl": "/categories/brand-bag/", "condition": "記載なし", "date": "2020-05-02", "kind": "実績", "brand": "シャネル", "confirm": "2026-11-21"}, {"item": "iPhone 16 128GB", "price": "81,000円", "priceNum": 81000, "company": "イオシス", "companyUrl": "/companies/iosys/", "note": "公式買取価格表（2026年5月18日更新）の中古Aランク上限額", "source": "https://d1f240ybpal6pn.cloudfront.net/pdf/20260518_214116_purchase.pdf", "category": "スマートフォン", "categoryUrl": "/categories/smartphone/", "condition": "中古Aランク（買取価格表）", "date": null, "kind": "価格表", "brand": "iPhone", "confirm": "2026-11-21"}, {"item": "シャネル（ブランドバッグ）", "price": "80,000円", "priceNum": 80000, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：高槻店／買取日：2020年12月22日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/brand-bag/shop/osaka/takatsuki/", "category": "ブランドバッグ", "categoryUrl": "/categories/brand-bag/", "condition": "記載なし", "date": "2020-12-22", "kind": "実績", "brand": "シャネル", "confirm": "2026-11-21"}, {"item": "カルティエ（アクセサリー）", "price": "80,000円", "priceNum": 80000, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：名古屋瑞穂店／買取日：2020年2月9日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/accesory/shop/aichi/nagoya-mizuho/", "category": "アクセサリー", "categoryUrl": "/categories/accessory/", "condition": "記載なし", "date": "2020-02-09", "kind": "実績", "brand": "カルティエ", "confirm": "2026-11-21"}, {"item": "シャネル ココボタン ウール×ナイロン ジャケット 01A 36 ピンク", "price": "75,000円", "priceNum": 75000, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "恵比寿店の買取実績／状態：ABランク", "source": "https://nanboya.com/fuku-kaitori/shop/ebisu-brandshop/", "category": "ブランド服", "categoryUrl": "/categories/brand-clothing/", "condition": "ABランク", "date": null, "kind": "実績", "brand": "シャネル", "confirm": "2026-11-21"}, {"item": "iPhone 15 Pro 128GB", "price": "75,000円", "priceNum": 75000, "company": "イオシス", "companyUrl": "/companies/iosys/", "note": "公式買取価格表（2026年5月18日更新）の中古Aランク上限額", "source": "https://d1f240ybpal6pn.cloudfront.net/pdf/20260518_214116_purchase.pdf", "category": "スマートフォン", "categoryUrl": "/categories/smartphone/", "condition": "中古Aランク（買取価格表）", "date": null, "kind": "価格表", "brand": "iPhone", "confirm": "2026-11-21"}, {"item": "ルイ・ヴィトン シルク ワンピース 38 ホワイト×ブラック", "price": "70,000円", "priceNum": 70000, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "名古屋サンロード店の買取実績／状態：Bランク", "source": "https://nanboya.com/fuku-kaitori/shop/nagoya-brandshop/", "category": "ブランド服", "categoryUrl": "/categories/brand-clothing/", "condition": "Bランク", "date": null, "kind": "実績", "brand": "ルイ・ヴィトン", "confirm": "2026-11-21"}, {"item": "ティファニー（アクセサリー）", "price": "70,000円", "priceNum": 70000, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：広島緑井店／買取日：2020年11月3日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/accesory/shop/hiroshima/hiroshima-asamina/", "category": "アクセサリー", "categoryUrl": "/categories/accessory/", "condition": "記載なし", "date": "2020-11-03", "kind": "実績", "brand": "ティファニー", "confirm": "2026-11-21"}, {"item": "エルメス ボルデュックチェック コットン ワンピース 38 ホワイト", "price": "65,000円", "priceNum": 65000, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "恵比寿店の買取実績／状態：Aランク", "source": "https://nanboya.com/fuku-kaitori/shop/ebisu-brandshop/", "category": "ブランド服", "categoryUrl": "/categories/brand-clothing/", "condition": "Aランク", "date": null, "kind": "実績", "brand": "エルメス", "confirm": "2026-11-21"}, {"item": "ルイ・ヴィトン シルク シャツ 23AW XL マルチカラー", "price": "65,000円", "priceNum": 65000, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "名古屋サンロード店の買取実績／状態：ABランク", "source": "https://nanboya.com/fuku-kaitori/shop/nagoya-brandshop/", "category": "ブランド服", "categoryUrl": "/categories/brand-clothing/", "condition": "ABランク", "date": null, "kind": "実績", "brand": "ルイ・ヴィトン", "confirm": "2026-11-21"}, {"item": "モンクレール MAYA70 ナイロン ダウンジャケット 22年 00 パープル", "price": "65,000円", "priceNum": 65000, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "恵比寿店の買取実績／状態：Bランク", "source": "https://nanboya.com/fuku-kaitori/shop/ebisu-brandshop/", "category": "ブランド服", "categoryUrl": "/categories/brand-clothing/", "condition": "Bランク", "date": null, "kind": "実績", "brand": "モンクレール", "confirm": "2026-11-21"}, {"item": "モンクレール コットン×ナイロン ダウンジャケット 23年 XS アイボリー", "price": "62,500円", "priceNum": 62500, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "恵比寿店の買取実績／状態：Bランク", "source": "https://nanboya.com/fuku-kaitori/shop/ebisu-brandshop/", "category": "ブランド服", "categoryUrl": "/categories/brand-clothing/", "condition": "Bランク", "date": null, "kind": "実績", "brand": "モンクレール", "confirm": "2026-11-21"}, {"item": "iPhone 15 128GB", "price": "61,000円", "priceNum": 61000, "company": "イオシス", "companyUrl": "/companies/iosys/", "note": "公式買取価格表（2026年5月18日更新）の中古Aランク上限額", "source": "https://d1f240ybpal6pn.cloudfront.net/pdf/20260518_214116_purchase.pdf", "category": "スマートフォン", "categoryUrl": "/categories/smartphone/", "condition": "中古Aランク（買取価格表）", "date": null, "kind": "価格表", "brand": "iPhone", "confirm": "2026-11-21"}, {"item": "バレンシアガ ウール ブルゾン 21年 44 ブルー×ブラック", "price": "60,000円", "priceNum": 60000, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "恵比寿店の買取実績／状態：ABランク", "source": "https://nanboya.com/fuku-kaitori/shop/ebisu-brandshop/", "category": "ブランド服", "categoryUrl": "/categories/brand-clothing/", "condition": "ABランク", "date": null, "kind": "実績", "brand": "バレンシアガ", "confirm": "2026-11-21"}, {"item": "シャネル ココマーク コットン×ポリエステル ノースリーブワンピース 19/20年 34 ホワイト×ネイビー", "price": "60,000円", "priceNum": 60000, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "名古屋サンロード店の買取実績／状態：Bランク", "source": "https://nanboya.com/fuku-kaitori/shop/nagoya-brandshop/", "category": "ブランド服", "categoryUrl": "/categories/brand-clothing/", "condition": "Bランク", "date": null, "kind": "実績", "brand": "シャネル", "confirm": "2026-11-21"}, {"item": "ブルガリ（アクセサリー）", "price": "60,000円", "priceNum": 60000, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：名古屋瑞穂店／買取日：2021年3月28日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/accesory/shop/aichi/nagoya-mizuho/", "category": "アクセサリー", "categoryUrl": "/categories/accessory/", "condition": "記載なし", "date": "2021-03-28", "kind": "実績", "brand": "ブルガリ", "confirm": "2026-11-21"}, {"item": "iPhone 16e 128GB", "price": "56,000円", "priceNum": 56000, "company": "イオシス", "companyUrl": "/companies/iosys/", "note": "公式買取価格表（2026年5月18日更新）の中古Aランク上限額", "source": "https://d1f240ybpal6pn.cloudfront.net/pdf/20260518_214116_purchase.pdf", "category": "スマートフォン", "categoryUrl": "/categories/smartphone/", "condition": "中古Aランク（買取価格表）", "date": null, "kind": "価格表", "brand": "iPhone", "confirm": "2026-11-21"}, {"item": "シャネル シルク セットアップ 08P 34 ベージュ", "price": "52,000円", "priceNum": 52000, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "恵比寿店の買取実績／状態：Bランク", "source": "https://nanboya.com/fuku-kaitori/shop/ebisu-brandshop/", "category": "ブランド服", "categoryUrl": "/categories/brand-clothing/", "condition": "Bランク", "date": null, "kind": "実績", "brand": "シャネル", "confirm": "2026-11-21"}, {"item": "ルイ・ヴィトン ポリエステル スラックス 38 ブラック", "price": "50,000円", "priceNum": 50000, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "恵比寿店の買取実績／状態：Aランク", "source": "https://nanboya.com/fuku-kaitori/shop/ebisu-brandshop/", "category": "ブランド服", "categoryUrl": "/categories/brand-clothing/", "condition": "Aランク", "date": null, "kind": "実績", "brand": "ルイ・ヴィトン", "confirm": "2026-11-21"}, {"item": "プラダ トライアングルロゴ ポリアミド ワンピース 22年 38 ブラック", "price": "50,000円", "priceNum": 50000, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "恵比寿店の買取実績／状態：ABランク", "source": "https://nanboya.com/fuku-kaitori/shop/ebisu-brandshop/", "category": "ブランド服", "categoryUrl": "/categories/brand-clothing/", "condition": "ABランク", "date": null, "kind": "実績", "brand": "プラダ", "confirm": "2026-11-21"}, {"item": "ルイ・ヴィトン カシミヤ ニット 18AW M グレー×イエロー", "price": "50,000円", "priceNum": 50000, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "恵比寿店の買取実績／状態：ABランク", "source": "https://nanboya.com/fuku-kaitori/shop/ebisu-brandshop/", "category": "ブランド服", "categoryUrl": "/categories/brand-clothing/", "condition": "ABランク", "date": null, "kind": "実績", "brand": "ルイ・ヴィトン", "confirm": "2026-11-21"}, {"item": "ノーブランド（アクセサリー）", "price": "50,000円", "priceNum": 50000, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：広島緑井店／買取日：2018年3月3日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/accesory/shop/hiroshima/hiroshima-asamina/", "category": "アクセサリー", "categoryUrl": "/categories/accessory/", "condition": "記載なし", "date": "2018-03-03", "kind": "実績", "brand": "ノーブランド", "confirm": "2026-11-21"}, {"item": "エルメス ナイロン×ポリウレタン スカート 23SS 34 ブラック", "price": "45,000円", "priceNum": 45000, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "名古屋サンロード店の買取実績／状態：Aランク", "source": "https://nanboya.com/fuku-kaitori/shop/nagoya-brandshop/", "category": "ブランド服", "categoryUrl": "/categories/brand-clothing/", "condition": "Aランク", "date": null, "kind": "実績", "brand": "エルメス", "confirm": "2026-11-21"}, {"item": "カナダグース（洋服）", "price": "45,000円", "priceNum": 45000, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：上野マルイ店／買取日：2022年3月14日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/apparel/shop/tokyo/daito-tokyo/", "category": "ブランド服", "categoryUrl": "/categories/brand-clothing/", "condition": "記載なし", "date": "2022-03-14", "kind": "実績", "brand": "カナダグース", "confirm": "2026-11-21"}, {"item": "iPhone 14 128GB", "price": "45,000円", "priceNum": 45000, "company": "イオシス", "companyUrl": "/companies/iosys/", "note": "公式買取価格表（2026年5月18日更新）の中古Aランク上限額", "source": "https://d1f240ybpal6pn.cloudfront.net/pdf/20260518_214116_purchase.pdf", "category": "スマートフォン", "categoryUrl": "/categories/smartphone/", "condition": "中古Aランク（買取価格表）", "date": null, "kind": "価格表", "brand": "iPhone", "confirm": "2026-11-21"}, {"item": "ルイ・ヴィトン（洋服）", "price": "42,500円", "priceNum": 42500, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：上野マルイ店／買取日：2020年12月2日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/apparel/shop/tokyo/daito-tokyo/", "category": "ブランド服", "categoryUrl": "/categories/brand-clothing/", "condition": "記載なし", "date": "2020-12-02", "kind": "実績", "brand": "ルイ・ヴィトン", "confirm": "2026-11-21"}, {"item": "バーバリー（洋服）", "price": "42,050円", "priceNum": 42050, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：上野マルイ店／買取日：2019年9月22日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/apparel/shop/tokyo/daito-tokyo/", "category": "ブランド服", "categoryUrl": "/categories/brand-clothing/", "condition": "記載なし", "date": "2019-09-22", "kind": "実績", "brand": "バーバリー", "confirm": "2026-11-21"}, {"item": "カナダグース（洋服）", "price": "40,000円", "priceNum": 40000, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：上野マルイ店／買取日：2020年1月3日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/apparel/shop/tokyo/daito-tokyo/", "category": "ブランド服", "categoryUrl": "/categories/brand-clothing/", "condition": "記載なし", "date": "2020-01-03", "kind": "実績", "brand": "カナダグース", "confirm": "2026-11-21"}, {"item": "シャネル（アクセサリー）", "price": "40,000円", "priceNum": 40000, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：名古屋瑞穂店／買取日：2021年3月7日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/accesory/shop/aichi/nagoya-mizuho/", "category": "アクセサリー", "categoryUrl": "/categories/accessory/", "condition": "記載なし", "date": "2021-03-07", "kind": "実績", "brand": "シャネル", "confirm": "2026-11-21"}, {"item": "エルメス カシミヤ×シルク×ナイロン カーディガン 20AW 34 ブラック", "price": "39,000円", "priceNum": 39000, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "名古屋サンロード店の買取実績／状態：Bランク", "source": "https://nanboya.com/fuku-kaitori/shop/nagoya-brandshop/", "category": "ブランド服", "categoryUrl": "/categories/brand-clothing/", "condition": "Bランク", "date": null, "kind": "実績", "brand": "エルメス", "confirm": "2026-11-21"}, {"item": "エルメス（アクセサリー）", "price": "38,000円", "priceNum": 38000, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：広島緑井店／買取日：2021年4月4日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/accesory/shop/hiroshima/hiroshima-asamina/", "category": "アクセサリー", "categoryUrl": "/categories/accessory/", "condition": "記載なし", "date": "2021-04-04", "kind": "実績", "brand": "エルメス", "confirm": "2026-11-21"}, {"item": "iPhone 13 128GB", "price": "38,000円", "priceNum": 38000, "company": "イオシス", "companyUrl": "/companies/iosys/", "note": "公式買取価格表（2026年5月18日更新）の中古Aランク上限額", "source": "https://d1f240ybpal6pn.cloudfront.net/pdf/20260518_214116_purchase.pdf", "category": "スマートフォン", "categoryUrl": "/categories/smartphone/", "condition": "中古Aランク（買取価格表）", "date": null, "kind": "価格表", "brand": "iPhone", "confirm": "2026-11-21"}, {"item": "モンクレール（洋服）", "price": "35,000円", "priceNum": 35000, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：上野マルイ店／買取日：2020年7月11日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/apparel/shop/tokyo/daito-tokyo/", "category": "ブランド服", "categoryUrl": "/categories/brand-clothing/", "condition": "記載なし", "date": "2020-07-11", "kind": "実績", "brand": "モンクレール", "confirm": "2026-11-21"}, {"item": "シャネル（アクセサリー）", "price": "35,000円", "priceNum": 35000, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：名古屋瑞穂店／買取日：2020年9月18日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/accesory/shop/aichi/nagoya-mizuho/", "category": "アクセサリー", "categoryUrl": "/categories/accessory/", "condition": "記載なし", "date": "2020-09-18", "kind": "実績", "brand": "シャネル", "confirm": "2026-11-21"}, {"item": "シャネル（洋服）", "price": "33,000円", "priceNum": 33000, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：上野マルイ店／買取日：2019年11月5日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/apparel/shop/tokyo/daito-tokyo/", "category": "ブランド服", "categoryUrl": "/categories/brand-clothing/", "condition": "記載なし", "date": "2019-11-05", "kind": "実績", "brand": "シャネル", "confirm": "2026-11-21"}, {"item": "ミュウミュウ コットン スカート 22年 36 ホワイト", "price": "31,000円", "priceNum": 31000, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "恵比寿店の買取実績／状態：Bランク", "source": "https://nanboya.com/fuku-kaitori/shop/ebisu-brandshop/", "category": "ブランド服", "categoryUrl": "/categories/brand-clothing/", "condition": "Bランク", "date": null, "kind": "実績", "brand": "ミュウミュウ", "confirm": "2026-11-21"}, {"item": "エルメス コットン Tシャツ 24SS 38 ホワイト", "price": "30,000円", "priceNum": 30000, "company": "なんぼや", "companyUrl": "/companies/nanboya/", "note": "恵比寿店の買取実績／状態：SAランク", "source": "https://nanboya.com/fuku-kaitori/shop/ebisu-brandshop/", "category": "ブランド服", "categoryUrl": "/categories/brand-clothing/", "condition": "SAランク", "date": null, "kind": "実績", "brand": "エルメス", "confirm": "2026-11-21"}, {"item": "iPhone 12 128GB", "price": "28,000円", "priceNum": 28000, "company": "イオシス", "companyUrl": "/companies/iosys/", "note": "公式買取価格表（2026年5月18日更新）の中古Aランク上限額", "source": "https://d1f240ybpal6pn.cloudfront.net/pdf/20260518_214116_purchase.pdf", "category": "スマートフォン", "categoryUrl": "/categories/smartphone/", "condition": "中古Aランク（買取価格表）", "date": null, "kind": "価格表", "brand": "iPhone", "confirm": "2026-11-21"}, {"item": "iPhone 11 128GB", "price": "20,000円", "priceNum": 20000, "company": "イオシス", "companyUrl": "/companies/iosys/", "note": "公式買取価格表（2026年5月18日更新）の中古Aランク上限額", "source": "https://d1f240ybpal6pn.cloudfront.net/pdf/20260518_214116_purchase.pdf", "category": "スマートフォン", "categoryUrl": "/categories/smartphone/", "condition": "中古Aランク（買取価格表）", "date": null, "kind": "価格表", "brand": "iPhone", "confirm": "2026-11-21"}, {"item": "iPhone SE（第3世代） 64GB", "price": "18,000円", "priceNum": 18000, "company": "イオシス", "companyUrl": "/companies/iosys/", "note": "公式買取価格表（2026年5月18日更新）の中古Aランク上限額", "source": "https://d1f240ybpal6pn.cloudfront.net/pdf/20260518_214116_purchase.pdf", "category": "スマートフォン", "categoryUrl": "/categories/smartphone/", "condition": "中古Aランク（買取価格表）", "date": null, "kind": "価格表", "brand": "iPhone", "confirm": "2026-11-21"}, {"item": "シャネル（アクセサリー）", "price": "3,000円", "priceNum": 3000, "company": "エコリング", "companyUrl": "/companies/eco-ring/", "note": "買取店舗：広島緑井店／買取日：2017年7月22日。公式ページではブランド名のみ公表", "source": "https://stg.eco-ring.com/categories/accesory/shop/hiroshima/hiroshima-asamina/", "category": "アクセサリー", "categoryUrl": "/categories/accessory/", "condition": "記載なし", "date": "2017-07-22", "kind": "実績", "brand": "シャネル", "confirm": "2026-11-21"}];
+var brandSel="";
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function render(){
+  var q=document.getElementById('q').value.trim().toLowerCase();
+  var tokens=q?q.split(/\s+/):[];
+  var cond=document.getElementById('cond').value;
+  var cat=document.getElementById('cat').value;
+  var hits=DATA.filter(function(r){
+    var hay=(r.item+" "+r.brand+" "+r.company+" "+r.category+" "+r.note).toLowerCase();
+    for(var i=0;i<tokens.length;i++){ if(hay.indexOf(tokens[i])<0) return false; }
+    if(brandSel && r.brand!==brandSel) return false;
+    if(cond && r.condition!==cond) return false;
+    if(cat && r.category!==cat) return false;
+    return true;
+  });
+  var tb=document.getElementById('rows');
+  if(!hits.length){ tb.innerHTML='<tr><td colspan="7">条件に合う実績・価格データは収録されていません。キーワードや条件を変えてお試しください。</td></tr>'; }
+  else{ tb.innerHTML=hits.map(function(r){
+    var dateCell = r.date ? r.date : (r.kind==='価格表' ? '―（買取価格表）' : '記載なし');
+    return '<tr><td data-label="品目">'+esc(r.item)+'<span class="sub">'+esc(r.category)+'／'+esc(r.note)+'</span></td>'
+      +'<td data-label="公表買取価格" class="price">'+esc(r.price)+'</td>'
+      +'<td data-label="会社"><a href="'+r.companyUrl+'">'+esc(r.company)+'</a></td>'
+      +'<td data-label="状態">'+esc(r.condition)+'</td>'
+      +'<td data-label="買取実績日">'+dateCell+'</td>'
+      +'<td data-label="情報確認日">'+r.confirm+'</td>'
+      +'<td data-label="出典"><a href="'+r.source+'" rel="nofollow noopener" target="_blank">公式ページ</a></td></tr>';
+  }).join(''); }
+  document.getElementById('meta').textContent='検索結果：'+hits.length+'件（収録データ全'+DATA.length+'件）';
+}
+document.getElementById('q').addEventListener('input',render);
+document.getElementById('cond').addEventListener('change',render);
+document.getElementById('cat').addEventListener('change',render);
+document.getElementById('brandChips').addEventListener('click',function(e){
+  if(e.target.tagName!=='BUTTON')return;
+  brandSel=e.target.getAttribute('data-brand');
+  var cs=this.querySelectorAll('.chip'); for(var i=0;i<cs.length;i++) cs[i].classList.remove('on');
+  e.target.classList.add('on'); render();
+});
+var params=new URLSearchParams(location.search);
+if(params.get('q')) document.getElementById('q').value=params.get('q');
+render();
+</script>
+</main>
+<footer class="site"><div class="wrap">
+<p class="fname">不用品買取相場データベース</p>
+<p>運営：不用品買取相場データベース運営事務局</p>
+<p>掲載している買取実績・買取価格は、各社の公式サイトで確認した公表情報（確認日：2026-11-21）です。買取価格は品物の状態や時期により変わります。実際の査定額は各社にご確認ください。</p>
+<div class="foot-links">
+<a href="/">トップ</a><a href="/search/">ブランド・商品・型番検索</a><a href="/guide/">売る・処分する判断ナビ</a><a href="/faq/">FAQ</a><a href="/about/">このサイトについて（出典・算出方法）</a>
+</div>
+<p>© 不用品買取相場データベース運営事務局</p>
+</div></footer>
+</body>
+</html>
