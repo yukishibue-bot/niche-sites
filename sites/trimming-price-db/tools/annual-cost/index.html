@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMETRK8BX6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BMETRK8BX6');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="_Cl3dykdJT_y5_Ea0K1ZLRhkz50O_8cl7t365VP74uA">
+<title>年間トリミング費用計算｜1回料金と利用頻度から年間・月平均費用を試算</title>
+<meta name="description" content="トリミングの1回料金と年間利用頻度を入力すると、年間費用と月平均費用を自動計算します。1回料金の初期値には、当サイトが各社の公式料金（2026-11-20確認）から算出したサイズ・コース別の中央値を使います。">
+<link rel="canonical" href="https://trimming-price-db.vercel.app/tools/annual-cost/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="トリミング相場データベース">
+<meta property="og:title" content="年間トリミング費用計算｜1回料金と利用頻度から年間・月平均費用を試算">
+<meta property="og:description" content="トリミングの1回料金と年間利用頻度を入力すると、年間費用と月平均費用を自動計算します。1回料金の初期値には、当サイトが各社の公式料金（2026-11-20確認）から算出したサイズ・コース別の中央値を使います。">
+<meta property="og:url" content="https://trimming-price-db.vercel.app/tools/annual-cost/"><meta property="og:image" content="https://trimming-price-db.vercel.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://trimming-price-db.vercel.app/og.jpg">
+<meta name="theme-color" content="#0D1210">
+<style>
+:root{
+  --bg:#FFFFFF; --pale:#F3F7F5; --ink:#191E1B; --muted:#5B6660;
+  --dark:#0D1210; --dark2:#151B17;
+  --line:#E4EAE6; --line2:#E8EDE9;
+  --grad:linear-gradient(92deg,#3ECF9E 0%,#12B981 52%,#0B8F7E 100%);
+  --accent:#12B981; --accent-ink:#0B7A66;
+  --shadow:0 10px 30px rgba(18,38,30,.07);
+  --shadow-lg:0 18px 44px rgba(18,38,30,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif;
+  font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink)}
+img{max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.logo{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;line-height:1.35}
+.logo small{display:block;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.08em}
+nav.main{display:flex;gap:22px;align-items:center}
+nav.main a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+nav.main a:hover{color:var(--accent-ink)}
+.btn{display:inline-block;border-radius:999px;padding:0 28px;height:52px;line-height:52px;
+  background:var(--grad);color:#fff;font-weight:700;font-size:15px;text-decoration:none;border:none;cursor:pointer;
+  box-shadow:0 10px 24px rgba(11,143,126,.28)}
+.btn:hover{opacity:.92}
+.btn.sm{height:42px;line-height:42px;padding:0 20px;font-size:13px}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.75);box-shadow:none}
+.hero{background:var(--dark);color:#fff;padding:84px 0 96px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-160px;top:-160px;width:480px;height:480px;border-radius:50%;
+  background:radial-gradient(circle,rgba(18,185,129,.30),rgba(18,185,129,0) 68%)}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center;position:relative;z-index:1}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.eyebrow.on-dark{color:#4ADE9E}
+.bar{width:40px;height:4px;border-radius:2px;background:var(--grad);margin:0 0 22px}
+.hero h1{font-size:44px;line-height:1.32;font-weight:800;margin:0 0 20px;letter-spacing:.01em}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{color:#C6CFC9;font-size:16.5px;line-height:1.85;margin:0 0 30px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-card{background:#fff;color:var(--ink);border-radius:22px;overflow:hidden;box-shadow:var(--shadow-lg)}
+.hero-card img{display:block;width:100%;height:230px;object-fit:cover}
+.hero-card .hc-body{padding:26px 28px 28px}
+.hc-label{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.06em;margin:0 0 4px}
+.hc-num{font-size:58px;font-weight:800;line-height:1.1;margin:0}
+.hc-num .unit{font-size:22px;font-weight:800}
+.hc-note{font-size:13.5px;color:var(--muted);margin:10px 0 0;line-height:1.7}
+.hc-stats{display:flex;gap:0;border-top:1px solid var(--line2);margin-top:18px;padding-top:16px}
+.hc-stats div{flex:1;text-align:center}
+.hc-stats div+div{border-left:1px solid var(--line2)}
+.hc-stats b{display:block;font-size:21px;font-weight:800}
+.hc-stats span{font-size:11.5px;color:var(--muted);font-weight:600}
+section{padding:96px 0}
+section.pale{background:var(--pale)}
+section .eyebrow{color:var(--accent-ink)}
+h2.sec{font-size:38px;font-weight:800;line-height:1.4;margin:0 0 16px}
+.sec-lead{color:var(--muted);font-size:16px;max-width:760px;margin:0 0 44px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow);position:relative;transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.card h3{margin:0 0 6px;font-size:18px;font-weight:800}
+.card .sub{color:var(--muted);font-size:13.5px;margin:0 0 14px;line-height:1.7}
+.bignum{font-size:52px;font-weight:800;line-height:1.1;margin:6px 0 2px}
+.bignum .unit{font-size:20px}
+.range{font-size:13.5px;color:var(--muted);margin:0}
+.card.featured{border:2px solid #12B981}
+.badge{position:absolute;top:-13px;left:24px;background:var(--grad);color:#fff;font-size:12px;font-weight:700;
+  padding:4px 14px;border-radius:999px;letter-spacing:.05em}
+.more{font-weight:700;font-size:14px;text-decoration:none}
+.more:hover{text-decoration:underline}
+table.data{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+table.data th,table.data td{padding:15px 18px;text-align:left;font-size:15px;border-bottom:1px solid var(--line2);vertical-align:top}
+table.data thead th{background:var(--dark);color:#fff;font-size:13.5px;letter-spacing:.04em;border-bottom:none}
+table.data tbody tr:last-child td{border-bottom:none}
+td.price{font-weight:800;font-size:17px;white-space:nowrap}
+td .lbl{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.none{color:var(--muted);font-weight:600}
+.median-row td{background:#EAF7F1;font-weight:700}
+.src{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.7}
+.tbl-block{margin-bottom:44px}
+.tbl-block h3{font-size:21px;font-weight:800;margin:0 0 6px}
+.tbl-block .tbl-note{color:var(--muted);font-size:14px;margin:0 0 16px}
+.pr-band{border:1.5px dashed #9CC9B8;background:#EFF7F3;border-radius:16px;padding:22px;text-align:center;color:#5E8574;font-size:13px;font-weight:700;letter-spacing:.14em;margin:8px 0 0}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow)}
+.step .no{font-size:15px;font-weight:800;color:var(--accent-ink);letter-spacing:.1em;margin:0 0 8px}
+.step h3{margin:0 0 8px;font-size:18px;font-weight:800}
+.step p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.8}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 28px;margin-bottom:14px;box-shadow:var(--shadow)}
+.faq-item h3{margin:0 0 8px;font-size:16.5px;font-weight:800}
+.faq-item p{margin:0;color:#3B423E;font-size:15px}
+.closing{background:var(--dark);color:#fff;text-align:center}
+.closing h2{font-size:34px;font-weight:800;line-height:1.45;margin:0 0 14px}
+.closing p{color:#C6CFC9;margin:0 auto 30px;max-width:640px}
+.closing .bar{margin-left:auto;margin-right:auto}
+.closing .eyebrow{text-align:center}
+footer.site{background:#090C0A;color:#97A29A;padding:52px 0 40px;font-size:13.5px}
+footer.site .fnav{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+footer.site a{color:#C6CFC9;text-decoration:none;font-weight:600}
+footer.site p{margin:4px 0;line-height:1.8}
+.crumb{font-size:13px;color:var(--muted);padding:22px 0 0}
+.crumb a{color:var(--muted)}
+.page-head{padding:56px 0 8px}
+.page-head h1{font-size:36px;font-weight:800;line-height:1.4;margin:0 0 14px}
+.page-head .lead{color:var(--muted);max-width:780px;margin:0}
+section.narrow{padding:40px 0 88px}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:28px 0 40px}
+.kv .card{text-align:left}
+.note-box{background:var(--pale);border:1px solid var(--line);border-radius:16px;padding:24px 28px;margin:26px 0}
+.note-box h3{margin:0 0 10px;font-size:16px;font-weight:800}
+.note-box ul{margin:0;padding-left:20px}
+.note-box li{margin:6px 0;font-size:14.5px}
+.prose p{margin:0 0 16px}
+.prose h2{font-size:24px;font-weight:800;margin:36px 0 12px}
+@media (max-width:720px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  nav.main{display:none}
+  .hero{padding:56px 0 64px}
+  .hero-grid{grid-template-columns:1fr;gap:32px}
+  .hero h1{font-size:31px}
+  .hc-num{font-size:46px}
+  .hc-stats b{font-size:16.5px}
+  .hc-stats span{font-size:10.5px}
+  .hero-card img{height:180px}
+  section{padding:64px 0}
+  h2.sec{font-size:28px}
+  .cards,.steps,.kv{grid-template-columns:1fr}
+  .page-head h1{font-size:27px}
+  .closing h2{font-size:26px}
+  table.data,table.data thead,table.data tbody,table.data tr,table.data td{display:block;width:100%}
+  table.data thead{display:none}
+  table.data{border:none;background:transparent;box-shadow:none;overflow:visible}
+  table.data tr{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;padding:8px 4px;box-shadow:var(--shadow)}
+  table.data td{border-bottom:none;padding:7px 16px}
+  table.data td::before{content:attr(data-label);display:block;font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.05em}
+  table.data tr.median-row{background:#EAF7F1}
+  td.price{font-size:19px}
+}
+
+.tool-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow);margin:8px 0 26px}
+.field{margin:0 0 18px}
+.field label{display:block;font-weight:700;font-size:14.5px;margin:0 0 6px}
+.field select,.field input{width:100%;max-width:420px;padding:12px 14px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.field .hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+.result-box{background:var(--pale);border:1px solid var(--line);border-radius:16px;padding:22px 26px;margin:20px 0 4px}
+.result-box .rnum{font-size:34px;font-weight:800;line-height:1.3;margin:2px 0}
+.result-box .rnum .unit{font-size:18px}
+.err{color:#B3261E;font-weight:700;margin:10px 0 0}
+</style>
+
+</head>
+<body>
+<body>
+<header class="site"><div class="wrap header-in">
+<a class="logo" href="/">トリミング相場データベース<small>TRIMMING PRICE DATABASE</small></a>
+<nav class="main">
+<a href="/#compare">区分別の相場</a>
+<a href="/#companies">掲載チェーン</a>
+<a href="/faq/">よくある質問</a>
+<a href="/about/">このサイトについて</a>
+<a class="btn sm" href="/#overview">相場を見る</a>
+</nav>
+</div></header>
+
+<main>
+<div class="wrap">
+<p class="crumb"><a href="/">トップ</a> ＞ ツール ＞ 年間トリミング費用計算</p>
+<div class="page-head">
+<p class="eyebrow">Tool</p><div class="bar"></div>
+<h1>年間トリミング費用計算</h1>
+<p class="lead">トリミングは犬のサイズ・毛質・頻度によって料金が変わります。ここでは、1回あたりの料金と年間利用頻度を入力いただくと、自動で年間費用と月平均費用を算出します。計算結果は、年間費用と月平均費用の2項目で表示され、それぞれの料金がどのように算出されたかを簡潔に説明します。1回料金の初期値には、当サイトが各社の公式料金から算出した中央値を入れています（出典：各社の公式サイト、2026-11-20確認）。実際の料金は店舗により異なる場合がありますので、必ず各社の公式サイトでご確認ください。</p>
+</div>
+
+<section class="narrow" style="padding-top:24px">
+<h2 class="sec" style="font-size:28px">1回料金と利用頻度を入力</h2>
+<div class="tool-box">
+<div class="field">
+<label for="ac-menu">サイズとコース（1回料金の目安を選ぶ）</label>
+<select id="ac-menu">
+<option value="tiny-shampoo">超小型犬・シャンプーコース（中央値 5,445円）</option>
+<option value="tiny-cut">超小型犬・カットコース（中央値 6,755円）</option>
+<option value="small-shampoo">小型犬・シャンプーコース（中央値 7,150円）</option>
+<option value="small-cut" selected>小型犬・カットコース（中央値 9,275円）</option>
+<option value="medium-shampoo">中型犬・シャンプーコース（中央値 7,450円）</option>
+<option value="medium-cut">中型犬・カットコース（中央値 8,900円）</option>
+<option value="large-shampoo">大型犬・シャンプーコース（中央値 12,210円）</option>
+<option value="large-cut">大型犬・カットコース（中央値 17,350円）</option>
+</select>
+<p class="hint">選ぶと、その区分の中央値が「1回料金」に入ります。実際の店舗の料金が分かる場合は、その金額に書き換えてください。</p>
+</div>
+<div class="field">
+<label for="ac-price">1回料金（円・税込）</label>
+<input id="ac-price" type="number" min="1" step="1" value="9275">
+</div>
+<div class="field">
+<label for="ac-freq">年間利用頻度（回／年）</label>
+<input id="ac-freq" type="number" min="1" step="1" value="6">
+<p class="hint">利用頻度は1以上の整数で入力してください（例：2か月に1回なら年6回）。</p>
+</div>
+<button class="btn" id="ac-btn" type="button">計算する</button>
+<p class="err" id="ac-err" hidden></p>
+<div class="result-box" id="ac-result" hidden>
+<p class="hc-label">年間費用（1回料金 × 年間利用頻度）</p>
+<p class="rnum grad-text"><span id="ac-annual">-</span><span class="unit">円</span></p>
+<p class="hc-label">月平均費用（年間費用 ÷ 12）</p>
+<p class="rnum"><span id="ac-monthly">-</span><span class="unit">円</span></p>
+<p class="hc-note" id="ac-detail"></p>
+</div>
+</div>
+
+<h3 style="font-size:20px;font-weight:800;margin:28px 0 10px">計算結果の解説</h3>
+<div class="prose">
+<p>年間費用は「1回料金 × 年間利用頻度」、月平均費用は「年間費用 ÷ 12」で算出しています（月平均は円未満を四捨五入）。ここで使う1回料金は基本料金（起点価格）です。毛玉処理・毛量調整・サイズ変更などの追加料金は含まれていないため、実際の支払額はこれより増える場合があります。追加料金の扱いは店舗ごとに異なるため、予約時に確認してください。</p>
+</div>
+
+<h2 class="sec" style="font-size:28px;margin-top:44px">サイズ・コース別の料金一覧</h2>
+<p class="sec-lead" style="margin-bottom:18px">計算に使っている中央値の内訳です。区分名を押すと、チェーン別の料金表（出典・確認日つき）を確認できます。代表犬種の料金を、そのサイズ全体の料金として表示することはしていません。</p>
+<table class="data"><thead><tr><th>区分</th><th>料金の範囲（税込・基本料金）</th><th>中央値</th><th>収録件数</th></tr></thead><tbody>
+<tr><td data-label="区分"><a href="/menus/tiny-shampoo/">超小型犬・シャンプーコース</a><span class="lbl">代表犬種：チワワ（ロングコート）</span></td><td data-label="料金の範囲（税込・基本料金）">5,200円〜5,800円</td><td class="price" data-label="中央値">5,445円</td><td data-label="収録件数">4件</td></tr>
+<tr><td data-label="区分"><a href="/menus/tiny-cut/">超小型犬・カットコース</a><span class="lbl">代表犬種：チワワ（ロングコート）</span></td><td data-label="料金の範囲（税込・基本料金）">6,300円〜7,150円</td><td class="price" data-label="中央値">6,755円</td><td data-label="収録件数">4件</td></tr>
+<tr><td data-label="区分"><a href="/menus/small-shampoo/">小型犬・シャンプーコース</a><span class="lbl">代表犬種：トイプードル</span></td><td data-label="料金の範囲（税込・基本料金）">6,800円〜7,300円</td><td class="price" data-label="中央値">7,150円</td><td data-label="収録件数">4件</td></tr>
+<tr><td data-label="区分"><a href="/menus/small-cut/">小型犬・カットコース</a><span class="lbl">代表犬種：トイプードル</span></td><td data-label="料金の範囲（税込・基本料金）">8,800円〜9,790円</td><td class="price" data-label="中央値">9,275円</td><td data-label="収録件数">4件</td></tr>
+<tr><td data-label="区分"><a href="/menus/medium-shampoo/">中型犬・シャンプーコース</a><span class="lbl">代表犬種：柴犬</span></td><td data-label="料金の範囲（税込・基本料金）">6,900円〜7,700円</td><td class="price" data-label="中央値">7,450円</td><td data-label="収録件数">4件</td></tr>
+<tr><td data-label="区分"><a href="/menus/medium-cut/">中型犬・カットコース</a><span class="lbl">代表犬種：柴犬</span></td><td data-label="料金の範囲（税込・基本料金）">8,800円〜9,000円</td><td class="price" data-label="中央値">8,900円</td><td data-label="収録件数">2件</td></tr>
+<tr><td data-label="区分"><a href="/menus/large-shampoo/">大型犬・シャンプーコース</a><span class="lbl">代表犬種：ゴールデンレトリバー</span></td><td data-label="料金の範囲（税込・基本料金）">11,400円〜13,400円</td><td class="price" data-label="中央値">12,210円</td><td data-label="収録件数">4件</td></tr>
+<tr><td data-label="区分"><a href="/menus/large-cut/">大型犬・カットコース</a><span class="lbl">代表犬種：ゴールデンレトリバー</span></td><td data-label="料金の範囲（税込・基本料金）">15,400円〜20,000円</td><td class="price" data-label="中央値">17,350円</td><td data-label="収録件数">4件</td></tr>
+</tbody></table>
+<p class="src">出典：各社の公式サイト（2026-11-20確認）。中央値は当サイトの収録データから算出したもので、件数が少ない区分（中型犬・カットコースは2件）では参考値としてご覧ください。料金は基本料金（起点価格）で、サイズ・毛量・被毛の状態により変わる場合があります。</p>
+
+<div class="note-box">
+<h3>ご利用にあたって</h3>
+<ul>
+<li>このツールは当サイト収録の公式料金をもとにした試算です。実際の料金は店舗・条件により異なります。</li>
+<li>毛玉・毛量・サイズ変更・オプション等の追加料金は計算に含まれていません。</li>
+<li>最新かつ正確な料金は、必ず各社の公式サイトでご確認ください。当サイトは予約の仲介を行っていません。</li>
+</ul>
+</div>
+<p style="margin:20px 0 0"><a class="more" href="/#compare">← 区分別の相場へ戻る</a></p>
+</section>
+</div>
+</main>
+
+<script>
+const D={"tiny-shampoo": {"med": 5445, "min": 5200, "max": 5800, "n": 4, "label": "超小型犬・シャンプーコース"}, "tiny-cut": {"med": 6755, "min": 6300, "max": 7150, "n": 4, "label": "超小型犬・カットコース"}, "small-shampoo": {"med": 7150, "min": 6800, "max": 7300, "n": 4, "label": "小型犬・シャンプーコース"}, "small-cut": {"med": 9275, "min": 8800, "max": 9790, "n": 4, "label": "小型犬・カットコース"}, "medium-shampoo": {"med": 7450, "min": 6900, "max": 7700, "n": 4, "label": "中型犬・シャンプーコース"}, "medium-cut": {"med": 8900, "min": 8800, "max": 9000, "n": 2, "label": "中型犬・カットコース"}, "large-shampoo": {"med": 12210, "min": 11400, "max": 13400, "n": 4, "label": "大型犬・シャンプーコース"}, "large-cut": {"med": 17350, "min": 15400, "max": 20000, "n": 4, "label": "大型犬・カットコース"}};
+const fmt=function(n){return n.toLocaleString("ja-JP");};
+const menuEl=document.getElementById("ac-menu"),priceEl=document.getElementById("ac-price"),freqEl=document.getElementById("ac-freq");
+menuEl.addEventListener("change",function(){priceEl.value=D[menuEl.value].med;calc();});
+function calc(){
+  const err=document.getElementById("ac-err"),box=document.getElementById("ac-result");
+  const price=Number(priceEl.value),freq=Number(freqEl.value);
+  err.hidden=true;box.hidden=true;
+  if(!price||price<=0){err.textContent="1回料金は1円以上の数値で入力してください。";err.hidden=false;return;}
+  if(!Number.isInteger(freq)||freq<=0){err.textContent="利用頻度は1以上の整数で入力してください。";err.hidden=false;return;}
+  const annual=price*freq,monthly=Math.round(annual/12);
+  document.getElementById("ac-annual").textContent=fmt(annual);
+  document.getElementById("ac-monthly").textContent=fmt(monthly);
+  const d=D[menuEl.value];
+  document.getElementById("ac-detail").textContent="内訳：1回 "+fmt(price)+"円 × 年"+freq+"回 ＝ 年間 "+fmt(annual)+"円／月平均 "+fmt(monthly)+"円。選択中の区分「"+d.label+"」の中央値は "+fmt(d.med)+"円（範囲 "+fmt(d.min)+"円〜"+fmt(d.max)+"円・収録"+d.n+"件）です。";
+  box.hidden=false;
+}
+document.getElementById("ac-btn").addEventListener("click",calc);
+priceEl.addEventListener("input",calc);freqEl.addEventListener("input",calc);
+calc();
+</script>
+
+<footer class="site"><div class="wrap">
+<div class="fnav">
+<a href="/">トップ</a><a href="/#compare">区分別の相場</a><a href="/#companies">掲載チェーン・店舗</a><a href="/faq/">よくある質問</a><a href="/about/">このサイトについて・データの集め方</a>
+</div>
+<p>運営：トリミング相場データベース運営事務局</p>
+<p>当サイトの料金は、各社の公式サイトに掲載された料金（2026-11-20確認）を出典つきで収録したものです。料金は基本料金（起点価格）で、サイズ・毛量・被毛の状態により変わる場合があります。最新かつ正確な料金は、必ず各社の公式サイトでご確認ください。当サイトは予約の仲介を行っていません。</p>
+<p>© 2026 トリミング相場データベース運営事務局</p>
+</div></footer>
+</body>
+</html>

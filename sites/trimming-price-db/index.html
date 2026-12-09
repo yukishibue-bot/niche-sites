@@ -19,8 +19,8 @@
 <meta property="og:site_name" content="トリミング相場データベース">
 <meta property="og:title" content="トリミング相場データベース｜公式料金から算出したトリミング相場">
 <meta property="og:description" content="ペットサロンのトリミング料金相場を、ペットサロン・ペットショップチェーン各社の公式サイトに掲載された料金（税込・基本料金）だけから集計したデータベースです。サイズ・代表犬種とコース（シャンプー／カット）別の中央値を、出典と確認日つきで公開しています。">
-<meta property="og:url" content="https://trimming-price-db.vercel.app/">
-<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://trimming-price-db.vercel.app/"><meta property="og:image" content="https://trimming-price-db.vercel.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://trimming-price-db.vercel.app/og.jpg">
 <meta name="theme-color" content="#0D1210">
 <style>
 :root{
@@ -205,27 +205,182 @@ section.narrow{padding:40px 0 88px}
 </div>
 </div></div>
 
-
+<style>
+#fee-check .tool-card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:28px}
+#fee-check .tool-step{font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--accent-ink);margin:22px 0 10px}
+#fee-check .tool-step:first-of-type{margin-top:0}
+#fee-check .tm-select{width:100%;max-width:440px;padding:12px 14px;border:1.5px solid #D8E0DA;border-radius:12px;
+  font-size:15px;font-weight:700;color:var(--ink);background:#fff;cursor:pointer}
+#fee-check .tm-select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#fee-check .tm-opts{display:flex;flex-wrap:wrap;gap:10px}
+#fee-check .tm-opt input{position:absolute;opacity:0;pointer-events:none}
+#fee-check .tm-opt span{display:inline-block;padding:10px 18px;border:1.5px solid #D8E0DA;border-radius:999px;
+  font-size:14.5px;font-weight:700;color:var(--ink);cursor:pointer;background:#fff;transition:border-color .2s,background .2s}
+#fee-check .tm-opt input:checked+span{background:var(--grad);border-color:transparent;color:#fff}
+#fee-check .tm-opt input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+#fee-check .tm-result{margin-top:26px;background:#EAF7F1;border:1px solid #CDE8DA;border-radius:16px;padding:24px 26px}
+#fee-check .tm-result .tm-label{font-size:12.5px;font-weight:800;letter-spacing:.1em;color:var(--accent-ink);margin:0 0 6px}
+#fee-check .tm-result .tm-amount{font-size:clamp(32px,4.4vw,44px);font-weight:800;letter-spacing:-0.02em;line-height:1.2;margin:0;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+#fee-check .tm-result .tm-amount small{font-size:.5em;-webkit-text-fill-color:var(--muted)}
+#fee-check .tm-result .tm-range{font-size:14px;color:var(--muted);margin:8px 0 0}
+#fee-check .tm-result .tm-note{font-size:14px;color:var(--ink);margin:10px 0 0}
+#fee-check .tm-result .tm-breed-note{font-size:14px;color:#3B423E;margin:8px 0 0}
+#fee-check .tm-result .tm-link{font-size:14px;font-weight:700;margin:12px 0 0}
+#fee-check .tm-foot{font-size:13.5px;color:var(--muted);margin:14px 0 0;line-height:1.7}
+@media (max-width:720px){
+  #fee-check .tool-card{padding:22px 18px}
+  #fee-check .tm-select{max-width:none}
+}
+</style>
 <section id="fee-check"><div class="wrap">
-<h2>料金目安ツール｜サイズとコースで調べる</h2>
-<p>うちの子のトリミング、いくらが妥当？ サイズとコースを選ぶと収録料金の目安と年間費用を表示します。毛玉・毛量などの追加料金は含みません。</p>
-<div style="border:1px solid #e5e0d8;border-radius:12px;padding:20px;margin:16px 0;background:#fff">
-<label>サイズとコース <select id="fc-menu"><option value="small-cut">小型犬・カットコース</option><option value="small-shampoo">小型犬・シャンプーコース</option><option value="tiny-cut">超小型犬・カットコース</option><option value="tiny-shampoo">超小型犬・シャンプーコース</option><option value="medium-shampoo">中型犬・シャンプーコース</option><option value="medium-cut">中型犬・カットコース</option><option value="large-shampoo">大型犬・シャンプーコース</option><option value="large-cut">大型犬・カットコース</option></select></label><br>
-<label>利用頻度 <select id="fc-freq"><option value="12">月1回（年12回）</option><option value="6">2か月に1回（年6回）</option><option value="4">3か月に1回（年4回）</option></select></label>
-<p id="fc-result" style="font-weight:700;font-size:1.15em;margin-top:14px">条件を選ぶと目安を表示します。</p>
-<p style="font-size:.85em;color:#666">※このサイトに収録した公式公表料金から算出した目安です。実際の料金は条件・見積もりで変わります。出典と確認日は各料金表をご覧ください。</p>
+<div class="sec-head"><p class="eyebrow">FEE CHECK</p><div class="bar"></div><h2>うちの子のトリミング、<br>いくらが妥当？</h2><p class="sec-lead" style="margin-left:auto;margin-right:auto;text-align:center">人気犬種別の最新料金相場をチェック。犬種・サイズ・メニューを選ぶだけ。公式に公表された料金から算出した相場を、その場で表示します。</p></div>
+<div class="tool-card">
+<p class="tool-step">STEP 1 ― 犬種を選ぶ</p>
+<select class="tm-select" id="tm-breed" aria-label="犬種">
+<optgroup label="超小型犬">
+<option value="chihuahua-long" data-size="tiny">チワワ（ロング）</option>
+<option value="dachshund-long" data-size="tiny">ダックス（ロング）</option>
+<option value="french-bulldog" data-size="tiny">フレンチブルドッグ</option>
+</optgroup>
+<optgroup label="小型犬">
+<option value="toy-poodle" data-size="small" selected>トイプードル</option>
+<option value="miniature-schnauzer" data-size="small">ミニチュアシュナウザー</option>
+</optgroup>
+<optgroup label="中型犬">
+<option value="shiba" data-size="medium">柴犬</option>
+<option value="corgi" data-size="medium">コーギー</option>
+<option value="beagle" data-size="medium">ビーグル</option>
+</optgroup>
+<optgroup label="大型犬">
+<option value="golden" data-size="large">ゴールデンレトリバー</option>
+<option value="borzoi" data-size="large">ボルゾイ</option>
+<option value="akita" data-size="large">秋田犬</option>
+</optgroup>
+</select>
+<p class="tool-step">STEP 2 ― サイズを選ぶ</p>
+<div class="tm-opts" role="radiogroup" aria-label="サイズ">
+<label class="tm-opt"><input type="radio" name="tm-size" value="tiny"><span>超小型犬</span></label>
+<label class="tm-opt"><input type="radio" name="tm-size" value="small" checked><span>小型犬</span></label>
+<label class="tm-opt"><input type="radio" name="tm-size" value="medium"><span>中型犬</span></label>
+<label class="tm-opt"><input type="radio" name="tm-size" value="large"><span>大型犬</span></label>
 </div>
-<script>
-const D={"small-cut": {"min": 8800, "max": 9790, "med": 9275, "n": 4}, "small-shampoo": {"min": 6800, "max": 7300, "med": 7150, "n": 4}, "tiny-cut": {"min": 6300, "max": 7150, "med": 6755, "n": 4}, "tiny-shampoo": {"min": 5200, "max": 5800, "med": 5445, "n": 4}, "medium-shampoo": {"min": 6900, "max": 7700, "med": 7450, "n": 4}, "medium-cut": {"min": 8800, "max": 9000, "med": 8900, "n": 2}, "large-shampoo": {"min": 11400, "max": 13400, "med": 12210, "n": 4}, "large-cut": {"min": 15400, "max": 20000, "med": 17350, "n": 4}};function fc(){const d=D[document.getElementById("fc-menu").value];const f=+document.getElementById("fc-freq").value;document.getElementById("fc-result").textContent="料金目安： 1回 "+d.min.toLocaleString()+"円〜"+d.max.toLocaleString()+"円（中央値 "+d.med.toLocaleString()+"円／収録"+d.n+"件）／年間目安 "+(d.med*f).toLocaleString()+"円（中央値×年"+f+"回）";}
-document.getElementById("fc-menu").addEventListener("change",fc);document.getElementById("fc-freq").addEventListener("change",fc);fc();
-</script>
+<p class="tool-step">STEP 3 ― メニューを選ぶ</p>
+<div class="tm-opts" role="radiogroup" aria-label="メニュー">
+<label class="tm-opt"><input type="radio" name="tm-menu" value="shampoo"><span>シャンプーコース</span></label>
+<label class="tm-opt"><input type="radio" name="tm-menu" value="cut" checked><span>カットコース</span></label>
+</div>
+<div class="tm-result" aria-live="polite">
+<p class="tm-label" id="tm-result-label">トイプードル・小型犬・カットコースの相場</p>
+<p class="tm-amount" id="tm-result-amount">9,275<small>円</small></p>
+<p class="tm-range" id="tm-result-range">収録4件の価格帯：最安 8,800円 〜 9,790円</p>
+<p class="tm-note" id="tm-result-note">中央値／収録4件・税込・基本料金（起点価格）</p>
+<p class="tm-breed-note" id="tm-result-breed-note">小型犬の代表犬種です。トリミングで最も利用の多い組み合わせのため、当サイトの代表区分としています。毛玉・もつれ取りは追加料金の対象とされる場合があります（例：ワンラブの毛玉・抜け毛処理 1,100円〜）。</p>
+<p class="tm-link"><a id="tm-result-link" href="/menus/small-cut/">小型犬・カットコースの料金内訳を見る</a></p>
+</div>
+<p class="tm-foot">※ 金額は、各社の公式サイトに公表された料金（税込・基本料金）から算出した中央値・価格帯です（料金の確認日：2026-11-20）。犬種は各チェーンの料金区分で代表犬種と同区分のものを選んでいます。区分ごとの内訳は各メニューのページをご覧ください。</p>
+</div>
 </div></section>
+<script>
+(function(){
+  /* 出典：当サイト トップページ「区分別の、トリミング相場の全体像」の8表（確認日 2026-11-20）。
+     中央値・価格帯は各サイズ×メニューの収録チェーン料金（税込・基本料金）から算出。
+     犬種とサイズの対応は各表のチェーン料金区分による（ペッツワンの区分表記を根拠とする）。
+     クイックメニューに関する収録データは当サイトにないため、注釈には含めていない。 */
+  var DATA = {
+    tiny:   {label:"超小型犬", shampoo:{v:"5,445", c:4, range:"5,200円 〜 5,800円", n:"中央値／収録4件・税込・基本料金（起点価格）"},
+             cut:{v:"6,755", c:4, range:"6,300円 〜 7,150円", n:"中央値／収録4件・税込・基本料金（起点価格）"}},
+    small:  {label:"小型犬", shampoo:{v:"7,150", c:4, range:"6,800円 〜 7,300円", n:"中央値／収録4件・税込・基本料金（起点価格）"},
+             cut:{v:"9,275", c:4, range:"8,800円 〜 9,790円", n:"中央値／収録4件・税込・基本料金（起点価格）"}},
+    medium: {label:"中型犬", shampoo:{v:"7,450", c:4, range:"6,900円 〜 7,700円", n:"中央値／収録4件・税込・基本料金（起点価格）"},
+             cut:{v:"8,900", c:2, range:"8,800円 〜 9,000円", n:"参考値（中央値）／収録2件・税込・基本料金（起点価格）"}},
+    large:  {label:"大型犬", shampoo:{v:"12,210", c:4, range:"11,400円 〜 13,400円", n:"中央値／収録4件・税込・基本料金（起点価格）"},
+             cut:{v:"17,350", c:4, range:"15,400円 〜 20,000円", n:"中央値／収録4件・税込・基本料金（起点価格）"}}
+  };
+  var SIZE_LABEL = {tiny:"超小型犬", small:"小型犬", medium:"中型犬", large:"大型犬"};
+  var MENU_LABEL = {shampoo:"シャンプーコース", cut:"カットコース"};
+  var REPRESENTATIVE = {tiny:"chihuahua-long", small:"toy-poodle", medium:"shiba", large:"golden"};
+  /* 犬種ごとの特記事項。出典は当サイトのFAQ・各メニューページのリード文・単品メニュー表。
+     毛玉の注釈は、FAQ「毛玉・もつれ取りは追加料金の対象」と単品表のワンラブ「毛玉・抜け毛処理 1,100円〜」による。 */
+  var BREEDS = {
+    "chihuahua-long": {label:"チワワ（ロング）", size:"tiny",
+      note:"超小型犬の代表犬種です。スムースコート（短毛）の犬種はカットコース自体がないチェーンが多く、シャンプーコースもやや安い設定が一般的です。"},
+    "dachshund-long": {label:"ダックス（ロング）", size:"tiny",
+      note:"ペッツワンの料金区分ではチワワ（ロング）と同じ超小型犬の区分です。同じ区分の相場を表示しています。毛玉・もつれ取りは追加料金の対象とされる場合があります（例：ワンラブの毛玉・抜け毛処理 1,100円〜）。"},
+    "french-bulldog": {label:"フレンチブルドッグ", size:"tiny",
+      note:"ペッツワンの料金区分ではチワワ（ロング）と同じ超小型犬の区分です。同じ区分の相場を表示しています。"},
+    "toy-poodle": {label:"トイプードル", size:"small",
+      note:"小型犬の代表犬種です。トリミングで最も利用の多い組み合わせのため、当サイトの代表区分としています。毛玉・もつれ取りは追加料金の対象とされる場合があります（例：ワンラブの毛玉・抜け毛処理 1,100円〜）。"},
+    "miniature-schnauzer": {label:"ミニチュアシュナウザー", size:"small",
+      note:"ペッツワンの料金区分ではトイプードルと同じ小型犬の区分です。同じ区分の相場を表示しています。毛玉・もつれ取りは追加料金の対象とされる場合があります（例：ワンラブの毛玉・抜け毛処理 1,100円〜）。"},
+    "shiba": {label:"柴犬", size:"medium",
+      shampoo:"柴犬は抜け毛のケアが中心の犬種です。シャンプーコースの中央値は収録4件から算出しています。",
+      cut:"柴犬のカットコース料金を公表しているのは収録4社中2社です。件数が少ないため参考値としてご覧ください。柴犬は抜け毛のケアが中心で、全身カットの対象外とするサロンが多い犬種です。"},
+    "corgi": {label:"コーギー", size:"medium",
+      note:"柴犬と同じ中型犬の区分の相場を表示しています。コーギーやビーグルなど、犬種により料金グループが異なるチェーンもあります。"},
+    "beagle": {label:"ビーグル", size:"medium",
+      note:"柴犬と同じ中型犬の区分の相場を表示しています。コーギーやビーグルなど、犬種により料金グループが異なるチェーンもあります。"},
+    "golden": {label:"ゴールデンレトリバー", size:"large",
+      note:"大型犬の代表犬種です。体格と毛量の影響が大きく、チェーン間の幅も広い区分です。毛玉・もつれ取りは追加料金の対象とされる場合があります（例：ワンラブの毛玉・抜け毛処理 1,100円〜）。"},
+    "borzoi": {label:"ボルゾイ", size:"large",
+      note:"ペッツワンの料金区分ではゴールデンレトリバーと同じ大型犬の区分です。同じ区分の相場を表示しています。毛玉・もつれ取りは追加料金の対象とされる場合があります（例：ワンラブの毛玉・抜け毛処理 1,100円〜）。"},
+    "akita": {label:"秋田犬", size:"large",
+      note:"ペッツワンの料金区分ではゴールデンレトリバーと同じ大型犬の区分です。同じ区分の相場を表示しています。"}
+  };
+  var breedSel = document.getElementById("tm-breed");
+  function current(name){ var el=document.querySelector('input[name="'+name+'"]:checked'); return el?el.value:null; }
+  function setSizeRadio(size){
+    var els=document.querySelectorAll('input[name="tm-size"]');
+    for(var i=0;i<els.length;i++){ els[i].checked = (els[i].value===size); }
+  }
+  function breedNote(breed, menu){
+    var b=BREEDS[breed];
+    if(!b) return "";
+    if(typeof b.note==="string") return b.note;
+    return b[menu] || "";
+  }
+  function render(){
+    var breed=breedSel.value, size=current("tm-size"), menu=current("tm-menu");
+    if(!breed||!size||!menu) return;
+    var b=BREEDS[breed];
+    if(b && b.size!==size){ size=b.size; setSizeRadio(size); }
+    var d=DATA[size][menu];
+    document.getElementById("tm-result-label").textContent =
+      b.label + "・" + SIZE_LABEL[size] + "・" + MENU_LABEL[menu] + "の相場";
+    document.getElementById("tm-result-amount").innerHTML = d.v + "<small>円</small>";
+    document.getElementById("tm-result-range").textContent =
+      "収録" + d.c + "件の価格帯：最安 " + d.range;
+    document.getElementById("tm-result-note").textContent = d.n;
+    document.getElementById("tm-result-breed-note").textContent = breedNote(breed, menu);
+    var link=document.getElementById("tm-result-link");
+    link.href="/menus/"+size+"-"+menu+"/";
+    link.textContent=SIZE_LABEL[size]+"・"+MENU_LABEL[menu]+"の料金内訳を見る";
+  }
+  breedSel.addEventListener("change", function(){
+    var b=BREEDS[breedSel.value];
+    if(b) setSizeRadio(b.size);
+    render();
+  });
+  var sizeInputs=document.querySelectorAll('input[name="tm-size"]');
+  for(var i=0;i<sizeInputs.length;i++){
+    sizeInputs[i].addEventListener("change", function(){
+      var size=current("tm-size"), breed=breedSel.value;
+      if(BREEDS[breed] && BREEDS[breed].size!==size){ breedSel.value=REPRESENTATIVE[size]; }
+      render();
+    });
+  }
+  var menuInputs=document.querySelectorAll('input[name="tm-menu"]');
+  for(var j=0;j<menuInputs.length;j++){ menuInputs[j].addEventListener("change", render); }
+  render();
+})();
+</script>
 
 <section id="overview"><div class="wrap">
 <p class="eyebrow">Overview</p><div class="bar"></div>
 <h2 class="sec">区分別の、<span class="grad-text">トリミング相場</span>の全体像</h2>
 <p class="sec-lead">収録した公式料金（すべて税込・基本料金）から、区分ごとに中央値を算出しました。トリミング料金は犬種で決まるため、各区分は代表犬種の料金で統一しています。中央値は、極端に高い・安い料金に引っ張られにくい代表値です。</p>
 <div class="cards"><div class="card featured"><span class="badge">代表区分</span><h3>小型犬・カットコース</h3><p class="sub">1回あたりの中央値（収録4件）</p><p class="bignum grad-text">9,275<span class="unit">円</span></p><p class="range">最安 8,800円 〜 最高 9,790円</p><p style="margin:14px 0 0"><a class="more" href="/menus/small-cut/">内訳を見る →</a></p></div><div class="card"><h3>小型犬・シャンプーコース</h3><p class="sub">1回あたりの中央値（収録4件）</p><p class="bignum grad-text">7,150<span class="unit">円</span></p><p class="range">最安 6,800円 〜 最高 7,300円</p><p style="margin:14px 0 0"><a class="more" href="/menus/small-shampoo/">内訳を見る →</a></p></div><div class="card"><h3>超小型犬・カットコース</h3><p class="sub">1回あたりの中央値（収録4件）</p><p class="bignum grad-text">6,755<span class="unit">円</span></p><p class="range">最安 6,300円 〜 最高 7,150円</p><p style="margin:14px 0 0"><a class="more" href="/menus/tiny-cut/">内訳を見る →</a></p></div><div class="card"><h3>超小型犬・シャンプーコース</h3><p class="sub">1回あたりの中央値（収録4件）</p><p class="bignum grad-text">5,445<span class="unit">円</span></p><p class="range">最安 5,200円 〜 最高 5,800円</p><p style="margin:14px 0 0"><a class="more" href="/menus/tiny-shampoo/">内訳を見る →</a></p></div><div class="card"><h3>中型犬・シャンプーコース</h3><p class="sub">1回あたりの中央値（収録4件）</p><p class="bignum grad-text">7,450<span class="unit">円</span></p><p class="range">最安 6,900円 〜 最高 7,700円</p><p style="margin:14px 0 0"><a class="more" href="/menus/medium-shampoo/">内訳を見る →</a></p></div><div class="card"><h3>中型犬・カットコース</h3><p class="sub">1回あたりの中央値（収録2件）</p><p class="bignum grad-text">8,900<span class="unit">円</span></p><p class="range">最安 8,800円 〜 最高 9,000円</p><p style="margin:14px 0 0"><a class="more" href="/menus/medium-cut/">内訳を見る →</a></p></div><div class="card"><h3>大型犬・シャンプーコース</h3><p class="sub">1回あたりの中央値（収録4件）</p><p class="bignum grad-text">12,210<span class="unit">円</span></p><p class="range">最安 11,400円 〜 最高 13,400円</p><p style="margin:14px 0 0"><a class="more" href="/menus/large-shampoo/">内訳を見る →</a></p></div><div class="card"><h3>大型犬・カットコース</h3><p class="sub">1回あたりの中央値（収録4件）</p><p class="bignum grad-text">17,350<span class="unit">円</span></p><p class="range">最安 15,400円 〜 最高 20,000円</p><p style="margin:14px 0 0"><a class="more" href="/menus/large-cut/">内訳を見る →</a></p></div></div>
+<p class="src">各区分の収録件数：小型犬カット4件・シャンプー4件、超小型犬カット4件・シャンプー4件、中型犬シャンプー4件・カット2件、大型犬シャンプー4件・カット4件。中型犬カットは収録2件のため、中央値8,900円は参考値としてご覧ください。柴犬のカットコース料金を公表しているのは収録4社中2社（ペッツワン・ひごペット）です。</p>
 </div></section>
 
 <section class="pale" id="compare"><div class="wrap">
@@ -234,6 +389,22 @@ document.getElementById("fc-menu").addEventListener("change",fc);document.getEle
 <p class="sec-lead">同じ犬種・コースでも、コースに含まれるケアの内容や店舗の形態で料金は変わります。公式料金表に掲載がない場合は「公表なし」とし、推測で埋めることはしません。</p>
 <div class="tbl-block" id="menu-small-cut"><h3>小型犬・カットコースの料金比較</h3><p class="tbl-note">小型犬の代表犬種トイプードルのカットコース（シャンプー＋全身カット）料金です。トリミングで最も利用の多い組み合わせのため、当サイトの代表区分としています。</p><table class="data"><thead><tr><th>チェーン・店舗</th><th>基準犬種・コース</th><th>料金（税込・基本料金）</th></tr></thead><tbody><tr><td data-label="チェーン・店舗"><a href="/companies/higopet/">ひごペットフレンドリー（イオンモール橿原ウエストビレッジ店）</a><span class="lbl">ペットショップ併設サロン</span></td><td data-label="基準犬種・コース">トイプードル／カットフルコース</td><td class="price" data-label="料金（税込・基本料金）">8,800円〜</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/petsone/">ペッツワン（エステカーサ西友平塚店）</a><span class="lbl">ホームセンター併設サロン</span></td><td data-label="基準犬種・コース">トイプードル・ミニチュアシュナウザー区分／カットコース</td><td class="price" data-label="料金（税込・基本料金）">9,200円〜</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/petforest/">ペットフォレスト（上尾店）</a><span class="lbl">ペットショップ併設サロン</span></td><td data-label="基準犬種・コース">トイプードル（〜5kg）／トリミングコース</td><td class="price" data-label="料金（税込・基本料金）">9,350円〜</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/onelove/">ワンラブ（ディスワン小牧岩崎店）</a><span class="lbl">ペットショップ併設サロン</span></td><td data-label="基準犬種・コース">トイプードル／カットコース</td><td class="price" data-label="料金（税込・基本料金）">9,790円〜</td></tr><tr class="median-row"><td data-label="チェーン・店舗">中央値（収録4件）</td><td data-label="基準犬種・コース">最安 8,800円 〜 最高 9,790円</td><td class="price" data-label="中央値">9,275円</td></tr></tbody></table><p class="src">出典：各社の公式サイト（2026-11-20確認）。料金はすべて税込・基本料金（起点価格）です。</p></div><div class="tbl-block" id="menu-small-shampoo"><h3>小型犬・シャンプーコースの料金比較</h3><p class="tbl-note">小型犬の代表犬種トイプードルのシャンプーコース料金です。多くのチェーンで爪切り・耳掃除・足裏処理・肛門腺絞りなどの基本ケアが含まれます。</p><table class="data"><thead><tr><th>チェーン・店舗</th><th>基準犬種・コース</th><th>料金（税込・基本料金）</th></tr></thead><tbody><tr><td data-label="チェーン・店舗"><a href="/companies/higopet/">ひごペットフレンドリー（イオンモール橿原ウエストビレッジ店）</a><span class="lbl">ペットショップ併設サロン</span></td><td data-label="基準犬種・コース">トイプードル／シャンプーフルコース</td><td class="price" data-label="料金（税込・基本料金）">6,800円〜</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/petforest/">ペットフォレスト（上尾店）</a><span class="lbl">ペットショップ併設サロン</span></td><td data-label="基準犬種・コース">トイプードル（〜5kg）／グルーミングコース</td><td class="price" data-label="料金（税込・基本料金）">7,150円〜</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/onelove/">ワンラブ（ディスワン小牧岩崎店）</a><span class="lbl">ペットショップ併設サロン</span></td><td data-label="基準犬種・コース">トイプードル／シャンプーコース</td><td class="price" data-label="料金（税込・基本料金）">7,150円〜</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/petsone/">ペッツワン（エステカーサ西友平塚店）</a><span class="lbl">ホームセンター併設サロン</span></td><td data-label="基準犬種・コース">トイプードル・ミニチュアシュナウザー区分／シャンプーコース</td><td class="price" data-label="料金（税込・基本料金）">7,300円〜</td></tr><tr class="median-row"><td data-label="チェーン・店舗">中央値（収録4件）</td><td data-label="基準犬種・コース">最安 6,800円 〜 最高 7,300円</td><td class="price" data-label="中央値">7,150円</td></tr></tbody></table><p class="src">出典：各社の公式サイト（2026-11-20確認）。料金はすべて税込・基本料金（起点価格）です。</p></div><div class="tbl-block" id="menu-tiny-cut"><h3>超小型犬・カットコースの料金比較</h3><p class="tbl-note">超小型犬の代表犬種チワワ（ロングコート）のカットコース料金です。</p><table class="data"><thead><tr><th>チェーン・店舗</th><th>基準犬種・コース</th><th>料金（税込・基本料金）</th></tr></thead><tbody><tr><td data-label="チェーン・店舗"><a href="/companies/petsone/">ペッツワン（エステカーサ西友平塚店）</a><span class="lbl">ホームセンター併設サロン</span></td><td data-label="基準犬種・コース">チワワ（ロング）・ダックス（ロング）・フレンチブルドッグ区分／カットコース</td><td class="price" data-label="料金（税込・基本料金）">6,300円〜</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/onelove/">ワンラブ（ディスワン小牧岩崎店）</a><span class="lbl">ペットショップ併設サロン</span></td><td data-label="基準犬種・コース">チワワ（ロング）／カットコース</td><td class="price" data-label="料金（税込・基本料金）">6,710円〜</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/higopet/">ひごペットフレンドリー（イオンモール橿原ウエストビレッジ店）</a><span class="lbl">ペットショップ併設サロン</span></td><td data-label="基準犬種・コース">チワワ（ロング）／カットフルコース</td><td class="price" data-label="料金（税込・基本料金）">6,800円〜</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/petforest/">ペットフォレスト（上尾店）</a><span class="lbl">ペットショップ併設サロン</span></td><td data-label="基準犬種・コース">チワワ（ロング・〜3kg）／トリミングコース</td><td class="price" data-label="料金（税込・基本料金）">7,150円〜</td></tr><tr class="median-row"><td data-label="チェーン・店舗">中央値（収録4件）</td><td data-label="基準犬種・コース">最安 6,300円 〜 最高 7,150円</td><td class="price" data-label="中央値">6,755円</td></tr></tbody></table><p class="src">出典：各社の公式サイト（2026-11-20確認）。料金はすべて税込・基本料金（起点価格）です。</p></div><div class="tbl-block" id="menu-tiny-shampoo"><h3>超小型犬・シャンプーコースの料金比較</h3><p class="tbl-note">超小型犬の代表犬種チワワ（ロングコート）のシャンプーコース料金です。スムースコート（短毛）の犬種はカットコース自体がないチェーンが多く、シャンプーコースもやや安い設定が一般的です。</p><table class="data"><thead><tr><th>チェーン・店舗</th><th>基準犬種・コース</th><th>料金（税込・基本料金）</th></tr></thead><tbody><tr><td data-label="チェーン・店舗"><a href="/companies/petsone/">ペッツワン（エステカーサ西友平塚店）</a><span class="lbl">ホームセンター併設サロン</span></td><td data-label="基準犬種・コース">チワワ（ロング）・ダックス（ロング）・フレンチブルドッグ区分／シャンプーコース</td><td class="price" data-label="料金（税込・基本料金）">5,200円〜</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/onelove/">ワンラブ（ディスワン小牧岩崎店）</a><span class="lbl">ペットショップ併設サロン</span></td><td data-label="基準犬種・コース">チワワ（ロング）／シャンプーコース</td><td class="price" data-label="料金（税込・基本料金）">5,390円〜</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/petforest/">ペットフォレスト（上尾店）</a><span class="lbl">ペットショップ併設サロン</span></td><td data-label="基準犬種・コース">チワワ（ロング・〜3kg）／グルーミングコース</td><td class="price" data-label="料金（税込・基本料金）">5,500円〜</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/higopet/">ひごペットフレンドリー（イオンモール橿原ウエストビレッジ店）</a><span class="lbl">ペットショップ併設サロン</span></td><td data-label="基準犬種・コース">チワワ（ロング）／シャンプーフルコース</td><td class="price" data-label="料金（税込・基本料金）">5,800円〜</td></tr><tr class="median-row"><td data-label="チェーン・店舗">中央値（収録4件）</td><td data-label="基準犬種・コース">最安 5,200円 〜 最高 5,800円</td><td class="price" data-label="中央値">5,445円</td></tr></tbody></table><p class="src">出典：各社の公式サイト（2026-11-20確認）。料金はすべて税込・基本料金（起点価格）です。</p></div><div class="tbl-block" id="menu-medium-shampoo"><h3>中型犬・シャンプーコースの料金比較</h3><p class="tbl-note">中型犬の代表犬種・柴犬のシャンプーコース料金です。</p><table class="data"><thead><tr><th>チェーン・店舗</th><th>基準犬種・コース</th><th>料金（税込・基本料金）</th></tr></thead><tbody><tr><td data-label="チェーン・店舗"><a href="/companies/petsone/">ペッツワン（エステカーサ西友平塚店）</a><span class="lbl">ホームセンター併設サロン</span></td><td data-label="基準犬種・コース">柴犬・コーギー・ビーグル区分／シャンプーコース</td><td class="price" data-label="料金（税込・基本料金）">6,900円〜</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/higopet/">ひごペットフレンドリー（イオンモール橿原ウエストビレッジ店）</a><span class="lbl">ペットショップ併設サロン</span></td><td data-label="基準犬種・コース">柴犬／シャンプーフルコース</td><td class="price" data-label="料金（税込・基本料金）">7,200円〜</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/petforest/">ペットフォレスト（上尾店）</a><span class="lbl">ペットショップ併設サロン</span></td><td data-label="基準犬種・コース">柴犬（〜10kg）／グルーミングコース</td><td class="price" data-label="料金（税込・基本料金）">7,700円〜</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/onelove/">ワンラブ（ディスワン小牧岩崎店）</a><span class="lbl">ペットショップ併設サロン</span></td><td data-label="基準犬種・コース">柴犬／シャンプーコース</td><td class="price" data-label="料金（税込・基本料金）">7,700円〜</td></tr><tr class="median-row"><td data-label="チェーン・店舗">中央値（収録4件）</td><td data-label="基準犬種・コース">最安 6,900円 〜 最高 7,700円</td><td class="price" data-label="中央値">7,450円</td></tr></tbody></table><p class="src">出典：各社の公式サイト（2026-11-20確認）。料金はすべて税込・基本料金（起点価格）です。</p></div><div class="tbl-block" id="menu-medium-cut"><h3>中型犬・カットコースの料金比較</h3><p class="tbl-note">中型犬の代表犬種・柴犬のカットコース料金です。柴犬は全身カットの対象外とするチェーンが多く、料金を公表しているのは収録4社中2社でした。件数が少ないため参考値としてご覧ください。</p><table class="data"><thead><tr><th>チェーン・店舗</th><th>基準犬種・コース</th><th>料金（税込・基本料金）</th></tr></thead><tbody><tr><td data-label="チェーン・店舗"><a href="/companies/petsone/">ペッツワン（エステカーサ西友平塚店）</a><span class="lbl">ホームセンター併設サロン</span></td><td data-label="基準犬種・コース">柴犬・コーギー・ビーグル区分／カットコース</td><td class="price" data-label="料金（税込・基本料金）">8,800円〜</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/higopet/">ひごペットフレンドリー（イオンモール橿原ウエストビレッジ店）</a><span class="lbl">ペットショップ併設サロン</span></td><td data-label="基準犬種・コース">柴犬／カットフルコース</td><td class="price" data-label="料金（税込・基本料金）">9,000円〜</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/petforest/">ペットフォレスト（上尾店）</a><span class="lbl">ペットショップ併設サロン</span></td><td data-label="基準犬種・コース">—</td><td data-label="料金（税込・基本料金）"><span class="none">公表なし</span></td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/onelove/">ワンラブ（ディスワン小牧岩崎店）</a><span class="lbl">ペットショップ併設サロン</span></td><td data-label="基準犬種・コース">—</td><td data-label="料金（税込・基本料金）"><span class="none">公表なし</span></td></tr><tr class="median-row"><td data-label="チェーン・店舗">中央値（収録2件）</td><td data-label="基準犬種・コース">最安 8,800円 〜 最高 9,000円</td><td class="price" data-label="中央値">8,900円</td></tr></tbody></table><p class="src">出典：各社の公式サイト（2026-11-20確認）。料金はすべて税込・基本料金（起点価格）です。</p></div><div class="tbl-block" id="menu-large-shampoo"><h3>大型犬・シャンプーコースの料金比較</h3><p class="tbl-note">大型犬の代表犬種ゴールデンレトリバーのシャンプーコース料金です。</p><table class="data"><thead><tr><th>チェーン・店舗</th><th>基準犬種・コース</th><th>料金（税込・基本料金）</th></tr></thead><tbody><tr><td data-label="チェーン・店舗"><a href="/companies/higopet/">ひごペットフレンドリー（イオンモール橿原ウエストビレッジ店）</a><span class="lbl">ペットショップ併設サロン</span></td><td data-label="基準犬種・コース">ゴールデンレトリバー／シャンプーフルコース</td><td class="price" data-label="料金（税込・基本料金）">11,400円〜</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/petforest/">ペットフォレスト（上尾店）</a><span class="lbl">ペットショップ併設サロン</span></td><td data-label="基準犬種・コース">ゴールデンレトリバー（〜32kg）／グルーミングコース</td><td class="price" data-label="料金（税込・基本料金）">12,100円〜</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/onelove/">ワンラブ（ディスワン小牧岩崎店）</a><span class="lbl">ペットショップ併設サロン</span></td><td data-label="基準犬種・コース">ゴールデンレトリバー／シャンプーコース</td><td class="price" data-label="料金（税込・基本料金）">12,320円〜</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/petsone/">ペッツワン（エステカーサ西友平塚店）</a><span class="lbl">ホームセンター併設サロン</span></td><td data-label="基準犬種・コース">ゴールデンレトリバー・ボルゾイ・秋田犬区分／シャンプーコース</td><td class="price" data-label="料金（税込・基本料金）">13,400円〜</td></tr><tr class="median-row"><td data-label="チェーン・店舗">中央値（収録4件）</td><td data-label="基準犬種・コース">最安 11,400円 〜 最高 13,400円</td><td class="price" data-label="中央値">12,210円</td></tr></tbody></table><p class="src">出典：各社の公式サイト（2026-11-20確認）。料金はすべて税込・基本料金（起点価格）です。</p></div><div class="tbl-block" id="menu-large-cut"><h3>大型犬・カットコースの料金比較</h3><p class="tbl-note">大型犬の代表犬種ゴールデンレトリバーのカットコース料金です。体格と毛量の影響が大きく、チェーン間の幅も広い区分です。</p><table class="data"><thead><tr><th>チェーン・店舗</th><th>基準犬種・コース</th><th>料金（税込・基本料金）</th></tr></thead><tbody><tr><td data-label="チェーン・店舗"><a href="/companies/petforest/">ペットフォレスト（上尾店）</a><span class="lbl">ペットショップ併設サロン</span></td><td data-label="基準犬種・コース">ゴールデンレトリバー（〜32kg）／トリミングコース</td><td class="price" data-label="料金（税込・基本料金）">15,400円〜</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/higopet/">ひごペットフレンドリー（イオンモール橿原ウエストビレッジ店）</a><span class="lbl">ペットショップ併設サロン</span></td><td data-label="基準犬種・コース">ゴールデンレトリバー／カットフルコース</td><td class="price" data-label="料金（税込・基本料金）">16,000円〜</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/onelove/">ワンラブ（ディスワン小牧岩崎店）</a><span class="lbl">ペットショップ併設サロン</span></td><td data-label="基準犬種・コース">ゴールデンレトリバー／カットコース</td><td class="price" data-label="料金（税込・基本料金）">18,700円〜</td></tr><tr><td data-label="チェーン・店舗"><a href="/companies/petsone/">ペッツワン（エステカーサ西友平塚店）</a><span class="lbl">ホームセンター併設サロン</span></td><td data-label="基準犬種・コース">ゴールデンレトリバー・ボルゾイ・秋田犬区分／カットコース</td><td class="price" data-label="料金（税込・基本料金）">20,000円〜</td></tr><tr class="median-row"><td data-label="チェーン・店舗">中央値（収録4件）</td><td data-label="基準犬種・コース">最安 15,400円 〜 最高 20,000円</td><td class="price" data-label="中央値">17,350円</td></tr></tbody></table><p class="src">出典：各社の公式サイト（2026-11-20確認）。料金はすべて税込・基本料金（起点価格）です。</p></div>
 <div class="pr-band">PR ― 広告枠（準備中）</div>
+<section id="care-compare"><div class="wrap">
+<p class="eyebrow">Care Included</p><div class="bar"></div>
+<h2 class="sec">含まれているケアまで、<span class="grad-text">並べて比べる。</span></h2>
+<p class="sec-lead">シャンプーコース・カットコースに含まれるケアの内容はチェーンで異なります。同じ「カットコース」でも、含まれるケアが違えば実質の内容も変わります。表は各社の公式案内（コース内容の記載）だけから作っています。</p>
+<div class="tbl-block"><h3>コースに含まれるケアの横並び比較</h3><p class="tbl-note">シャンプーコース・カットコースの料金に含まれるケアです。「含む」はコース料金に含まれるもの、「別料金」はコース外の単品として料金が公表されているもの、「公表なし」は公式案内に記載がなかったものです。料金はすべて税込・基本料金（起点価格）で、実際の料金はサイズ・毛量・毛玉の状態で変わります。</p><table class="data"><thead><tr><th>ケア項目</th><th>ひごペット</th><th>ペットフォレスト</th><th>ワンラブ</th><th>ペッツワン</th></tr></thead><tbody><tr><td data-label="ケア項目">爪切り</td><td data-label="ひごペット">含む</td><td data-label="ペットフォレスト">含む</td><td data-label="ワンラブ">含む</td><td data-label="ペッツワン">含む</td></tr><tr><td data-label="ケア項目">耳掃除</td><td data-label="ひごペット">含む</td><td data-label="ペットフォレスト">含む</td><td data-label="ワンラブ">含む</td><td data-label="ペッツワン">含む</td></tr><tr><td data-label="ケア項目">足裏処理</td><td data-label="ひごペット">含む</td><td data-label="ペットフォレスト">含む（足裏バリカン）</td><td data-label="ワンラブ">含む（足まわりカット）</td><td data-label="ペッツワン">含む</td></tr><tr><td data-label="ケア項目">肛門腺絞り</td><td data-label="ひごペット">含む</td><td data-label="ペットフォレスト">含む</td><td data-label="ワンラブ">含む</td><td data-label="ペッツワン">含む</td></tr><tr><td data-label="ケア項目">歯磨き</td><td data-label="ひごペット">別料金（<a href="#options">単品600円</a>）</td><td data-label="ペットフォレスト"><span class="none">公表なし</span></td><td data-label="ワンラブ"><span class="none">公表なし</span></td><td data-label="ペッツワン">含む（デンタルケア）</td></tr><tr><td data-label="ケア項目">肉球ケア</td><td data-label="ひごペット"><span class="none">公表なし</span></td><td data-label="ペットフォレスト">別料金（単品880円〜）</td><td data-label="ワンラブ"><span class="none">公表なし</span></td><td data-label="ペッツワン">含む</td></tr><tr><td data-label="ケア項目">シャンプー剤</td><td data-label="ひごペット"><span class="none">公表なし</span></td><td data-label="ペットフォレスト">別料金（薬用シャンプー1,100円〜）</td><td data-label="ワンラブ"><span class="none">公表なし</span></td><td data-label="ペッツワン">含む（オゾンシャワー・全コース）</td></tr></tbody></table><p class="src">出典：各社の公式サイト・公式料金表（2026-11-20確認）。ペットフォレストの肉球ケア・薬用シャンプーの単品料金は公式料金表を2026-12-07に再確認しました。ペッツワンのコース内容は公式「トリミングのご案内」によります。シャンプーコースの内容は爪切り・耳掃除・足裏・足回りカット・肛門腺絞り・デンタルケア・肉球ケアで、カットコースはシャンプーコースに全身カットを加えたものです。コースに含まれるケアの詳細は各社の公式案内でご確認ください。</p></div>
+<div class="pr-band">PR ― 広告枠（準備中）</div>
+</div></section>
+
+<section class="pale" id="conditions"><div class="wrap">
+<p class="eyebrow">How To Choose</p><div class="bar"></div>
+<h2 class="sec">料金の次は、<span class="grad-text">通いやすさで選ぶ。</span></h2>
+<p class="sec-lead">料金だけでは決められない、店舗選びの条件を4社横並びで比べました。公式表記のある条件だけを載せています。確認できなかった項目は「公表なし」としています。</p>
+<div class="tbl-block"><h3>店舗選び・運用条件の横並び比較</h3><p class="tbl-note">併設形態・立地は各社の公式案内と当サイトの収録情報、営業時間・予約方法・初回特典は各社の公式サイト・公式料金表の表記だけから作っています。営業時間はトリミングの受付時間と店舗の営業時間を区別して記載しています。</p><table class="data"><thead><tr><th>条件</th><th>ひごペット</th><th>ペットフォレスト</th><th>ワンラブ</th><th>ペッツワン</th></tr></thead><tbody><tr><td data-label="条件">併設形態</td><td data-label="ひごペット">ペットショップ併設サロン</td><td data-label="ペットフォレスト">ペットショップ併設サロン</td><td data-label="ワンラブ">ペットショップ併設サロン</td><td data-label="ペッツワン">ホームセンター併設サロン</td></tr><tr><td data-label="条件">立地</td><td data-label="ひごペット">奈良県橿原市・イオンモール橿原ウエスト・ビレッジ1F</td><td data-label="ペットフォレスト">埼玉県上尾市</td><td data-label="ワンラブ">愛知県小牧市・ホームセンターバロー小牧岩崎店内</td><td data-label="ペッツワン">神奈川県平塚市・西友平塚店地下1階</td></tr><tr><td data-label="条件">予約方法</td><td data-label="ひごペット"><span class="none">公表なし</span></td><td data-label="ペットフォレスト">完全予約制</td><td data-label="ワンラブ"><span class="none">公表なし</span></td><td data-label="ペッツワン">電話・ネット予約（予約優先）</td></tr><tr><td data-label="条件">送迎の有無</td><td data-label="ひごペット"><span class="none">公表なし</span></td><td data-label="ペットフォレスト"><span class="none">公表なし</span></td><td data-label="ワンラブ"><span class="none">公表なし</span></td><td data-label="ペッツワン"><span class="none">公表なし</span></td></tr><tr><td data-label="条件">営業時間・受付時間</td><td data-label="ひごペット">トリミング10:00〜18:00（店舗10:00〜20:00）</td><td data-label="ペットフォレスト">受付10:00〜18:00</td><td data-label="ワンラブ"><span class="none">公表なし</span></td><td data-label="ペッツワン"><span class="none">公表なし</span></td></tr><tr><td data-label="条件">初回特典</td><td data-label="ひごペット"><span class="none">公表なし</span></td><td data-label="ペットフォレスト"><span class="none">公表なし</span></td><td data-label="ワンラブ"><span class="none">公表なし</span></td><td data-label="ペッツワン">あり（初回30%OFF）</td></tr></tbody></table><p class="src">出典：各社の公式サイト・公式料金表（ひごペット公式店舗ページ、ペットフォレスト公式料金表、ペッツワン公式「トリミングのご案内」は2026-12-07確認。その他の項目は2026-11-20確認の収録情報による）。「公表なし」は公式サイト・公式料金表に該当の記載がなかった項目です。最新の営業時間・予約方法は各社の公式サイトでご確認ください。</p></div>
+<div class="pr-band">PR ― 広告枠（準備中）</div>
+</div></section>
+
 </div></section>
 
 <section id="companies"><div class="wrap">
@@ -243,7 +414,7 @@ document.getElementById("fc-menu").addEventListener("change",fc);document.getEle
 <div class="cards"><div class="card"><h3>ひごペットフレンドリー（イオンモール橿原ウエストビレッジ店）</h3><p class="sub">ペットショップ併設サロン／奈良県橿原市（イオンモール橿原ウエストビレッジ1F）</p><p class="range">収録コース料金</p><p class="bignum">5,800円〜</p><p style="margin:12px 0 0"><a class="more" href="/companies/higopet/">料金表を見る →</a></p></div><div class="card"><h3>ペットフォレスト（上尾店）</h3><p class="sub">ペットショップ併設サロン／埼玉県上尾市</p><p class="range">収録コース料金</p><p class="bignum">5,500円〜</p><p style="margin:12px 0 0"><a class="more" href="/companies/petforest/">料金表を見る →</a></p></div><div class="card"><h3>ワンラブ（ディスワン小牧岩崎店）</h3><p class="sub">ペットショップ併設サロン／愛知県小牧市</p><p class="range">収録コース料金</p><p class="bignum">5,390円〜</p><p style="margin:12px 0 0"><a class="more" href="/companies/onelove/">料金表を見る →</a></p></div><div class="card"><h3>ペッツワン（エステカーサ西友平塚店）</h3><p class="sub">ホームセンター併設サロン／神奈川県平塚市（西友平塚店 地下1階）</p><p class="range">収録コース料金</p><p class="bignum">5,200円〜</p><p style="margin:12px 0 0"><a class="more" href="/companies/petsone/">料金表を見る →</a></p></div></div>
 </div></section>
 
-<section class="pale"><div class="wrap">
+<section class="pale" id="options"><div class="wrap">
 <p class="eyebrow">Options</p><div class="bar"></div>
 <h2 class="sec">単品メニューの<span class="grad-text">料金</span></h2>
 <p class="sec-lead">コース料金とは別に、公式料金表に掲載されている主な単品メニュー（部分ケア）の料金です。</p>
