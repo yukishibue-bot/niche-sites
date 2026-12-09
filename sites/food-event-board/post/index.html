@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMETRK8BX6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BMETRK8BX6');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>掲載申請（無料）｜食イベント・ポップアップ告知掲示板</title>
+<meta name="description" content="食イベント・ポップアップの主催者向け無料掲載申請ページ。投稿方法とルールを掲載。">
+<link rel="canonical" href="https://food-event-board.vercel.app/post/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="食イベント・ポップアップ告知掲示板"><meta property="og:title" content="掲載申請（無料）｜食イベント・ポップアップ告知掲示板"><meta property="og:description" content="食イベント・ポップアップの主催者向け無料掲載申請ページ。投稿方法とルールを掲載。"><meta property="og:url" content="https://food-event-board.vercel.app/post/"><meta property="og:image" content="https://food-event-board.vercel.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://food-event-board.vercel.app/og.jpg"><meta name="theme-color" content="#b3372a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23b3372a'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='serif'%3E%E9%A3%9F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">食イベント・ポップアップ告知掲示板<small>FOOD EVENT BOARD — 日付×地域で探す食の催し</small></a>
+<nav class="main"><a href="/">イベント一覧</a><a href="/post/">掲載申請（無料）</a><a href="/faq/">よくある質問</a><a href="/about/">出典について</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+
+<p class="eyebrow">FOR ORGANIZERS</p>
+<h1>掲載申請（無料）</h1>
+<p class="lead">食イベント・フードフェス・ポップアップストアの主催者は、この掲示板へ無料で掲載申請できます。掲載料・手数料はかかりません。</p>
+<h2 class="sec"><span class="en">HOW TO POST</span>投稿方法</h2>
+<ul class="trust">
+<li>1. 必要事項を下記のフォームで申請文にする<span>イベント名／開催期間／会場（住所）／時間／料金／公式ページのURLを、件名「掲載申請：イベント名」でお送りください</span></li>
+<li>2. 出典を確認して掲載<span>公式ページ等の出典で日付・会場を確認できたものだけを掲載します。確認できない情報は掲載できません</span></li>
+<li>3. 掲載完了<span>原則として申請から数日以内に、詳細ページと地域別・月別ページへ自動で反映されます</span></li>
+</ul>
+<h2 class="sec"><span class="en">FORM</span>掲載申請フォーム</h2>
+<p class="sec-lead">下記の項目を入力すると、申請文が自動で作成されます。作成された申請文をコピーして、運営事務局宛のメールでお送りください（受付用メールアドレスは本ページで順次案内します）。</p>
+<form id="postform">
+<p><label>イベント名<br><input required name="name" style="width:100%;padding:10px"></label></p>
+<p><label>開催期間<br><input required name="dates" style="width:100%;padding:10px" placeholder="例：2027年3月1日〜3月3日"></label></p>
+<p><label>会場・住所<br><input required name="venue" style="width:100%;padding:10px"></label></p>
+<p><label>公式ページURL（出典）<br><input required type="url" name="url" style="width:100%;padding:10px" placeholder="https://"></label></p>
+<p><label>概要<br><textarea name="summary" rows="4" style="width:100%;padding:10px"></textarea></label></p>
+<p><button class="btn" type="submit">申請文を作成する</button></p><p><textarea id="out" rows="8" style="width:100%;padding:10px" readonly placeholder="ここに申請文が表示されます"></textarea></p>
+</form>
+<script>
+document.getElementById('postform').addEventListener('submit', function(ev){
+  ev.preventDefault();
+  var f = ev.target;
+  document.getElementById('out').value = '【掲載申請】\nイベント名：' + f.name.value + '\n開催期間：' + f.dates.value + '\n会場：' + f.venue.value + '\n公式URL：' + f.url.value + '\n概要：' + f.summary.value;
+});
+</script>
+<h2 class="sec"><span class="en">RULES</span>掲載ルール</h2>
+<ul class="trust">
+<li>実在のイベントのみ<span>日付・会場・出典URLが確認できることが条件です</span></li>
+<li>掲載は無料<span>掲載料・紹介手数料は一切かかりません。収益は広告のみです</span></li>
+<li>終了後はアーカイブ<span>開催終了したイベントは一覧から外し、記録として詳細ページを残す場合があります</span></li>
+</ul>
+</div></main>
+<footer class="site"><div class="wrap">
+<p>運営：食イベント・ポップアップ告知掲示板運営事務局<br>
+掲載情報は2026-12-06時点に出典元で確認した内容です。日程・料金は変更される場合があるため、お出かけ前に必ず出典元の公式情報をご確認ください。<br>
+<a href="/">イベント一覧</a> ／ <a href="/post/">掲載申請（無料）</a> ／ <a href="/faq/">よくある質問</a> ／ <a href="/about/">出典・このサイトについて</a></p>
+</div></footer>
+</body>
+</html>
