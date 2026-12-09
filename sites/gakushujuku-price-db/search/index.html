@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMETRK8BX6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BMETRK8BX6');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="_Cl3dykdJT_y5_Ea0K1ZLRhkz50O_8cl7t365VP74uA">
+<title>学年・教科・通塾頻度別検索｜学習塾相場DB</title>
+<meta name="description" content="学習塾の料金を学年・教科・通塾頻度で検索し、月額と時間単価（1時間あたり）を併記して比較。公式公表料金のみ収録し、換算できない料金は「換算なし」と明示します。">
+<link rel="canonical" href="https://gakushujuku-price-db.vercel.app/search/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="学習塾相場データベース">
+<meta property="og:title" content="学年・教科・通塾頻度別検索｜学習塾相場DB">
+<meta property="og:description" content="学習塾の料金を学年・教科・通塾頻度で検索し、月額と時間単価（1時間あたり）を併記して比較。公式公表料金のみ収録し、換算できない料金は「換算なし」と明示します。">
+<meta property="og:url" content="https://gakushujuku-price-db.vercel.app/search/"><meta property="og:image" content="https://gakushujuku-price-db.vercel.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://gakushujuku-price-db.vercel.app/og.jpg">
+<meta name="twitter:title" content="学年・教科・通塾頻度別検索｜学習塾相場DB">
+<meta name="twitter:description" content="学習塾の料金を学年・教科・通塾頻度で検索し、月額と時間単価（1時間あたり）を併記して比較。公式公表料金のみ収録し、換算できない料金は「換算なし」と明示します。">
+<style>
+:root{
+  --ink:#0f172a; --body:#3c4a5e; --muted:#5b6b82; --faint:#8494ab;
+  --line:#e6ecf3; --hair:#eef2f7; --pale:#f4f7fa;
+  --dark:#070d1a; --dark2:#0b1526;
+  --accent:#d97706; --accent-dark:#b45309;
+  --grad:linear-gradient(90deg,#f59e0b,#ea580c);
+  --shadow:0 10px 30px rgba(11,21,38,.07);
+  --shadow-hover:0 16px 38px rgba(11,21,38,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Kaku Gothic ProN",Arial,sans-serif;
+  color:var(--body);font-size:16px;line-height:1.85;background:#fff;-webkit-text-size-adjust:100%}
+a{color:var(--accent-dark)}
+img{max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 26px}
+header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);border-bottom:1px solid var(--hair);backdrop-filter:blur(8px)}
+header.site .wrap{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none;line-height:1.4;letter-spacing:-0.02em}
+.logo small{display:block;font-size:.64rem;letter-spacing:.18em;font-weight:700;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto;align-items:center}
+nav.main a{color:var(--ink);text-decoration:none;font-size:.92rem;padding:8px 12px;border-radius:11px;transition:background .2s}
+nav.main a:hover{background:#f2f6fa}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--grad);color:#fff;border-radius:999px;
+  min-height:52px;padding:12px 30px;font-size:15px;font-weight:700;text-decoration:none;border:none;
+  transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(217,119,6,.28)}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.75)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 2px #fff}
+.btn.small{min-height:48px;padding:10px 24px;font-size:14px}
+.hero{background:radial-gradient(circle at 88% 20%,#4a2c10 0%,var(--dark2) 42%,var(--dark) 78%);color:#dbe6f3;padding:84px 0 96px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0}
+.hero .eyebrow{color:#fbbf24}
+.grule{width:42px;height:4px;border-radius:99px;background:var(--grad);margin:14px 0 0}
+.sec-head .grule{margin-left:auto;margin-right:auto}
+.hero h1{font-size:clamp(34px,4.2vw,54px);line-height:1.32;margin:22px 0 20px;font-weight:800;letter-spacing:-0.02em;color:#fff}
+.hero h1 .gtext,.sec-head h2 .gtext{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:1.05rem;margin:0 0 34px;color:#b9c9dd;max-width:560px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-note{font-size:.82rem;color:#7e93ad;margin:20px 0 0}
+.hero-card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);color:var(--body)}
+.hero-card img{display:block;width:100%;height:250px;object-fit:cover}
+.hero-card .hc-body{padding:26px 30px 30px}
+.hero-card .hc-label{font-size:.8rem;font-weight:700;color:var(--faint);letter-spacing:.06em;margin:0}
+.hero-card .hc-num{font-size:clamp(46px,5vw,60px);font-weight:800;line-height:1.15;letter-spacing:-0.03em;margin:4px 0 2px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-card .hc-num small{font-size:1.05rem;font-weight:700}
+.hero-card .hc-sub{font-size:.9rem;color:var(--muted);margin:0}
+.hero-card .hc-stats{display:flex;gap:0;margin-top:20px;border-top:1px solid var(--hair);padding-top:18px;flex-wrap:wrap}
+.hero-card .hc-stats div{flex:1;min-width:96px}
+.hero-card .hc-stats b{display:block;font-size:1.25rem;color:var(--ink);font-weight:800;letter-spacing:-0.02em}
+.hero-card .hc-stats span{font-size:.74rem;color:var(--faint)}
+section{padding:96px 0}
+section.alt{background:var(--pale)}
+.sec-head{text-align:center;margin-bottom:44px}
+.sec-head h2{font-size:clamp(28px,3.6vw,40px);margin:16px 0 0;line-height:1.45;font-weight:800;letter-spacing:-0.02em;color:var(--ink)}
+.sec-head p.intro{color:var(--muted);margin:16px auto 0;max-width:780px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tcard{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:28px;transition:transform .2s,box-shadow .2s}
+.tcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.tcard .num{font-size:.85rem;font-weight:800;letter-spacing:.14em;color:var(--accent);margin:0 0 10px}
+.tcard b{display:block;font-size:1.05rem;margin-bottom:8px;font-weight:800;letter-spacing:-0.02em;color:var(--ink)}
+.tcard p{margin:0;color:var(--muted);font-size:.93rem}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.mcard{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+  padding:30px 32px;transition:transform .2s,box-shadow .2s}
+.mcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.mcard .en{font-size:11.5px;font-weight:800;letter-spacing:.16em;color:var(--accent);margin:0}
+.mcard h3{margin:10px 0 6px;font-size:1.3rem;font-weight:800;letter-spacing:-0.02em;color:var(--ink)}
+.mcard h3 a{color:var(--ink);text-decoration:none}
+.mcard h3 a:hover{color:var(--accent-dark)}
+.mcard .median{font-size:clamp(40px,4vw,52px);font-weight:800;letter-spacing:-0.03em;line-height:1.2;margin:8px 0 2px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mcard .median small{font-size:.95rem;font-weight:700}
+.mcard .range{color:var(--muted);font-size:.9rem;margin:4px 0 0}
+.bar{position:relative;height:8px;background:#f7e8d8;border-radius:99px;margin:20px 0 8px}
+.bar .fill{position:absolute;top:0;bottom:0;left:0;width:100%;background:var(--grad);border-radius:99px;opacity:.75}
+.bar .tick{position:absolute;top:50%;transform:translate(-50%,-50%);width:15px;height:15px;border-radius:50%;
+  background:var(--grad);border:3px solid #fff;box-shadow:0 1px 5px rgba(11,21,38,.25)}
+.bar-labels{display:flex;justify-content:space-between;font-size:.78rem;color:var(--faint)}
+table.compare{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);
+  border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+table.compare th,table.compare td{padding:15px 18px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+table.compare thead th{background:var(--dark2);color:#fff;font-size:.88rem;font-weight:700;border-bottom:none}
+table.compare td.price{font-weight:800;color:var(--ink);white-space:nowrap}
+table.compare td.price .hourly{display:block;font-weight:700;color:var(--accent-dark);font-size:.92rem}
+table.compare td .sub{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
+.none{color:var(--muted)}
+table.compare tbody tr:last-child td{border-bottom:none}
+.company-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.ccard{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+  padding:30px 32px;transition:transform .2s,box-shadow .2s}
+.ccard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.ccard.featured{border:2px solid #ea580c}
+.badge{position:absolute;top:-14px;left:28px;background:var(--grad);color:#fff;font-size:.74rem;font-weight:800;
+  letter-spacing:.06em;padding:5px 14px;border-radius:999px;box-shadow:0 6px 16px rgba(234,88,12,.3)}
+.ccard .type{font-size:.8rem;color:var(--accent-dark);font-weight:700;margin:0}
+.ccard h3{margin:6px 0 4px;font-size:1.25rem;font-weight:800;letter-spacing:-0.02em;color:var(--ink)}
+.ccard h3 a{color:var(--ink);text-decoration:none}
+.ccard h3 a:hover{color:var(--accent-dark)}
+.ccard p{font-size:.92rem;color:var(--muted);margin:8px 0 0}
+.ccard .meta{font-size:.85rem;color:var(--faint)}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  padding:24px 28px;margin-bottom:14px;text-align:left}
+.faq-item h3{margin:0 0 6px;font-size:1.02rem;font-weight:800;letter-spacing:-0.02em;color:var(--ink)}
+.faq-item p{margin:0;color:var(--muted)}
+.crumb{font-size:.85rem;color:var(--faint);padding:22px 0 0}
+.crumb a{color:var(--faint)}
+.page-hero{padding:64px 0 0;text-align:center}
+.page-hero .grule{margin-left:auto;margin-right:auto}
+.page-hero h1{font-size:clamp(28px,3.6vw,42px);margin:18px 0 0;line-height:1.42;font-weight:800;letter-spacing:-0.02em;color:var(--ink)}
+.page-hero p{color:var(--muted);max-width:800px;margin-left:auto;margin-right:auto}
+.page-hero .big-stats{display:flex;gap:44px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.page-hero .big-stats .stat b{display:block;font-size:clamp(38px,4.4vw,54px);line-height:1.2;font-weight:800;letter-spacing:-0.03em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.page-hero .big-stats .stat span{font-size:.82rem;color:var(--faint)}
+.srcbox{background:var(--pale);border:1px solid var(--line);border-radius:18px;padding:24px 28px;font-size:.92rem;text-align:left}
+.srcbox b{color:var(--ink)}
+.note-list{color:var(--muted);font-size:.93rem;text-align:left}
+.closing{background:radial-gradient(circle at 85% 15%,#4a2c10 0%,var(--dark2) 45%,var(--dark) 80%);color:#dbe6f3;text-align:center}
+.closing h2{color:#fff;font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-0.02em;line-height:1.45;margin:16px 0 0}
+.closing .sec-head p.intro{color:#b9c9dd}
+.closing .grule{margin-left:auto;margin-right:auto}
+footer.site{background:var(--dark);color:#8fa3bb;padding:52px 0 40px}
+footer.site .fname{font-weight:800;color:#fff;font-size:1.05rem;letter-spacing:-0.02em}
+footer.site p{font-size:.88rem;margin:8px 0}
+footer.site a{color:#fcd34d}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0}
+.foot-links a{text-decoration:none;font-size:.9rem}
+@media (max-width:720px){
+  .hero{padding:56px 0 64px}
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .hero-card img{height:200px}
+  section{padding:60px 0}
+  .page-hero{padding:46px 0 0}
+  .page-hero .big-stats{gap:24px}
+  .trust,.cards,.company-grid{grid-template-columns:1fr}
+  .sec-head{text-align:left}
+  .sec-head .grule{margin-left:0}
+  .closing .sec-head{text-align:center}
+  .closing .grule{margin-left:auto}
+  table.compare{border:none;background:transparent;box-shadow:none;overflow:visible}
+  table.compare,table.compare tbody,table.compare tr,table.compare td{display:block;width:100%}
+  table.compare thead{display:none}
+  table.compare tr{background:#fff;border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);padding:14px 8px;margin-bottom:14px}
+  table.compare td{border-bottom:none;padding:5px 12px}
+  table.compare td::before{content:attr(data-label);display:block;font-size:.75rem;color:var(--faint);font-weight:700}
+  table.compare td.price{font-size:1.12rem;white-space:normal}
+  nav.main a{padding:10px}
+  .btn{width:100%}
+  .hero-cta .btn{width:auto;flex:1}
+}
+
+.tool{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:30px 32px;text-align:left}
+.field{margin-bottom:20px}
+.field label{display:block;font-weight:700;color:var(--ink);font-size:.95rem;margin-bottom:6px}
+.field select,.field input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:16px;background:#fff;color:var(--ink)}
+.field .hint{font-size:.82rem;color:var(--faint);margin:6px 0 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.pubval{font-size:.9rem;color:var(--muted);background:var(--pale);border:1px solid var(--hair);border-radius:12px;padding:10px 14px;margin:0 0 8px}
+.miss{display:inline-block;background:#fef3c7;color:#92400e;font-weight:700;font-size:.82rem;border-radius:999px;padding:2px 12px;white-space:nowrap}
+.free{display:inline-block;background:#dcfce7;color:#166534;font-weight:700;font-size:.82rem;border-radius:999px;padding:2px 12px;white-space:nowrap}
+.total-num{font-size:clamp(38px,4.4vw,54px);font-weight:800;letter-spacing:-0.03em;line-height:1.2;margin:6px 0 2px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.warnbox{background:#fffbeb;border:1px solid #fde68a;border-radius:16px;padding:20px 24px;font-size:.93rem;text-align:left;margin-top:22px}
+.warnbox b{color:#92400e}
+.okbox{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:16px;padding:20px 24px;font-size:.93rem;text-align:left;margin-top:22px}
+.count-line{font-weight:700;color:var(--ink);margin:0 0 14px;text-align:left}
+.filterbar{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:26px 30px;margin-bottom:26px;text-align:left}
+td .yen{font-weight:800;color:var(--ink);white-space:nowrap}
+@media (max-width:720px){.grid2{grid-template-columns:1fr}.tool{padding:22px 18px}.filterbar{padding:20px 16px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "学習塾相場データベース", "url": "https://gakushujuku-price-db.vercel.app/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://gakushujuku-price-db.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "学年・教科・通塾頻度別検索", "item": "https://gakushujuku-price-db.vercel.app/search/"}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><small>GAKUSHUJUKU PRICE DB</small>学習塾相場DB</a>
+<nav class="main">
+<a href="/#grades">学年別の相場</a>
+<a href="/#companies">塾別の料金</a>
+<a href="/simulator/">年間費用シミュレーター</a>
+<a href="/search/">料金検索</a>
+<a href="/purpose/">目的別の塾選び</a>
+<a href="/faq/">FAQ</a>
+<a href="/about/">このサイトについて</a>
+</nav>
+</div></header>
+<div class="wrap"><p class="crumb"><a href="/">トップ</a> ＞ 学年・教科・通塾頻度別検索</p></div>
+<main>
+<div class="wrap"><div class="page-hero">
+<p class="eyebrow">Price Search</p><div class="grule"></div>
+<h1>学年・教科・通塾頻度別検索</h1>
+<p>学年・教科・通塾頻度を選択すると、当サイト収録の公式公表料金（全83件）から該当する料金を一覧表示します。月額と時間単価（円／時間）を併記するので、授業時間の異なる塾どうしも比べられます。</p>
+</div></div>
+
+<section style="padding-top:56px"><div class="wrap">
+<div class="filterbar">
+<div class="grid2">
+<div class="field"><label for="fStage">学年</label>
+<select id="fStage"><option value="">すべての学年</option><option>小学生</option><option>中学生</option><option>高校生</option></select></div>
+<div class="field"><label for="fSubject">教科</label>
+<select id="fSubject"><option value="">すべての教科</option><option>算数・数学</option><option>国語</option><option>英語</option><option>理科</option><option>社会</option></select></div>
+</div>
+<div class="grid2">
+<div class="field"><label for="fFreq">通塾頻度</label>
+<select id="fFreq"><option value="">すべての頻度</option><option value="1">週1回</option><option value="2">週2回</option><option value="3">週3回</option></select></div>
+<div class="field"><label for="fSort">並び替え</label>
+<select id="fSort"><option value="monthly">月額が安い順</option><option value="hourly">時間単価が安い順</option></select></div>
+</div>
+<p class="hint" style="font-size:.82rem;color:var(--faint);margin:0">教科別の料金を公表しているのは、収録範囲では臨海セミナーのみです。他の塾は教科ごとではなくコース単位の料金のため、教科を選ぶと対象外になります。</p>
+</div>
+<p class="count-line" id="count"></p>
+<p class="note-list" id="subjectNote" style="display:none">※ 教科で絞り込むと、教科別の料金を公表している塾（臨海セミナー）の料金だけが表示されます。</p>
+<table class="compare"><thead><tr><th>塾</th><th>学年・コース</th><th>月額</th><th>時間単価</th><th>備考</th></tr></thead>
+<tbody id="resultBody"></tbody></table>
+<div class="srcbox" style="margin-top:26px">
+<b>時間単価の算出方法</b><br>
+時間単価＝月額÷（1回の授業時間（分）×月の授業回数÷60）で算出した、当サイトの換算値であり、公式公表の金額ではありません（算出式は当サイトの仮定にもとづく目安です）。1回の授業時間や月の回数が公表されていない料金（臨海セミナー・自立学習RED）は換算できず、「換算なし（授業時間の公表なし）」と表示します。下限表記（〜）の月額は下限のまま計算しています。
+</div>
+</div></section>
+<section class="closing"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">Next</p><div class="grule"></div><h2>年間では<span style="color:#fbbf24">いくらになるか</span></h2><p class="intro">月謝×12か月に入会金などを加えた年間費用は、シミュレーターで計算できます。未公表項目は未算入として表示されます。</p></div>
+<div class="hero-cta" style="justify-content:center"><a class="btn" href="/simulator/">年間費用シミュレーターを使う</a><a class="btn ghost" href="/purpose/">目的別の塾選びを見る</a></div>
+</div></section>
+
+<script src="/data.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(id){ return document.getElementById(id); };
+function fmt(n){ return n.toLocaleString('ja-JP')+'\u5186'; }
+function subjectMatch(course, sub){
+  if(!sub) return true;
+  if(!course.subjects) return false;
+  if(sub==='\u7b97\u6570\u30fb\u6570\u5b66') return course.subjects.indexOf('\u7b97\u6570')>=0||course.subjects.indexOf('\u6570\u5b66')>=0;
+  return course.subjects.indexOf(sub)>=0;
+}
+function render(){
+  var stage=$('fStage').value, sub=$('fSubject').value, freq=$('fFreq').value, sort=$('fSort').value;
+  var rows=window.JUKU_COURSES.filter(function(c){
+    return (!stage||c.stage===stage)&&(!freq||c.freq===parseInt(freq,10))&&subjectMatch(c, sub);
+  });
+  rows.sort(function(a,b){
+    if(sort==='hourly'){
+      if(a.hourly===null&&b.hourly===null) return a.monthly-b.monthly;
+      if(a.hourly===null) return 1;
+      if(b.hourly===null) return -1;
+      return a.hourly-b.hourly;
+    }
+    return a.monthly-b.monthly;
+  });
+  $('count').textContent='\u8a72\u5f53\u3059\u308b\u6599\u91d1\uFF1A'+rows.length+'\u4ef6\uFF08\u53ce\u9332\u5168'+window.JUKU_COURSES.length+'\u4ef6\uFF09';
+  $('subjectNote').style.display=sub?'':'none';
+  if(!rows.length){
+    $('resultBody').innerHTML='<tr><td colspan="5">\u6761\u4ef6\u306b\u8a72\u5f53\u3059\u308b\u6599\u91d1\u306f\u3042\u308a\u307E\u305b\u3093\u3002\u6761\u4ef6\u3092\u5909\u3048\u3066\u304a\u8a66\u3057\u304f\u3060\u3055\u3044\u3002</td></tr>';
+    return;
+  }
+  $('resultBody').innerHTML=rows.map(function(c){
+    var hourly=c.hourly===null
+      ? '<span class="none">\u63db\u7b97\u306a\u3057\uFF08\u6388\u696D\u6642\u9593\u306e\u516c\u8868\u306a\u3057\uFF09</span>'
+      : '<span class="hourly">1\u6642\u9593\u3042\u305f\u308a \u7d04'+c.hourly.toLocaleString('ja-JP')+'\u5186</span>';
+    var cond=c.minutes?('\u7a0e\u8fbc\u30FB'+c.minutes+'\u5206\u00D7\u6708'+c.sessions+'\u56de\uFF08\u9031'+c.freq+'\u56de\uFF09')
+      :('\u7a0e\u8fbc\u30FB\u9031'+c.freq+'\u56de');
+    return '<tr>'
+      +'<td data-label="\u587e"><a href="/company/'+c.slug+'/">'+c.company+'</a></td>'
+      +'<td data-label="\u5b66\u5e74\u30fb\u30b3\u30fc\u30b9">'+c.label+'</td>'
+      +'<td data-label="\u6708\u984d" class="price">'+fmt(c.monthly)+(c.from_?'\u301C':'')+'\uFF0F\u6708<span class="sub">'+cond+'</span></td>'
+      +'<td data-label="\u6642\u9593\u5358\u4fa1">'+hourly+'</td>'
+      +'<td data-label="\u5099\u8003">'+c.note+'</td></tr>';
+  }).join('');
+}
+['fStage','fSubject','fFreq','fSort'].forEach(function(id){ $(id).addEventListener('change', render); });
+render();
+})();
+</script>
+
+</main>
+<footer class="site"><div class="wrap">
+<p class="fname">学習塾相場データベース</p>
+<p>運営：学習塾相場データベース運営事務局</p>
+<p>掲載料金は各塾の公式サイト等で確認した金額（確認日：2026-11-21）です。料金の条件（学年・週の回数・1回の授業時間）は塾ごとに異なり、「1時間あたり」は当サイトが公式公表金額から換算した目安です。料金は変更される場合があります。入塾前に各塾の公式サイトで最新の料金をご確認ください。本サイトは料金情報の整理を目的としたもので、特定の塾を推奨するものではありません。</p>
+<div class="foot-links">
+<a href="/">トップ</a><a href="/simulator/">年間費用シミュレーター</a><a href="/search/">料金検索</a><a href="/purpose/">目的別の塾選び</a><a href="/faq/">FAQ</a><a href="/about/">このサイトについて（出典・算出方法）</a>
+</div>
+<p>© 学習塾相場データベース運営事務局</p>
+</div></footer>
+</body>
+</html>

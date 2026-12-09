@@ -17,5 +17,8 @@
 - 小学生の学習塾料金相場: https://gakushujuku-price-db.vercel.app/grade/shogakusei/
 - 中学生の学習塾料金相場: https://gakushujuku-price-db.vercel.app/grade/chugakusei/
 - 高校生の学習塾料金相場: https://gakushujuku-price-db.vercel.app/grade/kokosei/
+- 年間通塾費用シミュレーター（月謝×12＋入会金＋教材費＋季節講習費＋諸経費。未公表項目は0円とせず未算入と表示）: https://gakushujuku-price-db.vercel.app/simulator/
+- 学年・教科・通塾頻度別検索（月額と時間単価を併記）: https://gakushujuku-price-db.vercel.app/search/
+- 目的別の塾選び（指導形態・入会金0円・費用項目の公表範囲）: https://gakushujuku-price-db.vercel.app/purpose/
 - FAQ: https://gakushujuku-price-db.vercel.app/faq/
 - このサイトについて（出典・算出方法）: https://gakushujuku-price-db.vercel.app/about/
