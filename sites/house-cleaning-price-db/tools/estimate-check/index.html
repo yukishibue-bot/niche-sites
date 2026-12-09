@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMETRK8BX6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BMETRK8BX6');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>見積書をチェックする｜ハウスクリーニング料金相場DB</title>
+<meta name="description" content="見積書の金額を、同じ箇所・台数の公式料金と比べて位置関係を参考表示します。適正かどうかの判定ではありません。確認日：2026-11-16・2026-11-17。">
+<link rel="canonical" href="https://house-cleaning-price-db.vercel.app/tools/estimate-check/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ハウスクリーニング料金相場データベース">
+<meta property="og:title" content="エアコン2台のクリーニング料金を比べる｜ハウスクリーニング料金相場DB">
+<meta property="og:description" content="見積書の金額を、同じ箇所・台数の公式料金と比べて位置関係を参考表示します。適正かどうかの判定ではありません。確認日：2026-11-16・2026-11-17。">
+<meta property="og:url" content="https://house-cleaning-price-db.vercel.app/tools/estimate-check/"><meta property="og:image" content="https://house-cleaning-price-db.vercel.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://house-cleaning-price-db.vercel.app/og.jpg">
+<meta name="twitter:title" content="エアコン2台のクリーニング料金を比べる｜ハウスクリーニング料金相場DB">
+<meta name="twitter:description" content="見積書の金額を、同じ箇所・台数の公式料金と比べて位置関係を参考表示します。適正かどうかの判定ではありません。確認日：2026-11-16・2026-11-17。">
+<style>
+:root{
+  --ink:#0f172a; --muted:#475569; --faint:#64748b;
+  --line:#e5eaf0; --hair:#edf1f5;
+  --teal:#0d9488; --teal-dark:#0b5f55; --teal-pale:#e2f2ee;
+  --grad:linear-gradient(90deg,#2dd4bf,#0d9488 52%,#22c55e);
+  --shadow:0 8px 28px rgba(15,23,42,.06);
+  --shadow-hover:0 14px 34px rgba(15,23,42,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Kaku Gothic ProN",Arial,sans-serif;
+  color:var(--ink);font-size:16px;line-height:1.9;background:#fff;-webkit-text-size-adjust:100%}
+a{color:var(--teal)}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);border-bottom:1px solid var(--hair);backdrop-filter:blur(8px)}
+header.site .wrap{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none;line-height:1.4;letter-spacing:-0.02em}
+.logo small{display:block;font-size:.66rem;letter-spacing:.16em;font-weight:700;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.main a{color:var(--ink);text-decoration:none;font-size:.92rem;padding:8px 12px;border-radius:11px;transition:background .2s}
+nav.main a:hover{background:#f5f5f5}
+.hero{background:linear-gradient(160deg,#050a14 0%,#0b0f1e 55%,#0d1530 100%);color:#fff;padding:64px 0 84px}
+.eyebrow{display:block;background:none;color:var(--teal);font-size:13px;font-weight:800;
+  letter-spacing:.16em;text-transform:uppercase;padding:0;border-radius:0;margin:0 0 16px}
+.eyebrow::after{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--grad);margin-top:10px}
+.hero h1{font-size:clamp(32px,4vw,50px);line-height:1.35;margin:0 0 20px;font-weight:800;letter-spacing:-0.03em}
+.hero p.lead{font-size:1.06rem;max-width:720px;margin:0 0 36px;color:#444}
+.hero-stats{display:flex;gap:40px;flex-wrap:wrap}
+.hero-stats .stat b{display:block;font-size:2rem;line-height:1.25;font-weight:800;letter-spacing:-0.03em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-stats .stat span{font-size:.82rem;color:var(--faint)}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+.hero-photo{margin:0}
+.hero-photo img{display:block;width:100%;height:440px;object-fit:cover;object-position:right center;
+  border-radius:16px;box-shadow:0 8px 28px rgba(17,17,17,.08)}
+section{padding:72px 0}
+.sec-head{margin-bottom:28px}
+.sec-head h2{font-size:clamp(24px,3vw,32px);margin:0;line-height:1.45;font-weight:800;letter-spacing:-0.03em}
+.sec-head p{color:var(--muted);margin:12px 0 0;max-width:760px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.trust .tcard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:26px;transition:transform .2s,box-shadow .2s}
+.trust .tcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.trust .tcard b{display:block;font-size:1.02rem;margin-bottom:8px;font-weight:800;letter-spacing:-0.02em}
+.trust .tcard p{margin:0;color:var(--muted);font-size:.93rem}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:26px 28px;transition:transform .2s,box-shadow .2s}
+.mcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.mcard .en{display:block;background:none;color:var(--teal);letter-spacing:.16em;
+  font-size:11.5px;font-weight:800;padding:0;border-radius:0;margin:0;text-transform:uppercase}
+.mcard .en::after{content:"";display:block;width:32px;height:3px;border-radius:2px;background:var(--grad);margin-top:8px}
+.mcard h3{margin:12px 0 10px;font-size:1.15rem;font-weight:800;letter-spacing:-0.02em}
+.mcard h3 a{color:var(--ink);text-decoration:none}
+.mcard h3 a:hover{color:var(--teal)}
+.mcard .median{font-size:1.7rem;font-weight:800;letter-spacing:-0.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0}
+.mcard .median small{font-size:.85rem;color:var(--muted);font-weight:600;letter-spacing:0}
+.mcard .range{color:var(--muted);font-size:.9rem;margin:4px 0 0}
+.bar{position:relative;height:8px;background:#e9f3f0;border-radius:99px;margin:18px 0 8px}
+.bar .fill{position:absolute;top:0;bottom:0;background:var(--grad);border-radius:99px;opacity:.8}
+.bar .tick{position:absolute;top:50%;transform:translate(-50%,-50%);width:15px;height:15px;border-radius:50%;
+  background:var(--grad);border:3px solid #fff;box-shadow:0 1px 5px rgba(17,17,17,.22)}
+.bar-labels{display:flex;justify-content:space-between;font-size:.78rem;color:var(--faint)}
+table.compare{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);
+  border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+table.compare th,table.compare td{padding:14px 16px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+table.compare th{background:#fafafa;font-size:.88rem;font-weight:700}
+table.compare td.price{font-weight:800;color:var(--teal);white-space:nowrap}
+table.compare td .sub{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
+.none{color:var(--muted)}
+table.compare tr:last-child td{border-bottom:none}
+.adslot{border:1px dashed #dcdcdc;border-radius:16px;color:#a3a3a3;text-align:center;
+  padding:18px;margin:32px 0;font-size:.82rem;letter-spacing:.08em;background:#fff}
+.company-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ccard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:26px;transition:transform .2s,box-shadow .2s}
+.ccard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.ccard h3{margin:0 0 4px;font-size:1.05rem;font-weight:800;letter-spacing:-0.02em}
+.ccard h3 a{color:var(--ink);text-decoration:none}
+.ccard h3 a:hover{color:var(--teal)}
+.ccard .type{font-size:.8rem;color:var(--teal);font-weight:700;margin:0}
+.ccard p{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:24px 26px;margin-bottom:14px}
+.faq-item h3{margin:0 0 6px;font-size:1.02rem;font-weight:800;letter-spacing:-0.02em}
+.faq-item p{margin:0;color:var(--muted)}
+.btn{display:inline-block;background:var(--grad);color:#fff;border-radius:999px;padding:14px 24px;
+  font-size:14px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(13,148,136,.30)}
+.btn-ghost{display:inline-block;background:#fff;border:1px solid #d5d6d9;color:var(--ink);border-radius:999px;
+  padding:14px 24px;font-size:14px;font-weight:700;text-decoration:none}
+.crumb{font-size:.85rem;color:var(--faint);padding:22px 0 0}
+.crumb a{color:var(--faint)}
+.page-hero{padding:56px 0 0}
+.page-hero h1{font-size:clamp(28px,3.4vw,40px);margin:0;line-height:1.4;font-weight:800;letter-spacing:-0.03em}
+.page-hero p{color:var(--muted);max-width:780px}
+.srcbox{background:#f7f9fb;border:1px solid var(--line);border-radius:16px;padding:22px 26px;font-size:.92rem}
+.srcbox b{color:var(--ink)}
+.note-list{color:var(--muted);font-size:.93rem}
+footer.site{background:#0b0f1e;color:#cbd5e1;padding:44px 0 36px}
+footer.site .fname{font-weight:800;color:#fff;font-size:1.05rem;letter-spacing:-0.02em}
+footer.site p{font-size:.88rem;margin:8px 0}
+footer.site a{color:#5eead4}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0}
+.foot-links a{text-decoration:none;font-size:.9rem}
+@media (max-width:720px){
+  .hero{padding:48px 0 60px}
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .hero-photo img{height:240px}
+  section{padding:52px 0}
+  .page-hero{padding:44px 0 0}
+  .hero-stats{gap:24px}
+  .trust,.cards,.company-grid{grid-template-columns:1fr}
+  table.compare{border:none;background:transparent;box-shadow:none;overflow:visible}
+  table.compare,table.compare tbody,table.compare tr,table.compare td{display:block;width:100%}
+  table.compare thead{display:none}
+  table.compare tr{background:#fff;border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);padding:14px 8px;margin-bottom:14px}
+  table.compare td{border-bottom:none;padding:5px 12px}
+  table.compare td::before{content:attr(data-label);display:block;font-size:.75rem;color:var(--faint);font-weight:700}
+  table.compare td.price{font-size:1.15rem}
+  nav.main a{padding:10px}
+}
+
+/* --- 2026-11-16 polish: price readability, a11y --- */
+:root{--faint:#64748b}
+table.compare td.price{font-variant-numeric:tabular-nums;font-size:1.05rem;color:var(--teal-dark)}
+table.compare tbody tr:nth-child(even){background:#f7f9fb}
+table.compare th{background:#f2f5f8;color:#0f172a}
+::selection{background:var(--teal-pale)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none !important;animation:none !important}html{scroll-behavior:auto}}
+
+/* --- 2026-11-16 de-AI: solid text, flat table, featured card --- */
+.hero-stats .stat b{background:none;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo small{background:none;color:var(--teal)}
+table.compare{box-shadow:none;border:none;border-radius:0}
+.cards .mcard:first-child{grid-column:span 2}
+.mcard:hover,.trust .tcard:hover{transform:none}
+@media(max-width:720px){.cards .mcard:first-child{grid-column:span 1}}
+
+/* Nyle型 2026-11-17 */
+.hero h1{color:#fff}
+.hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:#cbd5e1}
+.hero .eyebrow{color:#5eead4}
+.hero-stats .stat span{color:#94a3b8}
+.hero-note{color:#94a3b8}
+.hero-photo img{border:6px solid #fff;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+table.compare th{background:#f2f5f8;color:#0f172a}
+.hero-stats .stat b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo small{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* --- total estimator simulator --- */
+.sim-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 28px}
+.sim-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--hair)}
+.sim-row:last-child{border-bottom:none}
+.sim-menu{font-weight:700}
+.sim-menu a{color:var(--ink);text-decoration:none}
+.sim-menu a:hover{color:var(--teal)}
+.sim-qty{white-space:nowrap;color:var(--muted)}
+.sim-qty select{font-size:1rem;padding:7px 10px;border:1px solid #d5d6d9;border-radius:9px;background:#fff;color:var(--ink)}
+.sim-subhead{font-weight:800;margin:22px 0 6px}
+.sim-opt-group{margin:0 0 10px}
+.sim-opt-head{font-weight:700;margin:8px 0 4px;color:var(--teal-dark)}
+.sim-opt{display:inline-block;margin:2px 18px 2px 0;font-size:.95rem}
+.sim-result-table{margin-top:22px}
+.sim-missing{margin-top:18px}
+.sim-missing h3{font-size:1rem;margin:0 0 8px;font-weight:800}
+.sim-missing ul{margin:0;padding-left:1.2em;color:var(--muted);font-size:.93rem}
+.sim-break{font-size:.88rem;color:var(--muted)}
+button.btn{border:none;cursor:pointer;font-family:inherit}
+
+/* Nyle型 2026-11-17 */
+.hero h1{color:#fff}
+.hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:#cbd5e1}
+.hero .eyebrow{color:#5eead4}
+.hero-stats .stat span{color:#94a3b8}
+.hero-note{color:#94a3b8}
+.hero-photo img{border:6px solid #fff;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+table.compare th{background:#f2f5f8;color:#0f172a}
+.hero-stats .stat b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo small{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "ハウスクリーニング料金相場データベース", "url": "https://house-cleaning-price-db.vercel.app/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://house-cleaning-price-db.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "見積書チェック", "item": "https://house-cleaning-price-db.vercel.app/tools/estimate-check/"}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><small>HOUSE CLEANING PRICE DB</small>ハウスクリーニング料金相場DB</a>
+<nav class="main">
+<a href="/#menus">メニュー別相場</a>
+<a href="/#companies">会社別料金</a>
+<a href="/faq/">FAQ</a>
+<a href="/about/">このサイトについて</a>
+</nav>
+</div></header>
+<div class="wrap"><p class="crumb"><a href="/">トップ</a> ＞ 見積書をチェックする</p></div>
+<main>
+
+<div class="wrap"><div class="page-hero">
+<p class="eyebrow">TOOL / ESTIMATE CHECK</p>
+<h1>見積書をチェックする</h1>
+<p>入力いただいた見積額を、同じ箇所・台数の公式料金と比べ、位置関係を参考として表示します。これは適正かどうかの判定ではありません。料金の内訳、作業範囲、追加費用の有無を業者に確認する際の参考にしてください。</p>
+<div class="hero-stats"><div class="stat"><b>4シーン</b><span>エアコン・水回り・年末大掃除・退去前</span></div><div class="stat"><b>6社</b><span>公式掲載料金で比較</span></div><div class="stat"><b>2026-11-16・17</b><span>料金の確認日</span></div></div>
+</div></div>
+
+<section id="checker"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">ESTIMATE CHECK</p><h2>見積額と箇所を入力する</h2>
+<p>比べたいシーンと条件を選び、見積書に記載された金額を入力してください。公式料金はすべて税込で表示しています。</p></div>
+<div class="sim-box">
+<div class="sim-row"><label class="sim-menu" for="ck-scene">シーン</label><span class="sim-qty"><select id="ck-scene"><option value="aircon-2">エアコン2台（壁掛け・お掃除機能なし）</option><option value="water-set">水回りセット</option><option value="year-end">年末大掃除（在宅まるごと）</option><option value="move-out">退去前（空室まるごと）</option></select></span></div>
+<div class="sim-row"><label class="sim-menu" for="ck-cond"><span id="ck-cond-label">台数</span></label><span class="sim-qty"><select id="ck-cond"></select></span></div>
+<div class="sim-row"><label class="sim-menu" for="ck-amount">見積額</label><span class="sim-qty"><input id="ck-amount" type="number" min="0" inputmode="numeric" placeholder="例：30000" style="font-size:1rem;padding:7px 10px;border:1px solid #d5d6d9;border-radius:9px;width:170px"> 円</span></div>
+<div class="sim-row"><label class="sim-menu" for="ck-tax">見積額の税区分</label><span class="sim-qty"><select id="ck-tax"><option value="in">税込</option><option value="ex">税抜</option></select></span></div>
+<p style="margin:18px 0 0"><button type="button" class="btn" id="ck-calc">公式料金と比べる</button></p>
+<div id="ck-result" aria-live="polite"></div>
+</div>
+<p class="note-list">計算の前提：公式掲載料金のみで比べています。「〜」と下限のみ表示された料金は、その下限額で計算しています。税抜で入力した場合は消費税10%を加えた税込換算額で比べます。料金の確認日：エアコン・水回りセット 2026-11-16、間取り別料金 2026-11-17。</p>
+<div id="ck-basis"></div>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head"><h2>公式料金の価格帯（シーン別）</h2>
+<p>各シーン・条件の公式料金の価格帯です。チェックツールは、この価格帯と見積額の位置関係を表示します。「〜」表示の料金は下限額での計算のため、実際の見積もりは高くなる場合があります。</p></div>
+<table class="compare"><thead><tr><th>シーン</th><th>条件</th><th>公式料金の価格帯（税込）</th><th>備考</th></tr></thead><tbody>
+<tr><td data-label="シーン">エアコン2台</td><td data-label="条件">2台固定</td><td data-label="公式料金の価格帯" class="price">17,960円〜30,800円</td><td data-label="備考"><span class="sub">6社</span></td></tr>
+<tr><td data-label="シーン">水回りセット</td><td data-label="条件">2点</td><td data-label="公式料金の価格帯" class="price">28,820円〜36,300円</td><td data-label="備考"><span class="sub">4社（東京ガス・ダスキンは該当なし）</span></td></tr>
+<tr><td data-label="シーン">水回りセット</td><td data-label="条件">3点</td><td data-label="公式料金の価格帯" class="price">38,830円〜45,980円</td><td data-label="備考"><span class="sub">3社（カジタク・おそうじ本舗・ダスキンは該当なし）</span></td></tr>
+<tr><td data-label="シーン">水回りセット</td><td data-label="条件">4点</td><td data-label="公式料金の価格帯" class="price">54,560円〜57,970円</td><td data-label="備考"><span class="sub">2社（他社は該当なし）</span></td></tr>
+<tr><td data-label="シーン">年末大掃除</td><td data-label="条件">1K/1DK</td><td data-label="公式料金の価格帯" class="price">39,600円〜90,750円</td><td data-label="備考"><span class="sub">おそうじ本舗の間取り別料金＋一律料金2社（参考）</span></td></tr>
+<tr><td data-label="シーン">年末大掃除</td><td data-label="条件">1LDK/2DK</td><td data-label="公式料金の価格帯" class="price">46,200円〜90,750円</td><td data-label="備考"><span class="sub">同上</span></td></tr>
+<tr><td data-label="シーン">年末大掃除</td><td data-label="条件">2LDK/3DK</td><td data-label="公式料金の価格帯" class="price">46,200円〜90,750円</td><td data-label="備考"><span class="sub">同上</span></td></tr>
+<tr><td data-label="シーン">年末大掃除</td><td data-label="条件">3LDK/4DK</td><td data-label="公式料金の価格帯" class="price">46,200円〜92,400円</td><td data-label="備考"><span class="sub">同上</span></td></tr>
+<tr><td data-label="シーン">年末大掃除</td><td data-label="条件">4LDK/5DK</td><td data-label="公式料金の価格帯" class="price">46,200円〜112,200円</td><td data-label="備考"><span class="sub">同上</span></td></tr>
+<tr><td data-label="シーン">退去前</td><td data-label="条件">1K/1DK</td><td data-label="公式料金の価格帯" class="price">26,400円〜52,800円</td><td data-label="備考"><span class="sub">おそうじ本舗の間取り別価格帯＋ベアーズ30,800円〜（参考・一律）</span></td></tr>
+<tr><td data-label="シーン">退去前</td><td data-label="条件">1LDK/2DK</td><td data-label="公式料金の価格帯" class="price">30,800円〜70,400円</td><td data-label="備考"><span class="sub">同上</span></td></tr>
+<tr><td data-label="シーン">退去前</td><td data-label="条件">2LDK/3DK</td><td data-label="公式料金の価格帯" class="price">30,800円〜96,800円</td><td data-label="備考"><span class="sub">同上</span></td></tr>
+<tr><td data-label="シーン">退去前</td><td data-label="条件">3LDK/4DK</td><td data-label="公式料金の価格帯" class="price">30,800円〜123,200円</td><td data-label="備考"><span class="sub">同上</span></td></tr>
+<tr><td data-label="シーン">退去前</td><td data-label="条件">4LDK/5DK</td><td data-label="公式料金の価格帯" class="price">30,800円〜149,600円</td><td data-label="備考"><span class="sub">同上</span></td></tr>
+</tbody></table>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head"><h2>確認ポイント</h2>
+<p>見積額と公式料金の位置関係を確認したら、見積書の次の4点もあわせて確認してください。</p></div>
+<div class="faq-item"><h3>作業範囲</h3><p>見積書に含まれる作業範囲が、公式料金の対象範囲と同じか確認してください。範囲が違う場合は、金額をそのまま比べることはできません。</p></div>
+<div class="faq-item"><h3>台数条件</h3><p>台数・点数・間取りの条件が同じか確認してください。2台目割引・まとめ割などの適用条件も、見積書と公式ページで照らし合わせてください。</p></div>
+<div class="faq-item"><h3>追加費用</h3><p>汚れ具合・サイズ・設置状況による追加費用の有無と、その金額を確認してください。追加費用がある場合、見積額は公式料金より高くなることがあります。</p></div>
+<div class="faq-item"><h3>オプションの扱い</h3><p>オプション料金が見積額に含まれているか、別料金かを確認してください。公式料金の比較には、オプション料金は含まれていません。</p></div>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head"><h2>出典と確認日</h2>
+<p>料金の確認日：エアコン・水回りセット 2026-11-16、間取り別料金 2026-11-17。掲載料金は各社の公式サイトで確認した通常料金です。キャンペーン価格は含みません。</p>
+<ul>
+<li><a href="https://www.osoujihonpo.com/house-cleaning/aircon/" rel="nofollow noopener" target="_blank">おそうじ本舗 公式ページ（エアコン）</a></li>
+<li><a href="https://www.osoujihonpo.com/house-cleaning/pack/entirety/" rel="nofollow noopener" target="_blank">おそうじ本舗 公式ページ（在宅まるごと）</a></li>
+<li><a href="https://www.osoujihonpo.com/house-cleaning/pack/move/" rel="nofollow noopener" target="_blank">おそうじ本舗 公式ページ（お引越し前・後まるごと）</a></li>
+<li><a href="https://www.osoujikakumei.jp/aircon-cleaning/" rel="nofollow noopener" target="_blank">おそうじ革命 公式ページ（エアコン）</a></li>
+<li><a href="https://www.osoujikakumei.jp/house-cleaning/wet-areas/" rel="nofollow noopener" target="_blank">おそうじ革命 公式ページ（水回り）</a></li>
+<li><a href="https://kaji.tokyo-gas.co.jp/housecleaning/guide/price/" rel="nofollow noopener" target="_blank">東京ガス（ハウスクリーニング） 公式ページ</a></li>
+<li><a href="https://www.kajitaku.com/house-cleaning/airconditioner/" rel="nofollow noopener" target="_blank">カジタク 公式ページ（エアコン）</a></li>
+<li><a href="https://www.kajitaku.com/house-cleaning/set-2a/" rel="nofollow noopener" target="_blank">カジタク 公式ページ（大掃除2点セットA）</a></li>
+<li><a href="https://www.happy-bears.com/houseclean_price/" rel="nofollow noopener" target="_blank">ベアーズ 公式ページ</a></li>
+<li><a href="https://www.duskin.jp/servicemaster/" rel="nofollow noopener" target="_blank">ダスキン（サービスマスター） 公式ページ</a></li>
+</ul></div>
+<div class="srcbox"><b style="font-size:1.05rem">料金相場の見方ガイド</b><p style="color:var(--muted);margin:8px 0 14px">メニューごとの相場と、見積もりで確認すべきポイントをまとめています。複数社の見積もりを比べる前の下調べにどうぞ。</p><a class="btn" href="/guide/">ガイドを読む</a></div>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head"><p class="eyebrow">OTHER SCENES</p><h2>他のシーン・メニューの相場</h2></div>
+<div class="cards"><div class="mcard"><p class="en">SCENE / AIRCON x2</p><h3><a href="/scene/aircon-2/">エアコン2台の料金比較</a></h3><p class="median">23,650円<small> ／ 中央値（6社）</small></p><p class="range">価格帯 17,960円 〜 30,800円</p></div><div class="mcard"><p class="en">SCENE / WATER SET</p><h3><a href="/scene/water-set/">水回りセットの料金比較</a></h3><p class="median">36,300円<small> ／ 中央値（5社）</small></p><p class="range">価格帯 32,890円 〜 69,740円</p></div><div class="mcard"><p class="en">SCENE / YEAR-END</p><h3><a href="/scene/year-end/">年末大掃除の料金比較</a></h3><p class="median">72,600円<small> ／ 中央値（5区分の下限）</small></p><p class="range">価格帯 39,600円 〜 112,200円</p></div><div class="mcard"><p class="en">SCENE / MOVE-OUT</p><h3><a href="/scene/move-out/">退去前の料金比較</a></h3><p class="median">48,400円<small> ／ 中央値（5区分の下限）</small></p><p class="range">価格帯 26,400円 〜 74,800円</p></div></div>
+</div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+<p class="fname">ハウスクリーニング料金相場データベース</p>
+<p>運営：ハウスクリーニング料金相場データベース運営事務局</p>
+<p>掲載料金は各社の公式サイトで確認した通常料金（確認日：2026-11-16）です。料金は変更される場合があります。お申し込み前に各社の公式サイトで最新の料金をご確認ください。</p>
+<div class="foot-links">
+<a href="/">トップ</a><a href="/faq/">FAQ</a><a href="/about/">このサイトについて（出典・算出方法）</a>
+</div>
+<p>© ハウスクリーニング料金相場データベース運営事務局</p>
+</div></footer>
+<script>
+(function(){
+"use strict";
+var DATA = {"companies": {"osouji-honpo": "おそうじ本舗", "duskin": "ダスキン（サービスマスター）", "bears": "ベアーズ", "kajitaku": "カジタク", "osouji-kakumei": "おそうじ革命", "tokyo-gas": "東京ガス（ハウスクリーニング）"},
+"scenes": {
+"aircon-2": {"label": "エアコン2台", "condLabel": "台数", "conds": [{"key": "2", "label": "2台（固定）", "entries": [
+{"comp": "osouji-kakumei", "low": 17960, "from": true, "note": "1台目 9,980円＋2台目 7,980円〜"},
+{"comp": "tokyo-gas", "low": 23100, "note": "1台目 13,200円＋2台目 9,900円"},
+{"comp": "kajitaku", "low": 23100, "note": "11,550円／台×2台（2台以上の注文で適用）"},
+{"comp": "osouji-honpo", "low": 24200, "note": "12,100円／台×2台（まとめ割）"},
+{"comp": "bears", "low": 28380, "from": true, "note": "14,190円〜×2台"},
+{"comp": "duskin", "low": 30800, "note": "15,400円／台×2台"}], "none": []}]},
+"water-set": {"label": "水回りセット", "condLabel": "点数", "conds": [
+{"key": "2", "label": "2点セット", "entries": [
+{"comp": "bears", "low": 28820, "from": true, "note": "浴室周り2点セット"},
+{"comp": "osouji-kakumei", "low": 32890, "note": "選べる水回り2点セット"},
+{"comp": "kajitaku", "low": 34800, "note": "大掃除2点セットA（浴室・レンジフード）"},
+{"comp": "osouji-honpo", "low": 36300, "note": "換気扇・キッチン クリーニングセット"}],
+"none": [{"comp": "tokyo-gas", "note": "水まわり3点セットA（4点・5点セットあり）。2点セットの定額はなし"}, {"comp": "duskin", "note": "水回りセットの定額は公表なし"}]},
+{"key": "3", "label": "3点セット", "entries": [
+{"comp": "bears", "low": 38830, "from": true, "note": "浴室周り3点セット"},
+{"comp": "tokyo-gas", "low": 44000, "from": true, "note": "水まわり3点セットA（4点・5点セットあり）"},
+{"comp": "osouji-kakumei", "low": 45980, "note": "選べる水回り3点セット"}],
+"none": [{"comp": "kajitaku", "note": "大掃除2点セットAのみ。3点セットの定額はなし"}, {"comp": "osouji-honpo", "note": "換気扇・キッチン クリーニングセット（2点）のみ"}, {"comp": "duskin", "note": "水回りセットの定額は公表なし"}]},
+{"key": "4", "label": "4点セット", "entries": [
+{"comp": "tokyo-gas", "low": 54560, "from": true, "note": "水まわり4点セット（5点セットあり）"},
+{"comp": "osouji-kakumei", "low": 57970, "note": "選べる水回り4点セット"}],
+"none": [{"comp": "bears", "note": "水周りまるごとパック 69,740円〜あり。4点セットの定額はなし"}, {"comp": "kajitaku", "note": "大掃除2点セットAのみ。4点セットの定額はなし"}, {"comp": "osouji-honpo", "note": "換気扇・キッチン クリーニングセット（2点）のみ"}, {"comp": "duskin", "note": "水回りセットの定額は公表なし"}]}]},
+"year-end": {"label": "年末大掃除", "condLabel": "間取り", "conds": [
+{"key": "1k", "label": "1K/1DK（30㎡以下）", "entries": [
+{"comp": "osouji-honpo", "low": 39600, "from": true, "note": "在宅まるごとクリーニング（マンション）の間取り別料金"},
+{"comp": "bears", "low": 46200, "from": true, "flat": true, "note": "全体清掃・お家全体のクリーニング（間取り別なし）"},
+{"comp": "osouji-kakumei", "low": 90750, "from": true, "flat": true, "note": "在宅丸ごとお掃除パック（間取り別なし）"}],
+"none": [{"comp": "duskin", "note": "家全体は事前見積もり制で、本部公式の価格公表なし"}, {"comp": "kajitaku", "note": "家全体メニューなし（箇所別のみ）"}, {"comp": "tokyo-gas", "note": "家全体メニューなし（箇所別＋水回りセットのみ）"}]},
+{"key": "1ldk", "label": "1LDK/2DK（40㎡以下）", "entries": [
+{"comp": "osouji-honpo", "low": 52800, "from": true, "note": "在宅まるごとクリーニング（マンション）の間取り別料金"},
+{"comp": "bears", "low": 46200, "from": true, "flat": true, "note": "全体清掃・お家全体のクリーニング（間取り別なし）"},
+{"comp": "osouji-kakumei", "low": 90750, "from": true, "flat": true, "note": "在宅丸ごとお掃除パック（間取り別なし）"}],
+"none": [{"comp": "duskin", "note": "家全体は事前見積もり制で、本部公式の価格公表なし"}, {"comp": "kajitaku", "note": "家全体メニューなし（箇所別のみ）"}, {"comp": "tokyo-gas", "note": "家全体メニューなし（箇所別＋水回りセットのみ）"}]},
+{"key": "2ldk", "label": "2LDK/3DK（60㎡以下）", "entries": [
+{"comp": "osouji-honpo", "low": 72600, "from": true, "note": "在宅まるごとクリーニング（マンション）の間取り別料金"},
+{"comp": "bears", "low": 46200, "from": true, "flat": true, "note": "全体清掃・お家全体のクリーニング（間取り別なし）"},
+{"comp": "osouji-kakumei", "low": 90750, "from": true, "flat": true, "note": "在宅丸ごとお掃除パック（間取り別なし）"}],
+"none": [{"comp": "duskin", "note": "家全体は事前見積もり制で、本部公式の価格公表なし"}, {"comp": "kajitaku", "note": "家全体メニューなし（箇所別のみ）"}, {"comp": "tokyo-gas", "note": "家全体メニューなし（箇所別＋水回りセットのみ）"}]},
+{"key": "3ldk", "label": "3LDK/4DK（75㎡以下）", "entries": [
+{"comp": "osouji-honpo", "low": 92400, "from": true, "note": "在宅まるごとクリーニング（マンション）の間取り別料金"},
+{"comp": "bears", "low": 46200, "from": true, "flat": true, "note": "全体清掃・お家全体のクリーニング（間取り別なし）"},
+{"comp": "osouji-kakumei", "low": 90750, "from": true, "flat": true, "note": "在宅丸ごとお掃除パック（間取り別なし）"}],
+"none": [{"comp": "duskin", "note": "家全体は事前見積もり制で、本部公式の価格公表なし"}, {"comp": "kajitaku", "note": "家全体メニューなし（箇所別のみ）"}, {"comp": "tokyo-gas", "note": "家全体メニューなし（箇所別＋水回りセットのみ）"}]},
+{"key": "4ldk", "label": "4LDK/5DK（85㎡以下）", "entries": [
+{"comp": "osouji-honpo", "low": 112200, "from": true, "note": "在宅まるごとクリーニング（マンション）の間取り別料金"},
+{"comp": "bears", "low": 46200, "from": true, "flat": true, "note": "全体清掃・お家全体のクリーニング（間取り別なし）"},
+{"comp": "osouji-kakumei", "low": 90750, "from": true, "flat": true, "note": "在宅丸ごとお掃除パック（間取り別なし）"}],
+"none": [{"comp": "duskin", "note": "家全体は事前見積もり制で、本部公式の価格公表なし"}, {"comp": "kajitaku", "note": "家全体メニューなし（箇所別のみ）"}, {"comp": "tokyo-gas", "note": "家全体メニューなし（箇所別＋水回りセットのみ）"}]}]},
+"move-out": {"label": "退去前", "condLabel": "間取り", "conds": [
+{"key": "1k", "label": "1K/1DK（30㎡以下）", "entries": [
+{"comp": "osouji-honpo", "low": 26400, "high": 52800, "note": "お引越し前・後まるごとクリーニング（マンション）の間取り別料金"},
+{"comp": "bears", "low": 30800, "from": true, "flat": true, "note": "引っ越し前後・空室の全体清掃（間取り別なし）"}],
+"none": [{"comp": "duskin", "note": "空室向けの定額表示は公式サイトに見当たりませんでした"}, {"comp": "kajitaku", "note": "公式サイトに空室向けメニューの価格表示は見当たりませんでした"}, {"comp": "osouji-kakumei", "note": "公式サイトに空室向けメニューの価格表示は見当たりませんでした"}, {"comp": "tokyo-gas", "note": "公式料金ガイドに空室向けメニューの価格表示は見当たりませんでした"}]},
+{"key": "1ldk", "label": "1LDK/2DK（40㎡以下）", "entries": [
+{"comp": "osouji-honpo", "low": 35200, "high": 70400, "note": "お引越し前・後まるごとクリーニング（マンション）の間取り別料金"},
+{"comp": "bears", "low": 30800, "from": true, "flat": true, "note": "引っ越し前後・空室の全体清掃（間取り別なし）"}],
+"none": [{"comp": "duskin", "note": "空室向けの定額表示は公式サイトに見当たりませんでした"}, {"comp": "kajitaku", "note": "公式サイトに空室向けメニューの価格表示は見当たりませんでした"}, {"comp": "osouji-kakumei", "note": "公式サイトに空室向けメニューの価格表示は見当たりませんでした"}, {"comp": "tokyo-gas", "note": "公式料金ガイドに空室向けメニューの価格表示は見当たりませんでした"}]},
+{"key": "2ldk", "label": "2LDK/3DK（60㎡以下）", "entries": [
+{"comp": "osouji-honpo", "low": 48400, "high": 96800, "note": "お引越し前・後まるごとクリーニング（マンション）の間取り別料金"},
+{"comp": "bears", "low": 30800, "from": true, "flat": true, "note": "引っ越し前後・空室の全体清掃（間取り別なし）"}],
+"none": [{"comp": "duskin", "note": "空室向けの定額表示は公式サイトに見当たりませんでした"}, {"comp": "kajitaku", "note": "公式サイトに空室向けメニューの価格表示は見当たりませんでした"}, {"comp": "osouji-kakumei", "note": "公式サイトに空室向けメニューの価格表示は見当たりませんでした"}, {"comp": "tokyo-gas", "note": "公式料金ガイドに空室向けメニューの価格表示は見当たりませんでした"}]},
+{"key": "3ldk", "label": "3LDK/4DK（75㎡以下）", "entries": [
+{"comp": "osouji-honpo", "low": 61600, "high": 123200, "note": "お引越し前・後まるごとクリーニング（マンション）の間取り別料金"},
+{"comp": "bears", "low": 30800, "from": true, "flat": true, "note": "引っ越し前後・空室の全体清掃（間取り別なし）"}],
+"none": [{"comp": "duskin", "note": "空室向けの定額表示は公式サイトに見当たりませんでした"}, {"comp": "kajitaku", "note": "公式サイトに空室向けメニューの価格表示は見当たりませんでした"}, {"comp": "osouji-kakumei", "note": "公式サイトに空室向けメニューの価格表示は見当たりませんでした"}, {"comp": "tokyo-gas", "note": "公式料金ガイドに空室向けメニューの価格表示は見当たりませんでした"}]},
+{"key": "4ldk", "label": "4LDK/5DK（85㎡以下）", "entries": [
+{"comp": "osouji-honpo", "low": 74800, "high": 149600, "note": "お引越し前・後まるごとクリーニング（マンション）の間取り別料金"},
+{"comp": "bears", "low": 30800, "from": true, "flat": true, "note": "引っ越し前後・空室の全体清掃（間取り別なし）"}],
+"none": [{"comp": "duskin", "note": "空室向けの定額表示は公式サイトに見当たりませんでした"}, {"comp": "kajitaku", "note": "公式サイトに空室向けメニューの価格表示は見当たりませんでした"}, {"comp": "osouji-kakumei", "note": "公式サイトに空室向けメニューの価格表示は見当たりませんでした"}, {"comp": "tokyo-gas", "note": "公式料金ガイドに空室向けメニューの価格表示は見当たりませんでした"}]}]}
+}};
+function fmt(n){ return n.toLocaleString('ja-JP') + '円'; }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function getScene(){ return document.getElementById('ck-scene').value; }
+function getCondKey(){ return document.getElementById('ck-cond').value; }
+function condData(){
+  var sc = DATA.scenes[getScene()];
+  var key = getCondKey();
+  for (var i = 0; i < sc.conds.length; i++){ if (sc.conds[i].key === key) return sc.conds[i]; }
+  return sc.conds[0];
+}
+function renderBasis(){
+  var cd = condData();
+  var out = '<table class="compare sim-result-table"><thead><tr><th>会社</th><th>' + esc(cd.label) + 'の公式料金（税込）</th><th>条件・備考</th></tr></thead><tbody>';
+  cd.entries.forEach(function(e){
+    var price = e.high ? fmt(e.low) + '〜' + fmt(e.high) : fmt(e.low) + (e.from ? '〜' : '');
+    out += '<tr><td data-label="会社"><a href="/companies/' + e.comp + '/">' + esc(DATA.companies[e.comp]) + '</a></td>' +
+      '<td data-label="公式料金" class="price">' + price + '</td>' +
+      '<td data-label="条件・備考" class="sim-break">' + esc(e.note) +
+      (e.flat ? '<br>※ 間取りによらない一律料金（参考）です。選んだ間取りの料金ではありません' : '') +
+      (e.from ? '<br>※「〜」表示の下限額です' : '') + '</td></tr>';
+  });
+  (cd.none || []).forEach(function(n){
+    out += '<tr><td data-label="会社"><a href="/companies/' + n.comp + '/">' + esc(DATA.companies[n.comp]) + '</a></td>' +
+      '<td data-label="公式料金" class="price none">公表なし</td>' +
+      '<td data-label="条件・備考" class="sim-break">' + esc(n.note) + '</td></tr>';
+  });
+  out += '</tbody></table>';
+  document.getElementById('ck-basis').innerHTML = out;
+}
+function renderConds(){
+  var sc = DATA.scenes[getScene()];
+  var sel = document.getElementById('ck-cond');
+  var html = '';
+  sc.conds.forEach(function(c){ html += '<option value="' + esc(c.key) + '">' + esc(c.label) + '</option>'; });
+  sel.innerHTML = html;
+  document.getElementById('ck-cond-label').textContent = sc.condLabel;
+  renderBasis();
+}
+function render(){
+  var box = document.getElementById('ck-result');
+  var raw = document.getElementById('ck-amount').value;
+  var amount = parseInt(raw, 10);
+  var cd = condData();
+  if (!raw || isNaN(amount) || amount <= 0){
+    box.innerHTML = '<p class="note-list" style="margin-top:16px"><b>比較できません。</b>見積額を入力してください。</p>';
+    renderBasis();
+    return;
+  }
+  var tax = document.getElementById('ck-tax').value;
+  var compared = amount, taxNote = '';
+  if (tax === 'ex'){ compared = Math.round(amount * 1.1); taxNote = '税抜' + fmt(amount) + 'を税込換算すると' + fmt(compared) + 'です。'; }
+  var lo = Infinity, hi = -Infinity;
+  cd.entries.forEach(function(e){
+    if (e.low < lo) lo = e.low;
+    var h = e.high || e.low;
+    if (h > hi) hi = h;
+  });
+  var verdict;
+  if (compared < lo) verdict = '公式料金の価格帯より低めに見えます';
+  else if (compared > hi) verdict = '公式料金の価格帯より高めに見えます';
+  else verdict = '公式料金の価格帯の範囲内に見えます';
+  var out = '<p style="margin-top:18px;font-size:1.15rem;font-weight:800">' + esc(verdict) + '</p>';
+  out += '<p class="note-list">見積額（税込換算）' + fmt(compared) + ' ／ 公式料金の価格帯 ' + fmt(lo) + '〜' + fmt(hi) + '（' + esc(cd.label) + '）' + (taxNote ? ' ' + esc(taxNote) : '') + '</p>';
+  out += '<p class="note-list">これは適正かどうかの判定ではありません。位置関係の参考表示です。「〜」表示の料金は下限額で計算しているため、実際の見積もりは高くなる場合があります。内訳・作業範囲・追加費用の有無は、見積書と各社の公式サイトでご確認ください。</p>';
+  box.innerHTML = out;
+  renderBasis();
+}
+document.getElementById('ck-scene').addEventListener('change', renderConds);
+document.getElementById('ck-calc').addEventListener('click', render);
+document.getElementById('ck-amount').addEventListener('change', render);
+document.getElementById('ck-tax').addEventListener('change', render);
+renderConds();
+})();
+</script>
+</body>
+</html>
