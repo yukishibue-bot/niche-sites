@@ -1,2 +1,0 @@
-git-cli route test 2026-12-10
-line2: harmless temporary file for route verification
