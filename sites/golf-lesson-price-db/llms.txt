@@ -5,6 +5,7 @@
 - [月額プランの相場](https://golf-lesson-price-db.vercel.app/menus/monthly/)
 - [入会金・初期費用の相場](https://golf-lesson-price-db.vercel.app/menus/initial/)
 - [体験レッスンの相場](https://golf-lesson-price-db.vercel.app/menus/trial/)
+- [初年度費用比較](https://golf-lesson-price-db.vercel.app/tools/first-year-cost/)
 - [ステップゴルフの料金](https://golf-lesson-price-db.vercel.app/companies/stepgolf/)
 - [わたしのゴルフの料金](https://golf-lesson-price-db.vercel.app/companies/watashino/)
 - [サンクチュアリゴルフの料金](https://golf-lesson-price-db.vercel.app/companies/sanctuary/)
