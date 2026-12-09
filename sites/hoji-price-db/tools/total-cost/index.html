@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMETRK8BX6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BMETRK8BX6');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>法要総額計算機｜法事・法要相場DB</title>
+<meta name="description" content="四十九日・一周忌。法事の予算はいくら必要？人数・会場・会食・返礼品から法要の総額を計算します。料金は各社・各施設の公式公表料金だけを使用しています。">
+<link rel="canonical" href="https://hoji-price-db.vercel.app/tools/total-cost/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="法事・法要相場データベース">
+<meta property="og:title" content="法要総額計算機｜法事・法要相場DB">
+<meta property="og:description" content="四十九日・一周忌。法事の予算はいくら必要？人数・会場・会食・返礼品から法要の総額を計算します。料金は各社・各施設の公式公表料金だけを使用しています。">
+<meta property="og:url" content="https://hoji-price-db.vercel.app/tools/total-cost/"><meta property="og:image" content="https://hoji-price-db.vercel.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://hoji-price-db.vercel.app/og.jpg">
+<meta name="twitter:title" content="法要総額計算機｜法事・法要相場DB">
+<meta name="twitter:description" content="四十九日・一周忌。法事の予算はいくら必要？人数・会場・会食・返礼品から法要の総額を計算します。料金は各社・各施設の公式公表料金だけを使用しています。">
+<style>
+:root{
+  --ink:#111827; --body:#334155; --muted:#64748b; --faint:#94a3b8;
+  --line:#e5eaf0; --hair:#eef2f5;
+  --dark:#0b0f1e; --dark2:#050a14;
+  --pale:#f7f9fb; --pale2:#f2f5f8;
+  --accent:#2f5d47; --accent2:#63917a;
+  --grad:linear-gradient(120deg,#2f5d47,#63917a);
+  --accent-pale:#edf3ee;
+  --shadow:0 10px 30px rgba(11,15,30,.07);
+  --shadow-hover:0 18px 40px rgba(11,15,30,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Kaku Gothic ProN",Arial,sans-serif;
+  color:var(--body);font-size:16px;line-height:1.9;background:#fff;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+img{max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 26px}
+header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);border-bottom:1px solid var(--hair);backdrop-filter:blur(8px)}
+header.site .wrap{display:flex;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.02rem;color:var(--ink);text-decoration:none;line-height:1.35;letter-spacing:-0.02em}
+.logo small{display:block;font-size:.64rem;letter-spacing:.18em;font-weight:800;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav.main{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+nav.main a{color:var(--ink);text-decoration:none;font-size:.9rem;padding:8px 11px;border-radius:11px;transition:background .2s}
+nav.main a:hover{background:var(--pale2)}
+.btn-pill{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 28px;border-radius:999px;
+  background:var(--grad);color:#fff;font-size:.95rem;font-weight:800;text-decoration:none;white-space:nowrap;
+  box-shadow:0 12px 26px rgba(47,93,71,.28);transition:transform .2s,box-shadow .2s}
+.btn-pill:hover{transform:translateY(-1px);color:#fff}
+.btn-pill.ghost{background:#fff;color:var(--ink);border:1.5px solid #d8dee5;box-shadow:none}
+.btn-pill.ghost:hover{border-color:var(--ink)}
+.btn-pill.sm{height:42px;padding:0 20px;font-size:.88rem;box-shadow:none}
+.hero{background:radial-gradient(circle at 88% 20%,#1b2a3d 0%,var(--dark) 55%,var(--dark2) 100%);color:#e2e8f0;padding:76px 0 92px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+.eyebrow{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.18em;color:var(--accent2);margin:0 0 14px;text-transform:uppercase}
+.hero .eyebrow{color:#9fc3ab}
+.hero h1{font-size:clamp(34px,4.4vw,54px);line-height:1.32;margin:0 0 22px;font-weight:800;letter-spacing:-0.02em;color:#fff}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .grad-text{background:linear-gradient(120deg,#8fbc9e,#c4dccd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:1.05rem;max-width:600px;margin:0 0 34px;color:#cbd5e1}
+.hero-stats{display:flex;gap:36px;flex-wrap:wrap;margin-top:36px}
+.hero-stats .stat b{display:block;font-size:1.55rem;line-height:1.25;font-weight:800;color:#fff;letter-spacing:-0.02em}
+.hero-stats .stat span{font-size:.8rem;color:#94a3b8}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.hero-card{background:#fff;border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.35);overflow:hidden;color:var(--body)}
+.hero-card figure{margin:0}
+.hero-card img{display:block;width:100%;height:250px;object-fit:cover;object-position:center}
+.hero-card .hc-body{padding:26px 28px 28px}
+.hero-card .hc-label{font-size:.78rem;font-weight:800;letter-spacing:.14em;color:var(--accent);margin:0 0 4px}
+.hero-card .hc-row{display:flex;align-items:baseline;gap:14px;padding:13px 0;border-bottom:1px solid var(--hair);flex-wrap:wrap}
+.hero-card .hc-row:last-child{border-bottom:none;padding-bottom:2px}
+.hero-card .hc-row .k{font-size:.92rem;font-weight:700;color:var(--ink);min-width:118px}
+.bignum{font-size:clamp(38px,4.6vw,54px);font-weight:800;line-height:1.15;letter-spacing:-0.02em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bignum small{font-size:1rem;font-weight:700;color:var(--muted);-webkit-text-fill-color:var(--muted);letter-spacing:0}
+.hero-card .hc-row .n{font-size:.8rem;color:var(--faint)}
+section{padding:88px 0}
+section.pale{background:var(--pale)}
+.sec-head{text-align:center;margin-bottom:42px}
+.sec-head .eyebrow{margin-bottom:12px}
+.sec-head .bar{width:40px;height:4px;border-radius:99px;background:var(--grad);margin:0 auto 20px}
+.sec-head h2{font-size:clamp(27px,3.6vw,40px);margin:0;line-height:1.4;font-weight:800;letter-spacing:-0.02em;color:var(--ink)}
+.sec-head p{color:var(--muted);margin:14px auto 0;max-width:720px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tcard{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:28px;transition:transform .2s,box-shadow .2s}
+.tcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.tcard .num{display:block;font-size:.95rem;font-weight:800;color:var(--accent);letter-spacing:.1em;margin-bottom:10px}
+.tcard b{display:block;font-size:1.05rem;margin-bottom:8px;font-weight:800;color:var(--ink);letter-spacing:-0.01em}
+.tcard p{margin:0;color:var(--muted);font-size:.93rem}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.mcard{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+  padding:30px;transition:transform .2s,box-shadow .2s}
+.mcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.mcard.featured{border:2px solid var(--accent)}
+.mcard .badge{position:absolute;top:-14px;left:26px;background:var(--grad);color:#fff;font-size:.74rem;font-weight:800;
+  letter-spacing:.06em;padding:5px 14px;border-radius:999px}
+.mcard .en{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.16em;color:var(--accent);margin:0}
+.mcard h3{margin:10px 0 8px;font-size:1.22rem;font-weight:800;letter-spacing:-0.02em;color:var(--ink)}
+.mcard h3 a{color:var(--ink);text-decoration:none}
+.mcard h3 a:hover{color:var(--accent)}
+.mcard .median{font-size:2rem;font-weight:800;letter-spacing:-0.02em;margin:6px 0 0;line-height:1.3;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mcard .median small{font-size:.85rem;color:var(--muted);font-weight:600;-webkit-text-fill-color:var(--muted)}
+.mcard .range{color:var(--muted);font-size:.9rem;margin:4px 0 0}
+.mcard p.desc{color:var(--muted);font-size:.93rem;margin:10px 0 0}
+.bar-wrap{position:relative;height:8px;background:#e8edf2;border-radius:99px;margin:18px 0 8px}
+.bar-wrap .fill{position:absolute;top:0;bottom:0;left:0;width:100%;background:var(--grad);border-radius:99px;opacity:.75}
+.bar-wrap .tick{position:absolute;top:50%;transform:translate(-50%,-50%);width:15px;height:15px;border-radius:50%;
+  background:var(--grad);border:3px solid #fff;box-shadow:0 1px 5px rgba(11,15,30,.25)}
+.bar-labels{display:flex;justify-content:space-between;font-size:.78rem;color:var(--faint)}
+table.compare{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);
+  border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+table.compare th,table.compare td{padding:15px 17px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+table.compare thead th{background:var(--dark);color:#fff;font-size:.88rem;font-weight:700;border-bottom:none}
+table.compare td.price{font-weight:800;color:var(--accent);white-space:nowrap}
+table.compare td .sub{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
+.none{color:var(--muted)}
+table.compare tbody tr:last-child td{border-bottom:none}
+.adslot{border:1px dashed #d5dbe2;border-radius:16px;color:#a3aab3;text-align:center;
+  padding:18px;margin:36px 0 0;font-size:.82rem;letter-spacing:.08em;background:#fff}
+.company-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.ccard{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+  padding:28px;transition:transform .2s,box-shadow .2s}
+.ccard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.ccard h3{margin:0 0 4px;font-size:1.05rem;font-weight:800;color:var(--ink)}
+.ccard h3 a{color:var(--ink);text-decoration:none}
+.ccard h3 a:hover{color:var(--accent)}
+.ccard .type{font-size:.8rem;color:var(--accent);font-weight:700;margin:0}
+.ccard p{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+.guide-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.gcard{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:28px}
+.gcard .g-label{font-weight:800;color:var(--ink);font-size:1.02rem;margin:0}
+.gcard .g-price{font-size:1.65rem;font-weight:800;letter-spacing:-0.02em;margin:8px 0 4px;line-height:1.35;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gcard p{color:var(--muted);font-size:.92rem;margin:6px 0 0}
+.gcard .src{font-size:.82rem;color:var(--faint);margin-top:12px}
+.kaiki-list{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 26px}
+.kstep{display:flex;gap:18px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px 24px}
+.kstep .kn{font-size:1.3rem;font-weight:800;color:var(--accent);letter-spacing:.02em;line-height:1.3;min-width:44px}
+.kstep b{display:block;color:var(--ink);font-size:1rem}
+.kstep .kt{font-size:.82rem;color:var(--accent);font-weight:700}
+.kstep p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  padding:26px 28px;margin-bottom:14px}
+.faq-item h3{margin:0 0 6px;font-size:1.02rem;font-weight:800;color:var(--ink)}
+.faq-item p{margin:0;color:var(--muted)}
+.ctaband{background:var(--dark);color:#e2e8f0}
+.ctaband .wrap{padding-top:64px;padding-bottom:64px;text-align:center}
+.ctaband h2{color:#fff;margin:0 0 10px;font-size:clamp(23px,3.2vw,32px);font-weight:800;letter-spacing:-0.02em;line-height:1.45}
+.ctaband p{color:#94a3b8;max-width:640px;margin:0 auto}
+.ctaband .cta-row{justify-content:center;margin-top:30px}
+.ctaband .btn-pill.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.ctaband .btn-pill.ghost:hover{border-color:#fff;color:#fff}
+.crumb{font-size:.85rem;color:var(--faint);padding:22px 0 0}
+.crumb a{color:var(--faint)}
+.page-hero{padding:58px 0 6px;text-align:center}
+.page-hero .bar{width:40px;height:4px;border-radius:99px;background:var(--grad);margin:0 auto 20px}
+.page-hero h1{font-size:clamp(29px,3.8vw,42px);margin:0;line-height:1.4;font-weight:800;letter-spacing:-0.02em;color:var(--ink)}
+.page-hero p{color:var(--muted);max-width:780px;margin:16px auto 0}
+.page-stats{display:flex;gap:44px;flex-wrap:wrap;justify-content:center;margin-top:30px}
+.page-stats .stat{text-align:center}
+.page-stats .stat b{display:block;font-size:clamp(30px,4vw,44px);line-height:1.2;font-weight:800;letter-spacing:-0.02em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.page-stats .stat span{font-size:.82rem;color:var(--faint)}
+.srcbox{background:var(--pale);border:1px solid var(--line);border-radius:18px;padding:24px 28px;font-size:.92rem}
+.srcbox b{color:var(--ink)}
+.note-list{color:var(--muted);font-size:.93rem}
+footer.site{background:var(--dark2);color:#94a3b8;padding:52px 0 40px}
+footer.site .fname{font-weight:800;color:#fff;font-size:1.05rem;letter-spacing:-0.01em}
+footer.site p{font-size:.88rem;margin:8px 0}
+footer.site a{color:#c4dccd}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0}
+.foot-links a{text-decoration:none;font-size:.9rem}
+@media (max-width:720px){
+  .hero{padding:52px 0 64px}
+  .hero-grid{grid-template-columns:1fr;gap:32px}
+  .hero-card img{height:200px}
+  section{padding:56px 0}
+  .page-hero{padding:44px 0 0}
+  .hero-stats{gap:22px}
+  .page-stats{gap:26px}
+  .trust,.cards,.company-grid,.guide-grid,.kaiki-list{grid-template-columns:1fr}
+  table.compare{border:none;background:transparent;box-shadow:none;overflow:visible}
+  table.compare,table.compare tbody,table.compare tr,table.compare td{display:block;width:100%}
+  table.compare thead{display:none}
+  table.compare tr{background:#fff;border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);padding:14px 8px;margin-bottom:14px}
+  table.compare td{border-bottom:none;padding:5px 12px}
+  table.compare td::before{content:attr(data-label);display:block;font-size:.75rem;color:var(--faint);font-weight:700}
+  table.compare td.price{font-size:1.15rem;white-space:normal}
+  nav.main a{padding:10px 8px}
+  header.site .btn-pill{display:none}
+}
+</style>
+<style>
+.calc-form{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:32px;max-width:780px;margin:0 auto 40px}
+.field{margin-bottom:22px}
+.field label{display:block;font-weight:800;color:var(--ink);margin-bottom:6px}
+.field .hint{font-size:.85rem;color:var(--muted);margin-top:5px;line-height:1.7}
+.field input[type=number],.field input[type=date],.field select{width:100%;padding:12px 14px;border:1.5px solid #d8dee5;border-radius:12px;font-size:1rem;font-family:inherit;background:#fff;color:var(--ink)}
+.field input:focus,.field select:focus{outline:2px solid var(--accent2);border-color:var(--accent)}
+.calc-btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.result-wrap{max-width:780px;margin:0 auto 40px}
+.total-box{background:var(--dark);color:#fff;border-radius:20px;padding:28px 32px;margin-bottom:18px;text-align:center}
+.total-box .t-label{font-size:.9rem;color:#94a3b8}
+.total-box .t-num{font-size:clamp(34px,5vw,48px);font-weight:800;letter-spacing:-0.02em;line-height:1.3}
+.total-box .t-note{font-size:.85rem;color:#94a3b8;margin-top:6px}
+.check-list{max-width:780px;margin:0 auto 40px}
+.check-list li{margin-bottom:10px}
+.sub-sec{max-width:780px;margin:0 auto 40px}
+.sub-sec h2{font-size:1.35rem;font-weight:800;color:var(--ink);margin:0 0 14px;letter-spacing:-0.01em}
+.sub-sec h3{font-size:1.08rem;font-weight:800;color:var(--ink);margin:26px 0 10px}
+.sub-sec p{color:var(--muted)}
+.guide-sec{max-width:860px;margin:0 auto 44px}
+.guide-sec h2{font-size:1.5rem;font-weight:800;color:var(--ink);margin:0 0 8px;letter-spacing:-0.01em}
+.guide-sec>p{color:var(--muted);margin:0 0 18px}
+.example-box{background:var(--pale);border:1px solid var(--line);border-radius:18px;padding:22px 26px;margin-bottom:16px}
+.example-box b{color:var(--ink)}
+.example-box .ex-btn{margin-top:10px}
+.logbox{background:var(--pale);border:1px solid var(--line);border-radius:18px;padding:24px 28px;font-size:.92rem;max-width:780px;margin:0 auto}
+.logbox b{color:var(--ink)}
+.logbox ul{margin:8px 0 0;padding-left:20px;color:var(--muted)}
+.logbox li{margin-bottom:4px}
+.sched-list{list-style:none;padding:0;margin:0}
+.sched-list li{display:flex;gap:16px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px 20px;margin-bottom:12px;align-items:baseline;flex-wrap:wrap}
+.sched-list .s-date{font-weight:800;color:var(--accent);white-space:nowrap}
+.sched-list .s-item b{color:var(--ink)}
+.sched-list .s-item span{display:block;color:var(--muted);font-size:.9rem}
+@media (max-width:720px){.calc-form{padding:24px 20px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "法要総額計算機", "url": "https://hoji-price-db.vercel.app/tools/total-cost/"}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><small>HOJI PRICE DB</small>法事・法要相場DB</a>
+<nav class="main">
+<a href="/categories/hoyo/">法要の手配</a>
+<a href="/categories/kaishoku/">会食</a>
+<a href="/categories/hikimono/">引き物</a>
+<a href="/categories/ofuse/">お布施の目安</a>
+<a href="/tools/total-cost/">総額計算機</a><a href="/guides/hoyo-budget/">予算ガイド</a><a href="/faq/">FAQ</a>
+<a href="/about/">このサイトについて</a>
+</nav>
+<a class="btn-pill sm" href="/#categories">相場一覧を見る</a>
+</div></header>
+<main>
+<div class="wrap">
+<p class="crumb"><a href="/">トップ</a> ＞ 法要総額計算機</p>
+<div class="page-hero">
+<p class="eyebrow">TOTAL COST CALCULATOR</p>
+<div class="bar"></div>
+<h1>法要総額計算機</h1>
+<p>四十九日・一周忌。法事の予算はいくら必要？</p>
+<p>人数・会場・会食・返礼品を入力すると、合計金額と内訳が表示されます。料金はすべて当サイトに掲載している各社・各施設の公式公表料金（確認日：2026-11-19）です。「〜」と表示された料金は下限額で集計しています。</p>
+</div>
+<section>
+
+
+<form class="calc-form" id="calc-form" onsubmit="return false;">
+<div class="field">
+<label for="people">人数</label>
+<input type="number" id="people" min="1" step="1" inputmode="numeric" placeholder="例：20">
+<p class="hint">会食の人数を入力してください。人数の上限は司令塔確認待ちです。1名以上を入力してください。</p>
+</div>
+<div class="field">
+<label for="venue">会場</label>
+<select id="venue">
+<option value="">会場未定・要見積</option>
+<option value="kyocera">ホテル京セラ</option>
+<option value="ana">ANAクラウンプラザホテル札幌</option>
+<option value="yokohama">横浜ベイホテル東急</option>
+</select>
+<p class="hint">会場費は一式・要見積のため、この計算機では金額に加算しません。会場費は「任意追加金額」に入力するか、施設へ直接お問い合わせください。横浜ベイホテル東急の会食プラン（Aプラン・Bプラン）には室料が含まれています。</p>
+</div>
+<div class="field">
+<label for="meal">会食（法要後の会食・お斎）</label>
+<select id="meal">
+<option value="" data-price="0">会食なし</option>
+<option value="kyocera" data-price="7000">ホテル京セラ「ご法事・偲ぶ会プラン（お料理）」7,000円〜／お1人様（税込・2時間の飲み放題付き、20名様から利用可）</option>
+<option value="ana-washoku" data-price="13000">ANAクラウンプラザホテル札幌「和食会席」13,000円／お1人様（税・サービス料込）</option>
+<option value="ana-yoshoku" data-price="13000">ANAクラウンプラザホテル札幌「洋食コース」13,000円／お1人様（税・サービス料込）</option>
+<option value="ana-full" data-price="16000">ANAクラウンプラザホテル札幌「洋食フルコース」16,000円／お1人様（税・サービス料込）</option>
+<option value="yokohama-b" data-price="18000">横浜ベイホテル東急「Memorial Service Plan 2026 Bプラン」18,000円／お1人様（税・サービス料込・料理・フリードリンク・室料を含む）</option>
+<option value="yokohama-a" data-price="20000">横浜ベイホテル東急「Memorial Service Plan 2026 Aプラン」20,000円／お1人様（税・サービス料込・料理・フリードリンク・室料を含む、献杯用のスパークリングワイン付き）</option>
+</select>
+<p class="hint">課金単位：お1人様あたり。会食の公表料金は7,000円〜20,000円、中央値14,500円（収録6件）です。詳しくは<a href="/categories/kaishoku/">法要後の会食</a>をご覧ください。</p>
+</div>
+<div class="field">
+<label for="gift">返礼品（引き物・お返し）</label>
+<select id="gift">
+<option value="" data-price="0">返礼品なし</option>
+<option value="standard" data-price="2000">引き出物（1世帯あたり）2,000円〜（JAセレモニーさがの公式案内）</option>
+<option value="meicha" data-price="3240">お引き物の品物例（銘茶セット）3,240円〜（ANAクラウンプラザホテル札幌「法要料金表2026」）</option>
+<option value="orizume" data-price="3240">折り詰め（持ち帰り用）3,240円〜（ANAクラウンプラザホテル札幌「法要料金表2026」）</option>
+<option value="no-meal" data-price="4000">会食をしない場合の引き物 4,000円〜（公表資料の目安）</option>
+</select>
+<p class="hint">課金単位：1世帯あたり。引き物は当日に1世帯に1つ渡す形が一般的です。返礼品の目安は2,000円〜8,000円です。詳しくは<a href="/categories/hikimono/">引き物・お返し</a>をご覧ください。</p>
+</div>
+<div class="field">
+<label for="gift-count">返礼品の数（世帯数）</label>
+<input type="number" id="gift-count" min="0" step="1" inputmode="numeric" placeholder="例：20">
+<p class="hint">1世帯に1つが一般的です。世帯数が人数と異なる場合は、こちらの数を修正してください。未入力の場合は返礼品を合計に含めません。</p>
+</div>
+<div class="field">
+<label for="plan">法要プラン（参考・合計には含めません）</label>
+<select id="plan">
+<option value="" data-price="0">法要プランを選ばない</option>
+<option value="aeon" data-price="55000">イオンのお葬式「法要セットプラン」55,000円（税込・法要1回あたり）</option>
+<option value="namida-home" data-price="33000">涙そうそう「ご自宅法事・法要」33,000円（税込・法要1回あたり）</option>
+<option value="namida-grave" data-price="33000">涙そうそう「墓前法事・法要」33,000円（税込・法要1回あたり）</option>
+<option value="namida-temple" data-price="77000">涙そうそう「お寺法事・法要」77,000円（税込・法要1回あたり）</option>
+<option value="yoriso-first" data-price="35000">よりそうお坊さん便「初めての法要」35,000円〜（法要1回あたり）</option>
+<option value="yoriso-again" data-price="50000">よりそうお坊さん便「2回目以降の法要」50,000円（法要1回あたり）</option>
+<option value="terakuru-49" data-price="50000">てらくる（小さなお葬式）「四十九日法要」50,000円（法要1回あたり）</option>
+<option value="terakuru-1st" data-price="45000">てらくる（小さなお葬式）「一周忌・初盆法要」45,000円（法要1回あたり）</option>
+</select>
+<p class="hint">課金単位：法要1回あたり（一式）。法要プランは一人当たり単価が確認できないため一式扱いとし、人数掛けしません。法要プランの公表料金は33,000円〜77,000円、中央値47,500円（収録8件）です。詳しくは<a href="/categories/hoyo/">法要の手配・プラン</a>をご覧ください。</p>
+</div>
+<div class="field">
+<label for="extra">任意追加金額（一式）</label>
+<input type="number" id="extra" min="0" step="1" inputmode="numeric" placeholder="例：10000" value="0">
+<p class="hint">会場費・お布施・供花など、上の項目に入らない費用があればこちらに入力してください。課金単位：一式。お布施の目安は<a href="/categories/ofuse/">お布施の目安</a>をご覧ください。</p>
+</div>
+<div class="calc-btns">
+<button type="button" class="btn-pill" id="calc-btn">計算する</button>
+<button type="button" class="btn-pill ghost" id="reset-btn">リセット</button>
+</div>
+</form>
+
+<div class="result-wrap" id="result-wrap" hidden>
+<div class="total-box">
+<div class="t-label">合計金額（目安）</div>
+<div class="t-num" id="total-num">—</div>
+<div class="t-note">内訳は下の表をご覧ください。法要プランは参考表示のみで、合計には含めていません。</div>
+</div>
+<table class="compare" id="breakdown">
+<thead><tr><th>項目</th><th>課金単位</th><th>数量 × 単価</th><th>金額</th></tr></thead>
+<tbody id="breakdown-body"></tbody>
+</table>
+<p class="note-list" id="result-notes"></p>
+</div>
+
+<div class="sub-sec">
+<h2>計算方法</h2>
+<p>合計 ＝ （人数 × 会食単価）＋（返礼品の数 × 返礼品単価）＋ 任意追加金額</p>
+<p>会場費は一式・要見積のため合計には含めていません。法要プランも一式扱いのため人数掛けせず、参考として別に表示しています。法要プランにはお布施・お車代・御膳料などを含むものがあるため、<b>内包項目を確認するまで法要プランと会食は合算しません</b>。プランに含まれる内容は<a href="/categories/hoyo/">法要の手配・プラン</a>でご確認ください。</p>
+</div>
+
+<div class="sub-sec">
+<h2>検算例</h2>
+<div class="example-box">
+<p><b>検算例1：</b>人数20名、会食はホテル京セラ「ご法事・偲ぶ会プラン（お料理）」7,000円／お1人様、返礼品は引き出物2,000円×20世帯、任意追加金額0円</p>
+<p>20名 × 7,000円 ＝ 140,000円 ／ 20世帯 × 2,000円 ＝ 40,000円 ／ 合計 140,000円 ＋ 40,000円 ＋ 0円 ＝ <b>180,000円</b></p>
+<button type="button" class="btn-pill sm ex-btn" onclick="fillExample(1)">この条件で計算する</button>
+</div>
+<div class="example-box">
+<p><b>検算例2：</b>人数30名、会食は横浜ベイホテル東急「Memorial Service Plan 2026 Aプラン」20,000円／お1人様、返礼品は折り詰め3,240円×30世帯、任意追加金額10,000円</p>
+<p>30名 × 20,000円 ＝ 600,000円 ／ 30世帯 × 3,240円 ＝ 97,200円 ／ 合計 600,000円 ＋ 97,200円 ＋ 10,000円 ＝ <b>707,200円</b></p>
+<button type="button" class="btn-pill sm ex-btn" onclick="fillExample(2)">この条件で計算する</button>
+</div>
+<p>※ 検算例の単価はすべて当サイト掲載の公表料金（確認日：2026-11-19）です。「〜」表示の料金は下限額で集計しています。</p>
+</div>
+
+<div class="sub-sec">
+<h2>次に見る</h2>
+<p>法要の種類ごとの準備項目と目安は、<a href="/guides/hoyo-budget/">法要別予算ガイド</a>にまとめています。法要日が決まったら、ガイド内の準備スケジュールで逆算チェックリストを作ることができます。</p>
+</div>
+
+<div class="logbox">
+<b>変更点・反映先（提出ログ）</b>
+<ul>
+<li>新規ページ「法要総額計算機」を追加しました。入力は人数・会場・会食・返礼品・任意追加金額で、計算ボタン方式で合計と内訳を表示します。</li>
+<li>法要プランは一式扱いとし、人数掛けせず合計には含めない参考表示としました。内包項目を確認するまで法要プランと会食は合算しない旨を明記しました。</li>
+<li>検算例2件（180,000円／707,200円）をページ内に掲載しました。</li>
+<li>反映先URL：https://hoji-price-db.vercel.app/tools/total-cost/</li>
+<li>あわせて追加したページ：https://hoji-price-db.vercel.app/guides/hoyo-budget/</li>
+</ul>
+</div>
+</section>
+
+<script>
+function fmt(n){return n.toLocaleString('ja-JP');}
+function selPrice(id){var el=document.getElementById(id);var o=el.options[el.selectedIndex];return {price:parseInt(o.getAttribute('data-price'),10)||0,label:o.textContent.trim()};}
+function calc(){
+  var peopleRaw=document.getElementById('people').value;
+  var people=parseInt(peopleRaw,10);
+  if(!peopleRaw||isNaN(people)||people<1){alert('人数を1名以上で入力してください。');return;}
+  var meal=selPrice('meal');
+  var gift=selPrice('gift');
+  var giftCountRaw=document.getElementById('gift-count').value;
+  var giftCount=giftCountRaw===''?0:parseInt(giftCountRaw,10);
+  if(isNaN(giftCount)||giftCount<0){giftCount=0;}
+  var extraRaw=document.getElementById('extra').value;
+  var extra=extraRaw===''?0:parseInt(extraRaw,10);
+  if(isNaN(extra)||extra<0){extra=0;}
+  var plan=selPrice('plan');
+  var mealAmt=people*meal.price;
+  var giftAmt=giftCount*gift.price;
+  var total=mealAmt+giftAmt+extra;
+  var rows='';
+  rows+='<tr><td data-label="項目">会食</td><td data-label="課金単位">お1人様あたり</td><td data-label="数量 × 単価">'+fmt(people)+'名 × '+fmt(meal.price)+'円</td><td class="price" data-label="金額">'+fmt(mealAmt)+'円</td></tr>';
+  rows+='<tr><td data-label="項目">返礼品</td><td data-label="課金単位">1世帯あたり</td><td data-label="数量 × 単価">'+fmt(giftCount)+'世帯 × '+fmt(gift.price)+'円</td><td class="price" data-label="金額">'+fmt(giftAmt)+'円</td></tr>';
+  rows+='<tr><td data-label="項目">任意追加金額</td><td data-label="課金単位">一式</td><td data-label="数量 × 単価">—</td><td class="price" data-label="金額">'+fmt(extra)+'円</td></tr>';
+  rows+='<tr><td data-label="項目">法要プラン（参考・合計には含めません）</td><td data-label="課金単位">法要1回あたり（一式）</td><td data-label="数量 × 単価">—</td><td class="price" data-label="金額">'+(plan.price?fmt(plan.price)+'円':'—')+'</td></tr>';
+  document.getElementById('breakdown-body').innerHTML=rows;
+  document.getElementById('total-num').textContent=fmt(total)+'円';
+  var notes=[];
+  if(gift.price>0&&giftCountRaw===''){notes.push('返礼品の数が未入力のため、返礼品は合計に含めていません。');}
+  if(plan.price>0){notes.push('法要プラン「'+plan.label.split('」')[0]+'」は一式 '+fmt(plan.price)+'円の参考表示です。内包項目を確認するまで合計には含めていません。');}
+  notes.push('会場費は一式・要見積のため合計には含めていません。');
+  document.getElementById('result-notes').textContent=notes.join(' ');
+  document.getElementById('result-wrap').hidden=false;
+  document.getElementById('result-wrap').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function resetForm(){
+  document.getElementById('calc-form').reset();
+  document.getElementById('extra').value='0';
+  document.getElementById('result-wrap').hidden=true;
+  document.getElementById('breakdown-body').innerHTML='';
+  document.getElementById('total-num').textContent='—';
+}
+function fillExample(n){
+  if(n===1){
+    document.getElementById('people').value='20';
+    document.getElementById('meal').value='kyocera';
+    document.getElementById('gift').value='standard';
+    document.getElementById('gift-count').value='20';
+    document.getElementById('extra').value='0';
+  }else{
+    document.getElementById('people').value='30';
+    document.getElementById('meal').value='yokohama-a';
+    document.getElementById('gift').value='orizume';
+    document.getElementById('gift-count').value='30';
+    document.getElementById('extra').value='10000';
+  }
+  calc();
+}
+document.getElementById('calc-btn').addEventListener('click',calc);
+document.getElementById('reset-btn').addEventListener('click',resetForm);
+</script>
+
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<p class="fname">法事・法要相場データベース</p>
+<p>運営：法事・法要相場データベース運営事務局</p>
+<p>掲載料金は各社・各施設の公式サイトで確認したプラン料金と公表資料（確認日：2026-11-19）です。料金は変更される場合があります。お申し込み前に各社・各施設の公式サイトで最新の料金をご確認ください。</p>
+<div class="foot-links">
+<a href="/">トップ</a><a href="/kaiki/">回忌の数え方</a><a href="/tools/total-cost/">法要総額計算機</a><a href="/guides/hoyo-budget/">法要別予算ガイド</a><a href="/faq/">FAQ</a><a href="/about/">このサイトについて（出典・算出方法・運営者情報）</a>
+</div>
+<p>© 法事・法要相場データベース運営事務局</p>
+</div></footer>
+</body>
+</html>

@@ -21,3 +21,5 @@
 - 回忌の数え方と法要の節目: https://hoji-price-db.vercel.app/kaiki/
 - FAQ: https://hoji-price-db.vercel.app/faq/
 - このサイトについて（出典・算出方法・運営者情報）: https://hoji-price-db.vercel.app/about/
+- 法要総額計算機: https://hoji-price-db.vercel.app/tools/total-cost/
+- 法要別予算ガイド: https://hoji-price-db.vercel.app/guides/hoyo-budget/
