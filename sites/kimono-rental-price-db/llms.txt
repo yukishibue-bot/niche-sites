@@ -8,3 +8,5 @@
 - 振袖: 中央値 41,195円（11,000円〜87,890円、4件） https://kimono-rental-price-db.vercel.app/types/furisode/
 - 袴: 中央値 31,790円（7,150円〜40,590円、3件） https://kimono-rental-price-db.vercel.app/types/hakama/
 - 留袖: 中央値 28,600円（28,600円〜28,600円、1件） https://kimono-rental-price-db.vercel.app/types/tomesode/
+- レンタル一式の比較（本体・帯・小物・着付け・ヘアセット・送料・返却条件・追加費用、単体／セット区別つき） https://kimono-rental-price-db.vercel.app/compare/set/
+- 宅配型と店舗型の比較（予約・受取・着付け・返却の流れ） https://kimono-rental-price-db.vercel.app/compare/delivery-store/

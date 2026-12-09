@@ -18,8 +18,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="着物レンタル相場データベース｜小紋・訪問着・振袖・袴・留袖の公式料金から中央値を算出">
 <meta property="og:description" content="着物レンタルの料金相場を種類別にまとめました。小紋の中央値4,829円、訪問着の中央値18,095円など、主要4社の公式プラン料金18件から算出。着付け・ヘアセット込みかどうか、返却条件まで公式表記どおりに掲載。">
-<meta property="og:url" content="https://kimono-rental-price-db.vercel.app/">
-<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://kimono-rental-price-db.vercel.app/"><meta property="og:image" content="https://kimono-rental-price-db.vercel.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://kimono-rental-price-db.vercel.app/og.jpg">
 <style>
 :root{
   --ink:#0b0f1e; --navy:#050a14; --pale:#eef3f8; --pale2:#f7f9fb;
@@ -144,6 +144,19 @@ footer.site a{color:#dbe6f2;text-decoration:none}
   .header-in .btn{display:none}
 }
 </style>
+<style>
+.scene-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.scene-tab{min-height:50px;padding:0 26px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:15px;cursor:pointer;color:var(--ink)}
+.scene-tab.active{background:var(--grad);color:#fff;border-color:transparent}
+.scene-panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:0 6px 18px rgba(23,52,94,.05)}
+.scene-panel[hidden]{display:none}
+.scene-panel .med{font-size:40px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2}
+.scene-panel .med small{font-size:18px}
+.scene-panel .range{font-size:13.5px;color:var(--muted)}
+.scene-panel p{color:var(--muted);font-size:14.5px;margin-top:8px}
+@media (max-width:720px){.scene-tab{flex:1 1 40%}}
+</style>
+
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "着物レンタル相場データベース", "url": "https://kimono-rental-price-db.vercel.app/"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "着物レンタルの相場はいくらですか？", "acceptedAnswer": {"@type": "Answer", "text": "収録した公式プラン料金では、小紋・街着物は6件で3,300円〜8,030円（中央値4,829円）、訪問着は4件で11,000円〜26,290円（中央値18,095円）、振袖は4件で11,000円〜87,890円（中央値41,195円）、袴は3件で7,150円〜40,590円（中央値31,790円）、留袖は収録1件で28,600円でした。種類と用途で大きく変わるため、種類別のページで確認してください。"}}, {"@type": "Question", "name": "料金に着付けやヘアセットは含まれますか？", "acceptedAnswer": {"@type": "Answer", "text": "着付けと小物一式は、収録したプランのほとんどで料金に含まれます。ヘアセットは、wargoの観光着物プランやVASARAのプランのように込みのものと、夢館のように別料金（1,650円〜）のものがあります。各社のページでプランごとに明記しています。"}}, {"@type": "Question", "name": "翌日返却はできますか？料金はいくらですか？", "acceptedAnswer": {"@type": "Answer", "text": "多くの店舗で可能です。wargoは+1,100円、夢館は+1,100円、VASARAは延泊2,200円（1着あたり）、和凛は翌日13時までの返却が無料です。当日返却の締切は17:30が一般的です。"}}, {"@type": "Question", "name": "振袖の料金に大きな幅があるのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "街歩き用のお散歩プラン（半幅帯・11,000円）と、成人式などの式典向け正絹プラン（VASARA振袖ツースター87,890円）では、着物の格も帯も違うため価格差が大きくなります。用途に合わせて選んでください。"}}]}</script>
 </head>
@@ -158,7 +171,7 @@ footer.site a{color:#dbe6f2;text-decoration:none}
 <div>
 <div class="eyebrow">Kimono Rental Price Database</div><div class="eyebrow-bar"></div>
 <h1>着物レンタルの料金、<br>種類別の<span class="grad-text">相場</span>から選ぶ。</h1>
-<p class="lead">観光の小紋から、結婚式の訪問着、卒業式の袴、成人式の振袖まで。主要レンタル各社が公式ページで公表しているプラン料金だけを集め、種類別の中央値を出しました。着付け・ヘアセット込みかどうか、返却の条件まで公式表記どおりに確認できます。</p>
+<p class="lead">結婚式、成人式、京都観光。着物レンタルはいくら？ シーンに合う着物の種類と、その料金相場をまとめました。主要レンタル各社が公式ページで公表しているプラン料金だけを集め、種類別の中央値を出しています。着付け・ヘアセット込みかどうか、返却の条件まで公式表記どおりに確認できます。</p>
 <div class="hero-cta"><a class="btn" href="/types/komon/">小紋・街着物の相場を見る</a><a class="btn ghost" href="/faq/">よくある質問</a></div>
 </div>
 <div class="hero-card">
@@ -172,6 +185,68 @@ footer.site a{color:#dbe6f2;text-decoration:none}
 </div>
 </div>
 </div></div>
+
+
+<section id="scene"><div class="wrap">
+<div class="eyebrow">Choose by Scene</div><div class="eyebrow-bar"></div>
+<h2>シーンから選ぶ</h2>
+<p class="sec-lead">シーンを選ぶと、合う着物の種類と料金相場が表示されます。表示される料金は、各社の公式プラン料金から算出した中央値です（2026-11-19確認）。</p>
+<div class="scene-tabs" role="tablist" aria-label="シーンを選択">
+<button class="scene-tab active" data-scene="seijin" role="tab" aria-selected="true">成人式</button>
+<button class="scene-tab" data-scene="kekkon" role="tab" aria-selected="false">結婚式</button>
+<button class="scene-tab" data-scene="sotsugyo" role="tab" aria-selected="false">卒業式</button>
+<button class="scene-tab" data-scene="shichigosan" role="tab" aria-selected="false">七五三</button>
+<button class="scene-tab" data-scene="kanko" role="tab" aria-selected="false">観光</button>
+</div>
+<div class="scene-panel" id="panel-seijin">
+<div class="num">FURISODE</div>
+<h3 style="font-size:19px;font-weight:800;margin:10px 0 8px">成人式は振袖</h3>
+<div class="med">41,195<small>円</small></div>
+<div class="range">中央値 ／ 11,000円〜87,890円・収録4件</div>
+<p>未婚女性の第一礼装です。街歩き用のお散歩プラン（半幅帯・11,000円）と、成人式などの式典向け正絹プラン（VASARA振袖ツースター87,890円）では料金帯が大きく異なります。</p>
+<p style="margin-top:16px"><a class="btn small" href="/types/furisode/">振袖の相場を見る</a></p>
+</div>
+<div class="scene-panel" id="panel-kekkon" hidden>
+<div class="num">HOMONGI / TOMESODE</div>
+<h3 style="font-size:19px;font-weight:800;margin:10px 0 8px">結婚式は訪問着・留袖</h3>
+<div class="med">18,095<small>円</small></div>
+<div class="range">訪問着の中央値 ／ 11,000円〜26,290円・収録4件</div>
+<p>結婚式の参列には略礼装の訪問着、主賓の母など既婚女性の第一礼装には留袖（中央値28,600円・収録1件）を選びます。wargoの訪問着は全国宅配レンタル（3泊4日）もあります。</p>
+<p style="margin-top:16px"><a class="btn small" href="/types/homongi/">訪問着の相場を見る</a> <a class="btn small ghost" href="/types/tomesode/" style="margin-left:8px">留袖の相場を見る</a></p>
+</div>
+<div class="scene-panel" id="panel-sotsugyo" hidden>
+<div class="num">HAKAMA</div>
+<h3 style="font-size:19px;font-weight:800;margin:10px 0 8px">卒業式は袴</h3>
+<div class="med">31,790<small>円</small></div>
+<div class="range">中央値 ／ 7,150円〜40,590円・収録3件</div>
+<p>卒業式の二尺袖＋袴セットが中心です。VASARAの袴卒業式パック（40,590円）はヘアセット・セーフパック込み。観光向けの男性袴プラン（7,150円）とは用途が異なるため、中央値の幅が大きくなっています。</p>
+<p style="margin-top:16px"><a class="btn small" href="/types/hakama/">袴の相場を見る</a></p>
+</div>
+<div class="scene-panel" id="panel-shichigosan" hidden>
+<div class="num">HOMONGI</div>
+<h3 style="font-size:19px;font-weight:800;margin:10px 0 8px">七五三は訪問着</h3>
+<div class="med">18,095<small>円</small></div>
+<div class="range">訪問着の中央値 ／ 11,000円〜26,290円・収録4件</div>
+<p>七五三では、略礼装として訪問着を着用します。七五三専用プランの料金は、公式ページで確認できなかったため未収録・要確認です。訪問着の相場を目安にしてください。</p>
+<p style="margin-top:16px"><a class="btn small" href="/types/homongi/">訪問着の相場を見る</a></p>
+</div>
+<div class="scene-panel" id="panel-kanko" hidden>
+<div class="num">CASUAL KOMON</div>
+<h3 style="font-size:19px;font-weight:800;margin:10px 0 8px">観光は小紋</h3>
+<div class="med">4,829<small>円</small></div>
+<div class="range">中央値 ／ 3,300円〜8,030円・収録6件</div>
+<p>観光や街歩きで着るカジュアルな着物プランです。着付け・小物一式込みが基本で、ヘアセット込みかどうかはプランごとに異なります。当日17:30までの返却が一般的です。</p>
+<p style="margin-top:16px"><a class="btn small" href="/types/komon/">小紋・街着物の相場を見る</a></p>
+</div>
+<table style="margin-top:32px"><thead><tr><th>シーン</th><th>おすすめの種類</th><th>中央値</th><th>備考</th></tr></thead><tbody>
+<tr><td data-label="シーン">成人式</td><td data-label="おすすめの種類"><a href="/types/furisode/">振袖</a></td><td data-label="中央値" class="price">41,195円</td><td data-label="備考">式典向け正絹プランが中心。街歩き用のお散歩プラン（11,000円）とは料金帯が異なります。</td></tr>
+<tr><td data-label="シーン">結婚式</td><td data-label="おすすめの種類"><a href="/types/homongi/">訪問着</a>・<a href="/types/tomesode/">留袖</a></td><td data-label="中央値" class="price">訪問着 18,095円／留袖 28,600円</td><td data-label="備考">参列は訪問着、既婚女性の第一礼装は留袖。留袖の収録は1件です。</td></tr>
+<tr><td data-label="シーン">卒業式</td><td data-label="おすすめの種類"><a href="/types/hakama/">袴</a></td><td data-label="中央値" class="price">31,790円</td><td data-label="備考">二尺袖＋袴セット。観光向け男性袴プラン（7,150円）とは用途が異なります。</td></tr>
+<tr><td data-label="シーン">七五三</td><td data-label="おすすめの種類"><a href="/types/homongi/">訪問着</a></td><td data-label="中央値" class="price">18,095円</td><td data-label="備考">七五三専用プランの料金は未収録・要確認。訪問着の相場を目安にしてください。</td></tr>
+<tr><td data-label="シーン">観光</td><td data-label="おすすめの種類"><a href="/types/komon/">小紋</a></td><td data-label="中央値" class="price">4,829円</td><td data-label="備考">観光・街歩き用の小紋プラン。着付け・小物一式込みが基本です。</td></tr>
+</tbody></table>
+<div class="note-box">七五三専用プランなど、公式ページで料金を確認できなかったものは推測で埋めず「要確認」と明記しています。レンタル期間（1日／2日／3日）ごとの料金差についても、出典のあるデータが確認できていないため掲載していません。</div>
+</div></section>
 
 <section><div class="wrap">
 <div class="eyebrow">Our Policy</div><div class="eyebrow-bar"></div>
@@ -234,6 +309,36 @@ footer.site a{color:#dbe6f2;text-decoration:none}
 <tr><td data-label="レンタル会社">京都着物レンタル夢館</td><td data-label="プラン">着物レンタルプラン<span class="note">定価5,280円。着物・帯・小物一式、着付け込み。ヘアセットは別料金（1,650円〜）。キャンペーン期間中は3,080円〜</span></td><td data-label="料金" class="price">4,180円（1日）<span class="note">税込・事前予約価格</span></td><td data-label="出典"><a href="https://kyoto.yumeyakata.com/" rel="nofollow noopener" target="_blank">公式料金表</a><span class="note">2026-11-19確認</span></td></tr>
 <tr><td data-label="レンタル会社">きものレンタル和凛</td><td data-label="プラン">公表なし</td><td data-label="料金" class="price">公表なし</td><td data-label="出典"><span class="src">公式ページでプラン料金を確認できませんでした</span></td></tr>
 </tbody></table>
+</div></section>
+
+
+<section class="alt"><div class="wrap">
+<div class="eyebrow">Compare</div><div class="eyebrow-bar"></div>
+<h2>条件で比較して選ぶ</h2>
+<p class="sec-lead">料金だけでなく、一式に何が含まれるか、宅配と店舗で何が違うかも比べられます。すべての料金は各社の公式プラン料金です（2026-11-19確認）。</p>
+<div class="cards">
+<article class="card"><div class="num">SET COMPARE</div><h3>レンタル一式で比較する</h3><p>本体・帯・小物・着付け・ヘアセット・送料・返却条件・追加費用を、プランごとに並べて比較。単体価格とセット（着付け込み）価格の区別も明記しています。</p><p style="margin-top:16px"><a class="btn small" href="/compare/set/">一式の比較表を見る</a></p></article>
+<article class="card"><div class="num">DELIVERY vs STORE</div><h3>宅配型と店舗型で比較する</h3><p>予約・受取・着付け・返却の流れを、宅配型と店舗型で比べます。宅配型プランの料金は未収録のものが多く、確認できた事実だけを載せています。</p><p style="margin-top:16px"><a class="btn small" href="/compare/delivery-store/">宅配と店舗の比較を見る</a></p></article>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="eyebrow">Standard Plan</div><div class="eyebrow-bar"></div>
+<h2>スタンダードプランのネット申込価格</h2>
+<p class="sec-lead">観光用着物レンタルは3,000円〜3,500円が相場ですが、ヘアセットや翌日返却を含めると5,000円前後になるのが一般的です。主要5社のスタンダードプランのネット申込価格（2026-11-26確認）を並べました。</p>
+<table><thead><tr><th>レンタル会社</th><th>プラン・備考</th><th>料金</th><th>出典</th></tr></thead><tbody>
+<tr><td data-label="レンタル会社">梨花和服</td><td data-label="プラン・備考">浅草・鎌倉ベーシック（国内居住者割引）</td><td data-label="料金">3,000円〜（税込）</td><td data-label="出典"><a href="https://ewha-yifu.com/shops/asakusa/kimono-planlist/" target="_blank" rel="noopener nofollow">公式サイト</a>（2026-11-26確認）</td></tr>
+<tr><td data-label="レンタル会社">京都きものレンタルwargo</td><td data-label="プラン・備考">スタンダード／無料ヘアセット込</td><td data-label="料金">3,300円〜（税込）</td><td data-label="出典"><a href="https://kyotokimonorental.com/" target="_blank" rel="noopener nofollow">公式サイト</a>（2026-11-26確認）</td></tr>
+<tr><td data-label="レンタル会社">夢京都</td><td data-label="プラン・備考">おまかせプラン（嵐山・渡月橋）</td><td data-label="料金">3,300円〜（税込）</td><td data-label="出典"><a href="https://kyoto-arashiyamakimono.com/plan/" target="_blank" rel="noopener nofollow">公式サイト</a>（2026-11-26確認）</td></tr>
+<tr><td data-label="レンタル会社">着物レンタルVASARA</td><td data-label="プラン・備考">スタンダード／着付け一式込</td><td data-label="料金">3,400円〜（税込）</td><td data-label="出典"><a href="https://vasara-h.co.jp/plan" target="_blank" rel="noopener nofollow">公式サイト</a>（2026-11-26確認）</td></tr>
+<tr><td data-label="レンタル会社">レンタル着物岡本</td><td data-label="プラン・備考">スタンダード／着付け無料</td><td data-label="料金">3,400円〜（税込）</td><td data-label="出典"><a href="https://www.okamoto-kimono.com/kimono/" target="_blank" rel="noopener nofollow">公式サイト</a>（2026-11-26確認）</td></tr>
+</tbody></table>
+<ul>
+<li><b>ネット予約割引:</b> 多くの店舗で通常価格（4,500円前後）から1,000円以上割引される「ネット予約」が実質最安値です。</li>
+<li><b>ヘアセットの有無:</b> wargoは無料ヘアセットを含みますが、他社は550円〜1,650円のオプションになることが多く、総額に影響します。</li>
+<li><b>返却オプション:</b> 翌日返却や他店返却（1,100円〜）の料金設定に差があります。</li>
+<li><b>割引プラン:</b> 梨花和服の「国内居住者割引」や各社の「学割」など、身分証提示で適用される割引プランの有無を確認しましょう。</li>
+</ul>
 </div></section>
 
 <section class="alt"><div class="wrap">
@@ -306,10 +411,23 @@ footer.site a{color:#dbe6f2;text-decoration:none}
 <p style="font-size:13.5px;margin-top:8px;max-width:420px">主要レンタル各社の公式プラン料金をもとに、着物の種類別レンタル相場をまとめたデータベースです。確認日：2026-11-19</p>
 </div>
 <nav class="foot-links">
-<a href="/types/komon/">小紋・街着物</a><a href="/types/homongi/">訪問着</a><a href="/types/furisode/">振袖</a><a href="/types/hakama/">袴</a><a href="/types/tomesode/">留袖</a><a href="/faq/">よくある質問</a><a href="/about/">運営者情報・情報源</a>
+<a href="/types/komon/">小紋・街着物</a><a href="/types/homongi/">訪問着</a><a href="/types/furisode/">振袖</a><a href="/types/hakama/">袴</a><a href="/types/tomesode/">留袖</a><a href="/faq/">よくある質問</a><a href="/about/">運営者情報・情報源</a><a href="/compare/set/">一式で比較</a><a href="/compare/delivery-store/">宅配と店舗で比較</a>
 </nav>
 </div>
 <div class="copyright">© 2026 着物レンタル相場データベース運営事務局 All rights reserved.</div>
 </div></footer>
+
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.scene-tab');
+  var panels=document.querySelectorAll('.scene-panel');
+  function show(id){
+    tabs.forEach(function(t){var on=t.getAttribute('data-scene')===id;t.classList.toggle('active',on);t.setAttribute('aria-selected',on?'true':'false');});
+    panels.forEach(function(p){p.hidden=(p.id!=='panel-'+id);});
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.getAttribute('data-scene'));});});
+  show('seijin');
+})();
+</script>
 </body>
 </html>
