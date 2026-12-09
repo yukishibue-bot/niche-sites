@@ -1,7 +1,7 @@
 # ホワイトニング料金相場データベース
 
-ホワイトニング料金相場データベースは、歯科医院・クリニックの公式サイトに掲載されたホワイトニングの通常料金（確認日：2026-11-17）だけを収録した料金相場データベースです。
-収録：5医院・料金データ18件。確認できない料金は「公表なし」と明示しています。効果の断定や体験談は掲載していません。
+ホワイトニング料金相場データベースは、歯科医院・クリニックの公式サイトに掲載されたホワイトニングの通常料金（確認日：2026-11-17〜2026-12-06。医院ごとの確認日は各医院ページに記載）だけを収録した料金相場データベースです。
+収録：10医院・料金データ37件（価格帯表示2件は中央値の算出対象外）。確認できない料金は「公表なし」と明示しています。効果の断定や体験談は掲載していません。
 運営：ホワイトニング料金相場データベース運営事務局
 
 ## ページ一覧
@@ -11,6 +11,11 @@
 - 湘南美容歯科の料金一覧: https://whitening-price-db.vercel.app/clinics/sbc-dental/
 - 銀座デンタルホワイトの料金一覧: https://whitening-price-db.vercel.app/clinics/ginza-dental-white/
 - Oh my teethの料金一覧: https://whitening-price-db.vercel.app/clinics/oh-my-teeth/
+- 初岡歯科医院の料金一覧: https://whitening-price-db.vercel.app/clinics/hatsuoka-dental/
+- DIGITAL-L 歯科・矯正歯科の料金一覧: https://whitening-price-db.vercel.app/clinics/digital-l/
+- 歯科ハミールの料金一覧: https://whitening-price-db.vercel.app/clinics/handa-dental/
+- Whiteé dental clinicの料金一覧: https://whitening-price-db.vercel.app/clinics/whitee-kobe/
+- ホワイトホワイト ルミネ新宿院の料金一覧: https://whitening-price-db.vercel.app/clinics/whitewhite-shinjuku/
 - オフィスホワイトニングの料金相場: https://whitening-price-db.vercel.app/types/office/
 - ホームホワイトニングの料金相場: https://whitening-price-db.vercel.app/types/home/
 - デュアルホワイトニングの料金相場: https://whitening-price-db.vercel.app/types/dual/
