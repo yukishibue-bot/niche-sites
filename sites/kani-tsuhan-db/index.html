@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMETRK8BX6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BMETRK8BX6');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRABGRAM（クラブグラム）｜カニ通販を正味の量とkg単価で比べる</title>
+<meta name="description" content="カニ通販を価格・容量・kg単価・送料の数字で比べるサイト。かに本舗・楽天市場の商品一覧（kg単価つき）と、人数から必要なカニの量を計算するツールを掲載。味の断定はしません。">
+<link rel="canonical" href="https://kani-tsuhan-db.vercel.app/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="CRABGRAM"><meta property="og:title" content="CRABGRAM｜カニ通販を価格・容量・kg単価で比べる"><meta property="og:description" content="カニ通販を価格・容量・kg単価・送料の数字で比べるサイト。かに本舗・楽天市場の商品一覧（kg単価つき）と、人数から必要なカニの量を計算するツールを掲載。味の断定はしません。"><meta property="og:url" content="https://kani-tsuhan-db.vercel.app/"><meta property="og:image" content="https://kani-tsuhan-db.vercel.app/assets/ogp.png">
+<meta name="twitter:card" content="summary"><meta name="theme-color" content="#9e2b25">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='4' fill='%239e2b25'/%3E%3Ctext x='50' y='68' font-size='50' text-anchor='middle' fill='white' font-family='serif'%3E%E8%9F%B9%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"CRABGRAM","url":"https://kani-tsuhan-db.vercel.app/","publisher":{"@type":"Organization","name":"CRABGRAM編集部"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">CRABGRAM<small>クラブグラム｜価格と量で比べる</small></a>
+<nav class="main"><a href="#products">商品一覧</a><a href="#calc">量の計算</a><a href="/guide/types/">種類の違い</a><a href="/guide/gift/">贈答</a><a href="/column/">コラム</a><a href="/faq/">FAQ</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+
+<div class="masthead">
+<h1>CRABGRAM</h1>
+<p class="catch">その1kg、食べられるのは何gですか。</p>
+<p class="lead">正味（net）の量と、そこから出したkg単価で比べます。総重量は基準にしません。</p>
+</div>
+
+<figure class="photo hero-photo"><img src="/assets/hero.webp" alt="カニ鍋とカニ脚の盛り合わせのイメージ" width="1400" height="933" fetchpriority="high"><figcaption>画像はイメージです</figcaption></figure>
+
+<h2 class="sec" id="products">商品一覧</h2>
+<p class="sec-lead">「1kg」と書いてあっても、総重量なのかnet（正味）なのかで実際の単価は違ってきます。net表記がある商品は、正味量で割り直したkg単価（net換算）を載せました。価格は税込で、かに本舗は2026-10-25、楽天市場は2026-11-21に確認したものです。</p>
+
+<div class="shop-tools">
+<div class="tool-row"><span class="tool-label">販売元</span>
+<div class="fbtns" id="filter-store" role="group" aria-label="販売元で絞り込む">
+<button type="button" class="fbtn on" data-val="all" aria-pressed="true">すべて</button><button type="button" class="fbtn" data-val="kanihonpo" aria-pressed="false">かに本舗</button><button type="button" class="fbtn" data-val="rakuten" aria-pressed="false">楽天市場</button>
+</div></div>
+<div class="tool-row"><span class="tool-label">種類</span>
+<div class="fbtns" id="filter-type" role="group" aria-label="種類で絞り込む">
+<button type="button" class="fbtn on" data-val="all" aria-pressed="true">すべて</button><button type="button" class="fbtn" data-val="zuwai" aria-pressed="false">ズワイ</button><button type="button" class="fbtn" data-val="beni" aria-pressed="false">紅ズワイ</button>
+</div>
+<label class="tool-sort">並び替え
+<select id="sort-sel">
+<option value="default">標準</option>
+<option value="kg">kg単価が安い順</option>
+<option value="price">価格が安い順</option>
+<option value="weight">容量が大きい順</option>
+</select></label>
+</div>
+</div>
+<p class="meta" id="shop-count">全16商品を表示</p>
+
+<div class="grid" id="product-grid">
+
+<article class="tile" data-store="kanihonpo" data-type="zuwai" data-price="11900" data-kg="11900" data-ship="free" data-weight="1">
+<div class="tile-img"><img src="/assets/zuwai.webp" alt="ズワイガニのイメージ" loading="lazy"></div>
+<div class="tile-body">
+<p class="tile-store">かに本舗</p>
+<h3 class="tile-name">プレミアム10L 生ずわい半むき身満足セット</h3>
+<p class="tile-spec">容量 1kg</p>
+<p class="tile-price"><b>11,900円</b><span>（税込）</span></p>
+<p class="tile-kg">kg単価 11,900円</p>
+<p class="tile-badges"><span class="badge">送料無料</span></p>
+<div class="tile-review"><p class="tr-head">購入者の声（かに本舗公式・2026-12-04確認）</p><p>プレミアム10L 1kgの商品ページでは18件／平均4.7。確認した10件では大きさ・身入りへの満足が中心だった（残り8件は未確認）。</p></div>
+<p class="tile-buy"><span class="ad-tag">広告</span><a class="btn buy" data-aff="a8" href="#" rel="sponsored nofollow noopener" target="_blank">販売店で見る</a></p>
+</div>
+</article>
+
+<article class="tile" data-store="kanihonpo" data-type="zuwai" data-price="23800" data-kg="7933" data-ship="free" data-weight="3">
+<div class="tile-img"><img src="/assets/zuwai.webp" alt="ズワイガニのイメージ" loading="lazy"></div>
+<div class="tile-body">
+<p class="tile-store">かに本舗</p>
+<h3 class="tile-name">プレミアム10L 生ずわい半むき身満足セット</h3>
+<p class="tile-spec">容量 3kg</p>
+<p class="tile-price"><b>23,800円</b><span>（税込）</span></p>
+<p class="tile-kg">kg単価 7,933円</p>
+<p class="tile-badges"><span class="badge">送料無料</span></p>
+<p class="tile-buy"><span class="ad-tag">広告</span><a class="btn buy" data-aff="a8" href="#" rel="sponsored nofollow noopener" target="_blank">販売店で見る</a></p>
+</div>
+</article>
+
+<article class="tile" data-store="kanihonpo" data-type="zuwai" data-price="39800" data-kg="6633" data-ship="free" data-weight="6">
+<div class="tile-img"><img src="/assets/zuwai.webp" alt="ズワイガニのイメージ" loading="lazy"></div>
+<div class="tile-body">
+<p class="tile-store">かに本舗</p>
+<h3 class="tile-name">プレミアム10L 生ずわい半むき身満足セット</h3>
+<p class="tile-spec">容量 6kg</p>
+<p class="tile-price"><b>39,800円</b><span>（税込）</span></p>
+<p class="tile-kg">kg単価 6,633円</p>
+<p class="tile-badges"><span class="badge">送料無料</span></p>
+<p class="tile-buy"><span class="ad-tag">広告</span><a class="btn buy" data-aff="a8" href="#" rel="sponsored nofollow noopener" target="_blank">販売店で見る</a></p>
+</div>
+</article>
+
+<article class="tile" data-store="kanihonpo" data-type="zuwai" data-price="9900" data-kg="9900" data-ship="free" data-weight="1">
+<div class="tile-img"><img src="/assets/zuwai.webp" alt="ズワイガニのイメージ" loading="lazy"></div>
+<div class="tile-body">
+<p class="tile-store">かに本舗</p>
+<h3 class="tile-name">超特大10L〜8L 生ずわい半むき身満足セット</h3>
+<p class="tile-spec">容量 1kg</p>
+<p class="tile-price"><b>9,900円</b><span>（税込）</span></p>
+<p class="tile-kg">kg単価 9,900円</p>
+<p class="tile-badges"><span class="badge">送料無料</span></p>
+<p class="tile-buy"><span class="ad-tag">広告</span><a class="btn buy" data-aff="a8" href="#" rel="sponsored nofollow noopener" target="_blank">販売店で見る</a></p>
+</div>
+</article>
+
+<article class="tile" data-store="kanihonpo" data-type="zuwai" data-price="19800" data-kg="6600" data-ship="free" data-weight="3">
+<div class="tile-img"><img src="/assets/zuwai.webp" alt="ズワイガニのイメージ" loading="lazy"></div>
+<div class="tile-body">
+<p class="tile-store">かに本舗</p>
+<h3 class="tile-name">超特大10L〜8L 生ずわい半むき身満足セット</h3>
+<p class="tile-spec">容量 3kg</p>
+<p class="tile-price"><b>19,800円</b><span>（税込）</span></p>
+<p class="tile-kg">kg単価 6,600円</p>
+<p class="tile-badges"><span class="badge">送料無料</span></p>
+<p class="tile-buy"><span class="ad-tag">広告</span><a class="btn buy" data-aff="a8" href="#" rel="sponsored nofollow noopener" target="_blank">販売店で見る</a></p>
+</div>
+</article>
+
+<article class="tile" data-store="kanihonpo" data-type="zuwai" data-price="36800" data-kg="6133" data-ship="free" data-weight="6">
+<div class="tile-img"><img src="/assets/zuwai.webp" alt="ズワイガニのイメージ" loading="lazy"></div>
+<div class="tile-body">
+<p class="tile-store">かに本舗</p>
+<h3 class="tile-name">超特大10L〜8L 生ずわい半むき身満足セット</h3>
+<p class="tile-spec">容量 6kg</p>
+<p class="tile-price"><b>36,800円</b><span>（税込）</span></p>
+<p class="tile-kg">kg単価 6,133円</p>
+<p class="tile-badges"><span class="badge">送料無料</span></p>
+<p class="tile-buy"><span class="ad-tag">広告</span><a class="btn buy" data-aff="a8" href="#" rel="sponsored nofollow noopener" target="_blank">販売店で見る</a></p>
+</div>
+</article>
+
+<article class="tile" data-store="kanihonpo" data-type="zuwai" data-price="8800" data-kg="8800" data-ship="free" data-weight="1">
+<div class="tile-img"><img src="/assets/zuwai.webp" alt="ズワイガニのイメージ" loading="lazy"></div>
+<div class="tile-body">
+<p class="tile-store">かに本舗</p>
+<h3 class="tile-name">特大7L〜5L 生ずわい半むき身満足セット</h3>
+<p class="tile-spec">容量 1kg</p>
+<p class="tile-price"><b>8,800円</b><span>（税込）</span></p>
+<p class="tile-kg">kg単価 8,800円</p>
+<p class="tile-badges"><span class="badge">送料無料</span></p>
+<p class="tile-buy"><span class="ad-tag">広告</span><a class="btn buy" data-aff="a8" href="#" rel="sponsored nofollow noopener" target="_blank">販売店で見る</a></p>
+</div>
+</article>
+
+<article class="tile" data-store="kanihonpo" data-type="zuwai" data-price="15800" data-kg="7900" data-ship="free" data-weight="2">
+<div class="tile-img"><img src="/assets/zuwai.webp" alt="ズワイガニのイメージ" loading="lazy"></div>
+<div class="tile-body">
+<p class="tile-store">かに本舗</p>
+<h3 class="tile-name">特大7L〜5L 生ずわい半むき身満足セット</h3>
+<p class="tile-spec">容量 2kg</p>
+<p class="tile-price"><b>15,800円</b><span>（税込）</span></p>
+<p class="tile-kg">kg単価 7,900円</p>
+<p class="tile-badges"><span class="badge">送料無料</span></p>
+<p class="tile-buy"><span class="ad-tag">広告</span><a class="btn buy" data-aff="a8" href="#" rel="sponsored nofollow noopener" target="_blank">販売店で見る</a></p>
+</div>
+</article>
+
+<article class="tile" data-store="kanihonpo" data-type="zuwai" data-price="24800" data-kg="6200" data-ship="free" data-weight="4">
+<div class="tile-img"><img src="/assets/zuwai.webp" alt="ズワイガニのイメージ" loading="lazy"></div>
+<div class="tile-body">
+<p class="tile-store">かに本舗</p>
+<h3 class="tile-name">特大7L〜5L 生ずわい半むき身満足セット</h3>
+<p class="tile-spec">容量 4kg</p>
+<p class="tile-price"><b>24,800円</b><span>（税込）</span></p>
+<p class="tile-kg">kg単価 6,200円</p>
+<p class="tile-badges"><span class="badge">送料無料</span></p>
+<p class="tile-buy"><span class="ad-tag">広告</span><a class="btn buy" data-aff="a8" href="#" rel="sponsored nofollow noopener" target="_blank">販売店で見る</a></p>
+</div>
+</article>
+
+<article class="tile" data-store="kanihonpo" data-type="zuwai" data-price="11800" data-kg="5900" data-ship="free" data-weight="2">
+<div class="tile-img"><img src="/assets/zuwai.webp" alt="ズワイガニのイメージ" loading="lazy"></div>
+<div class="tile-body">
+<p class="tile-store">かに本舗</p>
+<h3 class="tile-name">3L〜2L 生ずわい半むき身満足セット</h3>
+<p class="tile-spec">容量 2kg</p>
+<p class="tile-price"><b>11,800円</b><span>（税込）</span></p>
+<p class="tile-kg">kg単価 5,900円</p>
+<p class="tile-badges"><span class="badge">送料無料</span></p>
+<p class="tile-buy"><span class="ad-tag">広告</span><a class="btn buy" data-aff="a8" href="#" rel="sponsored nofollow noopener" target="_blank">販売店で見る</a></p>
+</div>
+</article>
+
+<article class="tile" data-store="kanihonpo" data-type="zuwai" data-price="19800" data-kg="4950" data-ship="free" data-weight="4">
+<div class="tile-img"><img src="/assets/zuwai.webp" alt="ズワイガニのイメージ" loading="lazy"></div>
+<div class="tile-body">
+<p class="tile-store">かに本舗</p>
+<h3 class="tile-name">3L〜2L 生ずわい半むき身満足セット</h3>
+<p class="tile-spec">容量 4kg</p>
+<p class="tile-price"><b>19,800円</b><span>（税込）</span></p>
+<p class="tile-kg">kg単価 4,950円</p>
+<p class="tile-badges"><span class="badge">送料無料</span></p>
+<p class="tile-buy"><span class="ad-tag">広告</span><a class="btn buy" data-aff="a8" href="#" rel="sponsored nofollow noopener" target="_blank">販売店で見る</a></p>
+</div>
+</article>
+
+<article class="tile" data-store="rakuten" data-type="zuwai" data-price="11980" data-kg="14975" data-net="800" data-weight="1">
+<div class="tile-img"><img src="/assets/zuwai.webp" alt="ズワイガニのイメージ" loading="lazy"></div>
+<div class="tile-body">
+<p class="tile-store">楽天市場</p>
+<h3 class="tile-name">生本ズワイガニ棒肉ポーション（海鮮マーケット大倉）</h3>
+<p class="tile-spec">容量 1kg（net 800g）</p>
+<p class="tile-price"><b>11,980円</b><span>（税込）</span></p>
+<p class="tile-kg">kg単価 14,975円（net換算）</p>
+<p class="tile-badges"><span class="badge">net表記</span></p>
+<div class="tile-review"><p class="tr-head">購入者レビュー（楽天市場・2026-12-04確認）</p><p>12件／平均4.67。身の大きさと量への満足（5件）と、殻むき・解凍の手軽さ（4件）が中心。塩味・水っぽさへの不満は見られなかった。</p></div>
+<p class="tile-buy"><span class="ad-tag">広告</span><a class="btn buy" data-aff="okura" href="#" rel="sponsored nofollow noopener" target="_blank">販売店で見る</a></p>
+</div>
+</article>
+
+<article class="tile" data-store="rakuten" data-type="beni" data-price="9980" data-kg="12475" data-net="800" data-weight="1">
+<div class="tile-img"><img src="/assets/zuwai.webp" alt="紅ズワイガニのイメージ" loading="lazy"></div>
+<div class="tile-body">
+<p class="tile-store">楽天市場</p>
+<h3 class="tile-name">生紅ズワイガニむき身ポーション</h3>
+<p class="tile-spec">容量 1kg（net 800g）</p>
+<p class="tile-price"><b>9,980円</b><span>（税込）</span></p>
+<p class="tile-kg">kg単価 12,475円（net換算）</p>
+<p class="tile-badges"><span class="badge">net表記</span></p>
+<div class="tile-review"><p class="tr-head">購入者レビュー（楽天市場・2026-12-04確認）</p><p>6件／平均3.67。評価は割れている。風味や量への満足がある一方、★1（配送と加熱後の縮み）と★2（包装と旨味の落ち）の不満もある。</p></div>
+<p class="tile-buy"><span class="ad-tag">広告</span><a class="btn buy" data-aff="rakuten" href="#" rel="sponsored nofollow noopener" target="_blank">販売店で見る</a></p>
+</div>
+</article>
+
+<article class="tile" data-store="rakuten" data-type="beni" data-price="6980" data-kg="17450" data-net="400" data-weight="0.5">
+<div class="tile-img"><img src="/assets/zuwai.webp" alt="紅ズワイガニのイメージ" loading="lazy"></div>
+<div class="tile-body">
+<p class="tile-store">楽天市場</p>
+<h3 class="tile-name">生紅ズワイガニむき身ポーション</h3>
+<p class="tile-spec">容量 500g（net 400g）</p>
+<p class="tile-price"><b>6,980円</b><span>（税込）</span></p>
+<p class="tile-kg">kg単価 17,450円（net換算）</p>
+<p class="tile-badges"><span class="badge">net表記</span></p>
+<div class="tile-review"><p class="tr-head">購入者レビュー（楽天市場・2026-12-04確認）</p><p>2件のみ。★5「味が濃くて大満足」と★1「解凍したら身は細く味はしない」に割れており、傾向と呼べる件数ではない。</p></div>
+<p class="tile-buy"><span class="ad-tag">広告</span><a class="btn buy" data-aff="rakuten" href="#" rel="sponsored nofollow noopener" target="_blank">販売店で見る</a></p>
+</div>
+</article>
+
+<article class="tile" data-store="rakuten" data-type="beni" data-price="16000" data-kg="16000" data-ship="included" data-weight="1">
+<div class="tile-img"><img src="/assets/zuwai.webp" alt="紅ズワイガニのイメージ" loading="lazy"></div>
+<div class="tile-body">
+<p class="tile-store">楽天市場</p>
+<h3 class="tile-name">紅ズワイガニ香住ガニむき身</h3>
+<p class="tile-spec">容量 1kg</p>
+<p class="tile-price"><b>16,000円</b><span>（税込）</span></p>
+<p class="tile-kg">kg単価 16,000円</p>
+<p class="tile-badges"><span class="badge">送料込み</span></p>
+<div class="tile-review"><p class="tr-head">購入者レビュー（楽天市場・2026-12-04確認）</p><p>1件のみ（★5、2022年2月）。家族で食べた満足と、食べやすく加工されていることへの感謝が書かれている。</p></div>
+<p class="tile-buy"><span class="ad-tag">広告</span><a class="btn buy" data-aff="rakuten" href="#" rel="sponsored nofollow noopener" target="_blank">販売店で見る</a></p>
+</div>
+</article>
+
+<article class="tile" data-store="rakuten" data-type="beni" data-price="7500" data-kg="3750" data-ship="included" data-weight="2">
+<div class="tile-img"><img src="/assets/zuwai.webp" alt="紅ズワイガニのイメージ" loading="lazy"></div>
+<div class="tile-body">
+<p class="tile-store">楽天市場</p>
+<h3 class="tile-name">紅ズワイガニ鳥取県境港産お得セット</h3>
+<p class="tile-spec">容量 2kg</p>
+<p class="tile-price"><b>7,500円</b><span>（税込）</span></p>
+<p class="tile-kg">kg単価 3,750円</p>
+<p class="tile-badges"><span class="badge">送料込み</span></p>
+<div class="tile-review"><p class="tr-head">購入者レビュー（楽天市場・2026-12-04確認）</p><p>1件／★3（楽天市場の検索結果表示で確認。本文は未確認）。</p></div>
+<p class="tile-buy"><span class="ad-tag">広告</span><a class="btn buy" data-aff="rakuten" href="#" rel="sponsored nofollow noopener" target="_blank">販売店で見る</a></p>
+</div>
+</article>
+
+</div>
+<p class="meta">商品画像はイメージで、種類ごとの写真を使っています。送料は店で扱いが違います。かに本舗は8,000円以上の注文で無料になり、上のセットはすべてこの条件を満たします。楽天市場は商品ごとにまちまちです（送料込みと明記した商品を除く）。</p>
+<div class="note">読むときの注意　①同じ規格なら、容量の大きいセットほどkg単価は下がりがちです。②net表示は氷（グレーズ）を除いた正味量です。総重量表示の商品と横に並べて比べないでください。③送料込みかどうかで、実際に払う額は変わります。④各商品の「編集部コメント」は、価格・容量・kg単価といった掲載データをもとにした編集部の見方です。味の評価はしていません。</div>
+
+
+<h2 class="sec" id="compare">16商品全件のkg単価比較表</h2>
+<p class="sec-lead">掲載している16商品すべてを、総重量ベースとnet換算のkg単価で並べました。net表記の商品は、正味量で割り直したkg単価（net換算）と、総重量で割ったkg単価の両方を載せています。並び替えの「kg単価」は、net表記ならnet換算、それ以外は総重量ベースの値です。価格は税込で、かに本舗は2026-10-25、楽天市場は2026-11-21に確認したものです。</p>
+<div class="shop-tools"><div class="tool-row"><span class="tool-label">並び替え</span><div class="fbtns"><button class="fbtn" type="button" data-sort="kg">kg単価の安い順</button><button class="fbtn" type="button" data-sort="weight">容量の大きい順</button><button class="fbtn" type="button" data-sort="price">価格の安い順</button></div></div></div>
+<div class="table-wrap"><table id="compare-table">
+<thead><tr><th>商品</th><th>販売元</th><th>容量</th><th>価格（税込）</th><th>総重量ベースkg単価</th><th>net換算kg単価</th><th>送料</th></tr></thead>
+<tbody>
+<tr data-kg="11900" data-total="11900" data-weight="1kg" data-price="11900"><td>プレミアム10L 生ずわい半むき身満足セット</td><td>かに本舗</td><td>1kg</td><td class="num">11,900円</td><td class="num">11,900円</td><td class="num">—</td><td>送料無料</td></tr>
+<tr data-kg="7933" data-total="7933" data-weight="3kg" data-price="23800"><td>プレミアム10L 生ずわい半むき身満足セット</td><td>かに本舗</td><td>3kg</td><td class="num">23,800円</td><td class="num">7,933円</td><td class="num">—</td><td>送料無料</td></tr>
+<tr data-kg="6633" data-total="6633" data-weight="6kg" data-price="39800"><td>プレミアム10L 生ずわい半むき身満足セット</td><td>かに本舗</td><td>6kg</td><td class="num">39,800円</td><td class="num">6,633円</td><td class="num">—</td><td>送料無料</td></tr>
+<tr data-kg="9900" data-total="9900" data-weight="1kg" data-price="9900"><td>超特大10L〜8L 生ずわい半むき身満足セット</td><td>かに本舗</td><td>1kg</td><td class="num">9,900円</td><td class="num">9,900円</td><td class="num">—</td><td>送料無料</td></tr>
+<tr data-kg="6600" data-total="6600" data-weight="3kg" data-price="19800"><td>超特大10L〜8L 生ずわい半むき身満足セット</td><td>かに本舗</td><td>3kg</td><td class="num">19,800円</td><td class="num">6,600円</td><td class="num">—</td><td>送料無料</td></tr>
+<tr data-kg="6133" data-total="6133" data-weight="6kg" data-price="36800"><td>超特大10L〜8L 生ずわい半むき身満足セット</td><td>かに本舗</td><td>6kg</td><td class="num">36,800円</td><td class="num">6,133円</td><td class="num">—</td><td>送料無料</td></tr>
+<tr data-kg="8800" data-total="8800" data-weight="1kg" data-price="8800"><td>特大7L〜5L 生ずわい半むき身満足セット</td><td>かに本舗</td><td>1kg</td><td class="num">8,800円</td><td class="num">8,800円</td><td class="num">—</td><td>送料無料</td></tr>
+<tr data-kg="7900" data-total="7900" data-weight="2kg" data-price="15800"><td>特大7L〜5L 生ずわい半むき身満足セット</td><td>かに本舗</td><td>2kg</td><td class="num">15,800円</td><td class="num">7,900円</td><td class="num">—</td><td>送料無料</td></tr>
+<tr data-kg="6200" data-total="6200" data-weight="4kg" data-price="24800"><td>特大7L〜5L 生ずわい半むき身満足セット</td><td>かに本舗</td><td>4kg</td><td class="num">24,800円</td><td class="num">6,200円</td><td class="num">—</td><td>送料無料</td></tr>
+<tr data-kg="5900" data-total="5900" data-weight="2kg" data-price="11800"><td>3L〜2L 生ずわい半むき身満足セット</td><td>かに本舗</td><td>2kg</td><td class="num">11,800円</td><td class="num">5,900円</td><td class="num">—</td><td>送料無料</td></tr>
+<tr data-kg="4950" data-total="4950" data-weight="4kg" data-price="19800"><td>3L〜2L 生ずわい半むき身満足セット</td><td>かに本舗</td><td>4kg</td><td class="num">19,800円</td><td class="num">4,950円</td><td class="num">—</td><td>送料無料</td></tr>
+<tr data-kg="14975" data-total="11980" data-weight="1kg（net 800g）" data-price="11980"><td>生本ズワイガニ棒肉ポーション（海鮮マーケット大倉）</td><td>楽天市場</td><td>1kg（net 800g）</td><td class="num">11,980円</td><td class="num">11,980円</td><td class="num">14,975円</td><td>注文画面で確認</td></tr>
+<tr data-kg="12475" data-total="9980" data-weight="1kg（net 800g）" data-price="9980"><td>生紅ズワイガニむき身ポーション</td><td>楽天市場</td><td>1kg（net 800g）</td><td class="num">9,980円</td><td class="num">9,980円</td><td class="num">12,475円</td><td>注文画面で確認</td></tr>
+<tr data-kg="17450" data-total="13960" data-weight="500g（net 400g）" data-price="6980"><td>生紅ズワイガニむき身ポーション</td><td>楽天市場</td><td>500g（net 400g）</td><td class="num">6,980円</td><td class="num">13,960円</td><td class="num">17,450円</td><td>注文画面で確認</td></tr>
+<tr data-kg="16000" data-total="16000" data-weight="1kg" data-price="16000"><td>紅ズワイガニ香住ガニむき身</td><td>楽天市場</td><td>1kg</td><td class="num">16,000円</td><td class="num">16,000円</td><td class="num">—</td><td>送料込み</td></tr>
+<tr data-kg="3750" data-total="3750" data-weight="2kg" data-price="7500"><td>紅ズワイガニ鳥取県境港産お得セット</td><td>楽天市場</td><td>2kg</td><td class="num">7,500円</td><td class="num">3,750円</td><td class="num">—</td><td>送料込み</td></tr>
+</tbody></table></div>
+<p class="meta">net換算があるのは生本ズワイガニ棒肉ポーションと生紅ズワイガニむき身ポーションの3商品です。それ以外は総重量ベースのkg単価だけを載せています。送料込みかどうかで実際に払う額は変わります。比較表の中に広告枠は混ぜていません。</p>
+<script>
+(function () {
+  var tb = document.querySelector("#compare-table tbody");
+  if (!tb) return;
+  function wOf(tr) { var m = tr.cells[2].textContent.match(/([\d.]+)kg/); return m ? parseFloat(m[1]) : parseFloat(tr.cells[2].textContent) / 1000; }
+  document.querySelectorAll("#compare-table").forEach(function () {});
+  document.querySelectorAll("[data-sort]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.getAttribute("data-sort");
+      var arr = Array.prototype.slice.call(tb.rows);
+      arr.sort(function (a, b) {
+        if (key === "kg") return parseInt(a.getAttribute("data-kg"), 10) - parseInt(b.getAttribute("data-kg"), 10);
+        if (key === "weight") return wOf(b) - wOf(a);
+        return parseInt(a.getAttribute("data-price"), 10) - parseInt(b.getAttribute("data-price"), 10);
+      });
+      arr.forEach(function (tr) { tb.appendChild(tr); });
+    });
+  });
+})();
+</script>
+
+<h2 class="sec" id="calc">カニの量 計算ツール</h2>
+<p class="sec-lead">人数と食べ方を選ぶと、必要な総重量と予算の目安が出ます。基準はむき身なら1人300〜400g、姿・肩脚なら1人500g前後。鍋の具の一つとして使うなら、この約6割で計算します。贈答は贈り先の人数に同じ基準をあて、合計を0.5kg単位で切り上げます。食欲やほかの料理の量しだいで前後します。</p>
+<div class="calc">
+<form id="kani-calc">
+<label>人数 <input type="number" id="c-people" min="1" max="30" value="4"> 人</label>
+<label>食べ方
+<select id="c-style">
+<option value="main">カニがメイン</option>
+<option value="nabe">鍋の具の一つ</option>
+<option value="gift">贈答（贈り先の人数）</option>
+</select></label>
+<label>形態
+<select id="c-form">
+<option value="mukimi">むき身・ポーション</option>
+<option value="kata">姿・肩脚</option>
+</select></label>
+<button type="submit" class="btn">計算する</button>
+</form>
+<div class="calc-result" aria-live="polite">
+<p>必要な総重量の目安：<b id="r-kg">—</b></p>
+<p>予算の目安：<b id="r-budget">—</b><span class="meta">（商品一覧の生ずわい半むき身満足セットのkg単価 4,950〜11,900円で計算した幅です）</span></p>
+</div>
+</div>
+<script src="/assets/calc.js"></script>
+
+<h2 class="sec">kg単価を棒の長さで比べる（6商品）</h2>
+<p class="sec-lead">kg単価を棒の長さにしました。長いほど高い。価格の出典と確認日は商品一覧と同じです。</p>
+<div class="chart" role="img" aria-label="6商品のkg単価の横棒グラフ">
+<div class="chart-row"><div class="chart-name">かに本舗 3L〜2L 生ずわい半むき身満足セット<span>4kg・19,800円</span></div><div class="chart-track"><span class="chart-bar" style="width:33.1%"></span></div><div class="chart-val">4,950円<span>／kg</span></div></div>
+<div class="chart-row"><div class="chart-name">かに本舗 特大7L〜5L 生ずわい半むき身満足セット<span>4kg・24,800円</span></div><div class="chart-track"><span class="chart-bar" style="width:41.4%"></span></div><div class="chart-val">6,200円<span>／kg</span></div></div>
+<div class="chart-row"><div class="chart-name">かに本舗 超特大10L〜8L 生ずわい半むき身満足セット<span>3kg・19,800円</span></div><div class="chart-track"><span class="chart-bar" style="width:44.1%"></span></div><div class="chart-val">6,600円<span>／kg</span></div></div>
+<div class="chart-row"><div class="chart-name">かに本舗 プレミアム10L 生ずわい半むき身満足セット<span>1kg・11,900円</span></div><div class="chart-track"><span class="chart-bar" style="width:79.5%"></span></div><div class="chart-val">11,900円<span>／kg</span></div></div>
+<div class="chart-row"><div class="chart-name">楽天市場 紅ズワイガニ鳥取県境港産お得セット<span>2kg・7,500円（送料込み）</span></div><div class="chart-track"><span class="chart-bar" style="width:25%"></span></div><div class="chart-val">3,750円<span>／kg</span></div></div>
+<div class="chart-row"><div class="chart-name">楽天市場 生本ズワイガニ棒肉ポーション（海鮮マーケット大倉）<span>1kg（net 800g）・11,980円</span></div><div class="chart-track"><span class="chart-bar" style="width:100%"></span></div><div class="chart-val">14,975円<span>／kg</span></div></div>
+</div>
+<p class="meta">※生本ズワイガニ棒肉ポーションだけはnet換算です。価格11,980円をnet（正味）800gで割った値で、総重量1kgで割れば11,980円／kgになります。残りの5商品は総重量ベースのkg単価です。</p>
+
+
+<h2 class="sec" id="gift-flow">贈答で選ぶ：人数→量→予算→商品</h2>
+<p class="sec-lead">贈る人数と予算を選ぶと、量の目安と、その予算帯で買える掲載商品が出ます。量の基準は自宅用と同じで、むき身なら1人300〜400g、姿・肩脚なら1人500g前後です。商品はかに本舗・2026-10-25確認の価格です。</p>
+<div class="calc"><form id="gift-form" onsubmit="return false;">
+<label>贈る先の人数<select id="g-people"><option value="2">2人</option><option value="3">3人</option><option value="4" selected>4人</option><option value="5">5人</option><option value="6">6人</option><option value="8">8人</option><option value="10">10人</option></select></label>
+<label>形態<select id="g-form"><option value="mukimi" selected>むき身・ポーション</option><option value="kata">姿・肩脚</option></select></label>
+<label>予算<select id="g-budget"><option value="b1" selected>1万円前後</option><option value="b2">2万円前後</option><option value="b3">4万円前後</option></select></label>
+</form>
+<div class="calc-result"><p>量の目安：<b id="g-kg">—</b></p>
+<div class="table-wrap"><table><thead><tr><th>商品</th><th>容量</th><th>価格（税込）</th></tr></thead><tbody id="g-list"></tbody></table></div>
+<p class="meta" id="g-note">—</p></div></div>
+<p>注文する前のチェックリスト：<a href="/guide/gift/">贈答の注意点</a>にまとめています。のし・冷凍庫の空き・受け取り日時・調理の手間・アレルギーの5点です。なお、かに本舗は、のし・ラッピングを承っておりません（匠本舗公式、2026-11-29確認）。楽天市場の各店舗は商品ページで確認してください。お歳暮の時期・のしの基本は<a href="/column/oseibo/">お歳暮にカニを贈る</a>をご覧ください。</p>
+
+<h2 class="sec">種類別・目的別ガイド</h2>
+<ul class="index-list">
+<li><a href="/guide/amount/">人数別の量の目安表</a></li>
+<li><a href="/guide/types/">ズワイ・タラバ・毛ガニ・紅ズワイの違い</a></li>
+<li><a href="/guide/nama-boil/">生とボイル、むき身・半むき身・姿の違い</a></li>
+<li><a href="/guide/gift/">贈答・お歳暮・ふるさと納税の注意点</a></li>
+<li><a href="/deadline/">年末の締切・配送の一覧</a></li>
+<li><a href="/faq/">よくある質問</a></li>
+</ul>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<p>運営：CRABGRAM編集部<br>
+価格・送料・在庫は変わることがあります。注文前に必ず販売店の商品ページで最新の内容を確認してください。<br>
+<a href="/">トップ</a> ／ <a href="/guide/amount/">量の目安</a> ／ <a href="/guide/types/">種類の違い</a> ／ <a href="/guide/nama-boil/">生とボイル</a> ／ <a href="/guide/gift/">贈答の選び方</a> ／ <a href="/column/">コラム</a> ／ <a href="/faq/">よくある質問</a> ／ <a href="/about/">編集方針・出典・PR開示</a></p>
+</div></footer>
+<script src="/assets/links.js"></script>
+<script src="/assets/gift.js"></script>
+<script src="/assets/shop.js"></script>
+</body>
+</html>

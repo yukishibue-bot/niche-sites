@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kani-tsuhan-db.vercel.app/sitemap.xml

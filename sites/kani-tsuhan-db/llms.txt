@@ -1,0 +1,31 @@
+# CRABGRAM
+
+カニ通販を価格・容量・kg単価・送料の数字で比べるサイトです。人数から必要なカニの量を計算するツールと、かに本舗・楽天市場のkg単価比較表を掲載しています。編集部が食べていない商品の味は断定しません。
+
+運営: CRABGRAM編集部
+最終更新: 2026-12-06
+
+## ページ
+- [トップ（計算ツール・kg単価比較表）](https://kani-tsuhan-db.vercel.app/)
+- [年末の締切・配送の一覧](https://kani-tsuhan-db.vercel.app/deadline/): 年末の締切日は公式で公表なしのため、公式のお届け日指定ルール（通常6日後以降）から逆算した注文の目安を掲載
+- [人数別の量の目安表](https://kani-tsuhan-db.vercel.app/guide/amount/): むき身1人300〜400g、姿・肩脚1人500g前後を基準にした人数別総重量の目安
+- [ズワイ・タラバ・毛ガニ・紅ズワイの違い](https://kani-tsuhan-db.vercel.app/guide/types/)
+- [生とボイル、むき身・半むき身・姿の違い](https://kani-tsuhan-db.vercel.app/guide/nama-boil/)
+- [贈答・お歳暮・ふるさと納税で選ぶ場合の注意](https://kani-tsuhan-db.vercel.app/guide/gift/)
+- [コラム一覧](https://kani-tsuhan-db.vercel.app/column/)
+- [カニ通販で量に失敗しない選び方](https://kani-tsuhan-db.vercel.app/column/shippai/): 購入者調査（n=50）で失敗の約半分を占める「量」の失敗を、注文前の確認で防ぐ方法
+- [グレース（氷の膜）とは。「1kg」の正味は何gか](https://kani-tsuhan-db.vercel.app/column/grace/): 総重量とnetの違いと、kg単価をnetで割る計算例
+- [冷凍カニの解凍方法。生は流水、ボイルは冷蔵庫](https://kani-tsuhan-db.vercel.app/column/kaitou/): 失敗最多の解凍について、生とボイルで逆になる手順と理由
+- [カニの価格相場。kg単価で見た2026年冬の水準](https://kani-tsuhan-db.vercel.app/column/kakaku/): 掲載16商品の実データから整理したサイズ別のkg単価レンジ
+- [お歳暮にカニを贈る。時期・予算・のしの基本](https://kani-tsuhan-db.vercel.app/column/oseibo/): 贈る時期の目安、のしの表書き、人数からの量の決め方、冷凍庫の空き確認
+- [よくある質問](https://kani-tsuhan-db.vercel.app/faq/)
+- [編集方針・出典・PR開示](https://kani-tsuhan-db.vercel.app/about/)
+
+## 年末の締切の出典
+- 匠本舗公式ブログ（かに本舗の運営会社、2026-12-06確認）: お届け日指定は通常注文の6日後以降（生ずわい半むき身。ボイルずわい肩脚は7日後以降）、年末年始も休まず営業し配送日指定可、12月25日〜31日は配送が混みやすい。年末の締切日そのものは公式で公表なし。
+- 楽天市場：掲載5商品について統一の年末締切日は確認できず「公表なし」。
+
+## 比較データの出典
+- かに本舗の商品ページ（2026-10-25確認）: 生ずわい半むき身満足セットの価格・容量、8,000円以上で送料無料
+- 楽天市場の商品検索（2026-11-21確認）: ズワイガニ・紅ズワイガニ商品の価格・容量
+- 価格は変わることがあります。注文前に販売店のページで確認してください。
