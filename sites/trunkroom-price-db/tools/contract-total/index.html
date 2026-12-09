@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMETRK8BX6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BMETRK8BX6');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>契約総額比較ツール｜月額＋管理費＋初期費用を期間別に比較 | トランクルーム相場DB</title>
+<meta name="description" content="トランクルームの契約総額を、1・3・6・12か月で比較。月額＋管理費＋初期費用を合算し、店舗型6社の最安区画を公式料金表の実データで試算します。">
+<meta name="google-site-verification" content="_Cl3dykdJT_y5_Ea0K1ZLRhkz50O_8cl7t365VP74uA">
+<link rel="canonical" href="https://trunkroom-price-db.vercel.app/tools/contract-total/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="トランクルーム相場データベース">
+<meta property="og:title" content="契約総額比較ツール｜月額＋管理費＋初期費用を期間別に比較 | トランクルーム相場DB">
+<meta property="og:description" content="トランクルームの契約総額を、1・3・6・12か月で比較。月額＋管理費＋初期費用を合算し、店舗型6社の最安区画を公式料金表の実データで試算します。">
+<meta property="og:url" content="https://trunkroom-price-db.vercel.app/tools/contract-total/"><meta property="og:image" content="https://trunkroom-price-db.vercel.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://trunkroom-price-db.vercel.app/og.jpg">
+<meta name="twitter:title" content="契約総額比較ツール｜月額＋管理費＋初期費用を期間別に比較 | トランクルーム相場DB">
+<meta name="twitter:description" content="トランクルームの契約総額を、1・3・6・12か月で比較。月額＋管理費＋初期費用を合算し、店舗型6社の最安区画を公式料金表の実データで試算します。">
+<style>
+:root{
+  --ink:#0f172a; --body:#475569; --faint:#94a3b8;
+  --line:#e5eaf0; --hair:#eef2f6;
+  --soft:#f2f5f8; --soft2:#f7f9fb;
+  --dark:#050a14; --dark2:#0b0f1e; --dark-card:#171b2e;
+  --grad:linear-gradient(120deg,#0284c7,#0d9488 60%,#0f766e);
+  --acc:#0d9488; --acc-soft:#e6f5f2;
+  --shadow:0 10px 30px rgba(11,25,55,.07);
+  --shadow-hover:0 18px 42px rgba(11,25,55,.13);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Kaku Gothic ProN",Arial,sans-serif;
+  color:var(--body);font-size:16px;line-height:1.85;background:#fff;-webkit-text-size-adjust:100%}
+a{color:var(--acc)}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+h1,h2,h3{color:var(--ink)}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+header.site{position:sticky;top:0;z-index:20;background:rgba(5,10,20,.94);backdrop-filter:blur(8px)}
+header.site .wrap{display:flex;align-items:center;gap:18px;padding-top:13px;padding-bottom:13px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.02rem;color:#fff;text-decoration:none;line-height:1.4;letter-spacing:-0.02em}
+.logo small{display:block;font-size:.64rem;letter-spacing:.22em;font-weight:700;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.main a{color:#cbd5e1;text-decoration:none;font-size:.9rem;padding:8px 11px;border-radius:999px;transition:background .2s,color .2s}
+nav.main a:hover{background:rgba(255,255,255,.1);color:#fff}
+.hero{background:radial-gradient(circle at 88% 12%,rgba(13,148,136,.42) 0%,rgba(13,148,136,0) 46%),
+  radial-gradient(circle at 6% 96%,rgba(2,132,199,.3) 0%,rgba(2,132,199,0) 44%),var(--dark);
+  padding:84px 0 96px;color:#cbd5e1}
+.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:54px;align-items:center}
+.eyebrow{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#0d9488;margin:0}
+.hero .eyebrow{color:#5eead4}
+.hero h1{color:#fff;font-size:clamp(34px,4.4vw,54px);line-height:1.32;margin:16px 0 20px;font-weight:800;letter-spacing:-0.02em}
+.hero p.lead{font-size:1.05rem;max-width:600px;margin:0 0 34px;color:#cbd5e1}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;background:var(--grad);color:#fff;
+  border-radius:999px;padding:14px 30px;font-size:15px;font-weight:700;text-decoration:none;border:none;
+  transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(13,148,136,.35)}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:52px;background:transparent;color:#fff;
+  border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:14px 30px;font-size:15px;font-weight:700;text-decoration:none}
+.btn-ghost:hover{border-color:#fff}
+.btn-ghost.light{background:#fff;color:var(--ink);border:1.5px solid #d7dee8}
+.hero-card{background:#fff;border-radius:22px;padding:22px 22px 8px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.hero-card figure{margin:0 0 6px}
+.hero-card img{display:block;width:100%;height:230px;object-fit:cover;border-radius:14px}
+.hero-stat{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:15px 6px;border-bottom:1px solid var(--hair)}
+.hero-stat:last-child{border-bottom:none}
+.hero-stat .lbl{font-size:.86rem;color:var(--body);font-weight:600}
+.hero-stat .lbl small{display:block;color:var(--faint);font-weight:400;font-size:.76rem}
+.bignum{font-size:clamp(34px,3.4vw,46px);font-weight:800;letter-spacing:-0.02em;line-height:1.1;white-space:nowrap;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bignum small{font-size:.42em;font-weight:700;letter-spacing:0}
+section{padding:88px 0}
+section.soft{background:var(--soft)}
+section.dark{background:var(--dark2);color:#cbd5e1}
+section.dark h2,section.dark h3{color:#fff}
+.sec-head{text-align:center;margin:0 auto 44px;max-width:760px}
+.sec-head .u-line{width:42px;height:4px;border-radius:99px;background:var(--grad);margin:13px auto 0}
+.sec-head h2{font-size:clamp(27px,3.4vw,40px);margin:18px 0 0;line-height:1.45;font-weight:800;letter-spacing:-0.02em}
+.sec-head p{margin:16px 0 0}
+.sec-head.left{text-align:left;margin-left:0}
+.sec-head.left .u-line{margin-left:0}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tcard{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+  padding:30px 28px;transition:transform .2s,box-shadow .2s}
+.tcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+.tcard .num{font-size:.82rem;font-weight:800;letter-spacing:.14em;color:var(--acc);margin:0 0 10px}
+.tcard b{display:block;color:var(--ink);font-size:1.06rem;margin-bottom:8px;font-weight:800;letter-spacing:-0.01em}
+.tcard p{margin:0;font-size:.94rem}
+.tcard.featured{border:2px solid var(--acc)}
+.badge{position:absolute;top:-13px;left:24px;background:var(--grad);color:#fff;font-size:.72rem;font-weight:800;
+  letter-spacing:.1em;padding:5px 14px;border-radius:999px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.ccard{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+  padding:26px 28px;transition:transform .2s,box-shadow .2s}
+.ccard:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+.ccard .en{display:inline-block;background:var(--acc-soft);color:#0f766e;letter-spacing:.1em;
+  font-size:11px;font-weight:800;padding:4px 12px;border-radius:999px;margin:0}
+.ccard h3{margin:12px 0 6px;font-size:1.14rem;font-weight:800;letter-spacing:-0.01em}
+.ccard h3 a{color:var(--ink);text-decoration:none}
+.ccard h3 a:hover{color:var(--acc)}
+.ccard .fee{font-size:1.9rem;font-weight:800;letter-spacing:-0.02em;line-height:1.2;margin:2px 0;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ccard .fee small{font-size:.8rem;color:var(--faint);font-weight:600;letter-spacing:0;-webkit-text-fill-color:var(--faint)}
+.ccard p{font-size:.92rem;margin:6px 0 0}
+table.compare{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);
+  border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+table.compare th,table.compare td{padding:15px 18px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+table.compare thead th{background:var(--dark2);color:#fff;font-size:.88rem;font-weight:700;border-bottom:none}
+table.compare td.fee{font-weight:800;color:var(--acc);white-space:nowrap;font-size:1.04rem}
+table.compare td .sub{display:block;font-weight:400;color:var(--faint);font-size:.8rem}
+table.compare tr:last-child td{border-bottom:none}
+.adslot{border:1.5px dashed #cbd5e1;border-radius:18px;color:#a3b0c2;text-align:center;
+  padding:18px;margin:36px 0 0;font-size:.82rem;letter-spacing:.1em;background:transparent}
+section.dark .adslot{border-color:#334155;color:#64748b}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  padding:24px 28px;margin-bottom:14px;text-align:left}
+.faq-item h3{margin:0 0 6px;font-size:1.02rem;font-weight:800}
+.faq-item p{margin:0;font-size:.95rem}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step{background:var(--dark-card);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:30px 28px}
+.step .num{font-size:.84rem;font-weight:800;letter-spacing:.16em;margin:0 0 12px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step b{display:block;color:#fff;font-size:1.05rem;margin-bottom:8px;font-weight:800}
+.step p{margin:0;font-size:.93rem;color:#aebdd2}
+.crumb{font-size:.85rem;color:var(--faint);padding:24px 0 0}
+.crumb a{color:var(--faint)}
+.page-hero{padding:60px 0 0}
+.page-hero h1{font-size:clamp(28px,3.6vw,42px);margin:14px 0 12px;line-height:1.4;font-weight:800;letter-spacing:-0.02em}
+.page-hero p{max-width:800px;margin:0}
+.stat-row{display:flex;gap:44px;flex-wrap:wrap;margin-top:30px}
+.stat-row .stat .v{font-size:clamp(30px,3vw,42px);font-weight:800;letter-spacing:-0.02em;line-height:1.15;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat-row .stat .v.plain{background:none;color:var(--ink);-webkit-text-fill-color:var(--ink)}
+.stat-row .stat span{display:block;font-size:.8rem;color:var(--faint);margin-top:2px}
+.srcbox{background:var(--soft2);border:1px solid var(--line);border-radius:18px;padding:24px 28px;font-size:.93rem}
+.srcbox b{color:var(--ink)}
+.srcbox a{overflow-wrap:anywhere}
+.note-list{font-size:.92rem}
+.type-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.type-card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:30px 28px;text-align:center}
+.type-card .t{font-weight:800;color:var(--ink);font-size:1.05rem;margin:0 0 6px}
+.type-card .status{font-size:1.55rem;font-weight:800;letter-spacing:-0.01em;margin:6px 0}
+.type-card .status.ok{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.type-card .status.none{color:#b6c2d2}
+.type-card p{font-size:.9rem;margin:6px 0 0;text-align:left}
+.cta-band{text-align:center}
+.cta-band h2{color:#fff;font-size:clamp(26px,3.2vw,38px);margin:18px 0 14px;font-weight:800;line-height:1.45}
+.cta-band p{max-width:640px;margin:0 auto 30px}
+.cta-band .eyebrow{color:#5eead4}
+.cta-band .u-line{width:42px;height:4px;border-radius:99px;background:var(--grad);margin:13px auto 0}
+footer.site{background:var(--dark);color:#94a3b8;padding:52px 0 40px}
+footer.site .fname{font-weight:800;color:#fff;font-size:1.05rem;letter-spacing:-0.01em;margin:0}
+footer.site p{font-size:.88rem;margin:10px 0}
+footer.site a{color:#5eead4}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0}
+.foot-links a{text-decoration:none;font-size:.9rem}
+@media (max-width:720px){
+  .hero{padding:56px 0 64px}
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .hero-card img{height:190px}
+  section{padding:56px 0}
+  .page-hero{padding:44px 0 0}
+  .stat-row{gap:26px}
+  .trust,.cards,.steps,.type-grid{grid-template-columns:1fr}
+  table.compare{border:none;background:transparent;box-shadow:none;overflow:visible}
+  table.compare,table.compare tbody,table.compare tr,table.compare td{display:block;width:100%}
+  table.compare thead{display:none}
+  table.compare tr{background:#fff;border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);padding:14px 8px;margin-bottom:14px}
+  table.compare td{border-bottom:none;padding:5px 14px}
+  table.compare td::before{content:attr(data-label);display:block;font-size:.74rem;color:var(--faint);font-weight:700}
+  table.compare td.fee{font-size:1.2rem}
+  nav.main a{padding:9px 10px}
+  .btn,.btn-ghost{width:100%}
+}
+</style>
+<style>
+.tool-form{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:26px 28px}
+.tool-form label{display:block;font-size:.82rem;font-weight:800;color:var(--ink);margin-bottom:8px;letter-spacing:.04em}
+.tool-form select{min-height:52px;padding:12px 16px;border:1.5px solid #d7dee8;border-radius:12px;font-size:15px;background:#fff;color:var(--ink);min-width:210px}
+.tool-form .fld{flex:1 1 200px}
+.formula{background:var(--soft2);border:1px solid var(--line);border-radius:14px;padding:18px 22px;font-size:.95rem;margin:22px 0 0}
+.formula b{color:var(--ink)}
+.check{font-size:.95rem}
+.check li{margin-bottom:10px}
+.note{font-size:.88rem;color:var(--faint)}
+.guide-note{margin-top:18px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "トランクルーム相場データベース", "url": "https://trunkroom-price-db.vercel.app/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://trunkroom-price-db.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "契約総額比較ツール", "item": "https://trunkroom-price-db.vercel.app/tools/contract-total/"}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><small>TRUNK ROOM PRICE DB</small>トランクルーム相場DB</a>
+<nav class="main">
+<a href="/sizes/under1/">1帖未満</a><a href="/sizes/1/">1帖台</a><a href="/sizes/2/">2帖台</a><a href="/sizes/3/">3帖台</a><a href="/sizes/4plus/">4帖以上</a>
+<a href="/tools/contract-total/">総額比較</a><a href="/types/">タイプの違い</a>
+<a href="/faq/">FAQ</a>
+<a href="/about/">集計方法・出典</a>
+</nav>
+</div></header>
+<div class="wrap"><p class="crumb"><a href="/">トップ</a> ＞ 契約総額比較ツール</p></div>
+<main>
+
+<div class="page-hero"><div class="wrap">
+<p class="eyebrow">TOTAL COST COMPARE</p>
+<h1>契約総額比較ツール</h1>
+<p>「その荷物、月いくらで預けられる？」——月額だけで比べると見落としがちな管理費・初期費用まで含めて、契約期間ごとの総額で比較します。</p>
+<div class="stat-row">
+<div class="stat"><p class="v">6社</p><span>比較対象（店舗型・最安区画）</span></div>
+<div class="stat"><p class="v">1・3・6・12か月</p><span>契約期間の選択肢</span></div>
+<div class="stat"><p class="v plain">2026-11-19・26</p><span>料金の確認日</span></div>
+</div>
+</div></div>
+
+<section><div class="wrap">
+<div class="sec-head left"><p class="eyebrow">COMPARE</p><div class="u-line"></div><h2>期間・サイズを選択して月額・手数料を比較</h2><p>契約期間と荷物のサイズ帯を選ぶと、収録6社の最安区画で契約総額を試算します。月額料金、事務手数料、管理費、必須費用を一括で比較できます。比較結果をもとに、空き状況確認や近くの施設検索、宅配型収納へ進めます。</p></div>
+<div class="tool-form">
+<div class="fld"><label for="months">契約期間</label><select id="months"><option value="1">1か月</option><option value="3">3か月</option><option value="6">6か月</option><option value="12" selected>12か月</option></select></div>
+<div class="fld"><label for="band">荷物のサイズ帯</label><select id="band"><option value="small">小（1帖未満）</option><option value="medium" selected>中（1〜2帖台）</option><option value="large">大（3帖以上）</option></select></div>
+<div><button class="btn" type="button" onclick="calc()">契約総額を計算する</button></div>
+</div>
+<p class="formula"><b>計算式：契約総額 ＝ 期間 ×（月額 ＋ 管理費）＋ 初期費用（確認できた分のみ）</b><br>管理費・初期費用が公式ページで「公表なし」の会社は、その分を0円として計算しています（総額は月額のみの小計です）。二重計上はありません。ユースペースは月額に管理費・保険料が含まれているため管理費は0円です。押入れ産業の保証料500円/月（非課税）は管理費欄に計上しています。</p>
+<div id="result-wrap" style="margin-top:26px">
+<table class="compare" id="result-table"><thead><tr><th>会社・区画</th><th>月額</th><th>管理費/月</th><th>初期費用</th><th>契約総額（12か月）</th></tr></thead><tbody id="result-body">
+<tr><td data-label="会社・区画"><a href="/companies/hello-storage/">ハローストレージ</a>（屋外型・辻町店）<span class="sub">1.5帖・最安区画</span></td><td class="fee" data-label="月額">4,300円</td><td data-label="管理費/月">2,200円</td><td data-label="初期費用">公表なし</td><td class="fee" data-label="契約総額（12か月）">78,000円</td></tr>
+<tr><td data-label="会社・区画"><a href="/companies/uspace/">ユースペース</a>（屋外型・石岡店）<span class="sub">1.2帖・最安区画</span></td><td class="fee" data-label="月額">7,300円</td><td data-label="管理費/月">0円（月額に含む）</td><td data-label="初期費用">公表なし</td><td class="fee" data-label="契約総額（12か月）">87,600円</td></tr>
+<tr><td data-label="会社・区画"><a href="/companies/oshiire/">押入れ産業</a>（屋内型・王子京北店）<span class="sub">1帖・最安区画</span></td><td class="fee" data-label="月額">9,900円</td><td data-label="管理費/月">500円</td><td data-label="初期費用">公表なし</td><td class="fee" data-label="契約総額（12か月）">124,800円</td></tr>
+<tr><td data-label="会社・区画"><a href="/companies/syuno-pit/">収納ピット</a>（屋内型・国立駅西店）<span class="sub">1.4帖・最安区画</span></td><td class="fee" data-label="月額">13,420円</td><td data-label="管理費/月">公表なし</td><td data-label="初期費用">公表なし</td><td class="fee" data-label="契約総額（12か月）">161,040円</td></tr>
+<tr><td data-label="会社・区画"><a href="/companies/reisebox/">ライゼボックス</a>（屋内型・長居店）<span class="sub">2.3帖・最安区画</span></td><td class="fee" data-label="月額">14,630円</td><td data-label="管理費/月">公表なし</td><td data-label="初期費用">公表なし</td><td class="fee" data-label="契約総額（12か月）">175,560円</td></tr>
+<tr><td data-label="会社・区画"><a href="/companies/spaceplus/">スペースプラス</a>（屋内型・西小山店）<span class="sub">1.2帖・最安区画</span></td><td class="fee" data-label="月額">15,900円</td><td data-label="管理費/月">公表なし</td><td data-label="初期費用">公表なし</td><td class="fee" data-label="契約総額（12か月）">190,800円</td></tr>
+</tbody></table>
+<p class="note" id="result-note">各社の最安区画で比較しています（広さが異なるため、同じ広さでの比較は<a href="/sizes/2/">サイズ別の料金一覧</a>もご覧ください）。全区画は各社の料金表ページで確認できます。</p>
+<p class="note" id="missing-note"></p>
+</div>
+<noscript><p>このツールはJavaScriptで動作します。JavaScriptが無効な場合は、上の表（12か月・中サイズの試算結果）と<a href="/sizes/2/">サイズ別の料金一覧</a>をご覧ください。</p></noscript>
+</div></section>
+
+<section class="soft"><div class="wrap">
+<div class="sec-head left"><p class="eyebrow">VERIFY</p><div class="u-line"></div><h2>検算例（計算の確かめ方）</h2><p>計算式が正しいことは、次の公式の数字で確かめられます。</p></div>
+<ul class="check">
+<li><b>キュラーズの公式例：</b>月額10,000円のサイズを月初1日に申し込む場合、利用料10,000円＋セキュリティカード2,700円＝初期合計12,700円（公式料金ページの例）。12か月では 12 ×（10,000円 ＋ 0円）＋ 2,700円 ＝ <b>122,700円</b>。事務手数料・保証金・管理費はなし（公式表記）。</li>
+<li><b>ハローストレージ2帖（辻町店）：</b>月額5,300円＋管理費2,200円/月。12か月では 12 ×（5,300円 ＋ 2,200円）＝ <b>90,000円</b>（初期費用は公表なしのため含まず）。</li>
+<li><b>月額と総額の乖離の実例（中サイズ帯・12か月）：</b>月額だけ見ると最安のハローストレージ1.5帖（4,300円）も、管理費込みでは月6,500円・総額78,000円。一方ユースペース1.2帖は月額7,300円（管理費込み）で総額87,600円。月額の差3,000円が、総額では月1,000円・年9,600円の差まで縮まります。広さは異なるため単純比較はできませんが、月額の順位と総額の順位が入れ替わることがある点にご注意ください。</li>
+</ul>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head left"><p class="eyebrow">SIZE GUIDE</p><div class="u-line"></div><h2>荷物別・収納サイズ選定ガイド</h2><p>荷物の種類と出し入れの頻度から、向いているタイプと広さの目安を絞ります。広さは目安です。最終的には区画の内寸と荷物の寸法を照らしてご判断ください。</p></div>
+<table class="compare"><thead><tr><th>荷物の目安</th><th>向いているタイプ</th><th>目安の広さ</th><th>中央値（実データ）</th></tr></thead><tbody>
+<tr><td data-label="荷物の目安">書類・小物・衣類少量（段ボール数箱程度）</td><td data-label="向いているタイプ">屋内型（温湿度が気になる荷物は屋内型）</td><td data-label="目安の広さ">1帖未満</td><td class="fee" data-label="中央値（実データ）">屋内型 6,900円/月（4区画）</td></tr>
+<tr><td data-label="荷物の目安">衣類・季節家電・書籍など（押し入れ1竿分程度）</td><td data-label="向いているタイプ">屋内型</td><td data-label="目安の広さ">1〜2帖台</td><td class="fee" data-label="中央値（実データ）">屋内型 2帖台 17,930円/月（16区画）</td></tr>
+<tr><td data-label="荷物の目安">家具・大型家電・タイヤ・アウトドア用品</td><td data-label="向いているタイプ">屋外型（車の横付け可・空調なし）</td><td data-label="目安の広さ">3帖以上</td><td class="fee" data-label="中央値（実データ）">屋外型 3帖台 18,100円/月（1区画）</td></tr>
+<tr><td data-label="荷物の目安">季節物・思い出の品など出し入れの少ない荷物</td><td data-label="向いているタイプ">宅配型（1箱320円から・取り出しのたびに送料）</td><td data-label="目安の広さ">1箱単位</td><td class="fee" data-label="中央値（実データ）">最安 320円/箱・月（minikura）</td></tr>
+</tbody></table>
+<p class="note guide-note">収録区画の内寸の実例：押入れ産業Sサイズ 幅113cm×奥行138cm×高さ144cm（1帖）、ユースペース6Dタイプ 幅0.9m×奥行2.2m×高さ2.4m（1.2帖）、ライゼボックスNo.112 間口1.80m×奥行1.90m×高さ2.50m（2.3帖）。各サイズ帯の全区画は<a href="/sizes/under1/">1帖未満</a>・<a href="/sizes/1/">1帖台</a>・<a href="/sizes/2/">2帖台</a>・<a href="/sizes/3/">3帖台</a>・<a href="/sizes/4plus/">4帖以上</a>のページで確認できます。</p>
+</div></section>
+
+<section class="soft"><div class="wrap">
+<div class="sec-head left"><p class="eyebrow">AREAS</p><div class="u-line"></div><h2 id="areas">エリア別の収録店舗</h2><p>収録している店舗をエリア別に並べました。同じエリア・同じサイズで複数施設を比べるには収録の拡充が必要で、現行の収録（原則各社1店舗）ではできません。そのためこの一覧は「近くにどの会社の店舗があるか」の確認用です。</p></div>
+<table class="compare"><thead><tr><th>エリア</th><th>店舗</th><th>タイプ</th><th>最安の月額</th></tr></thead><tbody>
+<tr><td data-label="エリア">東京都品川区</td><td data-label="店舗"><a href="/companies/spaceplus/">スペースプラス 西小山店</a></td><td data-label="タイプ">屋内型</td><td class="fee" data-label="最安の月額">5,200円</td></tr>
+<tr><td data-label="エリア">東京都北区</td><td data-label="店舗"><a href="/companies/oshiire/">押入れ産業 王子京北店</a></td><td data-label="タイプ">屋内型</td><td class="fee" data-label="最安の月額">9,900円</td></tr>
+<tr><td data-label="エリア">東京都国立市</td><td data-label="店舗"><a href="/companies/syuno-pit/">収納ピット 国立駅西店</a></td><td data-label="タイプ">屋内型</td><td class="fee" data-label="最安の月額">3,850円</td></tr>
+<tr><td data-label="エリア">愛知県名古屋市</td><td data-label="店舗"><a href="/companies/hello-storage/">ハローストレージ 辻町店</a></td><td data-label="タイプ">屋外型</td><td class="fee" data-label="最安の月額">4,300円</td></tr>
+<tr><td data-label="エリア">茨城県石岡市</td><td data-label="店舗"><a href="/companies/uspace/">ユースペース 石岡店</a></td><td data-label="タイプ">屋外型</td><td class="fee" data-label="最安の月額">3,900円</td></tr>
+<tr><td data-label="エリア">福岡県北九州市</td><td data-label="店舗"><a href="/companies/uspace/">ユースペース 北九州三ツ頭店</a></td><td data-label="タイプ">屋外型</td><td class="fee" data-label="最安の月額">5,600円</td></tr>
+<tr><td data-label="エリア">大阪府大阪市</td><td data-label="店舗"><a href="/companies/reisebox/">ライゼボックス 長居店</a></td><td data-label="タイプ">屋内型</td><td class="fee" data-label="最安の月額">14,630円</td></tr>
+<tr><td data-label="エリア">全国対応（宅配型）</td><td data-label="店舗"><a href="/companies/sumally-pocket/">サマリーポケット</a>・<a href="/companies/minikura/">minikura</a></td><td data-label="タイプ">宅配型</td><td class="fee" data-label="最安の月額">320円/箱</td></tr>
+</tbody></table>
+<p class="note guide-note">キュラーズは店舗・サイズ別の月額例が公式ページに掲載されていないため、この一覧の対象外です。初期費用の例は<a href="/companies/quraz/">キュラーズのページ</a>で確認できます。</p>
+</div></section>
+
+<section class="dark"><div class="wrap"><div class="cta-band">
+<p class="eyebrow">NEXT STEP</p><div class="u-line"></div>
+<h2>比べたら、次はここへ</h2>
+<p>契約総額の目安がついたら、候補の会社の料金表で空き状況を確認するか、近くの施設・宅配型収納を比べてください。</p>
+<div class="cta-row" style="justify-content:center">
+<a class="btn" href="/#companies">空き状況を確認する（会社別の料金表へ）</a>
+<a class="btn-ghost" href="#areas">近くの施設を探す</a>
+<a class="btn-ghost" href="/companies/sumally-pocket/">宅配型収納を比べる</a>
+</div>
+</div></div></section>
+
+<section><div class="wrap">
+<div class="srcbox"><b>出典と注意</b><br>
+月額・管理費・初期費用は、各社の公式料金表・店舗ページに載っていた表示額を確認日（2026-11-19・2026-11-26）時点で転記したものです。収録は原則各社1店舗（ユースペースのみ2店舗、宅配型は公式プラン）で、全国の相場そのものではありません。各社1店舗のサンプルから全国相場・企業全体の水準を断定しないでください。税表記は会社ごとに異なります（各社のページに明記）。キャンペーン価格（割引後価格）は計算に含めていません。実際に借りる際は、利用したい店舗の最新の公式料金をご確認ください。<br>
+品質の目安：読みやすさ（行間1.85・本文16px）・コントラスト（本文 #475569 on 白）・スマホ表示（375pxで横はみ出しなし）・全リンクの到達確認を満たすことを確認しています。<br>
+出典の詳細は<a href="/about/">集計方法・出典</a>、タイプの違いは<a href="/types/">タイプの違い</a>のページをご覧ください。</div>
+</div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+<p class="fname">トランクルーム相場データベース</p>
+<p>運営：トランクルーム相場データベース運営事務局</p>
+<p>掲載している月額は、各社の公式料金表に載っていた表示額を確認日（2026-11-19・2026-11-26）時点で転記したものです。収録は原則各社1店舗（ユースペースのみ2店舗、宅配型は公式プラン）で、全国の相場そのものではありません。実際に借りる際は、利用したい店舗の最新の公式料金をご確認ください。</p>
+<div class="foot-links">
+<a href="/">トップ</a><a href="/types/">タイプの違い</a><a href="/faq/">FAQ</a><a href="/tools/contract-total/">契約総額比較ツール</a><a href="/about/">このサイトについて（集計方法・出典）</a>
+</div>
+<p>© トランクルーム相場データベース運営事務局</p>
+</div></footer>
+<script>
+var BANDS = {"small": {"label": "小（1帖未満）", "rooms": [{"co": "収納ピット", "slug": "syuno-pit", "store": "国立駅西店", "type": "屋内型", "jo": 0.3, "monthly": 3850, "mgmt": null, "initial": null, "note": "初期費用・管理費は公表なし。"}, {"co": "ユースペース", "slug": "uspace", "store": "石岡店", "type": "屋外型", "jo": 0.6, "monthly": 3900, "mgmt": 0, "initial": null, "note": "月額は管理費・保険料込み。更新料0円。初期費用の内訳は公表なし。"}, {"co": "スペースプラス", "slug": "spaceplus", "store": "西小山店", "type": "屋内型", "jo": 0.3, "monthly": 5200, "mgmt": null, "initial": null, "note": "初期費用・管理費は公表なし。"}], "missing": ["ハローストレージ", "押入れ産業", "ライゼボックス"]}, "medium": {"label": "中（1〜2帖台）", "rooms": [{"co": "ハローストレージ", "slug": "hello-storage", "store": "辻町店", "type": "屋外型", "jo": 1.5, "monthly": 4300, "mgmt": 2200, "initial": null, "note": "管理費とは別に安心保証パック880円または1,100円/月が別途かかる（必須かの明記なしのため計算外）。事務手数料はキャンペーンで0円の表示あり（通常額は公表なし）。"}, {"co": "ユースペース", "slug": "uspace", "store": "石岡店", "type": "屋外型", "jo": 1.2, "monthly": 7300, "mgmt": 0, "initial": null, "note": "月額は管理費・保険料込み。更新料0円。初期費用の内訳は公表なし。"}, {"co": "押入れ産業", "slug": "oshiire", "store": "王子京北店", "type": "屋内型", "jo": 1.0, "monthly": 9900, "mgmt": 500, "initial": null, "note": "保証料500円/月（非課税）を管理費欄に計上。契約時は当月分（日割り）＋翌月分＋保証料（額は公表なし）。"}, {"co": "収納ピット", "slug": "syuno-pit", "store": "国立駅西店", "type": "屋内型", "jo": 1.4, "monthly": 13420, "mgmt": null, "initial": null, "note": "初期費用・管理費は公表なし。"}, {"co": "ライゼボックス", "slug": "reisebox", "store": "長居店", "type": "屋内型", "jo": 2.3, "monthly": 14630, "mgmt": null, "initial": null, "note": "保証金なし。その他の初期費用・管理費は公表なし。"}, {"co": "スペースプラス", "slug": "spaceplus", "store": "西小山店", "type": "屋内型", "jo": 1.2, "monthly": 15900, "mgmt": null, "initial": null, "note": "初期費用・管理費は公表なし。"}], "missing": []}, "large": {"label": "大（3帖以上）", "rooms": [{"co": "ユースペース", "slug": "uspace", "store": "石岡店", "type": "屋外型", "jo": 3.6, "monthly": 18100, "mgmt": 0, "initial": null, "note": "月額は管理費・保険料込み。更新料0円。初期費用の内訳は公表なし。"}, {"co": "ライゼボックス", "slug": "reisebox", "store": "長居店", "type": "屋内型", "jo": 3.2, "monthly": 19030, "mgmt": null, "initial": null, "note": "保証金なし。その他の初期費用・管理費は公表なし。"}], "missing": ["ハローストレージ", "押入れ産業", "スペースプラス", "収納ピット"]}};
+function yen(n){return n.toLocaleString("en-US")+"円";}
+function fmtMgmt(m){if(m===null||m===undefined)return "公表なし";if(m===0)return "0円（月額に含む）";return yen(m);}
+function fmtInit(v){return (v===null||v===undefined)?"公表なし":yen(v);}
+function joStr(j){return (""+j).replace(/\.0$/,"");}
+function calc(){
+  var months=parseInt(document.getElementById("months").value,10);
+  var bandKey=document.getElementById("band").value;
+  var band=BANDS[bandKey];
+  var rows=band.rooms.map(function(r){
+    var t=months*(r.monthly+(r.mgmt||0))+(r.initial||0);
+    return {t:t,r:r};
+  }).sort(function(a,b){return a.t-b.t;});
+  var html=rows.map(function(x){
+    var r=x.r;
+    return '<tr><td data-label="会社・区画"><a href="/companies/'+r.slug+'/">'+r.co+'</a>（'+r.type+'・'+r.store+'）<span class="sub">'+joStr(r.jo)+'帖・最安区画</span></td>'
+      +'<td class="fee" data-label="月額">'+yen(r.monthly)+'</td>'
+      +'<td data-label="管理費/月">'+fmtMgmt(r.mgmt)+'</td>'
+      +'<td data-label="初期費用">'+fmtInit(r.initial)+'</td>'
+      +'<td class="fee" data-label="契約総額（'+months+'か月）">'+yen(x.t)+'</td></tr>';
+  }).join("");
+  document.getElementById("result-body").innerHTML=html;
+  var heads=document.querySelectorAll("#result-table thead th");
+  if(heads.length===5){heads[4].textContent="契約総額（"+months+"か月）";}
+  var miss=band.missing||[];
+  document.getElementById("missing-note").textContent = miss.length
+    ? "このサイズ帯の収録区画がない会社："+miss.join("・")+"（各社の料金表ページで全区画を確認できます）" : "";
+}
+document.getElementById("months").addEventListener("change",calc);
+document.getElementById("band").addEventListener("change",calc);
+</script>
+</body>
+</html>
