@@ -1,7 +1,7 @@
 # 中古車相場データベース
 
-中古車相場データベースは、人気車種の中古車価格帯を、グーネットの車種別ページに表示された掲載台数・車両価格帯・平均価格（確認日：2026-11-17）から集計したデータベースです。
-収録：24車種・掲載台数合計137,248台。全車種で集計の母数・出典URL・確認日を明示しています。中央値は全件データが必要なため算出していません。
+中古車相場データベースは、人気車種の中古車価格帯を、グーネットの車種別ページに表示された掲載台数・車両価格帯・平均価格（確認日：2026-11-17（既存24車種）／2026-12-07（新規4車種））から集計したデータベースです。
+収録：28車種・掲載台数合計147,775台。全車種で集計の母数・出典URL・確認日を明示しています。中央値は全件データが必要なため算出していません。
 運営：中古車相場データベース運営事務局
 
 ## ページ一覧
@@ -37,3 +37,19 @@
 - トヨタ プリウスの相場: https://usedcar-price-db.vercel.app/models/prius/
 - FAQ: https://usedcar-price-db.vercel.app/faq/
 - このサイトについて（集計方法・出典）: https://usedcar-price-db.vercel.app/about/
+
+## 新規ページ（2026-12-07追加）
+- 年間維持費シミュレーター: https://usedcar-price-db.vercel.app/tools/maintenance-simulator/
+- 用途別ガイド: https://usedcar-price-db.vercel.app/guides/
+- 初めての車購入ガイド: https://usedcar-price-db.vercel.app/guides/first-car/
+- ファミリー向けガイド: https://usedcar-price-db.vercel.app/guides/family/
+- 通勤・維持費重視ガイド: https://usedcar-price-db.vercel.app/guides/commuting/
+- アウトドア・荷物重視ガイド: https://usedcar-price-db.vercel.app/guides/outdoor/
+- 掲載台数トップ10: https://usedcar-price-db.vercel.app/ranking/top10/
+- トヨタ カローラの相場: https://usedcar-price-db.vercel.app/models/corolla/
+- 日産 ノートの相場: https://usedcar-price-db.vercel.app/models/note/
+- トヨタ クラウンの相場: https://usedcar-price-db.vercel.app/models/crown/
+- ホンダ インサイトの相場: https://usedcar-price-db.vercel.app/models/insight/
+- 車種別詳細（24車種・2026-11-17確認）: https://usedcar-price-db.vercel.app/models/
+- 予算別検索（24車種・2026-11-17確認）: https://usedcar-price-db.vercel.app/budget/
+- 総額の考え方: https://usedcar-price-db.vercel.app/total-cost/

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMETRK8BX6"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-BMETRK8BX6');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="_Cl3dykdJT_y5_Ea0K1ZLRhkz50O_8cl7t365VP74uA">
+<title>年間維持費シミュレーター｜自動車税・重量税・自賠責・燃料費を試算</title>
+<meta name="description" content="排気量・車両重量・初度登録年・年間走行距離・燃費から、自動車税、自動車重量税、自賠責保険料、車検の法定費用、燃料費の目安を試算します。料率は公的出典に基づきます。">
+<link rel="canonical" href="https://usedcar-price-db.vercel.app/tools/maintenance-simulator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="中古車相場データベース">
+<meta property="og:title" content="年間維持費シミュレーター｜自動車税・重量税・自賠責・燃料費を試算">
+<meta property="og:description" content="排気量・車両重量・初度登録年・年間走行距離・燃費から、自動車税、自動車重量税、自賠責保険料、車検の法定費用、燃料費の目安を試算します。料率は公的出典に基づきます。">
+<meta property="og:url" content="https://usedcar-price-db.vercel.app/tools/maintenance-simulator/"><meta property="og:image" content="https://usedcar-price-db.vercel.app/og.jpg">
+
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://usedcar-price-db.vercel.app/og.jpg">
+<meta name="twitter:title" content="年間維持費シミュレーター｜自動車税・重量税・自賠責・燃料費を試算">
+<meta name="twitter:description" content="排気量・車両重量・初度登録年・年間走行距離・燃費から、自動車税、自動車重量税、自賠責保険料、車検の法定費用、燃料費の目安を試算します。料率は公的出典に基づきます。">
+
+<style>
+:root{
+  --ink:#222; --muted:#666; --faint:#8a8a8a;
+  --line:#ececec; --hair:#f0f0f0;
+  --acc:#1e3a5f; --acc-dark:#152c4a; --acc-pale:#e6edf6;
+  --grad:linear-gradient(120deg,#2f5b8f,#1e3a5f);
+  --shadow:0 8px 28px rgba(17,17,17,.05);
+  --shadow-hover:0 14px 34px rgba(17,17,17,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Kaku Gothic ProN",Arial,sans-serif;
+  color:var(--ink);font-size:16px;line-height:1.9;background:#fff;-webkit-text-size-adjust:100%}
+a{color:var(--acc)}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);border-bottom:1px solid var(--hair);backdrop-filter:blur(8px)}
+header.site .wrap{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none;line-height:1.4;letter-spacing:-0.02em}
+.logo small{display:block;font-size:.66rem;letter-spacing:.16em;font-weight:700;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.main a{color:var(--ink);text-decoration:none;font-size:.92rem;padding:8px 12px;border-radius:11px;transition:background .2s}
+nav.main a:hover{background:#f5f5f5}
+.hero{background:radial-gradient(circle at 90% 38%,#d8e3f0 0%,#eef3f9 30%,#fff 62%);padding:64px 0 84px}
+.eyebrow{display:inline-block;background:var(--acc-pale);color:var(--acc-dark);font-size:13px;font-weight:700;
+  letter-spacing:.08em;padding:5px 14px;border-radius:30px;margin:0 0 16px}
+.hero h1{font-size:clamp(32px,4vw,50px);line-height:1.35;margin:0 0 20px;font-weight:800;letter-spacing:-0.03em}
+.hero p.lead{font-size:1.06rem;max-width:720px;margin:0 0 36px;color:#444}
+.hero-stats{display:flex;gap:40px;flex-wrap:wrap}
+.hero-stats .stat b{display:block;font-size:1.75rem;line-height:1.25;font-weight:800;letter-spacing:-0.03em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-stats .stat span{font-size:.82rem;color:var(--faint)}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+.hero-photo{margin:0}
+.hero-photo img{display:block;width:100%;height:440px;object-fit:cover;object-position:center;
+  border-radius:16px;box-shadow:0 8px 28px rgba(17,17,17,.08)}
+section{padding:72px 0}
+.sec-head{margin-bottom:28px}
+.sec-head h2{font-size:clamp(24px,3vw,32px);margin:0;line-height:1.45;font-weight:800;letter-spacing:-0.03em}
+.sec-head p{color:var(--muted);margin:12px 0 0;max-width:760px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.trust .tcard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:26px;transition:transform .2s,box-shadow .2s}
+.trust .tcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.trust .tcard b{display:block;font-size:1.02rem;margin-bottom:8px;font-weight:800;letter-spacing:-0.02em}
+.trust .tcard p{margin:0;color:var(--muted);font-size:.93rem}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:26px 28px;transition:transform .2s,box-shadow .2s}
+.mcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.mcard .en{display:inline-block;background:var(--acc-pale);color:var(--acc-dark);letter-spacing:.08em;
+  font-size:11.5px;font-weight:700;padding:4px 11px;border-radius:30px;margin:0}
+.mcard h3{margin:12px 0 10px;font-size:1.15rem;font-weight:800;letter-spacing:-0.02em}
+.mcard h3 a{color:var(--ink);text-decoration:none}
+.mcard h3 a:hover{color:var(--acc)}
+.mcard .price{font-size:1.55rem;font-weight:800;letter-spacing:-0.03em;color:var(--acc);margin:0}
+.mcard .price small{font-size:.85rem;color:var(--muted);font-weight:600;letter-spacing:0}
+.mcard .range{color:var(--muted);font-size:.9rem;margin:4px 0 0}
+.bar{position:relative;height:8px;background:#e8eef6;border-radius:99px;margin:18px 0 8px}
+.bar .fill{position:absolute;top:0;bottom:0;background:var(--grad);border-radius:99px;opacity:.8}
+.bar .tick{position:absolute;top:50%;transform:translate(-50%,-50%);width:15px;height:15px;border-radius:50%;
+  background:var(--grad);border:3px solid #fff;box-shadow:0 1px 5px rgba(17,17,17,.22)}
+.bar-labels{display:flex;justify-content:space-between;font-size:.78rem;color:var(--faint)}
+table.compare{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);
+  border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+table.compare th,table.compare td{padding:14px 16px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+table.compare th{background:#fafafa;font-size:.88rem;font-weight:700}
+table.compare td.price{font-weight:800;color:var(--acc);white-space:nowrap}
+table.compare td .sub{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
+table.compare tr:last-child td{border-bottom:none}
+.adslot{border:1px dashed #dcdcdc;border-radius:16px;color:#a3a3a3;text-align:center;
+  padding:18px;margin:32px 0;font-size:.82rem;letter-spacing:.08em;background:#fff}
+.affbox{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:26px 28px}
+.affbox .pr{display:inline-block;background:#f0f0f0;color:#777;border-radius:6px;font-size:.7rem;
+  font-weight:700;letter-spacing:.08em;padding:2px 8px;margin-bottom:12px}
+.affbox h3{margin:0 0 8px;font-size:1.12rem;font-weight:800;letter-spacing:-0.02em}
+.affbox p{margin:0 0 18px;color:var(--muted);font-size:.94rem}
+.affbox a{display:inline-block;background:var(--grad);color:#fff;border-radius:11px;padding:13px 22px;
+  font-size:14px;font-weight:700;text-decoration:none}
+.affbox a:hover{color:#fff}
+.model-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ccard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:26px;transition:transform .2s,box-shadow .2s}
+.ccard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.ccard h3{margin:0 0 4px;font-size:1.05rem;font-weight:800;letter-spacing:-0.02em}
+.ccard h3 a{color:var(--ink);text-decoration:none}
+.ccard h3 a:hover{color:var(--acc)}
+.ccard .type{font-size:.8rem;color:var(--acc);font-weight:700;margin:0}
+.ccard p{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+.ccard .big{font-size:1.3rem;font-weight:800;color:var(--acc);letter-spacing:-0.02em}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:24px 26px;margin-bottom:14px}
+.faq-item h3{margin:0 0 6px;font-size:1.02rem;font-weight:800;letter-spacing:-0.02em}
+.faq-item p{margin:0;color:var(--muted)}
+.btn{display:inline-block;background:var(--grad);color:#fff;border-radius:11px;padding:14px 24px;
+  font-size:14px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(30,58,95,.25)}
+.btn-ghost{display:inline-block;background:#fff;border:1px solid #d5d6d9;color:var(--ink);border-radius:11px;
+  padding:14px 24px;font-size:14px;font-weight:700;text-decoration:none}
+.btn-pill{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 26px;border-radius:999px;
+  background:var(--grad);color:#fff;font-size:.95rem;font-weight:800;text-decoration:none;
+  box-shadow:0 10px 24px rgba(30,58,95,.25);transition:transform .2s,box-shadow .2s;white-space:nowrap}
+.btn-pill:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(30,58,95,.3);color:#fff}
+.btn-pill.ghost{background:#fff;color:var(--ink);border:1.5px solid #d5d6d9;box-shadow:none}
+.btn-pill.ghost:hover{border-color:var(--acc);color:var(--acc)}
+.btn-pill.sm{height:42px;padding:0 20px;font-size:.88rem}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.ctaband{background:var(--acc-dark);color:#dbe5f2}
+.ctaband .wrap{padding-top:52px;padding-bottom:52px;text-align:center}
+.ctaband h2{color:#fff;margin:0 0 8px;font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-0.03em;line-height:1.45}
+.ctaband p{color:#a9bedd;max-width:640px;margin:0 auto}
+.ctaband .cta-row{justify-content:center}
+.ctaband .btn-pill.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.ctaband .btn-pill.ghost:hover{border-color:#fff;color:#fff}
+.crumb{font-size:.85rem;color:var(--faint);padding:22px 0 0}
+.crumb a{color:var(--faint)}
+.page-hero{padding:56px 0 0}
+.page-hero h1{font-size:clamp(28px,3.4vw,40px);margin:0;line-height:1.4;font-weight:800;letter-spacing:-0.03em}
+.page-hero p{color:var(--muted);max-width:780px}
+.srcbox{background:#fafafa;border:1px solid var(--line);border-radius:16px;padding:22px 26px;font-size:.92rem}
+.srcbox b{color:var(--ink)}
+.note-list{color:var(--muted);font-size:.93rem}
+footer.site{background:#fafafa;color:#555;padding:44px 0 36px}
+footer.site .fname{font-weight:800;color:var(--ink);font-size:1.05rem;letter-spacing:-0.02em}
+footer.site p{font-size:.88rem;margin:8px 0}
+footer.site a{color:var(--acc)}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0}
+.foot-links a{text-decoration:none;font-size:.9rem}
+@media (max-width:720px){
+  .hero{padding:48px 0 60px}
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .hero-photo img{height:240px}
+  section{padding:52px 0}
+  .page-hero{padding:44px 0 0}
+  .hero-stats{gap:24px}
+  .trust,.cards,.model-grid{grid-template-columns:1fr}
+  table.compare{border:none;background:transparent;box-shadow:none;overflow:visible}
+  table.compare,table.compare tbody,table.compare tr,table.compare td{display:block;width:100%}
+  table.compare thead{display:none}
+  table.compare tr{background:#fff;border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);padding:14px 8px;margin-bottom:14px}
+  table.compare td{border-bottom:none;padding:5px 12px}
+  table.compare td::before{content:attr(data-label);display:block;font-size:.75rem;color:var(--faint);font-weight:700}
+  table.compare td.price{font-size:1.15rem}
+  nav.main a{padding:10px}
+}
+</style><style>
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:0 0 8px}
+.form-grid .field{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:20px 22px}
+.form-grid .field label{display:block;font-weight:800;font-size:.95rem;margin-bottom:6px}
+.form-grid .field .hint{font-size:.85rem;color:var(--muted);margin:0 0 10px}
+.form-grid select,.form-grid input[type=number]{width:100%;font-size:1rem;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.calc-btn{display:inline-block;background:var(--acc);color:#fff;font-weight:800;font-size:1rem;border:none;border-radius:999px;padding:14px 34px;cursor:pointer}
+.calc-btn:hover{background:var(--acc-dark)}
+.result-total{font-size:1.5rem;font-weight:800;color:var(--acc)}
+@media (max-width:720px){.form-grid{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "中古車相場データベース", "url": "https://usedcar-price-db.vercel.app/"}]</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><small>USED CAR PRICE DB</small>中古車相場DB</a>
+<nav class="main">
+<a href="/categories/kei/">軽自動車</a><a href="/categories/compact/">コンパクトカー</a><a href="/categories/minivan/">ミニバン</a><a href="/categories/suv/">SUV</a><a href="/categories/sedan/">セダン・ハイブリッド</a>
+<a href="/faq/">FAQ</a>
+<a href="/about/">集計方法・出典</a>
+</nav>
+<a class="btn-pill sm" href="/#cat-kei">相場一覧を見る</a>
+</div></header>
+<div class="wrap"><p class="crumb"><a href="/">トップ</a> ＞ 年間維持費シミュレーター</p></div>
+<main>
+
+<div class="wrap"><div class="page-hero">
+<p class="eyebrow">MAINTENANCE COST SIMULATOR</p>
+<h1>年間維持費シミュレーター</h1>
+<p>買ったあとのお金まで、買う前に。排気量・車両重量・初度登録年・年間走行距離・燃費から、1年あたりの維持費の目安を試算します。結果はすべて目安です。</p>
+<div class="hero-stats">
+<div class="stat"><b>6項目</b><span>入力する条件</span></div><div class="stat"><b>5つの内訳</b><span>試算する費用</span></div><div class="stat"><b>2026-12-07</b><span>料率の確認日</span></div>
+</div>
+</div></div>
+<section><div class="wrap">
+<div class="sec-head"><h2>条件を入力する</h2><p>車検証の「総排気量」「車両重量」「初度登録年月」をもとに入力してください。エコカー減税の対象車は税額が軽減されるため、この試算は減税対象外の標準税率で計算します。</p></div>
+<div class="form-grid">
+<div class="field"><label for="carType">車種区分</label><p class="hint">軽自動車か、普通車・小型車（自家用乗用車）かを選びます。</p>
+<select id="carType" onchange="toggleType()"><option value="normal" selected>普通車・小型車（自家用乗用車）</option><option value="kei">軽自動車</option></select></div>
+<div class="field" id="dispRow"><label for="disp">総排気量</label><p class="hint">車検証の「総排気量又は定格出力」の区分です。</p>
+<select id="disp"><option value="1000">1,000cc以下</option><option value="1500" selected>1,001〜1,500cc</option><option value="2000">1,501〜2,000cc</option><option value="2500">2,001〜2,500cc</option><option value="3000">2,501〜3,000cc</option><option value="3500">3,001〜3,500cc</option><option value="4000">3,501〜4,000cc</option><option value="4500">4,001〜4,500cc</option><option value="6000">4,501〜6,000cc</option><option value="999999">6,000cc超</option></select></div>
+<div class="field" id="weightRow"><label for="weight">車両重量</label><p class="hint">車検証の「車両重量」です。0.5t刻みで最も近い区分を選びます。</p>
+<select id="weight"><option value="1">0.5t以下</option><option value="2">0.5t超〜1.0t以下</option><option value="3" selected>1.0t超〜1.5t以下</option><option value="4">1.5t超〜2.0t以下</option><option value="5">2.0t超〜2.5t以下</option><option value="6">2.5t超〜3.0t以下</option></select></div>
+<div class="field"><label for="regEra">初度登録の時期</label><p class="hint">自動車税の税率表は、初回登録が2019年10月1日以後か以前かで変わります。</p>
+<select id="regEra"><option value="post" selected>2019年10月1日以後に初回登録</option><option value="pre">2019年9月30日以前に初回登録</option></select></div>
+<div class="field"><label for="regYear">初度登録年</label><p class="hint">重量税と自動車税の重課（13年・18年経過）の判定に使います。</p>
+<select id="regYear"><option value="2026">2026年</option><option value="2025">2025年</option><option value="2024">2024年</option><option value="2023">2023年</option><option value="2022" selected>2022年</option><option value="2021">2021年</option><option value="2020">2020年</option><option value="2019">2019年</option><option value="2018">2018年</option><option value="2017">2017年</option><option value="2016">2016年</option><option value="2015">2015年</option><option value="2014">2014年</option><option value="2013">2013年</option><option value="2012">2012年</option><option value="2011">2011年</option><option value="2010">2010年</option><option value="2009">2009年</option><option value="2008">2008年</option><option value="2007">2007年</option><option value="2006">2006年</option><option value="2005">2005年</option><option value="2004">2004年</option><option value="2003">2003年</option><option value="2002">2002年</option><option value="2001">2001年</option><option value="2000">2000年</option></select></div>
+<div class="field"><label for="dist">年間走行距離（km）</label><p class="hint">1年間に走る距離の目安です。</p>
+<input type="number" id="dist" value="10000" min="0" step="500"></div>
+<div class="field"><label for="econ">燃費（km/L）</label><p class="hint">実際の燃費を入れてください。カタログ燃費より低めになるのが一般的です。</p>
+<input type="number" id="econ" value="15.0" min="1" step="0.1"></div>
+<div class="field"><label for="gas">ガソリン単価（円/L）</label><p class="hint">初期値はレギュラーガソリンの全国平均170円/L（資源エネルギー庁、2026年11月30日時点）です。</p>
+<input type="number" id="gas" value="170" min="0" step="1"></div>
+</div>
+<p id="keiNote" class="note-list" style="display:none">※ 軽自動車の自動車税（種別割）は年額10,800円、重量税は車両重量にかかわらず2年分6,600円（13年未満）です。</p>
+<p><button class="calc-btn" type="button" onclick="calc()">維持費を試算する</button></p>
+</div></section>
+<section><div class="wrap">
+<div class="sec-head"><h2>試算結果（目安）</h2><p>試算結果は目安であり、実際の金額は販売店・整備工場・保険会社でご確認ください。</p></div>
+<div id="resultBox">
+<table class="compare"><thead><tr><th>項目</th><th>金額</th><th>備考</th></tr></thead><tbody>
+<tr><td data-label="項目">自動車税（種別割）／軽自動車税</td><td data-label="金額" class="price" id="r-tax">—</td><td data-label="備考">年額</td></tr>
+<tr><td data-label="項目">自動車重量税</td><td data-label="金額" class="price" id="r-weight">—</td><td data-label="備考">年額換算（車検時に2年分を納付）</td></tr>
+<tr><td data-label="項目">自賠責保険料</td><td data-label="金額" class="price" id="r-jb">—</td><td data-label="備考">年額換算（24ヶ月分÷2）</td></tr>
+<tr><td data-label="項目">検査手数料（印紙代）</td><td data-label="金額" class="price" id="r-stamp">—</td><td data-label="備考">年額換算（継続検査・指定工場1,800円÷2）</td></tr>
+<tr><td data-label="項目">燃料費</td><td data-label="金額" class="price" id="r-fuel">—</td><td data-label="備考">年間走行距離÷燃費×ガソリン単価</td></tr>
+<tr><td data-label="項目"><b>年間維持費の合計（目安）</b></td><td data-label="金額" class="price result-total" id="r-total">—</td><td data-label="備考">上記5項目の合計</td></tr>
+</tbody></table>
+<p class="note-list">車検1回あたりの法定費用（目安）：<b id="r-shaken">—</b>（重量税2年分＋自賠責保険料24ヶ月分＋検査手数料1,800円）。点検整備費・代行手数料は含みません。</p>
+<p class="note-list">※ 任意保険料は年齢・等級・補償内容で大きく異なるため、試算に含めていません。保険会社の見積もりでご確認ください。点検整備費も車種・業者で変わるため試算外です。</p>
+</div>
+<section style="padding:8px 0 0"><div class="wrap">
+<div class="affbox"><span class="pr">PR</span><h3>愛車の査定を申し込む</h3><p>掲載しているのは市場の相場です。実際の買取額は車両の状態で変わるため、無料査定で確認できます。</p><a href="https://px.a8.net/svt/ejp?a8mat=4BGOWO+AVRO9E+32YG+HV7V6" rel="nofollow">電話一本で無料査定・高価格買取</a><img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BGOWO+AVRO9E+32YG+HV7V6" alt=""></div>
+<p class="note-list">※ 上記のリンクは広告（PR）です。提携の有無で表示順・強調は変えていません。</p>
+</div></section>
+</div></section>
+<section><div class="wrap">
+<div class="sec-head"><h2>試算に使う料率表</h2><p>料率はすべて公的出典に基づきます。エコカー減税の対象車は軽減されるため、実際の税額はこの表より安くなる場合があります。</p></div>
+<h3>自動車税（種別割・自家用乗用車・年額）</h3>
+<table class="compare"><thead><tr><th>総排気量</th><th>2019年10月1日以後に初回登録</th><th>2019年9月30日以前に初回登録</th></tr></thead><tbody>
+<tr><td data-label="総排気量">1リットル以下</td><td data-label="2019年10月1日以後に初回登録" class="price">25,000円</td><td data-label="2019年9月30日以前に初回登録">29,500円</td></tr>
+<tr><td data-label="総排気量">1リットル超1.5リットル以下</td><td data-label="2019年10月1日以後に初回登録" class="price">30,500円</td><td data-label="2019年9月30日以前に初回登録">34,500円</td></tr>
+<tr><td data-label="総排気量">1.5リットル超2リットル以下</td><td data-label="2019年10月1日以後に初回登録" class="price">36,000円</td><td data-label="2019年9月30日以前に初回登録">39,500円</td></tr>
+<tr><td data-label="総排気量">2リットル超2.5リットル以下</td><td data-label="2019年10月1日以後に初回登録" class="price">43,500円</td><td data-label="2019年9月30日以前に初回登録">45,000円</td></tr>
+<tr><td data-label="総排気量">2.5リットル超3リットル以下</td><td data-label="2019年10月1日以後に初回登録" class="price">50,000円</td><td data-label="2019年9月30日以前に初回登録">51,000円</td></tr>
+<tr><td data-label="総排気量">3リットル超3.5リットル以下</td><td data-label="2019年10月1日以後に初回登録" class="price">57,000円</td><td data-label="2019年9月30日以前に初回登録">58,000円</td></tr>
+<tr><td data-label="総排気量">3.5リットル超4リットル以下</td><td data-label="2019年10月1日以後に初回登録" class="price">65,500円</td><td data-label="2019年9月30日以前に初回登録">66,500円</td></tr>
+<tr><td data-label="総排気量">4リットル超4.5リットル以下</td><td data-label="2019年10月1日以後に初回登録" class="price">75,500円</td><td data-label="2019年9月30日以前に初回登録">76,500円</td></tr>
+<tr><td data-label="総排気量">4.5リットル超6リットル以下</td><td data-label="2019年10月1日以後に初回登録" class="price">87,000円</td><td data-label="2019年9月30日以前に初回登録">88,000円</td></tr>
+<tr><td data-label="総排気量">6リットル超</td><td data-label="2019年10月1日以後に初回登録" class="price">110,000円</td><td data-label="2019年9月30日以前に初回登録">111,000円</td></tr>
+</tbody></table>
+<p class="note-list">※ 軽自動車税（種別割・自家用乗用）は年額10,800円（13年超は約20％重課の目安12,900円）。ガソリン車は初回登録から13年超で自動車税が約15％重課されます。出典：地方税法第154条・附則第12条の4、総務省・都道府県の税率一覧表。</p>
+<h3>自動車重量税（自家用・エコカー減税対象外）</h3>
+<table class="compare"><thead><tr><th>区分</th><th>13年未満</th><th>13年超</th><th>18年超</th></tr></thead><tbody>
+<tr><td data-label="区分">乗用車（0.5tあたり・年額）</td><td data-label="13年未満" class="price">4,100円</td><td data-label="13年超">5,700円</td><td data-label="18年超">6,300円</td></tr>
+<tr><td data-label="区分">軽自動車（2年分）</td><td data-label="13年未満" class="price">6,600円</td><td data-label="13年超">8,200円</td><td data-label="18年超">8,800円</td></tr>
+</tbody></table>
+<p class="note-list">※ 出典：<a href="https://www.mof.go.jp/tax_policy/summary/consumption/d10.htm" rel="nofollow noopener" target="_blank">財務省「自動車関係諸税・エネルギー関係諸税に関する資料」</a>（自動車重量税の概要）。車検時は2年分をまとめて納付します。</p>
+<h3>自賠責保険料（24ヶ月・離島・沖縄県を除く）</h3>
+<table class="compare"><thead><tr><th>区分</th><th>24ヶ月</th><th>備考</th></tr></thead><tbody>
+<tr><td data-label="区分">自家用乗用車</td><td data-label="24ヶ月" class="price">18,560円</td><td data-label="備考">2026年11月1日以降に始まる契約</td></tr>
+<tr><td data-label="区分">軽自動車</td><td data-label="24ヶ月" class="price">18,660円</td><td data-label="備考">2026年11月1日以降に始まる契約</td></tr>
+</tbody></table>
+<p class="note-list">※ 出典：金融庁「自賠責保険基準料率の届出について」（2026年4月30日届出、2026年11月1日以降に始まる契約から適用）、損害保険料率算出機構「自動車損害賠償責任保険基準料率」。詳しくは<a href="https://www.mlit.go.jp/jidosha/jibaiseki/about/policyholder/index.html" rel="nofollow noopener" target="_blank">国土交通省「自賠責保険・共済に加入するには」</a>、<a href="https://www.fsa.go.jp/singi/singi_zidousya/kekka/20260430.html" rel="nofollow noopener" target="_blank">金融庁「第152回・第153回自動車損害賠償責任保険審議会の開催結果について」</a>をご覧ください。検査手数料（印紙代）は継続検査・指定工場で1,800円（申請方法により1,800〜2,200円程度）。出典：国土交通省。ガソリン単価の初期値170円/Lは、資源エネルギー庁「石油製品小売市況調査」2026年11月30日時点の全国平均（2026年12月2日発表）です。</p>
+<p><a class="btn-ghost" href="/guides/commuting/">通勤・維持費重視のガイドを見る</a> <a class="btn-ghost" href="/">トップへ戻る</a></p>
+</div></section>
+
+</main>
+<section class="ctaband"><div class="wrap">
+<h2>気になる車種の相場を、母数つきで確認する</h2>
+<p>価格帯はすべて車両本体価格（税込）です。掲載台数（母数）と出典・確認日つきで、全28車種を掲載しています。</p>
+<div class="cta-row">
+<a class="btn-pill" href="/#cat-kei">カテゴリ別の相場を見る</a>
+<a class="btn-pill ghost" href="/faq/">よくある質問</a>
+<a class="btn-pill ghost" href="/about/">集計方法・出典</a>
+</div>
+</div></section>
+<footer class="site"><div class="wrap">
+<p class="fname">中古車相場データベース</p>
+<p>運営：中古車相場データベース運営事務局</p>
+<p>掲載している台数・価格帯（車両本体価格・税込）は、グーネットの車種別ページに表示された値を確認日（2026-12-07）時点で転記したものです。価格帯は支払総額（諸費用込み）ではありません。中古車の価格は年式・走行距離・車両状態で大きく変わります。実際の購入前には販売店で最新の掲載価格と支払総額をご確認ください。</p>
+<div class="foot-links">
+<a href="/">トップ</a><a href="/faq/">FAQ</a><a href="/about/">このサイトについて（集計方法・出典）</a><a href="/tools/maintenance-simulator/">年間維持費シミュレーター</a><a href="/guides/">用途別ガイド</a><a href="/ranking/top10/">掲載台数トップ10</a>
+</div>
+<p>© 中古車相場データベース運営事務局</p>
+</div></footer>
+</body>
+</html>
+<script>
+var TAX_POST={1000:25000,1500:30500,2000:36000,2500:43500,3000:50000,3500:57000,4000:65500,4500:75500,6000:87000,999999:110000};
+var TAX_PRE={1000:29500,1500:34500,2000:39500,2500:45000,3000:51000,3500:58000,4000:66500,4500:76500,6000:88000,999999:111000};
+function fmt(n){return n.toLocaleString('ja-JP');}
+function calc(){
+  var kei=document.getElementById('carType').value==='kei';
+  var disp=parseInt(document.getElementById('disp').value,10);
+  var era=document.getElementById('regEra').value;
+  var year=parseInt(document.getElementById('regYear').value,10);
+  var units=parseInt(document.getElementById('weight').value,10);
+  var dist=parseFloat(document.getElementById('dist').value)||0;
+  var econ=parseFloat(document.getElementById('econ').value)||0;
+  var gas=parseFloat(document.getElementById('gas').value)||0;
+  var age=2026-year;
+  var tax, wtAnnual, wt2y, jb24, taxNote='';
+  if(kei){
+    tax=(age>13)?12900:10800;
+    if(age>13){taxNote='（13年超のため約20％重課の目安）';}
+    wt2y=(age<13)?6600:(age<18)?8200:8800;
+    wtAnnual=wt2y/2; jb24=18660;
+  }else{
+    tax=(era==='post'?TAX_POST[disp]:TAX_PRE[disp]);
+    if(age>13){tax=Math.floor(tax*1.15/100)*100; taxNote='（13年超のため約15％重課の目安）';}
+    var rate=(age<13)?4100:(age<18)?5700:6300;
+    wtAnnual=units*rate; wt2y=wtAnnual*2; jb24=18560;
+  }
+  var jbAnnual=jb24/2, stampAnnual=900, stamp=1800;
+  var fuel=(econ>0)?Math.round(dist/econ*gas):0;
+  var total=tax+wtAnnual+jbAnnual+stampAnnual+fuel;
+  var shaken=wt2y+jb24+stamp;
+  document.getElementById('r-tax').textContent=fmt(tax)+'円'+taxNote;
+  document.getElementById('r-weight').textContent=fmt(wtAnnual)+'円';
+  document.getElementById('r-jb').textContent=fmt(jbAnnual)+'円';
+  document.getElementById('r-stamp').textContent=fmt(stampAnnual)+'円';
+  document.getElementById('r-fuel').textContent=fmt(fuel)+'円';
+  document.getElementById('r-total').textContent=fmt(total)+'円／年';
+  document.getElementById('r-shaken').textContent=fmt(shaken)+'円';
+  document.getElementById('resultBox').style.display='block';
+}
+function toggleType(){
+  var kei=document.getElementById('carType').value==='kei';
+  document.getElementById('dispRow').style.display=kei?'none':'block';
+  document.getElementById('weightRow').style.display=kei?'none':'block';
+  document.getElementById('keiNote').style.display=kei?'block':'none';
+}
+document.addEventListener('DOMContentLoaded',function(){toggleType();calc();});
+</script>
