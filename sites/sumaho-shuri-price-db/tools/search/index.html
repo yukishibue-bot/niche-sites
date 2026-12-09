@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMETRK8BX6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BMETRK8BX6');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>機種名で修理料金を検索｜スマホ修理相場DB</title>
+<meta name="description" content="機種名や修理内容で、iPhone・Galaxyの修理料金（公式サイトの公表値206件・確認日2026-11-21）から検索できます。">
+<meta name="google-site-verification" content="_Cl3dykdJT_y5_Ea0K1ZLRhkz50O_8cl7t365VP74uA">
+<link rel="canonical" href="https://sumaho-shuri-price-db.vercel.app/tools/search/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="スマホ修理相場データベース">
+<meta property="og:title" content="機種名で修理料金を検索｜スマホ修理相場DB">
+<meta property="og:description" content="機種名や修理内容で、iPhone・Galaxyの修理料金（公式サイトの公表値206件・確認日2026-11-21）から検索できます。">
+<meta property="og:url" content="https://sumaho-shuri-price-db.vercel.app/tools/search/"><meta property="og:image" content="https://sumaho-shuri-price-db.vercel.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://sumaho-shuri-price-db.vercel.app/og.jpg">
+<meta name="twitter:title" content="機種名で修理料金を検索｜スマホ修理相場DB">
+<meta name="twitter:description" content="機種名や修理内容で、iPhone・Galaxyの修理料金（公式サイトの公表値206件・確認日2026-11-21）から検索できます。">
+<style>
+:root{
+  --ink:#0d2233; --muted:#47657c; --faint:#7d99ad;
+  --line:#d8e6ef; --hair:#e7f0f5;
+  --accent:#0284c7; --accent-dark:#075985; --accent-pale:#e9f5fb;
+  --grad:linear-gradient(90deg,#0369a1,#0ea5e9 52%,#22d3ee);
+  --shadow:0 8px 28px rgba(4,47,76,.07);
+  --shadow-hover:0 14px 34px rgba(4,47,76,.13);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Kaku Gothic ProN",Arial,sans-serif;
+  color:var(--ink);font-size:16px;line-height:1.9;background:#fff;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);border-bottom:1px solid var(--hair);backdrop-filter:blur(8px)}
+header.site .wrap{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none;line-height:1.4;letter-spacing:-0.02em}
+.logo small{display:block;font-size:.66rem;letter-spacing:.16em;font-weight:700;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.main a{color:var(--ink);text-decoration:none;font-size:.92rem;padding:8px 12px;border-radius:999px;transition:background .2s}
+nav.main a:hover{background:#eef6fa}
+.hero{background:linear-gradient(160deg,#050a14 0%,#071d31 55%,#0a3350 100%);padding:72px 0 88px;color:#fff}
+.eyebrow{display:block;background:none;color:#38bdf8;font-size:13px;font-weight:800;
+  letter-spacing:.16em;text-transform:uppercase;padding:0;border-radius:0;margin:0 0 16px}
+.eyebrow::after{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--grad);margin-top:10px}
+section .eyebrow{color:var(--accent)}
+.hero h1{font-size:clamp(32px,4vw,50px);line-height:1.35;margin:0 0 20px;font-weight:800;letter-spacing:-0.03em;text-wrap:balance}
+.hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:1.06rem;max-width:720px;margin:0 0 30px;color:#d3e6f2}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 36px}
+.hero-stats{display:flex;gap:40px;flex-wrap:wrap}
+.hero-stats .stat b{display:block;font-size:clamp(30px,3.4vw,46px);line-height:1.2;font-weight:800;letter-spacing:-0.03em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-stats .stat span{font-size:.82rem;color:#9dbfd6}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+.hero-card{background:#fff;border-radius:20px;padding:14px;box-shadow:0 22px 50px rgba(0,0,0,.38);color:var(--ink)}
+.hero-card img{display:block;width:100%;height:300px;object-fit:cover;object-position:center;border-radius:14px}
+.hero-card .hc-body{padding:16px 10px 8px}
+.hero-card .hc-label{font-size:.8rem;color:var(--muted);margin:0}
+.hero-card .hc-num{font-size:clamp(36px,3.6vw,52px);font-weight:800;letter-spacing:-0.03em;line-height:1.25;margin:2px 0 6px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-card .hc-note{font-size:.82rem;color:var(--faint);margin:0}
+.btn{display:inline-block;background:var(--grad);color:#fff;border-radius:999px;padding:14px 28px;
+  font-size:14px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(2,132,199,.32)}
+.btn-ghost{display:inline-block;background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;
+  padding:14px 28px;font-size:14px;font-weight:700;text-decoration:none}
+.btn-ghost.dark{border-color:#c3dcec;color:var(--ink)}
+section{padding:80px 0}
+section.alt{background:#f2f7fa}
+.sec-head{margin-bottom:30px}
+.sec-head h2{font-size:clamp(24px,3vw,32px);margin:0;line-height:1.45;font-weight:800;letter-spacing:-0.03em}
+.sec-head p{color:var(--muted);margin:12px 0 0;max-width:760px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.trust .tcard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:26px;transition:transform .2s,box-shadow .2s}
+.trust .tcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.trust .tcard b{display:block;font-size:1.02rem;margin-bottom:8px;font-weight:800;letter-spacing:-0.02em}
+.trust .tcard p{margin:0;color:var(--muted);font-size:.93rem}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.cards.three{grid-template-columns:repeat(3,1fr)}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:26px 28px;transition:transform .2s,box-shadow .2s}
+.mcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.mcard .en{display:block;background:none;color:var(--accent);letter-spacing:.16em;
+  font-size:11.5px;font-weight:800;padding:0;border-radius:0;margin:0;text-transform:uppercase}
+.mcard .en::after{content:"";display:block;width:32px;height:3px;border-radius:2px;background:var(--grad);margin-top:8px}
+.mcard h3{margin:12px 0 10px;font-size:1.15rem;font-weight:800;letter-spacing:-0.02em}
+.mcard h3 a{color:var(--ink);text-decoration:none}
+.mcard h3 a:hover{color:var(--accent)}
+.mcard .median{font-size:clamp(28px,3vw,40px);font-weight:800;letter-spacing:-0.03em;line-height:1.3;margin:0;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mcard .median small{font-size:.85rem;color:var(--muted);font-weight:600;letter-spacing:0;-webkit-text-fill-color:var(--muted)}
+.mcard .range{color:var(--muted);font-size:.9rem;margin:6px 0 0}
+.mcard p.desc{color:var(--muted);font-size:.9rem;margin:8px 0 0}
+.bar{position:relative;height:8px;background:#d3e7f2;border-radius:99px;margin:18px 0 8px}
+.bar .fill{position:absolute;top:0;bottom:0;left:0;width:100%;background:var(--grad);border-radius:99px;opacity:.75}
+.bar .tick{position:absolute;top:50%;transform:translate(-50%,-50%);width:15px;height:15px;border-radius:50%;
+  background:var(--grad);border:3px solid #fff;box-shadow:0 1px 5px rgba(4,47,76,.25)}
+.bar-labels{display:flex;justify-content:space-between;font-size:.78rem;color:var(--faint)}
+table.compare{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);
+  border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+table.compare th,table.compare td{padding:14px 16px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+table.compare th{background:#edf5fa;font-size:.88rem;font-weight:700}
+table.compare tbody tr:nth-child(even){background:#f7fafc}
+table.compare td.price{font-weight:800;color:var(--accent-dark);white-space:nowrap;font-variant-numeric:tabular-nums;font-size:1.05rem}
+table.compare td.price .unit{display:block;font-weight:600;color:var(--muted);font-size:.78rem}
+table.compare td .sub{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
+table.compare tr:last-child td{border-bottom:none}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:24px 26px;margin-bottom:14px}
+.faq-item h3{margin:0 0 6px;font-size:1.02rem;font-weight:800;letter-spacing:-0.02em}
+.faq-item p{margin:0;color:var(--muted)}
+.crumb{font-size:.85rem;color:var(--faint);padding:22px 0 0}
+.crumb a{color:var(--faint)}
+.page-hero{padding:56px 0 0}
+.page-hero h1{font-size:clamp(28px,3.4vw,40px);margin:0;line-height:1.4;font-weight:800;letter-spacing:-0.03em}
+.page-hero p{color:var(--muted);max-width:780px}
+.page-stats{display:flex;gap:36px;flex-wrap:wrap;margin:26px 0 8px}
+.page-stats .stat b{display:block;font-size:clamp(26px,3vw,38px);line-height:1.25;font-weight:800;letter-spacing:-0.03em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.page-stats .stat span{font-size:.8rem;color:var(--faint)}
+.srcbox{background:#f2f7fa;border:1px solid var(--line);border-radius:16px;padding:22px 26px;font-size:.92rem}
+.srcbox b{color:var(--ink)}
+.note-list{color:var(--muted);font-size:.93rem}
+.closing{background:linear-gradient(160deg,#050a14,#071d31 60%,#0a3350);color:#fff;padding:80px 0;text-align:center}
+.closing h2{font-size:clamp(24px,3vw,34px);margin:0 0 14px;font-weight:800;letter-spacing:-0.03em}
+.closing h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.closing p{color:#c3dcee;max-width:680px;margin:0 auto 28px}
+footer.site{background:#040d16;color:#b7d1e2;padding:48px 0 38px}
+footer.site .fname{font-weight:800;color:#fff;font-size:1.05rem;letter-spacing:-0.02em}
+footer.site p{font-size:.88rem;margin:8px 0}
+footer.site a{color:#38bdf8}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0}
+.foot-links a{text-decoration:none;font-size:.9rem}
+@media (max-width:720px){
+  .hero{padding:48px 0 60px}
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .hero-card img{height:230px}
+  section{padding:54px 0}
+  .page-hero{padding:44px 0 0}
+  .hero-stats,.page-stats{gap:24px}
+  .trust,.cards,.cards.three{grid-template-columns:1fr}
+  table.compare{border:none;background:transparent;box-shadow:none;overflow:visible}
+  table.compare,table.compare tbody,table.compare tr,table.compare td{display:block;width:100%}
+  table.compare thead{display:none}
+  table.compare tr{background:#fff;border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);padding:14px 8px;margin-bottom:14px}
+  table.compare td{border-bottom:none;padding:5px 12px}
+  table.compare td::before{content:attr(data-label);display:block;font-size:.75rem;color:var(--faint);font-weight:700}
+  table.compare td.price{font-size:1.15rem}
+  nav.main a{padding:10px}
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "機種名で修理料金を検索｜スマホ修理相場DB", "url": "https://sumaho-shuri-price-db.vercel.app/tools/search/", "description": "機種名や修理内容で、公式サイトの公表料金（206件）から修理料金を検索できます。"}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><small>SMARTPHONE REPAIR PRICE DB</small>スマホ修理相場DB</a>
+<nav class="main">
+<a href="/#shuri-navi">修理料金ナビ</a><a href="/tools/search/">料金を検索</a><a href="/guide/before-repair/">修理前の確認</a><a href="/sources/">出典</a>
+<a href="/faq/">FAQ</a>
+<a href="/about/">このサイトについて</a>
+</nav>
+</div></header>
+
+<main>
+<div class="page-hero"><div class="wrap">
+<p class="crumb"><a href="/">トップ</a> ／ 料金を検索</p>
+<h1>機種名で修理料金を検索</h1>
+<p>機種名や修理内容を入力すると、このサイトに収録した公式料金（206件・確認日2026-11-21）から該当する料金を表示します。料金は各社の公式サイトの公表値のみで、確認できていない組み合わせは表示しません。保証の適用額（AppleCare+など）はトップの<a href="/#shuri-navi">修理料金ナビ</a>で機種・修理箇所・保証の加入状況を選んで確認できます。</p>
+<div class="page-stats">
+<div class="stat"><b>206件</b><span>収録した公式料金データ</span></div>
+<div class="stat"><b>8カテゴリ</b><span>画面・電池・ポート・カメラ</span></div>
+<div class="stat"><b>2026-11-21</b><span>データの確認日</span></div>
+</div>
+</div></div>
+
+<section><div class="wrap">
+<div class="tool-card">
+<div class="sh-field"><label for="q">機種名・修理内容で検索（例：iPhone 16・Galaxy S25・画面・バッテリー）</label>
+<input class="sh-input" id="q" type="search" placeholder="機種名を入力してください" autocomplete="off"></div>
+<div class="sh-field"><label for="f">カテゴリで絞り込む</label>
+<select class="sh-input" id="f"><option value="">すべてのカテゴリ</option>
+<option value="iPhone 画面修理（Apple正規）">iPhone 画面修理（Apple正規）</option><option value="iPhone 画面修理（修理専門店）">iPhone 画面修理（修理専門店）</option><option value="iPhone バッテリー交換（Apple正規）">iPhone バッテリー交換（Apple正規）</option><option value="iPhone バッテリー交換（修理専門店）">iPhone バッテリー交換（修理専門店）</option><option value="Galaxy 画面修理（メーカー公式）">Galaxy 画面修理（メーカー公式）</option><option value="Galaxy バッテリー交換（メーカー公式）">Galaxy バッテリー交換（メーカー公式）</option><option value="iPhone 充電ポート修理（修理専門店）">iPhone 充電ポート修理（修理専門店）</option><option value="iPhone 背面カメラ修理（修理専門店）">iPhone 背面カメラ修理（修理専門店）</option>
+</select></div>
+<p class="sh-note" id="count"></p>
+<div id="results"></div>
+<p class="sh-note">※ Galaxyの料金はSamsung公式の下限表示（「〜」付き）です。診断の結果、申告外の不具合の修理が必要になると総額は変わります。最終的な料金は端末の診断後に確定します。</p>
+</div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">CATEGORIES</p><h2>カテゴリから探す</h2></div>
+<div class="cards three"><div class="mcard"><p class="en">IPHONE SCREEN / OFFICIAL</p><h3><a href="/category/iphone-screen-official/">iPhone 画面修理（Apple正規）</a></h3><p class="median">57,800円<small> ／ 中央値</small></p><p class="range">収録レンジ 20,800円〜182,800円（34件）</p></div><div class="mcard"><p class="en">IPHONE SCREEN / REPAIR SHOP</p><h3><a href="/category/iphone-screen-shop/">iPhone 画面修理（修理専門店）</a></h3><p class="median">12,100円<small> ／ 中央値</small></p><p class="range">収録レンジ 4,400円〜23,100円（37件）</p></div><div class="mcard"><p class="en">IPHONE BATTERY / OFFICIAL</p><h3><a href="/category/iphone-battery-official/">iPhone バッテリー交換（Apple正規）</a></h3><p class="median">17,200円<small> ／ 中央値</small></p><p class="range">収録レンジ 12,000円〜40,800円（10件）</p></div><div class="mcard"><p class="en">IPHONE BATTERY / REPAIR SHOP</p><h3><a href="/category/iphone-battery-shop/">iPhone バッテリー交換（修理専門店）</a></h3><p class="median">6,600円<small> ／ 中央値</small></p><p class="range">収録レンジ 4,400円〜10,450円（39件）</p></div><div class="mcard"><p class="en">GALAXY SCREEN</p><h3><a href="/category/galaxy-screen/">Galaxy 画面修理（メーカー公式）</a></h3><p class="median">46,970円<small> ／ 中央値</small></p><p class="range">収録レンジ 15,730円〜95,370円（21件）</p></div><div class="mcard"><p class="en">GALAXY BATTERY</p><h3><a href="/category/galaxy-battery/">Galaxy バッテリー交換（メーカー公式）</a></h3><p class="median">13,750円<small> ／ 中央値</small></p><p class="range">収録レンジ 11,990円〜15,070円（21件）</p></div><div class="mcard"><p class="en">IPHONE CHARGING PORT</p><h3><a href="/category/iphone-port/">iPhone 充電ポート修理（修理専門店）</a></h3><p class="median">13,200円<small> ／ 中央値</small></p><p class="range">収録レンジ 9,900円〜17,600円（22件）</p></div><div class="mcard"><p class="en">IPHONE REAR CAMERA</p><h3><a href="/category/iphone-camera/">iPhone 背面カメラ修理（修理専門店）</a></h3><p class="median">17,600円<small> ／ 中央値</small></p><p class="range">収録レンジ 12,100円〜24,200円（22件）</p></div></div>
+</div></section>
+</main>
+<footer class="site"><div class="wrap">
+<p class="fname">スマホ修理相場データベース</p>
+<p>運営：スマホ修理相場データベース運営事務局</p>
+<p>掲載している料金は、各社の公式サイトで公表されている修理料金（確認日：2026-11-21・すべて税込）です。最終的な料金は端末の診断後に確定します。修理の前に、部品の種類・データの扱い・修理後の保証まで含めて見積もりを確認してください。</p>
+<div class="foot-links">
+<a href="/">トップ</a><a href="/tools/search/">料金を検索</a><a href="/guide/before-repair/">修理に出す前の確認</a><a href="/sources/">出典一覧</a><a href="/faq/">FAQ</a><a href="/about/">このサイトについて（出典・算出方法）</a>
+</div>
+<p>© スマホ修理相場データベース運営事務局</p>
+</div></footer>
+</body>
+</html>
+
+<script>
+var ROWS=[{"label": "iPhone Duo インナーディスプレイ 画面修理", "price": "182,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone Duo アウターディスプレイ 画面修理", "price": "64,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 18 Pro Max 画面修理", "price": "64,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 18 Pro 画面修理", "price": "57,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 17 Pro Max 画面修理", "price": "64,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 17 Pro 画面修理", "price": "57,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 17 画面修理", "price": "57,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 17e 画面修理", "price": "41,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone Air 画面修理", "price": "57,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 16 Pro Max 画面修理", "price": "64,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 16 Pro 画面修理", "price": "57,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 16 Plus 画面修理", "price": "57,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 16 画面修理", "price": "45,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 16e 画面修理", "price": "41,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 15 Pro Max 画面修理", "price": "64,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 15 Pro 画面修理", "price": "57,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 15 Plus 画面修理", "price": "57,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 15 画面修理", "price": "45,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 14 Pro Max 画面修理", "price": "64,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 14 Pro 画面修理", "price": "57,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 14 Plus 画面修理", "price": "57,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 14 画面修理", "price": "45,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 13 Pro Max 画面修理", "price": "57,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 13 Pro 画面修理", "price": "45,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 13 画面修理", "price": "45,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 13 mini 画面修理", "price": "37,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 12 Pro Max 画面修理", "price": "57,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 12 Pro 画面修理", "price": "45,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 12 画面修理", "price": "45,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 12 mini 画面修理", "price": "37,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 11 画面修理", "price": "30,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone XR 画面修理", "price": "30,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone SE（第3世代） 画面修理", "price": "20,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone SE（第2世代） 画面修理", "price": "20,800円", "cat": "iPhone 画面修理（Apple正規）", "url": "/category/iphone-screen-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 16e 画面修理（スタンダード）", "price": "20,900円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone 16 Pro Max 画面修理（スタンダード）", "price": "23,100円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone 16 Pro 画面修理（スタンダード）", "price": "23,100円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone 16 Plus 画面修理（スタンダード）", "price": "22,000円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone 16 画面修理（スタンダード）", "price": "22,000円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone 15 Pro Max 画面修理（スタンダード）", "price": "22,000円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone 15 Pro 画面修理（スタンダード）", "price": "22,000円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone 15 Plus 画面修理（スタンダード）", "price": "19,800円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone 15 画面修理（スタンダード）", "price": "19,800円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone 14 Pro Max 画面修理（スタンダード）", "price": "20,900円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone 14 Pro 画面修理（スタンダード）", "price": "19,800円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone 14 Plus 画面修理（スタンダード）", "price": "18,700円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone 14 画面修理（スタンダード）", "price": "15,400円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone 13 Pro Max 画面修理（スタンダード）", "price": "19,800円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone 13 Pro 画面修理（スタンダード）", "price": "18,150円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone 13 画面修理（スタンダード）", "price": "14,300円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone SE（第3世代） 画面修理（スタンダード）", "price": "5,940円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone 12 mini 画面修理（スタンダード）", "price": "13,200円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone 12 Pro Max 画面修理（スタンダード）", "price": "14,300円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone 12 Pro 画面修理（スタンダード）", "price": "12,100円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone 12 画面修理（スタンダード）", "price": "12,100円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone SE（第2世代） 画面修理（スタンダード）", "price": "5,940円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone 11 Pro Max 画面修理（スタンダード）", "price": "11,000円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone 11 Pro 画面修理（スタンダード）", "price": "9,900円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone 11 画面修理（スタンダード）", "price": "7,700円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone XR 画面修理（スタンダード）", "price": "7,700円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone XS Max 画面修理（スタンダード）", "price": "9,900円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone XS 画面修理（スタンダード）", "price": "8,800円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone X 画面修理（スタンダード）", "price": "8,800円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone 8 Plus 画面修理（スタンダード）", "price": "5,940円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone 8 画面修理（スタンダード）", "price": "5,940円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone 7 Plus 画面修理（スタンダード）", "price": "5,500円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone 7 画面修理（スタンダード）", "price": "4,950円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone 6s Plus 画面修理（スタンダード）", "price": "4,950円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone 6s 画面修理（スタンダード）", "price": "4,950円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone 6 Plus 画面修理（スタンダード）", "price": "4,950円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone 6 画面修理（スタンダード）", "price": "4,400円", "cat": "iPhone 画面修理（修理専門店）", "url": "/category/iphone-screen-shop/", "src": "iCracked Japan"}, {"label": "iPhone Duo バッテリー交換", "price": "40,800円", "cat": "iPhone バッテリー交換（Apple正規）", "url": "/category/iphone-battery-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 18 Pro Max / 18 Pro バッテリー交換", "price": "22,800円", "cat": "iPhone バッテリー交換（Apple正規）", "url": "/category/iphone-battery-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 17 Pro Max / 17 Pro / Air バッテリー交換", "price": "21,000円", "cat": "iPhone バッテリー交換（Apple正規）", "url": "/category/iphone-battery-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 17 / 17e バッテリー交換", "price": "17,200円", "cat": "iPhone バッテリー交換（Apple正規）", "url": "/category/iphone-battery-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 16 Pro Max / 16 Pro バッテリー交換", "price": "21,000円", "cat": "iPhone バッテリー交換（Apple正規）", "url": "/category/iphone-battery-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 16 Plus / 16 / 16e バッテリー交換", "price": "17,200円", "cat": "iPhone バッテリー交換（Apple正規）", "url": "/category/iphone-battery-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 15シリーズ / 14シリーズ（全モデル） バッテリー交換", "price": "17,200円", "cat": "iPhone バッテリー交換（Apple正規）", "url": "/category/iphone-battery-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 13シリーズ / 12シリーズ（全モデル） バッテリー交換", "price": "15,600円", "cat": "iPhone バッテリー交換（Apple正規）", "url": "/category/iphone-battery-official/", "src": "カメラのキタムラ"}, {"label": "iPhone XR / iPhone 11 バッテリー交換", "price": "15,600円", "cat": "iPhone バッテリー交換（Apple正規）", "url": "/category/iphone-battery-official/", "src": "カメラのキタムラ"}, {"label": "iPhone SE（第2世代）/ SE（第3世代） バッテリー交換", "price": "12,000円", "cat": "iPhone バッテリー交換（Apple正規）", "url": "/category/iphone-battery-official/", "src": "カメラのキタムラ"}, {"label": "iPhone 16e バッテリー交換", "price": "9,900円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone 16 Pro Max バッテリー交換", "price": "10,450円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone 16 Pro バッテリー交換", "price": "10,450円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone 16 Plus バッテリー交換", "price": "9,900円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone 16 バッテリー交換", "price": "9,350円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone 15 Pro Max バッテリー交換", "price": "9,900円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone 15 Pro バッテリー交換", "price": "9,900円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone 15 Plus バッテリー交換", "price": "9,350円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone 15 バッテリー交換", "price": "9,350円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone 14 Pro Max バッテリー交換", "price": "9,900円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone 14 Pro バッテリー交換", "price": "9,350円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone 14 Plus バッテリー交換", "price": "9,350円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone 14 バッテリー交換", "price": "8,800円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone 13 mini バッテリー交換", "price": "6,600円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone 13 Pro Max バッテリー交換", "price": "7,700円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone 13 Pro バッテリー交換", "price": "7,700円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone 13 バッテリー交換", "price": "6,600円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone SE（第3世代） バッテリー交換", "price": "4,400円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone 12 mini バッテリー交換", "price": "6,600円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone 12 Pro Max バッテリー交換", "price": "7,700円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone 12 Pro バッテリー交換", "price": "6,600円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone 12 バッテリー交換", "price": "6,600円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone SE（第2世代） バッテリー交換", "price": "4,400円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone 11 Pro Max バッテリー交換", "price": "6,600円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone 11 Pro バッテリー交換", "price": "6,600円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone 11 バッテリー交換", "price": "6,600円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone XR バッテリー交換", "price": "5,940円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone XS Max バッテリー交換", "price": "5,940円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone XS バッテリー交換", "price": "5,940円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone X バッテリー交換", "price": "5,940円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone 8 Plus バッテリー交換", "price": "4,400円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone 8 バッテリー交換", "price": "4,400円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone 7 Plus バッテリー交換", "price": "4,400円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone 7 バッテリー交換", "price": "4,400円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone 6s Plus バッテリー交換", "price": "4,400円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone 6s バッテリー交換", "price": "4,400円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone 6 Plus バッテリー交換", "price": "4,400円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone 6 バッテリー交換", "price": "4,400円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "iPhone SE（第1世代） バッテリー交換", "price": "4,400円", "cat": "iPhone バッテリー交換（修理専門店）", "url": "/category/iphone-battery-shop/", "src": "iCracked Japan"}, {"label": "Galaxy A25 5G ディスプレイ交換", "price": "15,730円〜", "cat": "Galaxy 画面修理（メーカー公式）", "url": "/category/galaxy-screen/", "src": "Samsung Japan"}, {"label": "Galaxy Z Flip5 ディスプレイ交換", "price": "53,680円〜", "cat": "Galaxy 画面修理（メーカー公式）", "url": "/category/galaxy-screen/", "src": "Samsung Japan"}, {"label": "Galaxy Z Fold5 ディスプレイ交換", "price": "85,690円〜", "cat": "Galaxy 画面修理（メーカー公式）", "url": "/category/galaxy-screen/", "src": "Samsung Japan"}, {"label": "Galaxy S23 Ultra ディスプレイ交換", "price": "34,958円〜", "cat": "Galaxy 画面修理（メーカー公式）", "url": "/category/galaxy-screen/", "src": "Samsung Japan"}, {"label": "Galaxy Z Flip6 ディスプレイ交換", "price": "52,360円〜", "cat": "Galaxy 画面修理（メーカー公式）", "url": "/category/galaxy-screen/", "src": "Samsung Japan"}, {"label": "Galaxy Z Fold6 ディスプレイ交換", "price": "93,940円〜", "cat": "Galaxy 画面修理（メーカー公式）", "url": "/category/galaxy-screen/", "src": "Samsung Japan"}, {"label": "Galaxy S24 ディスプレイ交換", "price": "31,240円〜", "cat": "Galaxy 画面修理（メーカー公式）", "url": "/category/galaxy-screen/", "src": "Samsung Japan"}, {"label": "Galaxy S24 Ultra ディスプレイ交換", "price": "46,970円〜", "cat": "Galaxy 画面修理（メーカー公式）", "url": "/category/galaxy-screen/", "src": "Samsung Japan"}, {"label": "Galaxy S24 FE ディスプレイ交換", "price": "29,370円〜", "cat": "Galaxy 画面修理（メーカー公式）", "url": "/category/galaxy-screen/", "src": "Samsung Japan"}, {"label": "Galaxy S25 ディスプレイ交換", "price": "29,370円〜", "cat": "Galaxy 画面修理（メーカー公式）", "url": "/category/galaxy-screen/", "src": "Samsung Japan"}, {"label": "Galaxy S25 Ultra ディスプレイ交換", "price": "45,320円〜", "cat": "Galaxy 画面修理（メーカー公式）", "url": "/category/galaxy-screen/", "src": "Samsung Japan"}, {"label": "Galaxy A36 5G ディスプレイ交換", "price": "20,790円〜", "cat": "Galaxy 画面修理（メーカー公式）", "url": "/category/galaxy-screen/", "src": "Samsung Japan"}, {"label": "Galaxy Z Flip7 ディスプレイ交換", "price": "48,070円〜", "cat": "Galaxy 画面修理（メーカー公式）", "url": "/category/galaxy-screen/", "src": "Samsung Japan"}, {"label": "Galaxy Z Fold7 ディスプレイ交換", "price": "86,570円〜", "cat": "Galaxy 画面修理（メーカー公式）", "url": "/category/galaxy-screen/", "src": "Samsung Japan"}, {"label": "Galaxy S26 ディスプレイ交換", "price": "31,570円〜", "cat": "Galaxy 画面修理（メーカー公式）", "url": "/category/galaxy-screen/", "src": "Samsung Japan"}, {"label": "Galaxy S26+ ディスプレイ交換", "price": "42,570円〜", "cat": "Galaxy 画面修理（メーカー公式）", "url": "/category/galaxy-screen/", "src": "Samsung Japan"}, {"label": "Galaxy S26 Ultra ディスプレイ交換", "price": "50,270円〜", "cat": "Galaxy 画面修理（メーカー公式）", "url": "/category/galaxy-screen/", "src": "Samsung Japan"}, {"label": "Galaxy A57 5G ディスプレイ交換", "price": "22,220円〜", "cat": "Galaxy 画面修理（メーカー公式）", "url": "/category/galaxy-screen/", "src": "Samsung Japan"}, {"label": "Galaxy Z Flip8 ディスプレイ交換", "price": "50,600円〜", "cat": "Galaxy 画面修理（メーカー公式）", "url": "/category/galaxy-screen/", "src": "Samsung Japan"}, {"label": "Galaxy Z Fold8 ディスプレイ交換", "price": "87,670円〜", "cat": "Galaxy 画面修理（メーカー公式）", "url": "/category/galaxy-screen/", "src": "Samsung Japan"}, {"label": "Galaxy Z Fold8 Ultra ディスプレイ交換", "price": "95,370円〜", "cat": "Galaxy 画面修理（メーカー公式）", "url": "/category/galaxy-screen/", "src": "Samsung Japan"}, {"label": "Galaxy A25 5G バッテリー交換", "price": "11,990円〜", "cat": "Galaxy バッテリー交換（メーカー公式）", "url": "/category/galaxy-battery/", "src": "Samsung Japan"}, {"label": "Galaxy Z Flip5 バッテリー交換", "price": "13,750円〜", "cat": "Galaxy バッテリー交換（メーカー公式）", "url": "/category/galaxy-battery/", "src": "Samsung Japan"}, {"label": "Galaxy Z Fold5 バッテリー交換", "price": "14,300円〜", "cat": "Galaxy バッテリー交換（メーカー公式）", "url": "/category/galaxy-battery/", "src": "Samsung Japan"}, {"label": "Galaxy S23 Ultra バッテリー交換", "price": "12,639円〜", "cat": "Galaxy バッテリー交換（メーカー公式）", "url": "/category/galaxy-battery/", "src": "Samsung Japan"}, {"label": "Galaxy Z Flip6 バッテリー交換", "price": "13,750円〜", "cat": "Galaxy バッテリー交換（メーカー公式）", "url": "/category/galaxy-battery/", "src": "Samsung Japan"}, {"label": "Galaxy Z Fold6 バッテリー交換", "price": "13,970円〜", "cat": "Galaxy バッテリー交換（メーカー公式）", "url": "/category/galaxy-battery/", "src": "Samsung Japan"}, {"label": "Galaxy S24 バッテリー交換", "price": "12,848円〜", "cat": "Galaxy バッテリー交換（メーカー公式）", "url": "/category/galaxy-battery/", "src": "Samsung Japan"}, {"label": "Galaxy S24 Ultra バッテリー交換", "price": "13,090円〜", "cat": "Galaxy バッテリー交換（メーカー公式）", "url": "/category/galaxy-battery/", "src": "Samsung Japan"}, {"label": "Galaxy S24 FE バッテリー交換", "price": "12,320円〜", "cat": "Galaxy バッテリー交換（メーカー公式）", "url": "/category/galaxy-battery/", "src": "Samsung Japan"}, {"label": "Galaxy S25 バッテリー交換", "price": "12,650円〜", "cat": "Galaxy バッテリー交換（メーカー公式）", "url": "/category/galaxy-battery/", "src": "Samsung Japan"}, {"label": "Galaxy S25 Ultra バッテリー交換", "price": "13,090円〜", "cat": "Galaxy バッテリー交換（メーカー公式）", "url": "/category/galaxy-battery/", "src": "Samsung Japan"}, {"label": "Galaxy A36 5G バッテリー交換", "price": "12,320円〜", "cat": "Galaxy バッテリー交換（メーカー公式）", "url": "/category/galaxy-battery/", "src": "Samsung Japan"}, {"label": "Galaxy Z Flip7 バッテリー交換", "price": "13,420円〜", "cat": "Galaxy バッテリー交換（メーカー公式）", "url": "/category/galaxy-battery/", "src": "Samsung Japan"}, {"label": "Galaxy Z Fold7 バッテリー交換", "price": "13,750円〜", "cat": "Galaxy バッテリー交換（メーカー公式）", "url": "/category/galaxy-battery/", "src": "Samsung Japan"}, {"label": "Galaxy S26 バッテリー交換", "price": "13,750円〜", "cat": "Galaxy バッテリー交換（メーカー公式）", "url": "/category/galaxy-battery/", "src": "Samsung Japan"}, {"label": "Galaxy S26+ バッテリー交換", "price": "14,190円〜", "cat": "Galaxy バッテリー交換（メーカー公式）", "url": "/category/galaxy-battery/", "src": "Samsung Japan"}, {"label": "Galaxy S26 Ultra バッテリー交換", "price": "15,070円〜", "cat": "Galaxy バッテリー交換（メーカー公式）", "url": "/category/galaxy-battery/", "src": "Samsung Japan"}, {"label": "Galaxy A57 5G バッテリー交換", "price": "12,650円〜", "cat": "Galaxy バッテリー交換（メーカー公式）", "url": "/category/galaxy-battery/", "src": "Samsung Japan"}, {"label": "Galaxy Z Flip8 バッテリー交換", "price": "14,135円〜", "cat": "Galaxy バッテリー交換（メーカー公式）", "url": "/category/galaxy-battery/", "src": "Samsung Japan"}, {"label": "Galaxy Z Fold8 バッテリー交換", "price": "14,630円〜", "cat": "Galaxy バッテリー交換（メーカー公式）", "url": "/category/galaxy-battery/", "src": "Samsung Japan"}, {"label": "Galaxy Z Fold8 Ultra バッテリー交換", "price": "14,630円〜", "cat": "Galaxy バッテリー交換（メーカー公式）", "url": "/category/galaxy-battery/", "src": "Samsung Japan"}, {"label": "iPhone 16e 充電ポート修理", "price": "15,400円", "cat": "iPhone 充電ポート修理（修理専門店）", "url": "/category/iphone-port/", "src": "iCracked Japan"}, {"label": "iPhone 16 Pro Max 充電ポート修理", "price": "13,200円", "cat": "iPhone 充電ポート修理（修理専門店）", "url": "/category/iphone-port/", "src": "iCracked Japan"}, {"label": "iPhone 16 Pro 充電ポート修理", "price": "13,200円", "cat": "iPhone 充電ポート修理（修理専門店）", "url": "/category/iphone-port/", "src": "iCracked Japan"}, {"label": "iPhone 16 Plus 充電ポート修理", "price": "17,600円", "cat": "iPhone 充電ポート修理（修理専門店）", "url": "/category/iphone-port/", "src": "iCracked Japan"}, {"label": "iPhone 16 充電ポート修理", "price": "13,200円", "cat": "iPhone 充電ポート修理（修理専門店）", "url": "/category/iphone-port/", "src": "iCracked Japan"}, {"label": "iPhone 15 Pro Max 充電ポート修理", "price": "13,200円", "cat": "iPhone 充電ポート修理（修理専門店）", "url": "/category/iphone-port/", "src": "iCracked Japan"}, {"label": "iPhone 15 Pro 充電ポート修理", "price": "13,200円", "cat": "iPhone 充電ポート修理（修理専門店）", "url": "/category/iphone-port/", "src": "iCracked Japan"}, {"label": "iPhone 15 Plus 充電ポート修理", "price": "13,200円", "cat": "iPhone 充電ポート修理（修理専門店）", "url": "/category/iphone-port/", "src": "iCracked Japan"}, {"label": "iPhone 15 充電ポート修理", "price": "13,200円", "cat": "iPhone 充電ポート修理（修理専門店）", "url": "/category/iphone-port/", "src": "iCracked Japan"}, {"label": "iPhone 14 Pro Max 充電ポート修理", "price": "13,200円", "cat": "iPhone 充電ポート修理（修理専門店）", "url": "/category/iphone-port/", "src": "iCracked Japan"}, {"label": "iPhone 14 Pro 充電ポート修理", "price": "13,200円", "cat": "iPhone 充電ポート修理（修理専門店）", "url": "/category/iphone-port/", "src": "iCracked Japan"}, {"label": "iPhone 14 Plus 充電ポート修理", "price": "13,200円", "cat": "iPhone 充電ポート修理（修理専門店）", "url": "/category/iphone-port/", "src": "iCracked Japan"}, {"label": "iPhone 14 充電ポート修理", "price": "13,200円", "cat": "iPhone 充電ポート修理（修理専門店）", "url": "/category/iphone-port/", "src": "iCracked Japan"}, {"label": "iPhone 13 mini 充電ポート修理", "price": "13,200円", "cat": "iPhone 充電ポート修理（修理専門店）", "url": "/category/iphone-port/", "src": "iCracked Japan"}, {"label": "iPhone 13 Pro Max 充電ポート修理", "price": "13,200円", "cat": "iPhone 充電ポート修理（修理専門店）", "url": "/category/iphone-port/", "src": "iCracked Japan"}, {"label": "iPhone 13 Pro 充電ポート修理", "price": "13,200円", "cat": "iPhone 充電ポート修理（修理専門店）", "url": "/category/iphone-port/", "src": "iCracked Japan"}, {"label": "iPhone 13 充電ポート修理", "price": "13,200円", "cat": "iPhone 充電ポート修理（修理専門店）", "url": "/category/iphone-port/", "src": "iCracked Japan"}, {"label": "iPhone SE（第3世代） 充電ポート修理", "price": "9,900円", "cat": "iPhone 充電ポート修理（修理専門店）", "url": "/category/iphone-port/", "src": "iCracked Japan"}, {"label": "iPhone 12 mini 充電ポート修理", "price": "13,200円", "cat": "iPhone 充電ポート修理（修理専門店）", "url": "/category/iphone-port/", "src": "iCracked Japan"}, {"label": "iPhone 12 Pro Max 充電ポート修理", "price": "13,200円", "cat": "iPhone 充電ポート修理（修理専門店）", "url": "/category/iphone-port/", "src": "iCracked Japan"}, {"label": "iPhone 12 Pro 充電ポート修理", "price": "13,200円", "cat": "iPhone 充電ポート修理（修理専門店）", "url": "/category/iphone-port/", "src": "iCracked Japan"}, {"label": "iPhone 12 充電ポート修理", "price": "13,200円", "cat": "iPhone 充電ポート修理（修理専門店）", "url": "/category/iphone-port/", "src": "iCracked Japan"}, {"label": "iPhone 16e 背面カメラ修理", "price": "17,600円", "cat": "iPhone 背面カメラ修理（修理専門店）", "url": "/category/iphone-camera/", "src": "iCracked Japan"}, {"label": "iPhone 16 Pro Max 背面カメラ修理", "price": "19,800円", "cat": "iPhone 背面カメラ修理（修理専門店）", "url": "/category/iphone-camera/", "src": "iCracked Japan"}, {"label": "iPhone 16 Pro 背面カメラ修理", "price": "17,600円", "cat": "iPhone 背面カメラ修理（修理専門店）", "url": "/category/iphone-camera/", "src": "iCracked Japan"}, {"label": "iPhone 16 Plus 背面カメラ修理", "price": "19,800円", "cat": "iPhone 背面カメラ修理（修理専門店）", "url": "/category/iphone-camera/", "src": "iCracked Japan"}, {"label": "iPhone 16 背面カメラ修理", "price": "17,600円", "cat": "iPhone 背面カメラ修理（修理専門店）", "url": "/category/iphone-camera/", "src": "iCracked Japan"}, {"label": "iPhone 15 Pro Max 背面カメラ修理", "price": "19,800円", "cat": "iPhone 背面カメラ修理（修理専門店）", "url": "/category/iphone-camera/", "src": "iCracked Japan"}, {"label": "iPhone 15 Pro 背面カメラ修理", "price": "19,800円", "cat": "iPhone 背面カメラ修理（修理専門店）", "url": "/category/iphone-camera/", "src": "iCracked Japan"}, {"label": "iPhone 15 Plus 背面カメラ修理", "price": "16,500円", "cat": "iPhone 背面カメラ修理（修理専門店）", "url": "/category/iphone-camera/", "src": "iCracked Japan"}, {"label": "iPhone 15 背面カメラ修理", "price": "16,500円", "cat": "iPhone 背面カメラ修理（修理専門店）", "url": "/category/iphone-camera/", "src": "iCracked Japan"}, {"label": "iPhone 14 Pro Max 背面カメラ修理", "price": "19,800円", "cat": "iPhone 背面カメラ修理（修理専門店）", "url": "/category/iphone-camera/", "src": "iCracked Japan"}, {"label": "iPhone 14 Pro 背面カメラ修理", "price": "19,800円", "cat": "iPhone 背面カメラ修理（修理専門店）", "url": "/category/iphone-camera/", "src": "iCracked Japan"}, {"label": "iPhone 14 Plus 背面カメラ修理", "price": "16,500円", "cat": "iPhone 背面カメラ修理（修理専門店）", "url": "/category/iphone-camera/", "src": "iCracked Japan"}, {"label": "iPhone 14 背面カメラ修理", "price": "16,500円", "cat": "iPhone 背面カメラ修理（修理専門店）", "url": "/category/iphone-camera/", "src": "iCracked Japan"}, {"label": "iPhone 13 mini 背面カメラ修理", "price": "15,400円", "cat": "iPhone 背面カメラ修理（修理専門店）", "url": "/category/iphone-camera/", "src": "iCracked Japan"}, {"label": "iPhone 13 Pro Max 背面カメラ修理", "price": "24,200円", "cat": "iPhone 背面カメラ修理（修理専門店）", "url": "/category/iphone-camera/", "src": "iCracked Japan"}, {"label": "iPhone 13 Pro 背面カメラ修理", "price": "24,200円", "cat": "iPhone 背面カメラ修理（修理専門店）", "url": "/category/iphone-camera/", "src": "iCracked Japan"}, {"label": "iPhone 13 背面カメラ修理", "price": "15,400円", "cat": "iPhone 背面カメラ修理（修理専門店）", "url": "/category/iphone-camera/", "src": "iCracked Japan"}, {"label": "iPhone SE（第3世代） 背面カメラ修理", "price": "12,100円", "cat": "iPhone 背面カメラ修理（修理専門店）", "url": "/category/iphone-camera/", "src": "iCracked Japan"}, {"label": "iPhone 12 mini 背面カメラ修理", "price": "15,400円", "cat": "iPhone 背面カメラ修理（修理専門店）", "url": "/category/iphone-camera/", "src": "iCracked Japan"}, {"label": "iPhone 12 Pro Max 背面カメラ修理", "price": "24,200円", "cat": "iPhone 背面カメラ修理（修理専門店）", "url": "/category/iphone-camera/", "src": "iCracked Japan"}, {"label": "iPhone 12 Pro 背面カメラ修理", "price": "24,200円", "cat": "iPhone 背面カメラ修理（修理専門店）", "url": "/category/iphone-camera/", "src": "iCracked Japan"}, {"label": "iPhone 12 背面カメラ修理", "price": "15,400円", "cat": "iPhone 背面カメラ修理（修理専門店）", "url": "/category/iphone-camera/", "src": "iCracked Japan"}];
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function render(){
+  var q=document.getElementById("q").value.trim().toLowerCase();
+  var f=document.getElementById("f").value;
+  var hit=ROWS.filter(function(r){
+    if(f&&r.cat!==f) return false;
+    if(!q) return true;
+    return (r.label+" "+r.cat).toLowerCase().indexOf(q)>=0;
+  });
+  document.getElementById("count").textContent=q||f?("該当 "+hit.length+"件"):("収録206件のうち、条件を入力すると絞り込めます。");
+  var html="";
+  if(hit.length){
+    html='<table class="compare"><thead><tr><th>機種・修理内容</th><th>料金（税込）</th><th>カテゴリ</th><th>出典</th></tr></thead><tbody>';
+    hit.forEach(function(r){
+      html+='<tr><td data-label="機種・修理内容">'+esc(r.label)+'</td><td data-label="料金（税込）" class="price">'+esc(r.price)+'</td><td data-label="カテゴリ"><a href="'+esc(r.url)+'">'+esc(r.cat)+'</a></td><td data-label="出典">'+esc(r.src)+'</td></tr>';
+    });
+    html+='</tbody></table>';
+  } else {
+    html='<p class="sh-note">該当する料金がありません。Pixel・Xperiaなど、公式の機種別料金表を確認できていない機種は未収録です（詳細は<a href="/faq/">FAQ</a>）。</p>';
+  }
+  document.getElementById("results").innerHTML=html;
+}
+document.getElementById("q").addEventListener("input",render);
+document.getElementById("f").addEventListener("change",render);
+render();
+</script>

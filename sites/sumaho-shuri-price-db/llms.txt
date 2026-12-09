@@ -17,3 +17,5 @@
 - データの出典: https://sumaho-shuri-price-db.vercel.app/sources/
 - FAQ: https://sumaho-shuri-price-db.vercel.app/faq/
 - このサイトについて（出典・算出方法）: https://sumaho-shuri-price-db.vercel.app/about/
+https://sumaho-shuri-price-db.vercel.app/tools/search/
+https://sumaho-shuri-price-db.vercel.app/guide/before-repair/
