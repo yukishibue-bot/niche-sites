@@ -6,6 +6,7 @@
 - [通学・グループレッスンの月謝の相場](https://eikaiwa-price-db.vercel.app/menus/group/)
 - [マンツーマンの1レッスンあたりの相場](https://eikaiwa-price-db.vercel.app/menus/mantoman/)
 - [入会金・入学金の相場](https://eikaiwa-price-db.vercel.app/menus/initial/)
+- [受講頻度別・1回単価計算と初年度総費用比較](https://eikaiwa-price-db.vercel.app/tools/unit-price/)
 - [Kimini英会話の料金](https://eikaiwa-price-db.vercel.app/companies/kimini/)
 - [DMM英会話の料金](https://eikaiwa-price-db.vercel.app/companies/dmm/)
 - [ネイティブキャンプの料金](https://eikaiwa-price-db.vercel.app/companies/nativecamp/)

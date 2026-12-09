@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMETRK8BX6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BMETRK8BX6');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>受講頻度別・1回単価計算と初年度総費用比較｜英会話相場DB</title>
+<meta name="description" content="英会話スクールの月額料金と実際の受講回数から、実質レッスン単価（月額÷受講回数）を計算できるツール。初年度総費用（月額×12＋入会金＋公表教材費）の比較表付き。料金は全て公式サイトの公表値（出典・確認日付き）。">
+<meta name="google-site-verification" content="_Cl3dykdJT_y5_Ea0K1ZLRhkz50O_8cl7t365VP74uA">
+<link rel="canonical" href="https://eikaiwa-price-db.vercel.app/tools/unit-price/">
+<meta property="og:title" content="受講頻度別・1回単価計算と初年度総費用比較｜英会話相場DB">
+<meta property="og:description" content="月額÷実際の受講回数で実質レッスン単価を計算。初年度総費用の比較表付き。料金は公式公表値のみ。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eikaiwa-price-db.vercel.app/tools/unit-price/"><meta property="og:image" content="https://eikaiwa-price-db.vercel.app/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://eikaiwa-price-db.vercel.app/og.jpg">
+<style>
+:root{--ink:#0f172a;--muted:#475569;--faint:#64748b;--line:#e5eaf0;--hair:#edf1f5;
+--accent:#0284c7;--accent-dark:#075985;--pale:#f0f9ff;--bgsoft:#f7f9fb;
+--grad:linear-gradient(90deg,#2563eb 0%,#0ea5e9 55%,#14b8a6 100%)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;color:var(--ink);font-size:16px;line-height:1.8;background:#fff;-webkit-font-smoothing:antialiased}
+a{color:var(--accent-dark)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:block;color:var(--accent);font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.eyebrow::after{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--grad);margin-top:10px}
+.eyebrow.on-dark{color:#7dd3fc}
+h2.st{font-size:38px;font-weight:800;line-height:1.4;margin:18px 0 14px}
+.lead{color:var(--muted);max-width:740px}
+section{padding:96px 0}
+section.soft{background:var(--bgsoft)}
+section.dark{background:linear-gradient(160deg,#050a14 0%,#0b0f1e 60%,#0d1530 100%);color:#e2e8f0}
+section.dark .lead{color:#94a3b8}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--grad);color:#fff;font-weight:700;text-decoration:none;font-size:15px;box-shadow:0 10px 24px rgba(2,132,199,.28)}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);box-shadow:none}
+.btn.light{background:#fff;color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+.btn.small{min-height:44px;padding:0 22px;font-size:14px}
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--hair)}
+.hd-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 0}
+.logo{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;line-height:1.3}
+.logo small{display:block;font-size:11px;color:var(--faint);font-weight:600;letter-spacing:.08em}
+nav.main{display:flex;gap:22px;align-items:center}
+nav.main a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600}
+.hero{background:linear-gradient(160deg,#050a14 0%,#0b0f1e 55%,#0d1530 100%);color:#fff;padding:84px 0 96px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:50px;line-height:1.28;font-weight:800;margin:22px 0 18px}
+.hero .lead{color:#cbd5e1;font-size:17px;max-width:560px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.hero-meta{margin-top:28px;color:#94a3b8;font-size:13px}
+.hero-card{background:#fff;color:var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 30px 60px rgba(2,6,23,.45)}
+.hero-card img{display:block;width:100%;height:228px;object-fit:cover}
+.hc-body{padding:26px 28px 28px}
+.hc-label{font-size:13px;font-weight:700;color:var(--faint);letter-spacing:.06em}
+.hc-num{font-size:62px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.hc-unit{font-size:20px;font-weight:700;color:var(--muted);margin-left:6px}
+.hc-rows{margin-top:14px;border-top:1px solid var(--hair)}
+.hc-row{display:flex;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px solid var(--hair);font-size:14px}
+.hc-row span{color:var(--muted)}
+.hc-row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cards3{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:48px}
+.mcard{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 28px;box-shadow:0 12px 32px rgba(15,23,42,.05);transition:transform .25s,box-shadow .25s}
+.mcard:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(15,23,42,.1)}
+.mcard.hot{border:2px solid var(--accent)}
+.badge{position:absolute;top:-14px;left:22px;background:var(--grad);color:#fff;font-size:12px;font-weight:800;padding:5px 14px;border-radius:999px;letter-spacing:.06em}
+.mcard h3{font-size:21px;font-weight:800;margin:12px 0 8px}
+.mcard p{font-size:14px;color:var(--muted)}
+.mcard .big{font-size:42px;font-weight:800;line-height:1.2;margin:16px 0 2px;font-variant-numeric:tabular-nums}
+.mcard .big .u{font-size:16px;color:var(--muted);font-weight:700}
+.mcard .range{font-size:13px;color:var(--faint)}
+.mcard .go{margin-top:18px}
+.kind{display:inline-block;background:var(--pale);color:var(--accent-dark);font-size:12px;font-weight:700;padding:3px 12px;border-radius:999px}
+.tbl-card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 12px 32px rgba(15,23,42,.05);margin-top:44px}
+table.ctable{width:100%;border-collapse:collapse;font-size:15px}
+.ctable th{background:#0b0f1e;color:#fff;text-align:left;padding:14px 18px;font-size:13px;letter-spacing:.06em;font-weight:700}
+.ctable td{padding:16px 18px;border-bottom:1px solid var(--hair);vertical-align:top}
+.ctable tbody tr:last-child td{border-bottom:none}
+.ctable tbody tr:nth-child(even){background:#f7f9fb}
+.ctable .co{font-weight:700}
+.ctable .co a{color:var(--ink);text-decoration:none}
+.ctable .p{font-weight:800;font-size:19px;color:var(--accent-dark);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctable .na{color:var(--faint);font-weight:700;white-space:nowrap}
+.ctable .nt{font-size:13px;color:var(--muted)}
+.src{font-size:12px;color:var(--faint);white-space:nowrap}
+.src a{color:var(--faint)}
+.bars{margin-top:36px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 12px 32px rgba(15,23,42,.05)}
+.bar-row{display:grid;grid-template-columns:190px 1fr 130px;gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid var(--hair)}
+.bar-row:last-child{border-bottom:none}
+.bar-name{font-weight:700;font-size:14px}
+.bar-track{background:#eef2f6;border-radius:999px;height:16px;overflow:hidden}
+.bar-fill{height:100%;background:var(--grad);border-radius:999px}
+.bar-val{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.bar-na{color:var(--faint);font-size:13px;font-weight:700}
+.ccards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:48px}
+.ccard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 28px;box-shadow:0 12px 32px rgba(15,23,42,.05);transition:transform .25s,box-shadow .25s}
+.ccard:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(15,23,42,.1)}
+.ccard h3{font-size:21px;font-weight:800;margin:12px 0 8px}
+.ccard h3 a{color:var(--ink);text-decoration:none}
+.ccard p{font-size:14px;color:var(--muted)}
+.ccard .mrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--hair)}
+.ccard .mrow .lab{font-size:13px;color:var(--faint);font-weight:700}
+.ccard .mrow .val{font-size:30px;font-weight:800;color:var(--accent-dark);font-variant-numeric:tabular-nums}
+.ccard .mrow .val.na{font-size:16px;color:var(--faint)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:48px}
+.step{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:28px 24px}
+.step .no{font-size:14px;font-weight:800;color:#7dd3fc;letter-spacing:.12em}
+.step h3{font-size:17px;font-weight:800;margin:12px 0 8px;color:#fff}
+.step p{font-size:14px;color:#94a3b8}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin-bottom:14px;box-shadow:0 8px 24px rgba(15,23,42,.04)}
+.faq-item h3{font-size:17px;font-weight:800;margin-bottom:8px}
+.faq-item h3 .q{color:var(--accent);margin-right:8px}
+.faq-item p{color:var(--muted);font-size:15px}
+.pagehead{background:linear-gradient(160deg,#050a14 0%,#0b0f1e 60%,#0d1530 100%);color:#fff;padding:64px 0 84px}
+.pagehead h1{font-size:42px;line-height:1.35;font-weight:800;margin:20px 0 14px}
+.pagehead .lead{color:#cbd5e1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:-42px;position:relative;z-index:2}
+.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 26px;box-shadow:0 16px 36px rgba(15,23,42,.08)}
+.stat .lab{font-size:12px;font-weight:700;color:var(--faint);letter-spacing:.08em}
+.stat .num{font-size:40px;font-weight:800;line-height:1.25;font-variant-numeric:tabular-nums}
+.stat .num .u{font-size:15px;color:var(--muted);font-weight:700}
+.stat .sub{font-size:13px;color:var(--muted)}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 28px;box-shadow:0 12px 32px rgba(15,23,42,.05);margin-bottom:22px}
+.pcard .en{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.14em}
+.pcard h3{font-size:19px;font-weight:800;margin:6px 0 4px}
+.pcard .price{font-size:46px;font-weight:800;line-height:1.25;color:var(--accent-dark);font-variant-numeric:tabular-nums}
+.pcard .price .u{font-size:16px;color:var(--muted);font-weight:700}
+.pcard .price-na{font-size:24px;font-weight:800;color:var(--faint)}
+.pcard p{font-size:14px;color:var(--muted);margin-top:8px}
+.pcard .src{margin-top:12px}
+.opt-row{display:flex;justify-content:space-between;gap:14px;padding:12px 2px;border-bottom:1px solid var(--hair);font-size:15px}
+.opt-row:last-child{border-bottom:none}
+.opt-row .ov{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note-card{background:var(--pale);border-radius:16px;padding:24px 28px;font-size:14px;color:#0c4a6e;margin-top:8px}
+footer{background:#04060d;color:#94a3b8;padding:64px 0 40px;font-size:14px;margin-top:0}
+.foot-title{color:#fff;font-weight:800;font-size:19px;margin-bottom:10px}
+.foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:36px}
+footer a{color:#cbd5e1;text-decoration:none}
+footer ul{list-style:none}
+footer li{margin:6px 0}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:40px;padding-top:22px;font-size:12px;color:#64748b}
+.cta-band{text-align:center}
+.cta-band h2{font-size:36px;font-weight:800;line-height:1.4;margin:18px 0 14px}
+.cta-band .eyebrow{justify-items:center}
+.cta-band .eyebrow::after{margin-left:auto;margin-right:auto}
+.cta-band .lead{margin:0 auto}
+@media (max-width:720px){
+body{font-size:16px}
+section{padding:64px 0}
+h2.st{font-size:28px}
+.hero{padding:56px 0 64px}
+.hero h1{font-size:33px}
+.hero-grid{grid-template-columns:1fr;gap:36px}
+.hc-num{font-size:50px}
+.hero-card img{height:190px}
+.cards3,.ccards,.steps,.stats,.foot-grid{grid-template-columns:1fr}
+.pagehead{padding:48px 0 72px}
+.pagehead h1{font-size:30px}
+.bar-row{grid-template-columns:1fr;gap:6px}
+.bar-val{text-align:left}
+nav.main a:not(.btn){display:none}
+.ctable thead{display:none}
+.ctable,.ctable tbody,.ctable tr,.ctable td{display:block;width:100%}
+.ctable tr{padding:14px 18px;border-bottom:1px solid var(--hair)}
+.ctable tbody tr:nth-child(even){background:#fff}
+.ctable td{border:none;padding:3px 0}
+.ctable td::before{content:attr(data-label);display:block;font-size:11px;font-weight:700;color:var(--faint);letter-spacing:.08em}
+.ctable .p{white-space:normal}
+.src{white-space:normal}
+}
+
+.calc-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 28px;box-shadow:0 12px 32px rgba(15,23,42,.05);margin-top:44px}
+.calc-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+.calc-grid label{display:block;font-size:13px;font-weight:700;color:var(--faint);letter-spacing:.06em;margin-bottom:8px}
+.calc-grid select,.calc-grid input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff;color:var(--ink);font-family:inherit}
+.calc-result{margin-top:22px;background:var(--pale);border-radius:16px;padding:24px 28px;font-size:15px;color:#0c4a6e}
+.calc-result .big{font-size:44px;font-weight:800;line-height:1.2;color:var(--accent-dark);font-variant-numeric:tabular-nums}
+.calc-result .big .u{font-size:16px;color:var(--muted);font-weight:700}
+.sort-btns{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.sort-btns button{background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 20px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--ink)}
+.sort-btns button:hover{border-color:var(--accent)}
+@media (max-width:720px){.calc-grid{grid-template-columns:1fr}}
+</style>
+
+</head>
+<body>
+<header class="site"><div class="wrap hd-in">
+<a class="logo" href="/">英会話相場DB<small>EIKAIWA PRICE DATABASE</small></a>
+<nav class="main">
+<a href="/menus/online/">オンライン月額</a>
+<a href="/menus/group/">通学グループ月謝</a>
+<a href="/menus/mantoman/">マンツーマン</a>
+<a href="/menus/initial/">入会金</a>
+<a href="/faq/">よくある質問</a>
+<a class="btn small" href="/#companies">スクール別に見る</a>
+</nav>
+</div></header>
+
+<main>
+<div class="pagehead"><div class="wrap">
+<span class="eyebrow on-dark">Unit Price Calculator</span>
+<h1>受講頻度別・<span class="grad-text">1回単価</span>計算と初年度総費用比較</h1>
+<p class="lead">各スクールの月額料金と実際の受講頻度を入力すると、実質レッスン単価（月額÷受講回数）が自動計算されます。最大受講回数ではなく、実際に受講した回数を基に算出してください。料金はすべて各社の公式サイトの公表値（確認日：2026-11-21）です。</p>
+</div></div>
+<div class="wrap"><div class="stats">
+<div class="stat"><div class="lab">対象プラン</div><div class="num">8<span class="u">件</span></div><div class="sub">月額制・月謝制の代表プラン</div></div>
+<div class="stat"><div class="lab">オンライン月額</div><div class="num">6,380<span class="u">円〜</span></div><div class="sub">毎日プラン（税込）</div></div>
+<div class="stat"><div class="lab">通学グループ月謝</div><div class="num">12,100<span class="u">円〜</span></div><div class="sub">月4回（税込）</div></div>
+<div class="stat"><div class="lab">データ</div><div class="num">2026-11-21</div><div class="sub">料金データ確認日</div></div>
+</div></div>
+
+<section style="padding-top:56px"><div class="wrap">
+<span class="eyebrow">Unit Price</span>
+<h2 class="st">受講頻度別の<span class="grad-text">実質レッスン単価</span>を計算する</h2>
+<p class="lead">「毎日プラン」でも、実際に受講できる回数には個人差があります。月額を最大回数で割った単価と、実際に受講した回数で割った単価は大きく変わります。下のツールでは、スクールの代表プラン（月額）を選び、1ヶ月に実際に受講する回数を入力すると、1回あたりの実質単価が計算されます。</p>
+<div class="calc-card">
+<div class="calc-grid">
+<div><label for="plan">スクール・代表プラン（月額は公式公表値）</label><select id="plan"><option value="0">Kimini英会話（オンライン）― 月額 6,380円</option><option value="1">DMM英会話（オンライン）― 月額 6,980円</option><option value="2">ネイティブキャンプ（オンライン）― 月額 7,480円</option><option value="3">レアジョブ英会話（オンライン）― 月額 7,980円</option><option value="4">NOVA（通学・グループ（月4回））― 月額 12,100円</option><option value="5">英会話イーオン（AEON）（通学・グループ（月4回））― 月額 13,200円</option><option value="6">シェーン英会話（通学・グループ（月4回））― 月額 15,950円</option><option value="7">ECC外語学院（通学・グループ（月4回））― 月額 20,366円</option></select></div>
+<div><label for="freq">実際に受講する回数（回／月）</label><input type="number" id="freq" min="1" max="100" step="1" value="20"></div>
+</div>
+<div style="margin-top:20px"><button type="button" class="btn" id="calc">計算する</button></div>
+<div class="calc-result" id="result">プランと受講回数を選んで「計算する」を押してください。</div>
+<p style="font-size:13px;color:var(--faint);margin-top:14px">※ 最大受講回数と実際の受講回数の違い：オンライン「毎日プラン」は毎日1レッスン受ければ月に最大で約30回受講できますが、実際に受講できる回数は生活リズムによって変わります。単価は最大回数ではなく、実際の受講回数を基に算出してください。ネイティブキャンプは回数無制限のため、受講回数が多いほど単価は下がります。通学・グループは月4回が標準ペースです。</p>
+</div>
+</div></section>
+
+<section class="soft"><div class="wrap">
+<span class="eyebrow">First Year Cost</span>
+<h2 class="st">初年度総費用の<span class="grad-text">比較</span></h2>
+<p class="lead">スクールごとの初年度総費用を比べます。計算式は「月額×12＋入会金＋公表教材費」です。未公表の教材費は確定総額に含めません（その旨を教材費欄に明記しています）。月会費・管理費など、計算式に含めていない公表費用は備考に明記しています。</p>
+<div class="sort-btns">
+<button type="button" id="sortAsc">初年度総費用が安い順</button>
+<button type="button" id="sortDesc">初年度総費用が高い順</button>
+</div>
+<div class="tbl-card"><table class="ctable"><thead><tr><th>スクール</th><th>月額・月謝</th><th>入会金</th><th>教材費（公表分）</th><th>初年度総費用</th><th>備考</th><th>出典</th></tr></thead>
+<tbody id="costBody">
+<tr data-total="76560"><td data-label="スクール"><span class="co"><a href="/companies/kimini/">Kimini英会話</a></span><span class="nt" style="display:block">オンライン</span></td><td data-label="月額・月謝" class="p">6,380円</td><td data-label="入会金" class="p">0円</td><td data-label="教材費（公表分）">0円（教材費も無料です（公式））</td><td data-label="初年度総費用" class="p">76,560円</td><td data-label="備考"><span class="nt">スタンダードプラン（毎日1レッスン・25分、6:00〜24:00）の月額です。</span></td><td data-label="出典"><span class="src"><a href="https://kimini.online/" rel="nofollow noopener" target="_blank">公式サイト</a><br>確認日 2026-11-21</span></td></tr>
+<tr data-total="83760"><td data-label="スクール"><span class="co"><a href="/companies/dmm/">DMM英会話</a></span><span class="nt" style="display:block">オンライン</span></td><td data-label="月額・月謝" class="p">6,980円</td><td data-label="入会金" class="p">0円</td><td data-label="教材費（公表分）">0円（入会金・教材費はかかりません（公式））</td><td data-label="初年度総費用" class="p">83,760円</td><td data-label="備考"><span class="nt">スタンダードプラン 毎日1レッスン（25分）の月額です。ネイティブ講師と日本人講師は対象外で、それ以外の国の講師が対象です。</span></td><td data-label="出典"><span class="src"><a href="https://eikaiwa.dmm.com/" rel="nofollow noopener" target="_blank">公式サイト</a><br>確認日 2026-11-21</span></td></tr>
+<tr data-total="89760"><td data-label="スクール"><span class="co"><a href="/companies/nativecamp/">ネイティブキャンプ</a></span><span class="nt" style="display:block">オンライン</span></td><td data-label="月額・月謝" class="p">7,480円</td><td data-label="入会金" class="p">0円</td><td data-label="教材費（公表分）">未公表（総費用に含めません）</td><td data-label="初年度総費用" class="p">89,760円</td><td data-label="備考"><span class="nt">プレミアムプランの月額です。今すぐレッスン（25分）が回数無制限で受けられます。他社の「毎日1回まで」のプランとは条件が違うため、月額の単純比較には注意が必要です。 回数無制限のため、受講回数が多いほど1回単価は下がります。</span></td><td data-label="出典"><span class="src"><a href="https://nativecamp.net/" rel="nofollow noopener" target="_blank">公式サイト</a><br>確認日 2026-11-21</span></td></tr>
+<tr data-total="95760"><td data-label="スクール"><span class="co"><a href="/companies/rarejob/">レアジョブ英会話</a></span><span class="nt" style="display:block">オンライン</span></td><td data-label="月額・月謝" class="p">7,980円</td><td data-label="入会金" class="p">0円</td><td data-label="教材費（公表分）">未公表（総費用に含めません）</td><td data-label="初年度総費用" class="p">95,760円</td><td data-label="備考"><span class="nt">日常英会話コース 毎日25分プランの月額です。公式ページでは1レッスンあたり257円の目安も併記されています。</span></td><td data-label="出典"><span class="src"><a href="https://www.rarejob.com/" rel="nofollow noopener" target="_blank">公式サイト</a><br>確認日 2026-11-21</span></td></tr>
+<tr data-total="145200"><td data-label="スクール"><span class="co"><a href="/companies/nova/">NOVA</a></span><span class="nt" style="display:block">通学・グループ（月4回）</span></td><td data-label="月額・月謝" class="p">12,100円</td><td data-label="入会金" class="p">0円</td><td data-label="教材費（公表分）">未公表（総費用に含めません）</td><td data-label="初年度総費用" class="p">145,200円</td><td data-label="備考"><span class="nt">固定制グループレッスン（最大4名・40分）月4回の月謝です。代表として伏見桃山校の公式料金を掲載しています。金額は地域・校舎で異なります。 別途月会費が必要です（金額は収録データに含まれないため総費用に含めません）。</span></td><td data-label="出典"><span class="src"><a href="https://www.nova.co.jp/" rel="nofollow noopener" target="_blank">公式サイト</a><br>確認日 2026-11-21</span></td></tr>
+<tr data-total="169400"><td data-label="スクール"><span class="co"><a href="/companies/aeon/">英会話イーオン（AEON）</a></span><span class="nt" style="display:block">通学・グループ（月4回）</span></td><td data-label="月額・月謝" class="p">13,200円</td><td data-label="入会金" class="p">11,000円</td><td data-label="教材費（公表分）">未公表（総費用に含めません）</td><td data-label="初年度総費用" class="p">169,400円</td><td data-label="備考"><span class="nt">Lightレッスン（少人数グループ）の月謝です。 別途システム管理費1,650円（税込）／月がかかります（総費用の計算式には含めていません）。</span></td><td data-label="出典"><span class="src"><a href="https://www.aeonet.co.jp/" rel="nofollow noopener" target="_blank">公式サイト</a><br>確認日 2026-11-21</span></td></tr>
+<tr data-total="213400"><td data-label="スクール"><span class="co"><a href="/companies/shane/">シェーン英会話</a></span><span class="nt" style="display:block">通学・グループ（月4回）</span></td><td data-label="月額・月謝" class="p">15,950円</td><td data-label="入会金" class="p">22,000円</td><td data-label="教材費（公表分）">未公表（レベルによって異なります。総費用に含めません）</td><td data-label="初年度総費用" class="p">213,400円</td><td data-label="備考"><span class="nt">ネイティブ講師による少人数レッスン（50分×月4回）の月謝です。校舎の定員によっては金額が異なる場合があります。 別途スクール管理費1,980円（税込）／月がかかります（総費用の計算式には含めていません）。</span></td><td data-label="出典"><span class="src"><a href="https://www.shane.co.jp/" rel="nofollow noopener" target="_blank">公式サイト</a><br>確認日 2026-11-21</span></td></tr>
+<tr data-total="266392"><td data-label="スクール"><span class="co"><a href="/companies/ecc/">ECC外語学院</a></span><span class="nt" style="display:block">通学・グループ（月4回）</span></td><td data-label="月額・月謝" class="p">20,366円</td><td data-label="入会金" class="p">22,000円</td><td data-label="教材費（公表分）">未公表（総費用に含めません）</td><td data-label="初年度総費用" class="p">266,392円</td><td data-label="備考"><span class="nt">ENVISIONコース（グループ・100分×月4回）の月謝です。代表として多くの校舎で案内されている金額を掲載していますが、校舎により24,450円の場合もあります。</span></td><td data-label="出典"><span class="src"><a href="https://www.ecc.jp/" rel="nofollow noopener" target="_blank">公式サイト</a><br>確認日 2026-11-21</span></td></tr>
+</tbody></table></div>
+<div class="note-card">マンツーマン専門スクール（Gabaマンツーマン英会話／ロゼッタストーン・ラーニングセンター／ベルリッツ）は回数制（総額制）のため、この初年度総費用表には含めていません。1レッスンあたりの単価（7,810円〜9,390円・公式公表値と当サイトの計算値）は <a href="/menus/mantoman/">マンツーマンの1レッスンあたりの相場</a> で確認できます。入会金の詳細は <a href="/menus/initial/">入会金・入学金の相場</a> をご覧ください。</div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div class="foot-grid">
+<div>
+<div class="foot-title">英会話相場データベース</div>
+<p>オンライン英会話と通学型スクールの公式サイトに掲載された料金だけを集めた、無料の料金相場データベースです。料金体系が違うものはモデルごとに分けて比べています。最新の料金とキャンペーンは各社の公式サイトでご確認ください。</p>
+</div>
+<div><div class="foot-title" style="font-size:15px">料金メニュー</div><ul><li><a href="/menus/online/">オンライン「毎日プラン」の月額</a></li><li><a href="/menus/group/">通学・グループレッスンの月謝</a></li><li><a href="/menus/mantoman/">マンツーマンの1レッスンあたり</a></li><li><a href="/menus/initial/">入会金・入学金</a></li><li><a href="/faq/">よくある質問</a></li><li><a href="/about/">このサイトについて</a></li></ul></div>
+<div><div class="foot-title" style="font-size:15px">収録スクール</div><ul><li><a href="/companies/kimini/">Kimini英会話</a></li><li><a href="/companies/dmm/">DMM英会話</a></li><li><a href="/companies/nativecamp/">ネイティブキャンプ</a></li><li><a href="/companies/rarejob/">レアジョブ英会話</a></li><li><a href="/companies/nova/">NOVA</a></li><li><a href="/companies/aeon/">英会話イーオン（AEON）</a></li><li><a href="/companies/shane/">シェーン英会話</a></li><li><a href="/companies/ecc/">ECC外語学院</a></li><li><a href="/companies/gaba/">Gabaマンツーマン英会話</a></li><li><a href="/companies/rosetta/">ロゼッタストーン・ラーニングセンター</a></li><li><a href="/companies/berlitz/">ベルリッツ</a></li></ul></div>
+</div>
+<div class="foot-bottom">運営：英会話相場データベース運営事務局 ／ 料金データ確認日：2026-11-21 ／ 本サイトは各スクールの運営会社とは関係のない独立した情報サイトです。</div>
+</div></footer>
+
+<script>
+var PLANS = [{n:"Kimini英会話",k:"オンライン",m:6380,i:0,z:0,note:""},{n:"DMM英会話",k:"オンライン",m:6980,i:0,z:0,note:""},{n:"ネイティブキャンプ",k:"オンライン",m:7480,i:0,z:null,note:"回数無制限のため、受講回数が多いほど1回単価は下がります。"},{n:"レアジョブ英会話",k:"オンライン",m:7980,i:0,z:null,note:""},{n:"NOVA",k:"通学・グループ（月4回）",m:12100,i:0,z:null,note:"別途月会費が必要です（金額は収録データに含まれないため総費用に含めません）。"},{n:"英会話イーオン（AEON）",k:"通学・グループ（月4回）",m:13200,i:11000,z:null,note:"別途システム管理費1,650円（税込）／月がかかります（総費用の計算式には含めていません）。"},{n:"シェーン英会話",k:"通学・グループ（月4回）",m:15950,i:22000,z:null,note:"別途スクール管理費1,980円（税込）／月がかかります（総費用の計算式には含めていません）。"},{n:"ECC外語学院",k:"通学・グループ（月4回）",m:20366,i:22000,z:null,note:""}];
+function fmt(n){return n.toLocaleString('ja-JP');}
+document.getElementById('calc').addEventListener('click',function(){
+  var p=PLANS[Number(document.getElementById('plan').value)];
+  var f=Number(document.getElementById('freq').value);
+  var box=document.getElementById('result');
+  if(!f||f<1){box.textContent='受講回数は1回以上で入力してください。';return;}
+  var unit=Math.round(p.m/f);
+  var firstYear=p.m*12+p.i+(p.z||0);
+  var html='<div style="font-weight:700">'+p.n+'（'+p.k+'）の実質レッスン単価</div>'
+    +'<div class="big">'+fmt(unit)+'<span class="u">円／回</span></div>'
+    +'<div>計算式：月額 '+fmt(p.m)+'円 ÷ '+f+'回（実際に受講する回数）</div>'
+    +'<div>月額 '+fmt(p.m)+'円（税込・公式公表値）／ 入会金 '+fmt(p.i)+'円 ／ 初年度総費用の目安 '+fmt(firstYear)+'円（月額×12＋入会金＋公表教材費）</div>';
+  if(p.note)html+='<div style="margin-top:8px">'+p.note+'</div>';
+  box.innerHTML=html;
+});
+function sortRows(asc){
+  var body=document.getElementById('costBody');
+  var rows=Array.prototype.slice.call(body.querySelectorAll('tr'));
+  rows.sort(function(a,b){return asc? a.dataset.total-b.dataset.total : b.dataset.total-a.dataset.total;});
+  rows.forEach(function(r){body.appendChild(r);});
+}
+document.getElementById('sortAsc').addEventListener('click',function(){sortRows(true);});
+document.getElementById('sortDesc').addEventListener('click',function(){sortRows(false);});
+</script>
+
+</body>
+</html>
