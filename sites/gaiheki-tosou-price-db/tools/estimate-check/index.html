@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMETRK8BX6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BMETRK8BX6');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>見積書チェック機能｜外壁塗装の見積もりを収録価格と比較 | 外壁塗装相場DB</title>
+<meta name="description" content="外壁塗装の見積書を入力すると、51件の収録価格（5カテゴリ・10出典）と照合し、同条件の価格帯と比較します。坪単価の計算と中央値との差額表示、FAQ7問・チェックリスト7項目付き。">
+<meta name="google-site-verification" content="_Cl3dykdJT_y5_Ea0K1ZLRhkz50O_8cl7t365VP74uA">
+<link rel="canonical" href="https://gaiheki-tosou-price-db.vercel.app/tools/estimate-check/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="外壁塗装費用相場データベース">
+<meta property="og:title" content="見積書チェック機能｜外壁塗装の見積もりを収録価格と比較 | 外壁塗装相場DB">
+<meta property="og:description" content="外壁塗装の見積書を入力すると、51件の収録価格（5カテゴリ・10出典）と照合し、同条件の価格帯と比較します。坪単価の計算と中央値との差額表示、FAQ7問・チェックリスト7項目付き。">
+<meta property="og:url" content="https://gaiheki-tosou-price-db.vercel.app/tools/estimate-check/"><meta property="og:image" content="https://gaiheki-tosou-price-db.vercel.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://gaiheki-tosou-price-db.vercel.app/og.jpg">
+<meta name="twitter:title" content="見積書チェック機能｜外壁塗装の見積もりを収録価格と比較 | 外壁塗装相場DB">
+<meta name="twitter:description" content="外壁塗装の見積書を入力すると、51件の収録価格（5カテゴリ・10出典）と照合し、同条件の価格帯と比較します。坪単価の計算と中央値との差額表示、FAQ7問・チェックリスト7項目付き。">
+<style>
+:root{
+  --ink:#241a10; --muted:#5f5142; --faint:#97836c;
+  --line:#eadfd0; --hair:#f4ece1;
+  --accent:#ea580c; --accent-dark:#9a3412; --accent-pale:#fdf1e4;
+  --grad:linear-gradient(90deg,#c2410c,#ea580c 52%,#f59e0b);
+  --shadow:0 8px 28px rgba(94,52,10,.07);
+  --shadow-hover:0 14px 34px rgba(94,52,10,.13);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Kaku Gothic ProN",Arial,sans-serif;
+  color:var(--ink);font-size:16px;line-height:1.9;background:#fff;-webkit-text-size-adjust:100%}
+a{color:var(--accent-dark)}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);border-bottom:1px solid var(--hair);backdrop-filter:blur(8px)}
+header.site .wrap{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none;line-height:1.4;letter-spacing:-0.02em}
+.logo small{display:block;font-size:.66rem;letter-spacing:.16em;font-weight:700;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.main a{color:var(--ink);text-decoration:none;font-size:.92rem;padding:8px 12px;border-radius:999px;transition:background .2s}
+nav.main a:hover{background:#fdf1e4}
+.hero{background:linear-gradient(160deg,#160f08 0%,#261607 55%,#33200c 100%);padding:72px 0 88px;color:#fff}
+.eyebrow{display:block;background:none;color:#f59e0b;font-size:13px;font-weight:800;
+  letter-spacing:.16em;text-transform:uppercase;padding:0;border-radius:0;margin:0 0 16px}
+.eyebrow::after{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--grad);margin-top:10px}
+section .eyebrow{color:var(--accent)}
+.hero h1{font-size:clamp(32px,4vw,50px);line-height:1.35;margin:0 0 20px;font-weight:800;letter-spacing:-0.03em;text-wrap:balance}
+.hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:1.06rem;max-width:720px;margin:0 0 30px;color:#ecdfd0}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 36px}
+.hero-stats{display:flex;gap:40px;flex-wrap:wrap}
+.hero-stats .stat b{display:block;font-size:clamp(30px,3.4vw,46px);line-height:1.2;font-weight:800;letter-spacing:-0.03em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-stats .stat span{font-size:.82rem;color:#cbb69c}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+.hero-card{background:#fff;border-radius:20px;padding:14px;box-shadow:0 22px 50px rgba(0,0,0,.38);color:var(--ink)}
+.hero-card img{display:block;width:100%;height:300px;object-fit:cover;object-position:center;border-radius:14px}
+.hero-card .hc-body{padding:16px 10px 8px}
+.hero-card .hc-label{font-size:.8rem;color:var(--muted);margin:0}
+.hero-card .hc-num{font-size:clamp(36px,3.6vw,52px);font-weight:800;letter-spacing:-0.03em;line-height:1.25;margin:2px 0 6px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-card .hc-note{font-size:.82rem;color:var(--faint);margin:0}
+.btn{display:inline-block;background:var(--grad);color:#fff;border-radius:999px;padding:14px 28px;
+  font-size:14px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(234,88,12,.32)}
+.btn-ghost{display:inline-block;background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;
+  padding:14px 28px;font-size:14px;font-weight:700;text-decoration:none}
+.btn-ghost.dark{border-color:#ddcbb2;color:var(--ink)}
+section{padding:80px 0}
+section.alt{background:#faf5ee}
+.sec-head{margin-bottom:30px}
+.sec-head h2{font-size:clamp(24px,3vw,32px);margin:0;line-height:1.45;font-weight:800;letter-spacing:-0.03em}
+.sec-head p{color:var(--muted);margin:12px 0 0;max-width:760px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.trust .tcard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:26px;transition:transform .2s,box-shadow .2s}
+.trust .tcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.trust .tcard b{display:block;font-size:1.02rem;margin-bottom:8px;font-weight:800;letter-spacing:-0.02em}
+.trust .tcard p{margin:0;color:var(--muted);font-size:.93rem}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.cards.three{grid-template-columns:repeat(3,1fr)}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:26px 28px;transition:transform .2s,box-shadow .2s}
+.mcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.mcard .en{display:block;background:none;color:var(--accent);letter-spacing:.16em;
+  font-size:11.5px;font-weight:800;padding:0;border-radius:0;margin:0;text-transform:uppercase}
+.mcard .en::after{content:"";display:block;width:32px;height:3px;border-radius:2px;background:var(--grad);margin-top:8px}
+.mcard h3{margin:12px 0 10px;font-size:1.15rem;font-weight:800;letter-spacing:-0.02em}
+.mcard h3 a{color:var(--ink);text-decoration:none}
+.mcard h3 a:hover{color:var(--accent-dark)}
+.mcard .median{font-size:clamp(28px,3vw,40px);font-weight:800;letter-spacing:-0.03em;line-height:1.3;margin:0;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mcard .median small{font-size:.85rem;color:var(--muted);font-weight:600;letter-spacing:0;-webkit-text-fill-color:var(--muted)}
+.mcard .range{color:var(--muted);font-size:.9rem;margin:6px 0 0}
+.mcard p.desc{color:var(--muted);font-size:.9rem;margin:8px 0 0}
+.bar{position:relative;height:8px;background:#f3e3cb;border-radius:99px;margin:18px 0 8px}
+.bar .fill{position:absolute;top:0;bottom:0;left:0;width:100%;background:var(--grad);border-radius:99px;opacity:.75}
+.bar .tick{position:absolute;top:50%;transform:translate(-50%,-50%);width:15px;height:15px;border-radius:50%;
+  background:var(--grad);border:3px solid #fff;box-shadow:0 1px 5px rgba(94,52,10,.25)}
+.bar-labels{display:flex;justify-content:space-between;font-size:.78rem;color:var(--faint)}
+table.compare{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);
+  border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+table.compare th,table.compare td{padding:14px 16px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+table.compare th{background:#fbf0e0;font-size:.88rem;font-weight:700}
+table.compare tbody tr:nth-child(even){background:#fdfaf6}
+table.compare td.price{font-weight:800;color:var(--accent-dark);white-space:nowrap;font-variant-numeric:tabular-nums;font-size:1.05rem}
+table.compare td.price .unit{display:block;font-weight:600;color:var(--muted);font-size:.78rem}
+table.compare td .sub{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
+table.compare tr:last-child td{border-bottom:none}
+.adslot{border:1px dashed #e0cba6;border-radius:16px;color:#b39a72;text-align:center;
+  padding:18px;margin:32px 0;font-size:.82rem;letter-spacing:.08em;background:#fff}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:24px 26px;margin-bottom:14px}
+.faq-item h3{margin:0 0 6px;font-size:1.02rem;font-weight:800;letter-spacing:-0.02em}
+.faq-item p{margin:0;color:var(--muted)}
+.checklist{list-style:none;margin:0;padding:0;counter-reset:ck}
+.checklist li{counter-increment:ck;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:20px 24px 20px 64px;margin-bottom:12px;position:relative}
+.checklist li::before{content:counter(ck);position:absolute;left:22px;top:20px;width:28px;height:28px;border-radius:50%;background:var(--grad);color:#fff;font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center}
+.checklist li b{display:block;margin-bottom:2px}
+.checklist li p{margin:0;color:var(--muted)}
+.crumb{font-size:.85rem;color:var(--faint);padding:22px 0 0}
+.crumb a{color:var(--faint)}
+.page-hero{padding:56px 0 0}
+.page-hero h1{font-size:clamp(28px,3.4vw,40px);margin:0;line-height:1.4;font-weight:800;letter-spacing:-0.03em}
+.page-hero p{color:var(--muted);max-width:780px}
+.page-stats{display:flex;gap:36px;flex-wrap:wrap;margin:26px 0 8px}
+.page-stats .stat b{display:block;font-size:clamp(26px,3vw,38px);line-height:1.25;font-weight:800;letter-spacing:-0.03em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.page-stats .stat span{font-size:.8rem;color:var(--faint)}
+.srcbox{background:#faf5ee;border:1px solid var(--line);border-radius:16px;padding:22px 26px;font-size:.92rem}
+.srcbox b{color:var(--ink)}
+.note-list{color:var(--muted);font-size:.93rem}
+.closing{background:linear-gradient(160deg,#160f08,#261607 60%,#33200c);color:#fff;padding:80px 0;text-align:center}
+.closing h2{font-size:clamp(24px,3vw,34px);margin:0 0 14px;font-weight:800;letter-spacing:-0.03em}
+.closing h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.closing p{color:#e2d2ba;max-width:680px;margin:0 auto 28px}
+footer.site{background:#120b06;color:#cdbca4;padding:48px 0 38px}
+footer.site .fname{font-weight:800;color:#fff;font-size:1.05rem;letter-spacing:-0.02em}
+footer.site p{font-size:.88rem;margin:8px 0}
+footer.site a{color:#f59e0b}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0}
+.foot-links a{text-decoration:none;font-size:.9rem}
+@media (max-width:720px){
+  .hero{padding:48px 0 60px}
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .hero-card img{height:230px}
+  section{padding:54px 0}
+  .page-hero{padding:44px 0 0}
+  .hero-stats,.page-stats{gap:24px}
+  .trust,.cards,.cards.three{grid-template-columns:1fr}
+  table.compare{border:none;background:transparent;box-shadow:none;overflow:visible}
+  table.compare,table.compare tbody,table.compare tr,table.compare td{display:block;width:100%}
+  table.compare thead{display:none}
+  table.compare tr{background:#fff;border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);padding:14px 8px;margin-bottom:14px}
+  table.compare td{border-bottom:none;padding:5px 12px}
+  table.compare td::before{content:attr(data-label);display:block;font-size:.75rem;color:var(--faint);font-weight:700}
+  table.compare td.price{font-size:1.15rem}
+  nav.main a{padding:10px}
+}
+</style>
+<style>
+.tool-form{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 28px}
+.tool-form label{display:block;font-size:.82rem;font-weight:800;color:var(--ink);margin-bottom:8px;letter-spacing:.04em}
+.tool-form input[type=number],.tool-form select{min-height:52px;padding:12px 16px;border:1.5px solid #d7cec2;border-radius:12px;font-size:15px;background:#fff;color:var(--ink);width:100%}
+.tool-form .fld{flex:1 1 200px}
+.tool-form .fld-wide{flex:2 1 320px}
+.tool-form fieldset{border:1.5px solid #d7cec2;border-radius:12px;padding:12px 16px;flex:1 1 320px;margin:0}
+.tool-form legend{font-size:.82rem;font-weight:800;color:var(--ink);padding:0 6px}
+.tool-form fieldset label{display:inline-block;font-weight:400;margin:4px 14px 4px 0;font-size:.95rem}
+.tool-form fieldset input{margin-right:6px}
+.formula{background:var(--hair);border:1px solid var(--line);border-radius:14px;padding:18px 22px;font-size:.95rem;margin:22px 0 0}
+.formula b{color:var(--ink)}
+.warn{background:#fdf1e4;border:1px solid #f59e0b;border-radius:14px;padding:16px 20px;font-size:.95rem;margin:18px 0 0}
+.warn b{color:var(--accent-dark)}
+.result-num{font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-0.02em;line-height:1.2;color:var(--accent-dark)}
+.stat-row{display:flex;gap:44px;flex-wrap:wrap;margin-top:30px}
+.stat-row .stat .v{font-size:clamp(30px,3vw,42px);font-weight:800;letter-spacing:-0.02em;line-height:1.15;color:var(--accent-dark)}
+.stat-row .stat span{display:block;font-size:.8rem;color:var(--faint);margin-top:2px}
+.note{font-size:.88rem;color:var(--faint)}
+.check{font-size:.95rem}
+.check li{margin-bottom:10px}
+@media (max-width:720px){.tool-form{padding:20px}.btn{width:100%}.stat-row{gap:26px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "外壁塗装費用相場データベース", "url": "https://gaiheki-tosou-price-db.vercel.app/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://gaiheki-tosou-price-db.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "見積書チェック機能", "item": "https://gaiheki-tosou-price-db.vercel.app/tools/estimate-check/"}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><small>EXTERIOR PAINTING PRICE DB</small>外壁塗装相場DB</a>
+<nav class="main">
+<a href="/category/silicon/">シリコン塗料プラン</a><a href="/category/radical/">ラジカル制御型プラン</a><a href="/category/fluorine/">フッ素塗料プラン</a><a href="/category/inorganic/">無機塗料プラン</a>
+<a href="/sources/">出典</a>
+<a href="/faq/">FAQ</a><a href="/tools/estimate-check/">見積書チェック</a>
+<a href="/about/">このサイトについて</a>
+</nav>
+</div></header>
+<div class="wrap"><p class="crumb"><a href="/">トップ</a> ＞ 見積書チェック機能</p></div>
+<main>
+
+<div class="page-hero"><div class="wrap">
+<p class="eyebrow">ESTIMATE CHECK</p>
+<h1>見積書チェック機能</h1>
+<p>「その外壁塗装の見積もり、高すぎない？」——見積書の金額・坪数・塗料・工事範囲を入力すると、当サイトに収録した51件の実績データ（5カテゴリ・10出典）と照合し、同条件の価格帯と比較します。</p>
+<div class="stat-row">
+<div class="stat"><p class="v">51件</p><span>収録した公表データ（プラン・単価・実績相場）</span></div>
+<div class="stat"><p class="v">5カテゴリ</p><span>塗料グレード別プランと㎡単価</span></div>
+<div class="stat"><p class="v">10件</p><span>出典（公式サイト・公式の公表資料）</span></div>
+</div>
+</div></div>
+
+<section><div class="wrap">
+<div class="sec-head left"><p class="eyebrow">INPUT</p><h2>見積書情報を入力</h2><p>見積書に記載された金額と延床面積の坪数、塗料の種類、工事の範囲を入力してください。入力後「チェック」を押すと、収録価格との比較結果が表示されます。</p></div>
+<div class="tool-form">
+<div class="fld"><label for="amount">見積金額（円）</label><input type="number" id="amount" min="100000" max="5000000" step="1000" placeholder="例：638000" inputmode="numeric"></div>
+<div class="fld"><label for="tsubo">延床面積（坪数）</label><input type="number" id="tsubo" min="5" max="100" step="0.5" placeholder="例：30" inputmode="decimal"></div>
+<div class="fld"><label for="paint">塗料種類</label><select id="paint"><option value="">選択してください</option><option value="silicon">シリコン</option><option value="radical">ラジカル制御型</option><option value="fluorine">フッ素</option><option value="inorganic">無機</option><option value="unknown">分からない</option></select></div>
+<fieldset><legend>工事範囲</legend>
+<label><input type="radio" name="scope" value="wall">外壁のみ</label>
+<label><input type="radio" name="scope" value="roof">屋根塗装込み</label>
+<label><input type="radio" name="scope" value="scaffold">足場込み</label>
+<label><input type="radio" name="scope" value="both">外壁＋屋根＋足場</label>
+</fieldset>
+<div><button class="btn" type="button" id="calc-btn">チェックする</button></div>
+</div>
+<p class="formula"><b>計算式：坪単価 ＝ 見積金額 ÷ 延床面積（坪数）</b><br>比較は、延床面積の坪数区間と塗料の区分を照合キーとして行います（照合キーの定義は下の表をご覧ください）。「坪数」は見積書に記載の延床面積の坪数です。塗布面積（㎡）や敷地面積ではありません。延床面積から塗装面積への目安は照合表に示しています。</p>
+<div id="warn-wrap"></div>
+<div id="result-wrap" style="margin-top:26px">
+<p class="note">まだ比較結果はありません。上のフォームに入力して「チェックする」を押してください。参考までに、下の収録価格表（グレード別・延床30坪想定／坪数別実績ベース）をご覧いただけます。</p>
+</div>
+<noscript><p>このツールはJavaScriptで動作します。JavaScriptが無効な場合は、下の収録価格表（グレード別・延床30坪想定／坪数別実績ベース）と<a href="/faq/">FAQ・チェックリスト</a>をご覧ください。</p></noscript>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head left"><p class="eyebrow">MATCHING KEY</p><h2>同条件の判定基準（照合キー）</h2><p>入力された延床面積の坪数と塗料の区分から、比べる収録価格を次の基準で決めます。グレード別プラン料金は延床30坪を想定した公表価格のため、26〜32坪の区間でのみ直接比較できます。それ以外の坪数では、施工実績ベースの坪数別相場と比べます。</p></div>
+<table class="compare"><thead><tr><th>延床面積（坪数）</th><th>参照する実績行</th><th>塗装面積の目安</th><th>実績ベースの費用相場</th></tr></thead><tbody>
+<tr><td data-label="延床面積（坪数）">15坪以下</td><td data-label="参照する実績行">10坪行</td><td data-label="塗装面積の目安">40㎡</td><td class="fee" data-label="実績ベースの費用相場">700,000円〜800,000円</td></tr>
+<tr><td data-label="延床面積（坪数）">16〜25坪</td><td data-label="参照する実績行">20坪行</td><td data-label="塗装面積の目安">79㎡</td><td class="fee" data-label="実績ベースの費用相場">800,000円〜1,000,000円</td></tr>
+<tr><td data-label="延床面積（坪数）">26〜32坪</td><td data-label="参照する実績行">30坪行</td><td data-label="塗装面積の目安">119㎡</td><td class="fee" data-label="実績ベースの費用相場">900,000円〜1,100,000円</td></tr>
+<tr><td data-label="延床面積（坪数）">33〜37坪</td><td data-label="参照する実績行">35坪行</td><td data-label="塗装面積の目安">139㎡</td><td class="fee" data-label="実績ベースの費用相場">950,000円〜1,150,000円</td></tr>
+<tr><td data-label="延床面積（坪数）">38〜45坪</td><td data-label="参照する実績行">40坪行</td><td data-label="塗装面積の目安">158㎡</td><td class="fee" data-label="実績ベースの費用相場">1,000,000円〜1,200,000円</td></tr>
+<tr><td data-label="延床面積（坪数）">46〜55坪</td><td data-label="参照する実績行">50坪行</td><td data-label="塗装面積の目安">198㎡</td><td class="fee" data-label="実績ベースの費用相場">1,050,000円〜1,250,000円</td></tr>
+<tr><td data-label="延床面積（坪数）">56坪以上</td><td data-label="参照する実績行">60坪行</td><td data-label="塗装面積の目安">238㎡</td><td class="fee" data-label="実績ベースの費用相場">1,200,000円〜1,400,000円</td></tr>
+</tbody></table>
+<p class="note" style="margin-top:14px">出典：ヌリカエ公式コラム（2023年11月〜2024年11月に同サービスで施工した3,111件から算出して公表、確認日：2026-11-20）。塗料グレードを問わない実績の幅のため、公式プラン料金（下限表示）とは前提が異なります。塗料の種類で「分からない」を選んだ場合は、グレード別プラン料金の4区分すべてを表示します。</p>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head left"><p class="eyebrow">RECORDED PRICES</p><h2>同条件の収録価格</h2><p>グレード別プラン料金は、収録した3社の公式プラン価格（延床30坪想定）の中央値です。「〜」は下限の目安で、総額ではありません。下限だけが示されたプラン料金は、その下限の金額として計算しています。</p></div>
+<table class="compare"><thead><tr><th>区分</th><th>中央値</th><th>収録レンジ</th><th>件数</th><th>出典</th></tr></thead><tbody>
+<tr><td data-label="区分"><a href="/category/silicon/">シリコン塗料プラン（延床30坪）</a></td><td data-label="中央値" class="price">638,000円</td><td data-label="収録レンジ">548,000円〜700,000円</td><td data-label="件数">3件</td><td data-label="出典">なかじま塗装、アップリメイク、Rカラーペイント 公式サイト</td></tr>
+<tr><td data-label="区分"><a href="/category/radical/">ラジカル制御型プラン（延床30坪）</a></td><td data-label="中央値" class="price">603,000円</td><td data-label="収録レンジ">603,000円〜603,000円</td><td data-label="件数">1件</td><td data-label="出典">Rカラーペイント 公式サイト</td></tr>
+<tr><td data-label="区分"><a href="/category/fluorine/">フッ素塗料プラン（延床30坪）</a></td><td data-label="中央値" class="price">748,000円</td><td data-label="収録レンジ">658,000円〜800,000円</td><td data-label="件数">3件</td><td data-label="出典">なかじま塗装、アップリメイク、Rカラーペイント 公式サイト</td></tr>
+<tr><td data-label="区分"><a href="/category/inorganic/">無機塗料プラン（延床30坪）</a></td><td data-label="中央値" class="price">780,000円</td><td data-label="収録レンジ">713,000円〜900,000円</td><td data-label="件数">4件</td><td data-label="出典">なかじま塗装、アップリメイク、Rカラーペイント 公式サイト</td></tr>
+</tbody></table>
+<p class="note" style="margin-top:14px">「638,000円〜」の意味：延床30坪・シリコン塗料プランの公表価格3件（548,000円・638,000円・700,000円）の中央値で、「〜」は下限の目安です。出典はなかじま塗装（株式会社ナカジマ）・アップリメイク・株式会社Rカラーペイントの公式サイト（確認日：2026-11-20）。</p>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head left"><p class="eyebrow">VERIFY</p><h2>検算例（計算の確かめ方）</h2><p>計算式と照合ロジックが正しいことは、次の例で確かめられます。</p></div>
+<ul class="check">
+<li><b>正常（30坪・シリコン・外壁のみ・638,000円）：</b>坪単価 ＝ 638,000円 ÷ 30坪 ＝ <b>21,267円/坪</b>。グレード別プラン料金の中央値638,000円との差額は <b>0円</b>。</li>
+<li><b>正常（30坪・シリコン・外壁のみ・700,000円）：</b>坪単価 ＝ 700,000円 ÷ 30坪 ＝ <b>23,333円/坪</b>。中央値638,000円との差額は <b>＋62,000円</b>（収録レンジ548,000円〜700,000円の上限と一致）。</li>
+<li><b>正常（20坪・シリコン・外壁のみ・900,000円）：</b>坪単価 ＝ 900,000円 ÷ 20坪 ＝ <b>45,000円/坪</b>。20坪行の実績レンジ800,000円〜1,000,000円の中央900,000円との差額は <b>0円</b>（グレード別プラン料金は30坪想定のため、この坪数では直接比較しません）。</li>
+<li><b>未入力（見積金額が空欄）：</b>「見積金額を入力してください」と表示し、比較しません。</li>
+<li><b>範囲外（延床面積 3坪）：</b>「延床面積は5〜100坪の範囲で入力してください」と表示し、比較しません。</li>
+</ul>
+<p class="note">差額は収録中央値との差を示すもので、適正・不適正の判断ではありません。見積書の条件（付帯部・シーリング・下地処理の有無など）によって総額は変わります。</p>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head left"><p class="eyebrow">PATTERNS</p><h2>工事範囲による違い</h2><p>工事の範囲が違うと、比べる相手が変わります。見積書の「含まれている工事」を確かめてから比べてください。</p></div>
+<table class="compare"><thead><tr><th>パターン</th><th>見出し</th><th>条件の違い</th><th>注意点</th></tr></thead><tbody>
+<tr><td data-label="パターン">外壁のみ（標準条件）</td><td data-label="見出し">見積書チェック機能</td><td data-label="条件の違い">外壁塗装のみ。足場・洗浄込みのプラン料金と比較します。</td><td data-label="注意点">プラン料金は下限の目安です。付帯部・シーリングが別料金の場合があるため、見積書で内訳を確認してください。</td></tr>
+<tr><td data-label="パターン">屋根塗装込み</td><td data-label="見出し">見積書チェック機能（屋根塗装込み）</td><td data-label="条件の違い">屋根塗装分が加わるため、グレード別プラン料金（外壁のみ想定）とは直接比較できません。実績ベースの坪数別相場で比べます。</td><td data-label="注意点">屋根塗装の単価は収録データにありません（公表なし）。屋根の面積・塗料を別途確認してください。</td></tr>
+<tr><td data-label="パターン">足場込み</td><td data-label="見出し">見積書チェック機能（足場込み）</td><td data-label="条件の違い">足場代の目安700円〜900円/㎡（出典：外壁塗装ナビ・ヌリカエ）が総額に含まれます。</td><td data-label="注意点">足場代は別料金の会社もあります。見積書で「足場代込み／別」を確認してください。</td></tr>
+</tbody></table>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head left"><p class="eyebrow">REFERENCE</p><h2>参考情報</h2><p>見積書を読むときの確認ポイントは、こちらのページにまとめています。</p></div>
+<div class="cards"><div class="mcard"><p class="en">FAQ</p><h3><a href="/faq/">よくある質問（7問）</a></h3><p class="desc">相場より安い見積もりの危険性、坪数だけで金額が分かるか、塗料グレードの選び方など、見積もりの不安を解消する7問です。</p></div><div class="mcard"><p class="en">CHECKLIST</p><h3><a href="/faq/">業者選定チェックリスト（7項目）</a></h3><p class="desc">面積の根拠、塗料の特定、付帯工事、工程の明示、保証とアフター、値引きの妥当性、信頼の証跡——見積もりを受け取る前に確かめる7項目です。</p></div><div class="mcard"><p class="en">COMPANY EXAMPLES</p><h3><a href="/">施工会社別の参考価格例（5件）</a></h3><p class="desc">トップページの参考価格例5件（25坪〜28坪・外壁140㎡など、条件の異なる5件）は、同条件の見積比較ではありません。条件とあわせてご覧ください。</p></div></div>
+</div></section>
+
+<div class="closing"><div class="wrap">
+<h2>見積もりの目安がついたら、<span class="grad">見積依頼へ進む。</span></h2>
+<p>収録価格との比較ができたら、見積もりポータルで複数社の見積もりを比べてください。外壁塗装パートナーズ・リショップナビは優先調査対象で、リンク先は未確認のため掲載していません。</p>
+<div class="adslot"><span style="display:inline-block;border:1px solid #8a846e;border-radius:4px;padding:0 6px;margin-right:8px;font-size:11px;">PR</span>外壁塗装の見積もりなら <a href="https://px.a8.net/svt/ejp?a8mat=4BGV64+REVSA+410U+5YJRM" rel="sponsored noopener" target="_blank" style="color:#5a5340;font-weight:700;text-decoration:underline;">ヌリカエの公式サイトを見る</a><p style="margin:8px 0 0;font-size:11px;color:#8a846e;">※本ページはプロモーションを含みます</p></div>
+<p style="margin-top:22px"><a class="btn" href="/faq/">FAQ・チェックリストを見る</a></p>
+</div></div>
+
+<section><div class="wrap">
+<div class="srcbox"><b>出典と注意</b><br>
+収録価格は、塗装会社・リフォーム会社の公式サイトや公式の公表資料で確認した価格の目安です（確認日：2026-11-20、施工会社別参考価格例は2026-11-26）。グレード別プラン料金は延床30坪を想定した3社の公式プラン価格の中央値で、「〜」は下限の目安です。坪数別相場はヌリカエが2023年11月〜2024年11月に施工した3,111件から算出して公表した実績ベースの幅です。両者は前提が異なるため、直接の優劣比較には使えません。<br>
+差額の表示は収録中央値との差を示すもので、適正・不適正の断定ではありません。屋根塗装の単価は収録データにありません（公表なし）。アクリル・ウレタンの総額プランなど、公式プランに公表がない項目は推測で補わず「公表なし」と表示しています。実際の料金は、現地調査のうえの見積もりで確認してください。<br>
+出典の詳細は<a href="/about/">集計方法・出典</a>、FAQ・チェックリストは<a href="/faq/">FAQ</a>のページをご覧ください。</div>
+</div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+<p class="fname">外壁塗装費用相場データベース</p>
+<p>運営：外壁塗装費用相場データベース運営事務局</p>
+<p>掲載している料金は、塗装会社・リフォーム会社の公式サイトや公式の公表資料で確認した価格の目安です（確認日：2026-11-20、施工会社別参考価格例は2026-11-26）。プラン料金の多くは「〜」の下限表示で、含まれる工事は会社ごとに異なります。実際の料金は、現地調査のうえの見積もりで確認してください。</p>
+<div class="foot-links">
+<a href="/">トップ</a><a href="/sources/">出典一覧</a><a href="/faq/">FAQ</a><a href="/tools/estimate-check/">見積書チェック</a><a href="/about/">このサイトについて（出典・算出方法）</a>
+</div>
+<p>© 外壁塗装費用相場データベース運営事務局</p>
+</div></footer>
+<script>
+var EC = (function(){
+var GRADES = {
+  silicon: {label: "シリコン塗料プラン", median: 638000, low: 548000, high: 700000, n: 3},
+  radical: {label: "ラジカル制御型プラン", median: 603000, low: 603000, high: 603000, n: 1},
+  fluorine: {label: "フッ素塗料プラン", median: 748000, low: 658000, high: 800000, n: 3},
+  inorganic: {label: "無機塗料プラン", median: 780000, low: 713000, high: 900000, n: 4}
+};
+var SIZE_ROWS = [
+  {max: 15, tsubo: 10, area: 40, low: 700000, high: 800000},
+  {max: 25, tsubo: 20, area: 79, low: 800000, high: 1000000},
+  {max: 32, tsubo: 30, area: 119, low: 900000, high: 1100000},
+  {max: 37, tsubo: 35, area: 139, low: 950000, high: 1150000},
+  {max: 45, tsubo: 40, area: 158, low: 1000000, high: 1200000},
+  {max: 55, tsubo: 50, area: 198, low: 1050000, high: 1250000},
+  {max: Infinity, tsubo: 60, area: 238, low: 1200000, high: 1400000}
+];
+function yen(n){ return n.toLocaleString("en-US") + "円"; }
+function signed(n){ return (n > 0 ? "＋" : n < 0 ? "−" : "±") + yen(Math.abs(n)).replace("円", "") + "円"; }
+function findSizeRow(tsubo){
+  for (var i = 0; i < SIZE_ROWS.length; i++){ if (tsubo <= SIZE_ROWS[i].max) return SIZE_ROWS[i]; }
+  return SIZE_ROWS[SIZE_ROWS.length - 1];
+}
+function compute(amount, tsubo, paint, scope){
+  var warns = [];
+  if (amount === null || amount === undefined || amount === "") warns.push("見積金額を入力してください。");
+  else if (isNaN(amount) || amount < 100000 || amount > 5000000) warns.push("見積金額は100,000円〜5,000,000円の範囲で入力してください。");
+  if (tsubo === null || tsubo === undefined || tsubo === "") warns.push("延床面積（坪数）を入力してください。");
+  else if (isNaN(tsubo) || tsubo < 5 || tsubo > 100) warns.push("延床面積は5〜100坪の範囲で入力してください。");
+  if (!paint) warns.push("塗料種類を選択してください（分からない場合は「分からない」を選んでください）。");
+  if (!scope) warns.push("工事範囲を選択してください。");
+  if (warns.length) return {ok: false, warns: warns};
+  var row = findSizeRow(tsubo);
+  var sizeMid = Math.round((row.low + row.high) / 2);
+  var res = {
+    ok: true, warns: [],
+    unitPrice: Math.round(amount / tsubo),
+    sizeRow: row, sizeMid: sizeMid, sizeDiff: amount - sizeMid,
+    gradeDirect: (tsubo >= 26 && tsubo <= 32),
+    grade: (paint && paint !== "unknown") ? GRADES[paint] : null,
+    scope: scope
+  };
+  if (res.grade) res.gradeDiff = amount - res.grade.median;
+  return res;
+}
+return {GRADES: GRADES, SIZE_ROWS: SIZE_ROWS, findSizeRow: findSizeRow, compute: compute, yen: yen, signed: signed};
+})();
+function calc(){
+  var amountEl = document.getElementById("amount");
+  var tsuboEl = document.getElementById("tsubo");
+  var paintEl = document.getElementById("paint");
+  var scopeEl = document.querySelector('input[name="scope"]:checked');
+  var amount = amountEl.value === "" ? "" : parseFloat(amountEl.value);
+  var tsubo = tsuboEl.value === "" ? "" : parseFloat(tsuboEl.value);
+  var r = EC.compute(amount, tsubo, paintEl.value, scopeEl ? scopeEl.value : "");
+  var warnHtml = "";
+  if (r.warns && r.warns.length){
+    warnHtml = '<div class="warn"><b>入力を確認してください</b><ul style="margin:8px 0 0;padding-left:20px">' +
+      r.warns.map(function(w){ return "<li>" + w + "</li>"; }).join("") + "</ul></div>";
+  }
+  document.getElementById("warn-wrap").innerHTML = warnHtml;
+  var wrap = document.getElementById("result-wrap");
+  if (!r.ok){ wrap.innerHTML = '<p class="note">比較結果はありません。上の注意を確認して入力し直してください。</p>'; return; }
+  var html = "";
+  html += '<table class="compare"><thead><tr><th>比較項目</th><th>結果</th><th>根拠・出典</th></tr></thead><tbody>';
+  html += '<tr><td data-label="比較項目">坪単価（見積金額 ÷ 延床面積）</td><td data-label="結果" class="fee">' + EC.yen(r.unitPrice) + '/坪</td><td data-label="根拠・出典">見積金額と延床面積の坪数から計算</td></tr>';
+  html += '<tr><td data-label="比較項目">実績ベースの坪数別相場（' + r.sizeRow.tsubo + '坪行）</td><td data-label="結果" class="fee">' + EC.yen(r.sizeRow.low) + '〜' + EC.yen(r.sizeRow.high) + '</td><td data-label="根拠・出典">ヌリカエ施工3,111件の実績（2023-11〜2024-11、確認日2026-11-20）。塗装面積の目安' + r.sizeRow.area + '㎡</td></tr>';
+  html += '<tr><td data-label="比較項目">実績レンジ中央との差額</td><td data-label="結果" class="fee">' + EC.signed(r.sizeDiff) + '</td><td data-label="根拠・出典">実績レンジ中央 ' + EC.yen(r.sizeMid) + ' との差。適正・不適正の判断ではありません</td></tr>';
+  if (r.grade){
+    if (r.gradeDirect){
+      html += '<tr><td data-label="比較項目">グレード別プラン料金（' + r.grade.label + '・延床30坪想定）</td><td data-label="結果" class="fee">中央値 ' + EC.yen(r.grade.median) + '（' + EC.yen(r.grade.low) + '〜' + EC.yen(r.grade.high) + '・' + r.grade.n + '件）</td><td data-label="根拠・出典">3社の公式プラン価格の中央値（確認日2026-11-20）</td></tr>';
+      html += '<tr><td data-label="比較項目">中央値との差額</td><td data-label="結果" class="fee">' + EC.signed(r.gradeDiff) + '</td><td data-label="根拠・出典">適正・不適正の判断ではありません</td></tr>';
+    } else {
+      html += '<tr><td data-label="比較項目">グレード別プラン料金（' + r.grade.label + '）</td><td data-label="結果">直接比較できません</td><td data-label="根拠・出典">グレード別プラン料金は延床30坪想定のため、26〜32坪の区間でのみ直接比較できます</td></tr>';
+    }
+  } else {
+    html += '<tr><td data-label="比較項目">グレード別プラン料金（4区分）</td><td data-label="結果" class="fee">シリコン 638,000円／ラジカル 603,000円／フッ素 748,000円／無機 780,000円</td><td data-label="根拠・出典">延床30坪想定の中央値（各区分の詳細は下の収録価格表をご覧ください）</td></tr>';
+  }
+  html += '</tbody></table>';
+  if (r.scope === "roof" || r.scope === "both"){
+    html += '<p class="note" style="margin-top:14px">屋根塗装込みのため、グレード別プラン料金（外壁のみ想定）とは直接比較していません。実績ベースの坪数別相場をご覧ください。屋根塗装の単価は収録データにありません（公表なし）。</p>';
+  }
+  if (r.scope === "scaffold" || r.scope === "both"){
+    html += '<p class="note" style="margin-top:14px">足場込みのため、足場代の目安700円〜900円/㎡（出典：外壁塗装ナビ・ヌリカエ）が総額に含まれます。見積書で足場代が「込み」か「別」かを確認してください。</p>';
+  }
+  html += '<p class="note" style="margin-top:14px">差額は収録中央値との差を示すもので、適正・不適正の判断ではありません。付帯部・シーリング・下地処理の有無など、見積書の条件によって総額は変わります。最終的な判断には、現地調査に基づく見積もりと<a href="/faq/">チェックリスト7項目</a>をご利用ください。</p>';
+  wrap.innerHTML = html;
+}
+document.getElementById("calc-btn").addEventListener("click", calc);
+</script>
+</body>
+</html>
