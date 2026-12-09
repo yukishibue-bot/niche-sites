@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMETRK8BX6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BMETRK8BX6');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>見積もりkW単価チェックと投資回収の概算｜太陽光発電費用相場DB</title>
+<meta name="description" content="太陽光発電の見積もり総額・容量を入力すると、経済産業省の公表平均（新築28.9万円/kW・既築30.1万円/kW、税抜）とkW単価で比較できます。発電量からの電気代削減・投資回収期間の概算つき。蓄電池の価格は1kWhあたり17万円〜22万円（工事費込み）です。">
+<meta name="google-site-verification" content="_Cl3dykdJT_y5_Ea0K1ZLRhkz50O_8cl7t365VP74uA">
+<link rel="canonical" href="https://taiyoko-hatsuden-price-db.vercel.app/tools/estimate-check/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="太陽光発電費用相場データベース">
+<meta property="og:title" content="見積もりkW単価チェックと投資回収の概算｜太陽光発電費用相場DB">
+<meta property="og:description" content="太陽光発電の見積もり総額・容量を入力すると、経済産業省の公表平均（新築28.9万円/kW・既築30.1万円/kW、税抜）とkW単価で比較できます。発電量からの電気代削減・投資回収期間の概算つき。蓄電池の価格は1kWhあたり17万円〜22万円（工事費込み）です。">
+<meta property="og:url" content="https://taiyoko-hatsuden-price-db.vercel.app/tools/estimate-check/"><meta property="og:image" content="https://taiyoko-hatsuden-price-db.vercel.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://taiyoko-hatsuden-price-db.vercel.app/og.jpg">
+<meta name="twitter:title" content="見積もりkW単価チェックと投資回収の概算｜太陽光発電費用相場DB">
+<meta name="twitter:description" content="太陽光発電の見積もり総額・容量を入力すると、経済産業省の公表平均（新築28.9万円/kW・既築30.1万円/kW、税抜）とkW単価で比較できます。発電量からの電気代削減・投資回収期間の概算つき。蓄電池の価格は1kWhあたり17万円〜22万円（工事費込み）です。">
+<style>
+:root{
+  --ink:#0b1c2c; --muted:#47617a; --faint:#7d97ac;
+  --line:#dfeaf1; --hair:#edf3f7;
+  --accent:#0ea5e9; --accent-dark:#0369a1; --accent-pale:#e8f4fb;
+  --grad:linear-gradient(90deg,#0284c7,#0ea5e9 52%,#38bdf8);
+  --shadow:0 8px 28px rgba(7,42,66,.07);
+  --shadow-hover:0 14px 34px rgba(7,42,66,.13);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Kaku Gothic ProN",Arial,sans-serif;
+  color:var(--ink);font-size:16px;line-height:1.9;background:#fff;-webkit-text-size-adjust:100%}
+a{color:var(--accent-dark)}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);border-bottom:1px solid var(--hair);backdrop-filter:blur(8px)}
+header.site .wrap{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none;line-height:1.4;letter-spacing:-0.02em}
+.logo small{display:block;font-size:.66rem;letter-spacing:.16em;font-weight:700;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.main a{color:var(--ink);text-decoration:none;font-size:.92rem;padding:8px 12px;border-radius:999px;transition:background .2s}
+nav.main a:hover{background:#e8f4fb}
+.hero{background:linear-gradient(160deg,#040b16 0%,#071a2e 55%,#0a2a47 100%);padding:72px 0 88px;color:#fff}
+.eyebrow{display:block;background:none;color:#38bdf8;font-size:13px;font-weight:800;
+  letter-spacing:.16em;text-transform:uppercase;padding:0;border-radius:0;margin:0 0 16px}
+.eyebrow::after{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--grad);margin-top:10px}
+section .eyebrow{color:var(--accent)}
+.hero h1{font-size:clamp(32px,4vw,50px);line-height:1.35;margin:0 0 20px;font-weight:800;letter-spacing:-0.03em;text-wrap:balance}
+.hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:1.06rem;max-width:720px;margin:0 0 30px;color:#d7e6f0}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 36px}
+.hero-stats{display:flex;gap:40px;flex-wrap:wrap}
+.hero-stats .stat b{display:block;font-size:clamp(30px,3.4vw,46px);line-height:1.2;font-weight:800;letter-spacing:-0.03em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-stats .stat span{font-size:.82rem;color:#a9c3d4}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+.hero-card{background:#fff;border-radius:20px;padding:14px;box-shadow:0 22px 50px rgba(0,0,0,.38);color:var(--ink)}
+.hero-card img{display:block;width:100%;height:300px;object-fit:cover;object-position:center;border-radius:14px}
+.hero-card .hc-body{padding:16px 10px 8px}
+.hero-card .hc-label{font-size:.8rem;color:var(--muted);margin:0}
+.hero-card .hc-num{font-size:clamp(36px,3.6vw,52px);font-weight:800;letter-spacing:-0.03em;line-height:1.25;margin:2px 0 6px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-card .hc-note{font-size:.82rem;color:var(--faint);margin:0}
+.btn{display:inline-block;background:var(--grad);color:#fff;border-radius:999px;padding:14px 28px;
+  font-size:14px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(14,165,233,.32)}
+.btn-ghost{display:inline-block;background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;
+  padding:14px 28px;font-size:14px;font-weight:700;text-decoration:none}
+.btn-ghost.dark{border-color:#b9cfdd;color:var(--ink)}
+section{padding:80px 0}
+section.alt{background:#f2f7fb}
+.sec-head{margin-bottom:30px}
+.sec-head h2{font-size:clamp(24px,3vw,32px);margin:0;line-height:1.45;font-weight:800;letter-spacing:-0.03em}
+.sec-head p{color:var(--muted);margin:12px 0 0;max-width:760px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.trust .tcard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:26px;transition:transform .2s,box-shadow .2s}
+.trust .tcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.trust .tcard b{display:block;font-size:1.02rem;margin-bottom:8px;font-weight:800;letter-spacing:-0.02em}
+.trust .tcard p{margin:0;color:var(--muted);font-size:.93rem}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.cards.three{grid-template-columns:repeat(3,1fr)}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:26px 28px;transition:transform .2s,box-shadow .2s}
+.mcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.mcard .en{display:block;background:none;color:var(--accent);letter-spacing:.16em;
+  font-size:11.5px;font-weight:800;padding:0;border-radius:0;margin:0;text-transform:uppercase}
+.mcard .en::after{content:"";display:block;width:32px;height:3px;border-radius:2px;background:var(--grad);margin-top:8px}
+.mcard h3{margin:12px 0 10px;font-size:1.15rem;font-weight:800;letter-spacing:-0.02em}
+.mcard h3 a{color:var(--ink);text-decoration:none}
+.mcard h3 a:hover{color:var(--accent-dark)}
+.mcard .median{font-size:clamp(28px,3vw,40px);font-weight:800;letter-spacing:-0.03em;line-height:1.3;margin:0;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mcard .median small{font-size:.85rem;color:var(--muted);font-weight:600;letter-spacing:0;-webkit-text-fill-color:var(--muted)}
+.mcard .range{color:var(--muted);font-size:.9rem;margin:6px 0 0}
+.mcard p.desc{color:var(--muted);font-size:.9rem;margin:8px 0 0}
+.bar{position:relative;height:8px;background:#d9ecf7;border-radius:99px;margin:18px 0 8px}
+.bar .fill{position:absolute;top:0;bottom:0;left:0;width:100%;background:var(--grad);border-radius:99px;opacity:.75}
+.bar .tick{position:absolute;top:50%;transform:translate(-50%,-50%);width:15px;height:15px;border-radius:50%;
+  background:var(--grad);border:3px solid #fff;box-shadow:0 1px 5px rgba(7,42,66,.25)}
+.bar-labels{display:flex;justify-content:space-between;font-size:.78rem;color:var(--faint)}
+table.compare{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);
+  border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+table.compare th,table.compare td{padding:14px 16px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+table.compare th{background:#eaf4fb;font-size:.88rem;font-weight:700}
+table.compare tbody tr:nth-child(even){background:#f7fbfd}
+table.compare td.price{font-weight:800;color:var(--accent-dark);white-space:nowrap;font-variant-numeric:tabular-nums;font-size:1.05rem}
+table.compare td.price .unit{display:block;font-weight:600;color:var(--muted);font-size:.78rem}
+table.compare td .sub{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
+table.compare tr:last-child td{border-bottom:none}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:24px 26px;margin-bottom:14px}
+.faq-item h3{margin:0 0 6px;font-size:1.02rem;font-weight:800;letter-spacing:-0.02em}
+.faq-item p{margin:0;color:var(--muted)}
+.crumb{font-size:.85rem;color:var(--faint);padding:22px 0 0}
+.crumb a{color:var(--faint)}
+.page-hero{padding:56px 0 0}
+.page-hero h1{font-size:clamp(28px,3.4vw,40px);margin:0;line-height:1.4;font-weight:800;letter-spacing:-0.03em}
+.page-hero p{color:var(--muted);max-width:780px}
+.page-stats{display:flex;gap:36px;flex-wrap:wrap;margin:26px 0 8px}
+.page-stats .stat b{display:block;font-size:clamp(26px,3vw,38px);line-height:1.25;font-weight:800;letter-spacing:-0.03em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.page-stats .stat span{font-size:.8rem;color:var(--faint)}
+.srcbox{background:#f2f7fb;border:1px solid var(--line);border-radius:16px;padding:22px 26px;font-size:.92rem}
+.srcbox b{color:var(--ink)}
+.note-list{color:var(--muted);font-size:.93rem}
+.closing{background:linear-gradient(160deg,#040b16,#071a2e 60%,#0a2a47);color:#fff;padding:80px 0;text-align:center}
+.closing h2{font-size:clamp(24px,3vw,34px);margin:0 0 14px;font-weight:800;letter-spacing:-0.03em}
+.closing h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.closing p{color:#c3d7e4;max-width:680px;margin:0 auto 28px}
+footer.site{background:#03080f;color:#a9c3d4;padding:48px 0 38px}
+footer.site .fname{font-weight:800;color:#fff;font-size:1.05rem;letter-spacing:-0.02em}
+footer.site p{font-size:.88rem;margin:8px 0}
+footer.site a{color:#38bdf8}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0}
+.foot-links a{text-decoration:none;font-size:.9rem}
+@media (max-width:720px){
+  .hero{padding:48px 0 60px}
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .hero-card img{height:230px}
+  section{padding:54px 0}
+  .page-hero{padding:44px 0 0}
+  .hero-stats,.page-stats{gap:24px}
+  .trust,.cards,.cards.three{grid-template-columns:1fr}
+  table.compare{border:none;background:transparent;box-shadow:none;overflow:visible}
+  table.compare,table.compare tbody,table.compare tr,table.compare td{display:block;width:100%}
+  table.compare thead{display:none}
+  table.compare tr{background:#fff;border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);padding:14px 8px;margin-bottom:14px}
+  table.compare td{border-bottom:none;padding:5px 12px}
+  table.compare td::before{content:attr(data-label);display:block;font-size:.75rem;color:var(--faint);font-weight:700}
+  table.compare td.price{font-size:1.15rem}
+  nav.main a{padding:10px}
+}
+
+.toolbox{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:28px}
+.toolbox h3{margin:0 0 6px;font-size:1.12rem;font-weight:800;letter-spacing:-0.02em}
+.toolbox p.lead-in{color:var(--muted);font-size:.93rem;margin:0 0 18px}
+.fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 20px;margin-bottom:20px}
+.field label{display:block;font-size:.88rem;font-weight:700;margin-bottom:6px}
+.field label .hint{font-weight:400;color:var(--faint);font-size:.8rem}
+.field input[type=number],.field select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:1rem;background:#fff;color:var(--ink)}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.radios{display:flex;gap:10px;flex-wrap:wrap}
+.radios label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:.92rem;font-weight:600;cursor:pointer;margin:0}
+.radios input{accent-color:var(--accent-dark)}
+button.calc{border:none;cursor:pointer;font-family:inherit}
+.result{display:none;margin-top:22px;background:var(--accent-pale);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.result.show{display:block}
+.result h4{margin:0 0 10px;font-size:1rem;font-weight:800}
+.result table{width:100%;border-collapse:collapse;font-size:.95rem}
+.result th,.result td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.result tr:last-child th,.result tr:last-child td{border-bottom:none}
+.result td.num{text-align:right;font-weight:800;color:var(--accent-dark);white-space:nowrap;font-variant-numeric:tabular-nums}
+.result .big{font-size:1.5rem;font-weight:800;color:var(--accent-dark);letter-spacing:-0.02em}
+.err{display:none;margin-top:16px;background:#fdf0ec;border:1px solid #f0c4b8;color:#8a2f1d;border-radius:12px;padding:14px 18px;font-size:.92rem}
+.err.show{display:block}
+.unitbox{background:#fff8e6;border:1px solid #e8cf8a;border-radius:16px;padding:22px 26px;margin:22px 0 0}
+.unitbox b{color:#7a5b00}
+.unitbox p{margin:0;color:#5c4a12;font-size:.95rem}
+@media (max-width:720px){.fgrid{grid-template-columns:1fr}.result td.num{white-space:normal}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "太陽光発電費用相場データベース", "url": "https://taiyoko-hatsuden-price-db.vercel.app/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://taiyoko-hatsuden-price-db.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "見積もりkW単価チェックと投資回収の概算", "item": "https://taiyoko-hatsuden-price-db.vercel.app/tools/estimate-check/"}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><small>SOLAR POWER PRICE DB</small>太陽光発電費用相場DB</a>
+<nav class="main">
+<a href="/category/unit-price/">kW単価</a><a href="/category/breakdown/">費用の内訳</a><a href="/category/panels/">太陽光パネルの定価</a><a href="/category/battery/">家庭用蓄電池の価格</a>
+<a href="/sources/">出典</a>
+<a href="/faq/">FAQ</a>
+<a href="/about/">このサイトについて</a>
+</nav>
+</div></header>
+<div class="wrap"><p class="crumb"><a href="/">トップ</a> ＞ 見積もりkW単価チェックと投資回収の概算</p></div>
+<main>
+
+<div class="wrap"><div class="page-hero">
+<p class="eyebrow">ESTIMATE CHECK</p>
+<h1>見積もりkW単価チェックと、投資回収の概算</h1>
+<p>販売店の見積もりの総額・容量を入力すると、経済産業省が公表した設置費用の平均（2025年設置・税抜）と、1kWあたりの単価で比べられます。あわせて、見積もりに記載された年間発電量から、電気代の削減分と売電収入による投資回収期間の概算も計算できます。どちらも、入力した数字と公表データから機械的に計算した結果で、価格の妥当性を断定するものではありません。</p>
+<div class="unitbox"><p><b>蓄電池の価格の単位について：</b>このサイトで掲載する蓄電池の価格は、すべて容量「1kWhあたり」の金額です。工事費込みの標準的な水準「17万円〜22万円」は総額ではなく、<b>1kWhあたり</b>の価格（設備費15万円〜20万円／kWh＋工事費2万円／kWh、補助事業以外・事業者への聞き取り）です。容量別の総額の目安は<a href="/guide/battery-capacity/">蓄電池の容量別の価格の目安</a>で確認できます。</p></div>
+</div></div>
+
+<section><div class="wrap">
+<div class="sec-head"><p class="eyebrow">CHECK 1</p><h2>見積もりkW単価チェック</h2>
+<p>見積もりの総額を容量（kW）で割った「1kWあたりの単価」を、国の公表平均と並べます。公表データは税抜の集計のため、税込の見積もりは消費税10%で税抜に換算してから比べます（当サイトの計算）。結果は「公表平均との差」の提示にとどめ、見積もりが高い・安い・妥当といった判断は行いません。</p></div>
+<div class="toolbox">
+<h3>見積もりの内容を入力してください</h3>
+<p class="lead-in">比較に使う公表平均：新築 289,000円／kW・既築（後付け）301,000円／kW（いずれも2025年設置・税抜、<a href="https://www.meti.go.jp/shingikai/santeii/pdf/114_02_00.pdf" rel="nofollow noopener" target="_blank">経済産業省 調達価格等算定委員会「令和8年度以降の調達価格等に関する意見」</a>、確認日：2026-11-21）</p>
+<div class="fgrid">
+<div class="field"><label for="q-total">見積もりの総額（円）</label><input type="number" id="q-total" min="0" step="1000" placeholder="例：1500000"></div>
+<div class="field"><label for="q-cap">容量（kW）<span class="hint">パネルの合計出力で入力してください</span></label><input type="number" id="q-cap" min="0" step="0.1" placeholder="例：5.0"></div>
+<div class="field"><label>新築／既築</label><div class="radios">
+<label><input type="radio" name="q-type" value="shinchiku" checked>新築</label>
+<label><input type="radio" name="q-type" value="kichiku">既築（後付け）</label>
+</div></div>
+<div class="field"><label>総額の税区分</label><div class="radios">
+<label><input type="radio" name="q-tax" value="incl" checked>税込</label>
+<label><input type="radio" name="q-tax" value="excl">税抜</label>
+</div></div>
+</div>
+<button type="button" class="btn calc" id="q-btn">公表平均と比べる</button>
+<div class="err" id="q-err"></div>
+<div class="result" id="q-result"></div>
+<p class="note-list">※ 公表データは、FIT認定を受けた住宅用（10kW未満）案件の定期報告データの集計です。容量が10kW以上の場合は、前提の異なる参考値としてご覧ください。※ 参考：2025年設置の費用分布では、真ん中（中央値）が29.4万円／kW、安い方から25%の位置が24.0万円／kWでした（FAQに掲載の公表値）。実際の費用は屋根の形や機器の選び方、追加工事の有無で変わります。</p>
+</div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">CHECK 2</p><h2>電気代削減・投資回収の概算</h2>
+<p>見積もりに記載された年間発電量（予測値）と、ご家庭の電気代単価・売電単価から、1年あたりの電気代削減分と売電収入、および設置費用の回収期間の目安を計算します。発電量や将来の電気代・売電価格は変動するため、この計算は将来の金額を保証するものではありません。</p></div>
+<div class="toolbox">
+<h3>発電量と単価を入力してください</h3>
+<p class="lead-in">売電単価の選択肢は、このサイトに収録した公表値です（住宅用・10kW未満）。初期投資支援スキーム（2025年度10月〜・2026年度）は1〜4年目が24円／kWh、5〜10年目が8.3円／kWhと期間で変わるため、計算したい期間の単価を選んでください。調達期間（10年）終了後は、各電力会社の買取メニューの平均10.0円／kWh（2025年12月時点）です。</p>
+<div class="fgrid">
+<div class="field"><label for="p-total">設置費用の総額（円）</label><input type="number" id="p-total" min="0" step="1000" placeholder="例：1500000"></div>
+<div class="field"><label>総額の税区分</label><div class="radios">
+<label><input type="radio" name="p-tax" value="incl" checked>税込</label>
+<label><input type="radio" name="p-tax" value="excl">税抜</label>
+</div></div>
+<div class="field"><label for="p-gen">年間発電量（kWh／年）<span class="hint">見積もりの予測値を入力してください</span></label><input type="number" id="p-gen" min="0" step="10" placeholder="例：5500"></div>
+<div class="field"><label for="p-self">自家消費率（%）<span class="hint">発電した電気のうち自宅で使う割合</span></label><input type="number" id="p-self" min="0" max="100" step="1" placeholder="例：30"></div>
+<div class="field"><label for="p-elec">電気代の単価（円／kWh）<span class="hint">電気料金の明細などで確認してください</span></label><input type="number" id="p-elec" min="0" step="0.1" placeholder="例：31"></div>
+<div class="field"><label for="p-sell">売電単価（円／kWh）</label><select id="p-sell">
+<option value="24">24円（初期投資支援スキーム 1〜4年目）</option>
+<option value="8.3">8.3円（初期投資支援スキーム 5〜10年目）</option>
+<option value="10">10.0円（調達期間終了後の買取メニュー平均・2025年12月時点）</option>
+</select></div>
+</div>
+<button type="button" class="btn calc" id="p-btn">回収期間の概算を計算する</button>
+<div class="err" id="p-err"></div>
+<div class="result" id="p-result"></div>
+<p class="note-list">※ この概算には、設置後の維持費は含んでいません。定期点検（5kWの設備で1回約3.8万円、3〜5年ごと）やパワーコンディショナーの交換（約38.4万円、20年で1回程度）の公表値は<a href="/category/running/">設置したあとの費用</a>に掲載しています。回収期間を見るときは、これらの費用もあわせて考えてください。※ 補助金を使う場合は、その分だけ実際の負担額が下がります（この計算には含んでいません）。</p>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head"><p class="eyebrow">NEXT</p><h2>容量ごとの検討ページ</h2></div>
+<div class="cards"><div class="mcard"><p class="en">BY CAPACITY</p><h3><a href="/guide/capacity/">太陽光発電の容量別の総額の目安</a></h3><p class="desc">3kW〜10kWの容量ごとに、公表単価（新築・既築）で計算した総額の目安と、費用の内訳の見方をまとめました。</p></div><div class="mcard"><p class="en">BATTERY BY CAPACITY</p><h3><a href="/guide/battery-capacity/">蓄電池の容量別の価格の目安</a></h3><p class="desc">蓄電池の価格は「1kWhあたり」で公表されています。容量ごとの総額の目安（単純計算）と、容量帯で変わる設備費の実績を分けて掲載します。</p></div></div>
+<div class="srcbox" style="margin-top:26px"><b>出典</b>：設置費用の平均・売電価格は<a href="https://www.meti.go.jp/shingikai/santeii/pdf/114_02_00.pdf" rel="nofollow noopener" target="_blank">経済産業省 調達価格等算定委員会「令和8年度以降の調達価格等に関する意見」</a>（確認日：2026-11-21）。蓄電池の価格水準は<a href="https://www.meti.go.jp/shingikai/energy_environment/storage_system/20250307_report.html" rel="nofollow noopener" target="_blank">経済産業省「2024年度 定置用蓄電システム普及拡大検討会 結果とりまとめ」（三菱総合研究所）</a>（確認日：2026-11-21）。前提の違いは<a href="/sources/">出典一覧</a>で確認してください。</div>
+</div></section>
+
+<div class="ad-slot" style="border:1px dashed #c9c9b8;color:#8a846e;text-align:center;padding:22px 10px;border-radius:10px;font-size:12px;margin:22px 0"><span style="display:inline-block;border:1px solid #8a846e;border-radius:4px;padding:0 6px;margin-right:8px;font-size:11px;">PR</span>太陽光発電の見積もりなら <a href="https://px.a8.net/svt/ejp?a8mat=4BGV64+4V2IFU+2AG2+5ZEMQ" rel="sponsored noopener" target="_blank" style="color:#5a5340;font-weight:700;text-decoration:underline;">タイナビの公式サイトを見る</a><p style="margin:8px 0 0;font-size:11px;color:#8a846e;">※本ページはプロモーションを含みます</p></div>
+</main>
+<footer class="site"><div class="wrap">
+<p class="fname">太陽光発電費用相場データベース</p>
+<p>運営：太陽光発電費用相場データベース運営事務局</p>
+<p>掲載している費用は、経済産業省の委員会・検討会が公表した集計データと、販売店の公式サイトに掲載された定価です（確認日：2026-11-21）。国の費用データは税抜の集計で、販売店の見積もり（税込が多い）とは税の扱いが異なります。実際の費用は、屋根の形や機器の選び方で変わるため、現地調査のうえの見積もりで確認してください。</p>
+<div class="foot-links">
+<a href="/">トップ</a><a href="/sources/">出典一覧</a><a href="/faq/">FAQ</a><a href="/about/">このサイトについて（出典・算出方法）</a>
+</div>
+<p>© 太陽光発電費用相場データベース運営事務局</p>
+</div></footer>
+
+<script>
+(function(){
+  function fmt(n){return Math.round(n).toLocaleString("ja-JP");}
+  function fmt1(n){return (Math.round(n*10)/10).toLocaleString("ja-JP",{minimumFractionDigits:1,maximumFractionDigits:1});}
+  function radio(name){var el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:"";}
+  function showErr(id,msg){var e=document.getElementById(id);e.textContent=msg;e.classList.add("show");}
+  function hideErr(id){document.getElementById(id).classList.remove("show");}
+  var AVG={shinchiku:289000,kichiku:301000};
+  var LABEL={shinchiku:"新築の平均（2025年設置）",kichiku:"既築（後付け）の平均（2025年設置）"};
+  document.getElementById("q-btn").addEventListener("click",function(){
+    hideErr("q-err");
+    var total=parseFloat(document.getElementById("q-total").value);
+    var cap=parseFloat(document.getElementById("q-cap").value);
+    var type=radio("q-type"), tax=radio("q-tax");
+    if(!(total>0)){showErr("q-err","見積もりの総額を、0より大きい金額で入力してください。");return;}
+    if(!(cap>0)){showErr("q-err","容量を、0より大きい数値（kW）で入力してください。");return;}
+    var excl=(tax==="incl")? total/1.1 : total;
+    var unit=excl/cap;
+    var avg=AVG[type];
+    var diff=unit-avg, pct=diff/avg*100;
+    var avgTotal=avg*cap, totalDiff=excl-avgTotal;
+    var sign=(diff>0)?"+":((diff<0)?"−":"±");
+    var word=(diff>0)?"上回っています":((diff<0)?"下回っています":"同じです");
+    var html="<h4>比較結果（税抜にそろえて計算）</h4><table>"
+      +"<tr><th>あなたの見積もりのkW単価</th><td class='num'><span class='big'>"+fmt(unit)+"円</span>／kW</td></tr>"
+      +"<tr><th>公表平均（"+LABEL[type]+"・税抜）</th><td class='num'>"+fmt(avg)+"円／kW</td></tr>"
+      +"<tr><th>公表平均との差</th><td class='num'>"+sign+fmt(Math.abs(diff))+"円／kW（平均の"+sign+fmt1(Math.abs(pct))+"%）</td></tr>"
+      +"<tr><th>公表平均で計算した総額（税抜）</th><td class='num'>"+fmt(avgTotal)+"円</td></tr>"
+      +"<tr><th>見積もり総額（税抜換算）との差</th><td class='num'>"+sign+fmt(Math.abs(totalDiff))+"円</td></tr></table>"
+      +"<p style='margin:12px 0 0;color:var(--muted);font-size:.92rem'>入力された見積もりのkW単価は、公表平均を"+fmt(Math.abs(diff))+"円／kW "+word+"。これは公表データとの数値の差を示したもので、見積もりの価格が妥当かどうかを断定するものではありません。機器の構成や工事の範囲が違えば単価も変わるため、内訳は<a href='/category/breakdown/'>費用の内訳</a>とあわせて確認してください。</p>";
+    if(cap>=10){html+="<p style='margin:8px 0 0;color:var(--muted);font-size:.92rem'>※ 公表データは住宅用（10kW未満）の集計です。10kW以上の場合は前提が異なる参考値です。</p>";}
+    var r=document.getElementById("q-result");r.innerHTML=html;r.classList.add("show");
+  });
+  document.getElementById("p-btn").addEventListener("click",function(){
+    hideErr("p-err");
+    var total=parseFloat(document.getElementById("p-total").value);
+    var gen=parseFloat(document.getElementById("p-gen").value);
+    var self=parseFloat(document.getElementById("p-self").value);
+    var elec=parseFloat(document.getElementById("p-elec").value);
+    var sell=parseFloat(document.getElementById("p-sell").value);
+    var tax=radio("p-tax");
+    if(!(total>0)){showErr("p-err","設置費用の総額を、0より大きい金額で入力してください。");return;}
+    if(!(gen>0)){showErr("p-err","年間発電量を、0より大きい数値（kWh）で入力してください。");return;}
+    if(!(self>=0&&self<=100)){showErr("p-err","自家消費率は、0〜100（%）で入力してください。");return;}
+    if(!(elec>0)){showErr("p-err","電気代の単価を、0より大きい金額（円／kWh）で入力してください。");return;}
+    var paid=(tax==="excl")? total*1.1 : total;
+    var selfKwh=gen*self/100, sellKwh=gen-selfKwh;
+    var saveY=selfKwh*elec, sellY=sellKwh*sell, annual=saveY+sellY;
+    if(!(annual>0)){showErr("p-err","年間の削減額・売電収入が0円になる入力です。自家消費率と単価を確認してください。");return;}
+    var years=paid/annual, yInt=Math.floor(years), months=Math.round((years-yInt)*12);
+    if(months===12){yInt+=1;months=0;}
+    var html="<h4>概算結果</h4><table>"
+      +"<tr><th>年間の電気代の削減分（自家消費 "+fmt(selfKwh)+"kWh × "+fmt1(elec)+"円）</th><td class='num'>約"+fmt(saveY)+"円／年</td></tr>"
+      +"<tr><th>年間の売電収入（売電 "+fmt(sellKwh)+"kWh × "+fmt1(sell)+"円）</th><td class='num'>約"+fmt(sellY)+"円／年</td></tr>"
+      +"<tr><th>年間の合計</th><td class='num'>約"+fmt(annual)+"円／年</td></tr>"
+      +"<tr><th>設置費用（税込換算）</th><td class='num'>"+fmt(paid)+"円</td></tr>"
+      +"<tr><th>投資回収期間の目安</th><td class='num'><span class='big'>約"+fmt1(years)+"年</span>（約"+yInt+"年"+months+"か月）</td></tr>"
+      +"<tr><th>10年間の累計（単純計算）</th><td class='num'>約"+fmt(annual*10)+"円</td></tr>"
+      +"<tr><th>20年間の累計（単純計算）</th><td class='num'>約"+fmt(annual*20)+"円</td></tr></table>"
+      +"<p style='margin:12px 0 0;color:var(--muted);font-size:.92rem'>発電量・電気代・売電価格が入力どおり続く前提の単純計算です。将来の発電量や電気代、売電価格を保証するものではありません。売電単価は期間によって変わり（1〜4年目24円→5〜10年目8.3円→終了後は買取メニュー）、維持費（点検・パワーコンディショナー交換）も含んでいないため、実際の回収期間はこの概算と異なります。</p>";
+    var r=document.getElementById("p-result");r.innerHTML=html;r.classList.add("show");
+  });
+})();
+</script>
+
+</body>
+</html>

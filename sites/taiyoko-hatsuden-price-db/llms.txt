@@ -14,3 +14,6 @@
 - データの出典: https://taiyoko-hatsuden-price-db.vercel.app/sources/
 - FAQ: https://taiyoko-hatsuden-price-db.vercel.app/faq/
 - このサイトについて（出典・算出方法）: https://taiyoko-hatsuden-price-db.vercel.app/about/
+- 見積もりkW単価チェックと投資回収の概算（計算ツール。公表平均との差の提示のみで、価格の妥当性は断定しない）: https://taiyoko-hatsuden-price-db.vercel.app/tools/estimate-check/
+- 太陽光発電の容量別の総額の目安（公表単価×容量の当サイト計算）: https://taiyoko-hatsuden-price-db.vercel.app/guide/capacity/
+- 蓄電池の容量別の価格の目安（価格はすべて1kWhあたり。工事費込み17万円〜22万円/kWhは総額ではない）: https://taiyoko-hatsuden-price-db.vercel.app/guide/battery-capacity/
