@@ -34,3 +34,7 @@
 - 名古屋市の相場: https://tsukigime-parking-db.vercel.app/cities/nagoya/
 - FAQ: https://tsukigime-parking-db.vercel.app/faq/
 - このサイトについて（集計方法・出典）: https://tsukigime-parking-db.vercel.app/about/
+- 都市間の年間負担比較: https://tsukigime-parking-db.vercel.app/compare/
+- 月額2万円超の都市: https://tsukigime-parking-db.vercel.app/bands/over-20000/
+- 月額1.5万円以上2万円未満の都市: https://tsukigime-parking-db.vercel.app/bands/15000-20000/
+- 月額1.5万円未満の都市: https://tsukigime-parking-db.vercel.app/bands/under-15000/
