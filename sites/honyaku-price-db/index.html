@@ -19,8 +19,8 @@
 <meta property="og:site_name" content="翻訳料金相場データベース">
 <meta property="og:title" content="翻訳料金相場データベース｜翻訳会社の公式単価表で相場を比較">
 <meta property="og:description" content="翻訳会社5社が公式サイトで公開している単価表を収録。日英翻訳（原文1文字あたり）の一般単価の中央値は11.5円、英日翻訳（原文1ワードあたり）は16円（2026-11-20確認）。単位の違いを区別し、出典付きで整理しました。">
-<meta property="og:url" content="https://honyaku-price-db.vercel.app/">
-<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://honyaku-price-db.vercel.app/"><meta property="og:image" content="https://niche-og-assets.vercel.app/honyaku-price-db.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://niche-og-assets.vercel.app/honyaku-price-db.jpg">
 <meta name="twitter:title" content="翻訳料金相場データベース｜翻訳会社の公式単価表で相場を比較">
 <meta name="twitter:description" content="翻訳会社5社が公式サイトで公開している単価表を収録。日英翻訳（原文1文字あたり）の一般単価の中央値は11.5円、英日翻訳（原文1ワードあたり）は16円（2026-11-20確認）。単位の違いを区別し、出典付きで整理しました。">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "翻訳料金相場データベース", "url": "https://honyaku-price-db.vercel.app/"}</script>
@@ -207,6 +207,12 @@ footer.site .copy{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255
 const D={"\u65e5\u82f1\u7ffb\u8a33\u306e\u76f8\u5834\uff08\u539f\u65871\u6587\u5b57\u3042\u305f\u308a\uff09": {"min": 7, "max": 18, "med": 11, "n": 4, "unit": "\u539f\u65871\u6587\u5b57\u3042\u305f\u308a"}, "\u82f1\u65e5\u7ffb\u8a33\u306e\u76f8\u5834\uff08\u539f\u65871\u30ef\u30fc\u30c9\u3042\u305f\u308a\uff09": {"min": 10, "max": 20, "med": 16, "n": 4, "unit": "\u539f\u65871\u30ef\u30fc\u30c9\u3042\u305f\u308a"}, "\u65e5\u672c\u8a9e \u2192 \u4e2d\u56fd\u8a9e\u306e\u76f8\u5834\uff08\u539f\u65871\u6587\u5b57\u3042\u305f\u308a\uff09": {"min": 10, "max": 12, "med": 11, "n": 2, "unit": "\u539f\u65871\u6587\u5b57\u3042\u305f\u308a"}, "\u65e5\u672c\u8a9e \u2192 \u97d3\u56fd\u8a9e\u306e\u76f8\u5834\uff08\u539f\u65871\u6587\u5b57\u3042\u305f\u308a\uff09": {"min": 10, "max": 16, "med": 13, "n": 2, "unit": "\u539f\u65871\u6587\u5b57\u3042\u305f\u308a"}, "\u65e5\u672c\u8a9e \u2192 \u6b27\u5dde\u4e3b\u8981\u8a00\u8a9e\u306e\u76f8\u5834\uff08\u539f\u65871\u6587\u5b57\u3042\u305f\u308a\uff09": {"min": 13, "max": 20, "med": 16, "n": 2, "unit": "\u539f\u65871\u6587\u5b57\u3042\u305f\u308a"}, "\u65e5\u82f1\u30fbAI\u7ffb\u8a33\uff0b\u30dd\u30b9\u30c8\u30a8\u30c7\u30a3\u30c3\u30c8\u306e\u76f8\u5834\uff081\u6587\u5b57\u3042\u305f\u308a\uff09": {"min": 7, "max": 9, "med": 8, "n": 2, "unit": "1\u6587\u5b57\u3042\u305f\u308a"}};function fc(){const k=document.getElementById("fc-pair").value;const d=D[k];const n=+document.getElementById("fc-chars").value||0;const sp=+document.getElementById("fc-speed").value;document.getElementById("fc-result").textContent="翻訳料金目安： "+Math.round(d.min*n*sp).toLocaleString()+"円〜"+Math.round(d.max*n*sp).toLocaleString()+"円（中央値単価 "+d.med+"円／"+d.unit+"×"+n.toLocaleString()+"・税別単価ベース）";}
 document.getElementById("fc-pair").addEventListener("change",fc);document.getElementById("fc-chars").addEventListener("input",fc);document.getElementById("fc-speed").addEventListener("change",fc);fc();
 </script>
+</div></section>
+
+<section><div class="wrap">
+<h2>原文文字数・ワード数計算機</h2>
+<p>原文を貼り付けると文字数・ワード数をその場で数え、収録した各社の公式単価で会社別の概算料金を試算できます。文章がサーバーへ送信されることはありません。</p>
+<p style="margin-top:14px"><a class="btn btn-grad" href="/tools/word-count-calculator/">文字数・ワード数を数える</a></p>
 </div></section>
 
 <section id="nichiei"><div class="wrap">

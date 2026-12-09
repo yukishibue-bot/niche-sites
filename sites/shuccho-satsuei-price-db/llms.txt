@@ -6,8 +6,9 @@
 - トップ（代表プランの中央値と料金比較）: https://shuccho-satsuei-price-db.vercel.app/
 - サービス別料金: https://shuccho-satsuei-price-db.vercel.app/services/fotowa/ , https://shuccho-satsuei-price-db.vercel.app/services/lovegraph/ , https://shuccho-satsuei-price-db.vercel.app/services/ourphoto/ , https://shuccho-satsuei-price-db.vercel.app/services/photoru/ , https://shuccho-satsuei-price-db.vercel.app/services/lifesnap/
 - プラン別の比較: https://shuccho-satsuei-price-db.vercel.app/plans/standard/ ほか
-- 撮影目的別の比較ツール（目的・料金・撮影時間・納品枚数・出張費込みで絞り込み）: https://shuccho-satsuei-price-db.vercel.app/tools/purpose-compare/
+- 条件別の比較表: https://shuccho-satsuei-price-db.vercel.app/compare/travel/ , https://shuccho-satsuei-price-db.vercel.app/compare/delivery/
 - よくある質問: https://shuccho-satsuei-price-db.vercel.app/faq/
+- 目的別・見積もり・総額の比較: https://shuccho-satsuei-price-db.vercel.app/tools/purpose-compare/ , https://shuccho-satsuei-price-db.vercel.app/estimate/ , https://shuccho-satsuei-price-db.vercel.app/total/
 - このサイトについて: https://shuccho-satsuei-price-db.vercel.app/about/
 
 ## データの方針

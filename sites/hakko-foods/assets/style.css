@@ -136,3 +136,11 @@ footer.site{border-top:3px solid var(--accent-pale)}
 .fcard:hover,.chip:hover,.microbe:hover{transform:none}
 h2.sec{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
 @media(max-width:720px){.grid .fcard:first-child{grid-column:span 1}}
+
+/* --- 2026-12-04 improvement (#1631): comparison tables --- */
+.cmp-wrap{overflow-x:auto;margin:20px 0 6px;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px rgba(17,17,17,.05)}
+table.cmp{border-collapse:collapse;width:100%;min-width:760px;font-size:14px;line-height:1.75;background:#fff}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--hair);padding:13px 16px;text-align:left;vertical-align:top}
+table.cmp thead th{background:var(--accent-pale);color:var(--accent-deep);font-size:13px;letter-spacing:.04em;border-bottom:none}
+table.cmp tbody th{font-weight:800;white-space:nowrap}
+table.cmp tbody tr:last-child th,table.cmp tbody tr:last-child td{border-bottom:none}

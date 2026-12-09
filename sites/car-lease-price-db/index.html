@@ -19,8 +19,8 @@
 <meta property="og:site_name" content="カーリース相場データベース">
 <meta property="og:title" content="カーリース相場データベース｜ボディタイプ別の月額相場を公式料金で確認">
 <meta property="og:description" content="カーリースの月額相場をボディタイプ別に整理。軽自動車・コンパクトカー・SUV・ミニバンの公式月額（出典・確認日・条件付き）と、KINTOのボーナス併用の有無で月額が変わる例を掲載。">
-<meta property="og:url" content="https://car-lease-price-db.vercel.app/"><meta property="og:image" content="https://car-lease-price-db.vercel.app/og.jpg">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://car-lease-price-db.vercel.app/og.jpg">
+<meta property="og:url" content="https://car-lease-price-db.vercel.app/">
+<meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="カーリース相場データベース｜ボディタイプ別の月額相場を公式料金で確認">
 <meta name="twitter:description" content="カーリースの月額相場をボディタイプ別に整理。軽自動車・コンパクトカー・SUV・ミニバンの公式月額（出典・確認日・条件付き）と、KINTOのボーナス併用の有無で月額が変わる例を掲載。">
 <style>
@@ -163,6 +163,24 @@ footer.site a{color:#34d399}
   table.compare td.price{font-size:1.15rem}
   nav.main a{padding:10px}
 }
+
+#total-check .tool-card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:28px}
+#total-check .tool-step{font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--accent-dark);margin:22px 0 10px}
+#total-check .tool-step:first-of-type{margin-top:0}
+#total-check .cl-field{margin:0 0 14px}
+#total-check .cl-field label{display:block;font-weight:700;font-size:.95rem;margin-bottom:6px}
+#total-check .cl-input{width:100%;max-width:340px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit}
+#total-check .cl-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+#total-check .cl-result{border-top:1px solid var(--hair);margin-top:8px;padding-top:18px}
+#total-check .cl-label{font-size:.85rem;color:var(--muted);margin:0}
+#total-check .cl-amount{font-size:clamp(30px,3.6vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.25;margin:2px 0 6px}
+#total-check .cl-amount small{font-size:1rem;color:var(--muted);font-weight:700}
+#total-check .cl-rows{margin:10px 0 0;padding:0;list-style:none}
+#total-check .cl-rows li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+#total-check .cl-rows li b{white-space:nowrap}
+#total-check .cl-note{font-size:.85rem;color:var(--muted);margin:14px 0 0}
+#total-check button.btn{border:0;cursor:pointer;font-family:inherit;font-size:.95rem;font-weight:700}
+@media(max-width:640px){#total-check .cl-grid{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "カーリース相場データベース", "url": "https://car-lease-price-db.vercel.app/"}</script>
 </head>
@@ -184,10 +202,10 @@ footer.site a{color:#34d399}
 <div class="hero-grid">
 <div class="hero-text">
 <p class="eyebrow">CAR LEASE PRICE DATABASE</p>
-<h1>カーリースの<span class="grad">月額相場</span>を、<br>公式料金と条件つきで確かめる。</h1>
-<p class="lead">カーリースの月額は、契約年数・走行距離・ボーナス併用の有無で大きく変わります。このデータベースは、各社の公式サイトに掲載された月額だけを、条件を明記して整理しました。条件の違う数字を混ぜて中央値を出すことはしません。</p>
+<h1>月額ではなく、<span class="grad">総額で選ぶ</span>カーリース。</h1>
+<p class="lead">ボーナス払い・契約期間・追加費用を含めて、支払額を比較。カーリースの月額は、契約年数・走行距離・ボーナス併用の有無で大きく変わります。このデータベースは、各社の公式サイトに掲載された月額だけを、条件を明記して整理しました。条件の違う数字を混ぜて中央値を出すことはしません。</p>
 <div class="hero-cta">
-<a class="btn" href="#categories">ボディタイプ別の相場を見る</a>
+<a class="btn" href="#total-check">契約期間の支払総額を計算する</a>
 <a class="btn-ghost" href="/category/bonus-compare/">ボーナス併用の影響を見る</a>
 </div>
 <div class="hero-stats">
@@ -208,24 +226,66 @@ footer.site a{color:#34d399}
 </div>
 </div></div>
 
-
-<section id="fee-check"><div class="wrap">
-<h2>総支払額シミュレーター｜月額から総額を出す</h2>
-<p>その月額、総額だといくら？ 月額・契約期間・ボーナス加算から契約満了までの総額と実質月額を試算します。月額の初期値はカテゴリ中央値からも選べます。</p>
-<div style="border:1px solid #e5e0d8;border-radius:12px;padding:20px;margin:16px 0;background:#fff">
-<label>車種カテゴリから月額を選ぶ <select id="fc-cat"><option value="19140">軽自動車（月額中央値 19,140円）</option><option value="28050">コンパクトカー（月額中央値 28,050円）</option><option value="30775">コンパクトSUV（月額中央値 30,775円）</option><option value="52965">SUV（ミドルサイズ以上）（月額中央値 52,965円）</option><option value="43945">ミニバン（月額中央値 43,945円）</option><option value="54285">セダン・ワゴン・スポーツ（月額中央値 54,285円）</option><option value="27500">ボーナス併用で月額はどう変わるか（KINTO・ヤリス）（月額中央値 27,500円）</option></select></label><br>
-<label>月額リース料（円） <input id="fc-monthly" type="number" value="20000" min="0" step="100"></label><br>
-<label>契約期間（か月） <input id="fc-months" type="number" value="84" min="1" step="1"></label><br>
-<label>ボーナス加算 1回（円） <input id="fc-bonus" type="number" value="0" min="0" step="1000"> × 年 <input id="fc-btimes" type="number" value="2" min="0" step="1"> 回</label>
-<p id="fc-result" style="font-weight:700;font-size:1.15em;margin-top:14px">条件を選ぶと目安を表示します。</p>
-<p style="font-size:.85em;color:#666">※このサイトに収録した公式公表料金から算出した目安です。実際の料金は条件・見積もりで変わります。出典と確認日は各料金表をご覧ください。</p>
+<section id="total-check" class="alt"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">TOTAL COST CHECK</p><h2>契約期間の支払額を計算</h2><p>月額・ボーナス払い・契約期間・その他の確定費用を入力すると、契約期間全体の支払総額をその場で表示します。表示は、入力した条件での試算です。</p></div>
+<div class="tool-card">
+<p class="tool-step">STEP 1 ― 月額と契約期間を入力する</p>
+<div class="cl-grid">
+<div class="cl-field"><label for="cl-monthly">月額リース料金（円・税込）</label><input class="cl-input" type="number" id="cl-monthly" value="27500" min="0" step="1" inputmode="numeric"></div>
+<div class="cl-field"><label for="cl-months">契約期間（か月）</label><input class="cl-input" type="number" id="cl-months" value="84" min="1" max="120" step="1" inputmode="numeric"></div>
 </div>
+<p class="tool-step">STEP 2 ― ボーナス払いとその他の確定費用を入力する</p>
+<div class="cl-grid">
+<div class="cl-field"><label for="cl-bonus">ボーナス払い1回あたりの加算額（円）</label><input class="cl-input" type="number" id="cl-bonus" value="55000" min="0" step="1" inputmode="numeric"></div>
+<div class="cl-field"><label for="cl-bonus-count">契約期間中のボーナス払い回数（回）</label><input class="cl-input" type="number" id="cl-bonus-count" value="14" min="0" max="60" step="1" inputmode="numeric"></div>
+</div>
+<div class="cl-field"><label for="cl-other">その他の確定費用の合計（円）</label><input class="cl-input" type="number" id="cl-other" value="0" min="0" step="1" inputmode="numeric"></div>
+<p><button class="btn" type="button" id="cl-calc">支払総額を計算する</button></p>
+<div class="cl-result" aria-live="polite">
+<p class="cl-label">契約期間の支払総額（試算）</p>
+<p class="cl-amount" id="cl-result-amount">3,080,000<small>円</small></p>
+<ul class="cl-rows">
+<li><span>月額の合計（月額 × 契約期間）</span><b id="cl-row-monthly">2,310,000円</b></li>
+<li><span>ボーナス払いの合計（1回あたり × 回数）</span><b id="cl-row-bonus">770,000円</b></li>
+<li><span>その他の確定費用</span><b id="cl-row-other">0円</b></li>
+<li><span>契約期間の月額平均（支払総額 ÷ 契約期間）</span><b id="cl-row-avg">36,667円／月</b></li>
+</ul>
+<p class="cl-note">未確定の残価精算や契約終了時の追加費用は含まれていません。月額にボーナス払い分がすでに含まれている場合は、ボーナス払いを二重に加算しないよう、見積書の内訳を確認してください。金額は入力した条件での試算であり、実際の契約金額は各社の見積書で確認してください。</p>
+</div>
+<p class="cl-note">※ 初期表示は、KINTOヤリス・7年契約の公式例（月額27,500円・年2回55,000円のボーナス加算）をもとにした計算例です。ボーナス加算なしの場合は月額36,630円・84か月で3,076,920円、加算110,000円の場合は月額18,260円・84か月で3,073,840円になります。</p>
+</div>
+</div></section>
 <script>
-function fc(){const m=+document.getElementById("fc-monthly").value||0,mo=+document.getElementById("fc-months").value||0,b=+document.getElementById("fc-bonus").value||0,bt=+document.getElementById("fc-btimes").value||0;const years=mo/12;const btotal=Math.round(b*bt*years);const total=m*mo+btotal;document.getElementById("fc-result").textContent="総支払額の目安： "+total.toLocaleString()+"円（月額×"+mo+"か月 "+(m*mo).toLocaleString()+"円＋ボーナス加算 "+btotal.toLocaleString()+"円）／実質月額 "+Math.round(total/Math.max(mo,1)).toLocaleString()+"円";}
-document.getElementById("fc-cat").addEventListener("change",e=>{document.getElementById("fc-monthly").value=e.target.value;fc();});
-["fc-monthly","fc-months","fc-bonus","fc-btimes"].forEach(id=>document.getElementById(id).addEventListener("input",fc));fc();
+(function(){
+  function num(id){var v=parseFloat(document.getElementById(id).value);return (isFinite(v)&&v>=0)?v:0;}
+  function fmt(n){return Math.round(n).toLocaleString("ja-JP");}
+  function calc(){
+    var monthly=num("cl-monthly"),months=Math.floor(num("cl-months"))||0,
+        bonus=num("cl-bonus"),count=Math.floor(num("cl-bonus-count"))||0,other=num("cl-other");
+    var mTotal=monthly*months,bTotal=bonus*count,total=mTotal+bTotal+other;
+    document.getElementById("cl-row-monthly").textContent=fmt(mTotal)+"円";
+    document.getElementById("cl-row-bonus").textContent=fmt(bTotal)+"円";
+    document.getElementById("cl-row-other").textContent=fmt(other)+"円";
+    document.getElementById("cl-row-avg").textContent=(months>0?fmt(total/months):"—")+"円／月";
+    document.getElementById("cl-result-amount").innerHTML=fmt(total)+"<small>円</small>";
+  }
+  ["cl-monthly","cl-months","cl-bonus","cl-bonus-count","cl-other"].forEach(function(id){
+    document.getElementById(id).addEventListener("input",calc);
+  });
+  document.getElementById("cl-calc").addEventListener("click",calc);
+  calc();
+})();
 </script>
-<p style="margin:14px 0 4px">頭金を含めて契約総額と実質月額を計算したい方は、専用ツールをご利用ください → <a href="/tools/total-cost/"><b>実質月額・契約総額計算ツール</b></a>（計算に含まれないものも明記しています）</p>
+
+
+<section id="guides"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">COMPARE &amp; SIMULATE</p><h2>月額だけで選ぶと総額を見落とします</h2>
+<p>車種別の月額・総額・契約条件を並べて比べ、シミュレーターで自分の場合を試算し、満了時の選択肢と費用を確認できます。公式で確認できた費用だけを表示し、未確認の費用は含めていません。</p></div>
+<div class="cards three">
+<div class="mcard"><p class="en">COMPARE</p><h3><a href="/compare/">車種別の月額・総額・契約条件比較</a></h3><p class="desc">7区分の月額中央値・レンジと、支払総額・契約期間・ボーナス・頭金・公式費用・走行距離制限・メンテ有無・返却時選択肢を並べた比較表。公表できない項目は「公表なし」と明記しています。</p></div>
+<div class="mcard"><p class="en">SIMULATOR</p><h3><a href="/simulator/">シミュレーターで自分に合ったプランを試算</a></h3><p class="desc">車両価格・残価・契約月数・ボーナス・頭金を入力すると、月額・支払総額・実質月額をリアルタイムで算出します。想定ケース・試算例です。</p></div>
+<div class="mcard"><p class="en">END OF CONTRACT</p><h3><a href="/end-of-contract/">満了時の選択肢と費用比較</a></h3><p class="desc">返却・再リース・買取・乗換・譲渡・距離超過・原状回復・中途解約の8項目を比較。費用はすべて公表なし（収録データなし）と明記しています。</p></div>
+</div>
 </div></section>
 
 <section><div class="wrap">

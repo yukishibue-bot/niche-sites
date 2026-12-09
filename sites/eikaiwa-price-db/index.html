@@ -18,7 +18,7 @@
 <meta property="og:title" content="英会話相場データベース｜オンライン・通学の英会話料金相場を公式料金で比較">
 <meta property="og:description" content="英会話スクール11社の公式料金を収録。オンライン毎日プランの月額中央値は7,230円（税込）。通学の月謝・マンツーマン単価・入会金もモデル別に出典付きで比較できます。">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://eikaiwa-price-db.vercel.app/"><meta property="og:image" content="https://eikaiwa-price-db.vercel.app/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://eikaiwa-price-db.vercel.app/og.jpg">
+<meta property="og:url" content="https://eikaiwa-price-db.vercel.app/">
 <style>
 :root{--ink:#0f172a;--muted:#475569;--faint:#64748b;--line:#e5eaf0;--hair:#edf1f5;
 --accent:#0284c7;--accent-dark:#075985;--pale:#f0f9ff;--bgsoft:#f7f9fb;
@@ -137,6 +137,24 @@ table.ctable{width:100%;border-collapse:collapse;font-size:15px}
 .opt-row:last-child{border-bottom:none}
 .opt-row .ov{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .note-card{background:var(--pale);border-radius:16px;padding:24px 28px;font-size:14px;color:#0c4a6e;margin-top:8px}
+.ek-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 28px;box-shadow:0 12px 32px rgba(15,23,42,.05);margin-top:36px}
+.ek-card .btn{border:none;cursor:pointer;font-family:inherit}
+.ek-step{font-weight:800;margin-bottom:14px}
+.ek-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px}
+.ek-field label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.ek-input{width:100%;min-height:48px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;color:var(--ink)}
+.ek-input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.ek-result{margin-top:22px;border-top:1px solid var(--hair);padding-top:20px}
+.ek-label{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.06em}
+.ek-plan{margin-top:12px}
+.ek-big{font-size:42px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+.ek-big .ek-u{font-size:16px;color:var(--muted);font-weight:700}
+.ek-rows{list-style:none;margin-top:14px}
+.ek-rows li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--hair);font-size:15px}
+.ek-rows li:last-child{border-bottom:none}
+.ek-rows b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ek-note{font-size:13px;color:var(--faint);margin-top:14px}
+@media(max-width:640px){.ek-grid{grid-template-columns:1fr}}
 footer{background:#04060d;color:#94a3b8;padding:64px 0 40px;font-size:14px;margin-top:0}
 .foot-title{color:#fff;font-weight:800;font-size:19px;margin-bottom:10px}
 .foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:36px}
@@ -193,12 +211,11 @@ nav.main a:not(.btn){display:none}
 <div class="hero"><div class="wrap hero-grid">
 <div>
 <span class="eyebrow on-dark">Eikaiwa Price Database</span>
-<h1>英会話の<span class="grad-text">料金相場</span>を、<br>公式料金で比べる。</h1>
-<p class="lead">オンライン英会話と通学型スクール11社の公式サイトに掲載された料金だけを集めたデータベースです。月額制・月謝制・回数制では比べ方が変わるため、料金体系ごとに分けて中央値を出しています。全データに出典と確認日を明記します。</p>
+<h1>月額が安いだけで<span class="grad-text">選んでいませんか？</span></h1>
+<p class="lead">受講ペースと目的に合わせて、月額料金・初期費用・レッスン単価を比較。オンライン英会話と通学型スクール11社の公式サイトに掲載された料金相場だけを集めたデータベースです。月額制・月謝制・回数制では比べ方が変わるため、料金体系ごとに分けて中央値を出しています。全データに出典と確認日を明記します。</p>
 <div class="hero-cta">
-<a class="btn" href="/menus/online/">オンラインの月額相場を見る</a>
+<a class="btn" href="#eikaiwa-sim">自分に合う英会話費用を調べる</a>
 <a class="btn ghost" href="#companies">スクール別に見る</a>
-<a class="btn ghost" href="/tools/unit-price/">1回単価を計算する</a>
 </div>
 <p class="hero-meta">収録11社 ／ 料金データ21件＋その他のプラン35件 ／ 全件、公式サイトで確認（2026-11-21）</p>
 </div>
@@ -218,21 +235,274 @@ nav.main a:not(.btn){display:none}
 </div>
 </div></div>
 
+<section id="frequency"><div class="wrap">
+<span class="eyebrow">Frequency Comparison</span>
+<h2 class="st">レッスン頻度別<span class="grad-text">料金比較</span></h2>
+<p class="lead">「月額が安い」だけでは比べられません。受講できる回数が違うプランは、1回あたりの参考費用も並べて確認してください。1回あたり参考費用は、月額÷その月に受講可能な回数（理論上の最大回数）で計算した試算です。実際に受講する回数とは異なります。</p>
+<div class="tbl-card"><table class="ctable">
+<thead><tr><th>頻度</th><th>月額料金</th><th>1回あたり参考費用</th><th>受講可能回数</th><th>サンプルサイズ</th></tr></thead>
+<tbody>
+<tr>
+<td data-label="頻度"><span class="co">毎日（1日1レッスン・25分）</span><br><span class="nt">オンライン英会話</span></td>
+<td data-label="月額料金"><span class="p">7,230円</span><br><span class="nt">中央値（税込）／ 6,380円〜7,980円</span></td>
+<td data-label="1回あたり参考費用"><span class="p">約233円</span><br><span class="nt">7,230円÷31日で試算</span></td>
+<td data-label="受講可能回数">最大31回／月</td>
+<td data-label="サンプルサイズ">4件</td>
+</tr>
+<tr>
+<td data-label="頻度"><span class="co">月4回（週1回ペース）</span><br><span class="nt">通学グループレッスン</span></td>
+<td data-label="月額料金"><span class="p">14,575円</span><br><span class="nt">中央値（税込）／ 12,100円〜20,366円</span></td>
+<td data-label="1回あたり参考費用"><span class="p">約3,644円</span><br><span class="nt">14,575円÷4回で試算</span></td>
+<td data-label="受講可能回数">4回／月</td>
+<td data-label="サンプルサイズ">4件</td>
+</tr>
+<tr>
+<td data-label="頻度"><span class="co">無制限（回数無制限）</span><br><span class="nt">ネイティブキャンプ プレミアムプラン</span></td>
+<td data-label="月額料金"><span class="p">7,480円</span><br><span class="nt">月額（税込）</span></td>
+<td data-label="1回あたり参考費用"><span class="na">算出不可</span><br><span class="nt">受講回数に上限がないため</span></td>
+<td data-label="受講可能回数">無制限</td>
+<td data-label="サンプルサイズ">1件</td>
+</tr>
+</tbody></table></div>
+<p style="font-size:13px;color:var(--faint);margin-top:12px">※ 料金は各社の公式サイトの掲載値（確認日：2026-11-21、税込）。1回あたり参考費用は理論上の最大受講回数での試算で、実際に受講する回数での単価とは異なります（例：レアジョブ英会話は公式に1レッスン257円の目安を併記＝7,980円÷31日）。週3回・週2回プランの料金は収録データにないため掲載していません。中央値と市場全体の相場は区別して表示しています。</p>
+<p style="margin-top:16px"><a class="btn small light" href="/menus/online/">オンライン毎日プランをスクール別に比べる</a></p>
+</div></section>
 
-<section id="fee-check"><div class="wrap">
-<h2>月額シミュレーター｜1回単価と初年度総費用</h2>
-<p>そのペース、月いくらかかる？ 月額と実際の受講回数から1回単価と初年度総費用を試算します。</p>
-<div style="border:1px solid #e5e0d8;border-radius:12px;padding:20px;margin:16px 0;background:#fff">
-<label>月額（円） <input id="fc-monthly" type="number" value="7230" min="0" step="10"> ※初期値はオンライン毎日プランの中央値7,230円</label><br>
-<label>月に実際に受講する回数 <input id="fc-times" type="number" value="20" min="1" step="1"></label><br>
-<label>入会金（円） <input id="fc-initial" type="number" value="0" min="0" step="1000"></label>
-<p id="fc-result" style="font-weight:700;font-size:1.15em;margin-top:14px">条件を選ぶと目安を表示します。</p>
-<p style="font-size:.85em;color:#666">※このサイトに収録した公式公表料金から算出した目安です。実際の料金は条件・見積もりで変わります。出典と確認日は各料金表をご覧ください。</p>
+<section class="soft" id="eikaiwa-sim"><div class="wrap">
+<span class="eyebrow">Lesson Cost Simulator</span>
+<h2 class="st">英会話レッスン<span class="grad-text">実質料金シミュレーター</span></h2>
+<p class="lead">あなたの受講ペースで料金を計算します。月額料金と毎月の受講回数を入れると、実質1レッスン単価と初月の支払額が分かります。表示は入力した条件での試算です。</p>
+<div class="ek-card">
+<p class="ek-step">STEP 1 ― 月額料金と受講ペースを入力してください</p>
+<div class="ek-grid">
+<div class="ek-field"><label for="ek-monthly">月額料金（円・税込）</label><input class="ek-input" id="ek-monthly" type="number" min="0" step="1" value="7230" inputmode="numeric"></div>
+<div class="ek-field"><label for="ek-times">毎月実際に受講する予定の回数（回）</label><input class="ek-input" id="ek-times" type="number" min="1" step="1" value="30" inputmode="numeric"></div>
+<div class="ek-field"><label for="ek-initial">入会金などの初期費用（円・税込）</label><input class="ek-input" id="ek-initial" type="number" min="0" step="1" value="5500" inputmode="numeric"></div>
+<div class="ek-field"><label for="ek-material">初月に別途必要な教材費（円・税込）</label><input class="ek-input" id="ek-material" type="number" min="0" step="1" value="0" inputmode="numeric"></div>
 </div>
+<p><button class="btn" type="button" id="ek-calc">実質料金を計算する</button></p>
+<div class="ek-result" aria-live="polite">
+<p class="ek-label">あなたの受講ペースでの実質料金</p>
+<div id="ek-result-list"></div>
+<p class="ek-note" id="ek-note">入力した受講回数での試算です。受講上限や追加レッスン料金、翌月以降の教材費、キャンペーン適用条件は別途確認が必要です。</p>
+</div>
+<p class="ek-note">※ 初期値の月額7,230円はオンライン「毎日1レッスン」プラン4社の中央値、入会金5,500円は収録10件の中央値（ともに2026-11-21確認）です。ご自身の条件に置き換えて試算してください。2ヶ月目以降の支払額は月額料金のみです（管理費などの固定費が別途かかるスクールがあります）。</p>
+<p style="margin-top:16px"><a class="btn small light" href="#check">月謝・実質料金のチェックを見る</a></p>
+</div>
+<div class="note-card" id="check" style="margin-top:28px">
+<h3 style="font-size:17px;font-weight:800;margin-bottom:10px">英会話の月謝・実質料金チェッカー</h3>
+<ul>
+<li>月額料金と受講回数を分けて確認する。月額だけでは1レッスン単価は分かりません。毎日プランでも受講しなければ単価は上がります。</li>
+<li>入会金・入学金を初月と2ヶ月目以降で分ける。初月の支払額には月額・入会金・教材費をすべて含めて比べます。</li>
+<li>教材費が初月だけか、レベルアップや毎月発生するかを確かめる。教材費は月謝に含まれないスクールがあります。</li>
+<li>受講上限・追加レッスン料金・予約の取りやすさを確認する。受け放題型は上限条件が他社と異なります。</li>
+<li>管理費などの月額以外の固定費を確認する（例：英会話イーオンは月1,650円、シェーン英会話は月1,980円）。キャンペーンの適用条件と期間も別途確認が必要です。</li>
+</ul>
+</div>
+</div></section>
 <script>
-function fc(){const m=+document.getElementById("fc-monthly").value||0,t=Math.max(+document.getElementById("fc-times").value||1,1),i=+document.getElementById("fc-initial").value||0;document.getElementById("fc-result").textContent="月額シミュレーション： 1回あたり "+Math.round(m/t).toLocaleString()+"円（月額÷月"+t+"回）／初年度総費用の目安 "+(m*12+i).toLocaleString()+"円（月額×12＋入会金・教材費は公表がある場合のみ別途）";}
-["fc-monthly","fc-times","fc-initial"].forEach(id=>document.getElementById(id).addEventListener("input",fc));fc();
+(function(){
+  function fmt(n){return Math.round(n).toLocaleString("ja-JP");}
+  function render(){
+    var monthly=parseFloat(document.getElementById("ek-monthly").value);
+    var times=parseFloat(document.getElementById("ek-times").value);
+    var initial=parseFloat(document.getElementById("ek-initial").value);
+    var material=parseFloat(document.getElementById("ek-material").value);
+    var box=document.getElementById("ek-result-list");
+    var note=document.getElementById("ek-note");
+    if(isNaN(monthly)||monthly<0){box.innerHTML="<p class=\"ek-note\">月額料金を0以上の数値で入力してください。</p>";return;}
+    if(!times||times<=0){box.innerHTML="<p class=\"ek-note\">毎月の受講回数を1以上の数値で入力してください。受講回数が分からない場合は算出不可です。</p>";return;}
+    if(isNaN(initial)||initial<0){initial=0;}
+    if(isNaN(material)||material<0){material=0;}
+    var unit=monthly/times;
+    var first=monthly+initial+material;
+    box.innerHTML="<div class=\"ek-plan\"><p class=\"ek-big\"><span class=\"grad-text\">"+fmt(unit)+"</span><span class=\"ek-u\">円／1レッスン（月額ベース）</span></p><ul class=\"ek-rows\"><li><span>実質1レッスン単価（月額 "+fmt(monthly)+"円 ÷ "+fmt(times)+"回）</span><b>"+fmt(unit)+"円</b></li><li><span>初月の支払額（月額＋初期費用＋教材費）</span><b>"+fmt(first)+"円</b></li><li><span>2ヶ月目以降の月額（月額料金のみ）</span><b>"+fmt(monthly)+"円</b></li></ul></div>";
+    note.textContent="入力した受講回数（月"+fmt(times)+"回）での試算です。受講上限や追加レッスン料金、翌月以降の教材費、キャンペーン適用条件、管理費などの固定費は別途確認が必要です。";
+  }
+  ["ek-monthly","ek-times","ek-initial","ek-material"].forEach(function(id){document.getElementById(id).addEventListener("input",render);});
+  document.getElementById("ek-calc").addEventListener("click",render);
+  render();
+})();
 </script>
+
+<section id="purpose"><div class="wrap">
+<span class="eyebrow">Purpose Guide</span>
+<h2 class="st">目的別レッスン<span class="grad-text">選択ガイド</span></h2>
+<p class="lead">日常会話・ビジネス・資格試験・発音・マンツーマン。目的に合う受け方を、オンライン／通学で切り替えて確認できます。目的別の料金は各社が公表していないため、「通常プラン」として表示しています（料金は未確定）。具体的な金額は、料金モデル別の中央値をご覧ください。</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 8px">
+<button type="button" class="btn small" id="tab-online" onclick="switchPurpose('online')">オンラインで受ける</button>
+<button type="button" class="btn small light" id="tab-tsugaku" onclick="switchPurpose('tsugaku')">通学で受ける</button>
+</div>
+<div id="purpose-online">
+<h3 style="font-size:22px;font-weight:800;margin:24px 0 12px">オンラインの目的別ガイド</h3>
+<div class="tbl-card"><table class="ctable">
+<thead><tr><th>目的</th><th>オンラインでの受け方</th><th>料金の目安</th></tr></thead>
+<tbody><tr>
+<td data-label="目的"><span class="co">日常会話</span></td>
+<td data-label="受け方"><span class="nt">毎日1レッスン（25分）のオンライン英会話が中心。予約不要の回数無制限型もあります。</span></td>
+<td data-label="料金の目安"><span class="p">7,230円／月</span><br><span class="nt">オンライン「毎日プラン」の中央値（収録4件）。1回あたり参考費用は約233円（中央値÷31日で試算）。</span></td>
+</tr><tr>
+<td data-label="目的"><span class="co">ビジネス</span></td>
+<td data-label="受け方"><span class="nt">ビジネス向けコースの料金は各社が公表していないため、通常プランとして表示します。</span></td>
+<td data-label="料金の目安"><span class="na">通常プラン（料金は未確定）</span><br><span class="nt">参考：オンライン「毎日プラン」中央値7,230円／月（4件）。</span></td>
+</tr><tr>
+<td data-label="目的"><span class="co">資格試験</span></td>
+<td data-label="受け方"><span class="nt">資格試験向けコースの料金は各社が公表していないため、通常プランとして表示します。</span></td>
+<td data-label="料金の目安"><span class="na">通常プラン（料金は未確定）</span><br><span class="nt">参考：オンライン「毎日プラン」中央値7,230円／月（4件）。</span></td>
+</tr><tr>
+<td data-label="目的"><span class="co">発音</span></td>
+<td data-label="受け方"><span class="nt">発音矯正向けコースの料金は各社が公表していないため、通常プランとして表示します。</span></td>
+<td data-label="料金の目安"><span class="na">通常プラン（料金は未確定）</span><br><span class="nt">参考：マンツーマン1回あたり中央値8,030円（3件）。</span></td>
+</tr><tr>
+<td data-label="目的"><span class="co">マンツーマン</span></td>
+<td data-label="受け方"><span class="nt">オンラインのマンツーマンは月額制。毎日プランに含まれる形が中心です。</span></td>
+<td data-label="料金の目安"><span class="p">7,230円／月</span><br><span class="nt">オンライン「毎日プラン」の中央値（収録4件）。1回あたり数百円の計算になります。</span></td>
+</tr></tbody></table></div>
+</div>
+<div id="purpose-tsugaku">
+<h3 style="font-size:22px;font-weight:800;margin:24px 0 12px">通学の目的別ガイド</h3>
+<div class="tbl-card"><table class="ctable">
+<thead><tr><th>目的</th><th>通学での受け方</th><th>料金の目安</th></tr></thead>
+<tbody><tr>
+<td data-label="目的"><span class="co">日常会話</span></td>
+<td data-label="受け方"><span class="nt">通学グループ（月4回・週1回ペース）の少人数レッスンが中心。レッスン時間と定員は各校で異なります。</span></td>
+<td data-label="料金の目安"><span class="p">14,575円／月</span><br><span class="nt">通学グループ月謝の中央値（収録4件）。</span></td>
+</tr><tr>
+<td data-label="目的"><span class="co">ビジネス</span></td>
+<td data-label="受け方"><span class="nt">ビジネス向けコースの料金は各社が公表していないため、通常プランとして表示します。</span></td>
+<td data-label="料金の目安"><span class="na">通常プラン（料金は未確定）</span><br><span class="nt">参考：通学グループ月謝の中央値14,575円／月（4件）。</span></td>
+</tr><tr>
+<td data-label="目的"><span class="co">資格試験</span></td>
+<td data-label="受け方"><span class="nt">資格試験向けコースの料金は各社が公表していないため、通常プランとして表示します。</span></td>
+<td data-label="料金の目安"><span class="na">通常プラン（料金は未確定）</span><br><span class="nt">参考：通学グループ月謝の中央値14,575円／月（4件）。</span></td>
+</tr><tr>
+<td data-label="目的"><span class="co">発音</span></td>
+<td data-label="受け方"><span class="nt">発音矯正向けコースの料金は各社が公表していないため、通常プランとして表示します。</span></td>
+<td data-label="料金の目安"><span class="na">通常プラン（料金は未確定）</span><br><span class="nt">参考：マンツーマン1回あたり中央値8,030円（3件）。</span></td>
+</tr><tr>
+<td data-label="目的"><span class="co">マンツーマン</span></td>
+<td data-label="受け方"><span class="nt">通学型のマンツーマン専門スクールは回数制（総額制）。代表コースの総額を回数で割った計算値を単価としています。</span></td>
+<td data-label="料金の目安"><span class="p">8,030円／回</span><br><span class="nt">マンツーマン1回あたりの中央値（収録3件／7,810円〜9,390円）。</span></td>
+</tr></tbody></table></div>
+</div>
+<p style="font-size:13px;color:var(--faint);margin-top:12px">※ 想定ケース・試算例：毎日25分・日常会話をオンラインで続ける場合、月額の目安は中央値7,230円／月、1回あたり参考費用は約233円（31日で試算）。実際に受講する回数での単価とは異なります。目的別料金が公表されていない場合は、通常プランとして表示し、料金は未確定としています。</p>
+</div></section>
+<script>
+(function(){
+  var on=document.getElementById("purpose-online"), ts=document.getElementById("purpose-tsugaku");
+  var bon=document.getElementById("tab-online"), bts=document.getElementById("tab-tsugaku");
+  window.switchPurpose=function(which){
+    var showOnline = which==="online";
+    on.style.display = showOnline ? "" : "none";
+    ts.style.display = showOnline ? "none" : "";
+    bon.className = showOnline ? "btn small" : "btn small light";
+    bts.className = showOnline ? "btn small light" : "btn small";
+  };
+  switchPurpose("online");
+})();
+</script>
+
+<section class="soft" id="total-cost"><div class="wrap">
+<span class="eyebrow">Total Cost</span>
+<h2 class="st">入会から継続までの<span class="grad-text">総費用比較</span></h2>
+<p class="lead">入会金・月額・教材費・管理費・追加料金を含めた、初月・半年・1年の総費用です。月額制・月謝制と回数制は仕組みが違うため、表を分けています。月額制・月謝制・回数制を同じ中央値で比較していません。半年・1年は「想定ケース・試算例」です。</p>
+<h3 style="font-size:22px;font-weight:800;margin:24px 0 12px">月額制・月謝制</h3>
+<div class="tbl-card"><table class="ctable">
+<thead><tr><th>スクール</th><th>月額</th><th>入会金</th><th>教材費</th><th>管理費</th><th>追加料金</th><th>総費用（初月・半年・1年）</th></tr></thead>
+<tbody><tr>
+<td data-label="スクール"><span class="co"><a href="/companies/kimini/">Kimini英会話</a></span><br><span class="kind">オンライン・月額制</span></td>
+<td data-label="月額"><span class="p">6,380円</span></td>
+<td data-label="入会金">0円</td>
+<td data-label="教材費">0円（無料）</td>
+<td data-label="管理費"><span class="na">公表なし</span></td>
+<td data-label="追加料金"><span class="na">公表なし</span></td>
+<td data-label="総費用"><span class="nt">初月 6,380円／半年 38,280円／1年 76,560円（試算例）</span></td>
+</tr><tr>
+<td data-label="スクール"><span class="co"><a href="/companies/dmm/">DMM英会話</a></span><br><span class="kind">オンライン・月額制</span></td>
+<td data-label="月額"><span class="p">6,980円</span></td>
+<td data-label="入会金">0円</td>
+<td data-label="教材費">0円</td>
+<td data-label="管理費"><span class="na">公表なし</span></td>
+<td data-label="追加料金"><span class="na">公表なし</span></td>
+<td data-label="総費用"><span class="nt">初月 6,980円／半年 41,880円／1年 83,760円（試算例）</span></td>
+</tr><tr>
+<td data-label="スクール"><span class="co"><a href="/companies/nativecamp/">ネイティブキャンプ</a></span><br><span class="kind">オンライン・月額制（回数無制限）</span></td>
+<td data-label="月額"><span class="p">7,480円</span></td>
+<td data-label="入会金">0円</td>
+<td data-label="教材費"><span class="na">公表なし</span></td>
+<td data-label="管理費"><span class="na">公表なし</span></td>
+<td data-label="追加料金"><span class="na">公表なし</span></td>
+<td data-label="総費用"><span class="nt">初月 7,480円／半年 44,880円／1年 89,760円（試算例）</span></td>
+</tr><tr>
+<td data-label="スクール"><span class="co"><a href="/companies/rarejob/">レアジョブ英会話</a></span><br><span class="kind">オンライン・月額制</span></td>
+<td data-label="月額"><span class="p">7,980円</span></td>
+<td data-label="入会金">0円</td>
+<td data-label="教材費"><span class="na">公表なし</span></td>
+<td data-label="管理費"><span class="na">公表なし</span></td>
+<td data-label="追加料金"><span class="na">公表なし</span></td>
+<td data-label="総費用"><span class="nt">初月 7,980円／半年 47,880円／1年 95,760円（試算例）</span></td>
+</tr><tr>
+<td data-label="スクール"><span class="co"><a href="/companies/nova/">NOVA</a></span><br><span class="kind">通学・月謝制（グループ月4回）</span></td>
+<td data-label="月額"><span class="p">12,100円</span></td>
+<td data-label="入会金">0円</td>
+<td data-label="教材費"><span class="na">公表なし</span></td>
+<td data-label="管理費">月会費・金額<span class="na">公表なし</span></td>
+<td data-label="追加料金"><span class="na">公表なし</span></td>
+<td data-label="総費用"><span class="na">初月は算出不可（月会費の金額が公表なしのため）</span></td>
+</tr><tr>
+<td data-label="スクール"><span class="co"><a href="/companies/aeon/">英会話イーオン（AEON）</a></span><br><span class="kind">通学・月謝制（グループ月4回）</span></td>
+<td data-label="月額"><span class="p">13,200円</span></td>
+<td data-label="入会金">11,000円</td>
+<td data-label="教材費"><span class="na">公表なし</span></td>
+<td data-label="管理費">1,650円／月</td>
+<td data-label="追加料金"><span class="na">公表なし</span></td>
+<td data-label="総費用"><span class="nt">初月 25,850円／半年 91,850円／1年 171,050円（試算例）</span></td>
+</tr><tr>
+<td data-label="スクール"><span class="co"><a href="/companies/shane/">シェーン英会話</a></span><br><span class="kind">通学・月謝制（グループ月4回）</span></td>
+<td data-label="月額"><span class="p">15,950円</span></td>
+<td data-label="入会金">22,000円</td>
+<td data-label="教材費"><span class="na">公表なし</span></td>
+<td data-label="管理費">1,980円／月</td>
+<td data-label="追加料金"><span class="na">公表なし</span></td>
+<td data-label="総費用"><span class="nt">初月 39,930円／半年 119,680円／1年 215,380円（試算例）</span></td>
+</tr><tr>
+<td data-label="スクール"><span class="co"><a href="/companies/ecc/">ECC外語学院</a></span><br><span class="kind">通学・月謝制（グループ月4回）</span></td>
+<td data-label="月額"><span class="p">20,366円</span></td>
+<td data-label="入会金">22,000円</td>
+<td data-label="教材費"><span class="na">公表なし</span></td>
+<td data-label="管理費"><span class="na">公表なし</span></td>
+<td data-label="追加料金"><span class="na">公表なし</span></td>
+<td data-label="総費用"><span class="nt">初月 42,366円（入会金＋月額のみの合計。教材費・管理費・追加料金は公表なしのため含んでいません）／半年 144,196円／1年 266,392円（試算例）</span></td>
+</tr></tbody></table></div>
+<h3 style="font-size:22px;font-weight:800;margin:24px 0 12px">回数制（マンツーマン）</h3>
+<div class="tbl-card"><table class="ctable">
+<thead><tr><th>スクール</th><th>回数・総額</th><th>入会金</th><th>教材費</th><th>管理費</th><th>追加料金</th><th>初月（試算例）</th></tr></thead>
+<tbody><tr>
+<td data-label="スクール"><span class="co"><a href="/companies/gaba/">Gabaマンツーマン英会話</a></span><br><span class="kind">通学・マンツーマン専門</span></td>
+<td data-label="回数・総額"><span class="p">351,450円</span><br><span class="nt">45回・1回あたり7,810円（計算値）</span></td>
+<td data-label="入会金">33,000円</td>
+<td data-label="教材費"><span class="na">公表なし</span></td>
+<td data-label="管理費"><span class="na">公表なし</span></td>
+<td data-label="追加料金"><span class="na">公表なし</span></td>
+<td data-label="初月"><span class="nt">384,450円（入会金＋総額。教材費・管理費・追加料金は公表なしのため含んでいません）</span></td>
+</tr><tr>
+<td data-label="スクール"><span class="co"><a href="/companies/rosetta/">ロゼッタストーン・ラーニングセンター</a></span><br><span class="kind">通学・マンツーマン（コーチング型）</span></td>
+<td data-label="回数・総額"><span class="p">256,960円</span><br><span class="nt">32回・1回あたり8,030円（計算値）</span></td>
+<td data-label="入会金">33,000円</td>
+<td data-label="教材費"><span class="na">公表なし</span></td>
+<td data-label="管理費"><span class="na">公表なし</span></td>
+<td data-label="追加料金"><span class="na">公表なし</span></td>
+<td data-label="初月"><span class="nt">289,960円（入会金＋総額。教材費・管理費・追加料金は公表なしのため含んでいません）</span></td>
+</tr><tr>
+<td data-label="スクール"><span class="co"><a href="/companies/berlitz/">ベルリッツ</a></span><br><span class="kind">通学／オンライン・マンツーマン</span></td>
+<td data-label="回数・総額"><span class="p">375,600円</span><br><span class="nt">40回・1回あたり9,390円（公式公表単価）</span></td>
+<td data-label="入会金"><span class="na">公表なし</span></td>
+<td data-label="教材費"><span class="na">公表なし</span></td>
+<td data-label="管理費"><span class="na">公表なし</span></td>
+<td data-label="追加料金"><span class="na">公表なし</span></td>
+<td data-label="初月"><span class="na">算出不可（入学金の金額が公表なしのため）</span></td>
+</tr></tbody></table></div>
+<p style="font-size:13px;color:var(--faint);margin-top:12px">※ 初月＝入会金＋月額＋教材費＋管理費＋追加料金。金額が公表されている項目のみで計算しています。半年＝初月＋月額×5、1年＝初月＋月額×11の計算式は指示に無いため、「想定ケース・試算例」として表示しています。毎月同じペースで受講を継続した場合の計算で、管理費の継続分・教材費の追加分・キャンペーンは含みません。回数制は回数を買い切る形のため、半年・1年の月額換算はしません。料金は各社の公式サイトの掲載値（確認日：2026-11-21、税込。ロゼッタストーンのみ税区分の明記なし）。中央値は、オンライン毎日プラン7,230円／月（4件）、通学グループ14,575円／月（4件）、マンツーマン8,030円／回（3件）、入会金5,500円（10件）。</p>
 </div></section>
 
 <section><div class="wrap">
@@ -456,7 +726,7 @@ function fc(){const m=+document.getElementById("fc-monthly").value||0,t=Math.max
 <div class="foot-title">英会話相場データベース</div>
 <p>オンライン英会話と通学型スクールの公式サイトに掲載された料金だけを集めた、無料の料金相場データベースです。料金体系が違うものはモデルごとに分けて比べています。最新の料金とキャンペーンは各社の公式サイトでご確認ください。</p>
 </div>
-<div><div class="foot-title" style="font-size:15px">料金メニュー</div><ul><li><a href="/menus/online/">オンライン「毎日プラン」の月額</a></li><li><a href="/menus/group/">通学・グループレッスンの月謝</a></li><li><a href="/menus/mantoman/">マンツーマンの1レッスンあたり</a></li><li><a href="/menus/initial/">入会金・入学金</a></li><li><a href="/tools/unit-price/">受講頻度別・1回単価計算と初年度総費用比較</a></li><li><a href="/faq/">よくある質問</a></li><li><a href="/about/">このサイトについて</a></li></ul></div>
+<div><div class="foot-title" style="font-size:15px">料金メニュー</div><ul><li><a href="/menus/online/">オンライン「毎日プラン」の月額</a></li><li><a href="/menus/group/">通学・グループレッスンの月謝</a></li><li><a href="/menus/mantoman/">マンツーマンの1レッスンあたり</a></li><li><a href="/menus/initial/">入会金・入学金</a></li><li><a href="/faq/">よくある質問</a></li><li><a href="/about/">このサイトについて</a></li></ul></div>
 <div><div class="foot-title" style="font-size:15px">収録スクール</div><ul><li><a href="/companies/kimini/">Kimini英会話</a></li><li><a href="/companies/dmm/">DMM英会話</a></li><li><a href="/companies/nativecamp/">ネイティブキャンプ</a></li><li><a href="/companies/rarejob/">レアジョブ英会話</a></li><li><a href="/companies/nova/">NOVA</a></li><li><a href="/companies/aeon/">英会話イーオン（AEON）</a></li><li><a href="/companies/shane/">シェーン英会話</a></li><li><a href="/companies/ecc/">ECC外語学院</a></li><li><a href="/companies/gaba/">Gabaマンツーマン英会話</a></li><li><a href="/companies/rosetta/">ロゼッタストーン・ラーニングセンター</a></li><li><a href="/companies/berlitz/">ベルリッツ</a></li></ul></div>
 </div>
 <div class="foot-bottom">運営：英会話相場データベース運営事務局 ／ 料金データ確認日：2026-11-21 ／ 本サイトは各スクールの運営会社とは関係のない独立した情報サイトです。</div>

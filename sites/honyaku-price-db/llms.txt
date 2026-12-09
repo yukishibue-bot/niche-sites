@@ -6,6 +6,7 @@
 - トップ（日英翻訳・原文1文字あたり単価の中央値と単価比較）: https://honyaku-price-db.vercel.app/
 - 会社別の単価: https://honyaku-price-db.vercel.app/companies/wip-japan/ , https://honyaku-price-db.vercel.app/companies/firstnet/ , https://honyaku-price-db.vercel.app/companies/honyakusha/ , https://honyaku-price-db.vercel.app/companies/laney-iizuka/ , https://honyaku-price-db.vercel.app/companies/ulatus/
 - 言語ペア別の比較: https://honyaku-price-db.vercel.app/pairs/nichiei-char/ ほか
+- 原文文字数・ワード数計算機（原文を貼ると文字数・ワード数を数え、各社の公式単価で会社別の概算料金を試算）: https://honyaku-price-db.vercel.app/tools/word-count-calculator/
 - よくある質問: https://honyaku-price-db.vercel.app/faq/
 - このサイトについて: https://honyaku-price-db.vercel.app/about/
 

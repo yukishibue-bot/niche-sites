@@ -16,4 +16,6 @@
 - データの出典: https://car-lease-price-db.vercel.app/sources/
 - FAQ: https://car-lease-price-db.vercel.app/faq/
 - このサイトについて（出典・算出方法）: https://car-lease-price-db.vercel.app/about/
-- 実質月額・契約総額計算（頭金・ボーナス加算・契約年数から概算）: https://car-lease-price-db.vercel.app/tools/total-cost/
+- 車種別の月額・総額・契約条件比較: https://car-lease-price-db.vercel.app/compare/
+- シミュレーターで自分に合ったプランを試算: https://car-lease-price-db.vercel.app/simulator/
+- 満了時の選択肢と費用比較: https://car-lease-price-db.vercel.app/end-of-contract/

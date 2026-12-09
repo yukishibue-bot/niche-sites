@@ -12,17 +12,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>撮影目的別の比較｜出張撮影相場データベース</title>
-<meta name="description" content="七五三・お宮参り・家族写真・ニューボーンなど撮影目的別に、出張撮影サービス5つの公式プラン料金を撮影時間・納品枚数・出張費込み可否で絞り込んで比較できます（2026-11-20確認）。">
+<meta name="description" content="七五三・お宮参り・家族写真・ニューボーン・記念日など、撮影目的と料金・撮影時間・納品枚数の条件で収録した公式プラン16件を絞り込んで比較。出典と確認日（2026-11-20）付き。">
 <meta name="google-site-verification" content="_Cl3dykdJT_y5_Ea0K1ZLRhkz50O_8cl7t365VP74uA">
 <link rel="canonical" href="https://shuccho-satsuei-price-db.vercel.app/tools/purpose-compare/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="出張撮影相場データベース">
 <meta property="og:title" content="撮影目的別の比較｜出張撮影相場データベース">
-<meta property="og:description" content="七五三・お宮参り・家族写真・ニューボーンなど撮影目的別に、出張撮影サービス5つの公式プラン料金を撮影時間・納品枚数・出張費込み可否で絞り込んで比較できます（2026-11-20確認）。">
-<meta property="og:url" content="https://shuccho-satsuei-price-db.vercel.app/tools/purpose-compare/"><meta property="og:image" content="https://shuccho-satsuei-price-db.vercel.app/og.jpg">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://shuccho-satsuei-price-db.vercel.app/og.jpg">
+<meta property="og:description" content="七五三・お宮参り・家族写真・ニューボーン・記念日など、撮影目的と料金・撮影時間・納品枚数の条件で収録した公式プラン16件を絞り込んで比較。出典と確認日（2026-11-20）付き。">
+<meta property="og:url" content="https://shuccho-satsuei-price-db.vercel.app/tools/purpose-compare/">
+<meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="撮影目的別の比較｜出張撮影相場データベース">
-<meta name="twitter:description" content="七五三・お宮参り・家族写真・ニューボーンなど撮影目的別に、出張撮影サービス5つの公式プラン料金を撮影時間・納品枚数・出張費込み可否で絞り込んで比較できます（2026-11-20確認）。">
+<meta name="twitter:description" content="七五三・お宮参り・家族写真・ニューボーン・記念日など、撮影目的と料金・撮影時間・納品枚数の条件で収録した公式プラン16件を絞り込んで比較。出典と確認日（2026-11-20）付き。">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "出張撮影相場データベース", "url": "https://shuccho-satsuei-price-db.vercel.app/"}</script>
 <style>
 :root{
@@ -155,122 +155,195 @@ footer.site .copy{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255
   table.cmp td.price{font-size:1.15rem}
   .hero-card img{height:190px}
 }
+
+.tool-card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:28px}
+.tool-step{font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--teal-d);margin:22px 0 10px}
+.tool-step:first-of-type{margin-top:0}
+.ss-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.ss-field{margin:0 0 14px}
+.ss-field label{display:block;font-weight:700;font-size:.95rem;margin-bottom:6px;color:var(--ink)}
+.ss-input{width:100%;max-width:340px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:#fff;color:var(--ink)}
+.ss-result{border-top:1px solid var(--line);margin-top:8px;padding-top:18px}
+.ss-label{font-size:.85rem;color:var(--body);margin:0}
+.ss-plan{margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.ss-plan h3{font-size:1.08rem}
+.ss-plan h3 span{font-weight:400;color:var(--mut);font-size:.9rem}
+.ss-plan .price{font-size:1.35rem;font-weight:800;color:var(--ink);margin-top:4px}
+.ss-rows{margin:10px 0 0;padding:0;list-style:none}
+.ss-rows li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+.ss-rows li b{color:var(--ink);text-align:right}
+.ss-note{font-size:.85rem;color:var(--body);margin:14px 0 0}
+.est-total{font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.25;margin:2px 0 6px;color:var(--ink)}
+.est-total small{font-size:1rem;color:var(--body);font-weight:700}
+.locked{opacity:.75}
+.locked .ss-input{background:var(--pale2);color:var(--mut);cursor:not-allowed}
+.check-row{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 14px}
+.check-row label{display:flex;gap:8px;align-items:center;font-weight:700;font-size:.95rem;color:var(--ink);cursor:pointer}
+.check-row input{width:18px;height:18px}
+@media (max-width:720px){.ss-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
-<style>
-.tool-box{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:28px;margin-bottom:28px}
-.tool-box label{display:block;font-weight:700;color:var(--ink);font-size:.92rem;margin-bottom:14px}
-.tool-box select,.tool-box input[type=number],.tool-box textarea{width:100%;margin-top:6px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:#fff;color:var(--ink)}
-.tool-box textarea{min-height:170px;line-height:1.7}
-.f-grid2{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.f-grid2 .chk{display:flex;align-items:center;gap:8px;font-weight:600}
-.f-grid2 .chk input{width:auto;margin:0}
-.tool-note{font-size:.85rem;color:var(--mut);margin-top:14px}
-.count-line{font-size:1.05rem;color:var(--ink);font-weight:700;margin:6px 0 18px}
-.count-line b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:1.5rem}
-@media(max-width:760px){.f-grid2{grid-template-columns:1fr 1fr}}
-</style>
 <body>
 <header class="site"><div class="wrap hd-in">
 <a class="logo" href="/">出張撮影相場<span>DB</span></a>
 <nav class="main">
 <a href="/#services">サービス別料金</a>
 <a href="/#plans">プラン別の比較</a>
-<a href="/tools/purpose-compare/">目的別比較ツール</a>
 <a href="/faq/">よくある質問</a>
 <a href="/about/">このサイトについて</a>
 </nav>
 <a class="btn btn-grad btn-sm" href="/#standard">代表プランの相場を見る</a>
 </div></header>
-<div class="wrap"><div class="crumb"><a href="/">ホーム</a> ｜ <a href="/#plans">プラン別の比較</a> ｜ 撮影目的別の比較</div></div><div class="page-hero"><div class="wrap">
-<div class="eyebrow">PURPOSE COMPARE</div><div class="rule left"></div>
-<h1>撮影目的別の<span class="grad-text">比較ページ</span></h1>
-<p>ご希望の撮影目的（七五三・お宮参り・家族写真・ニューボーンなど）を選択すると、このサイトに収録した公式プラン料金を、撮影時間・納品枚数・出張費込み可否とあわせて比較できます。条件が異なるプランは価格だけで優劣を判断しないようにご注意ください。</p>
+<div class="wrap"><div class="crumb"><a href="/">ホーム</a> ｜ 撮影目的別の比較</div></div><div class="page-hero"><div class="wrap">
+<div class="eyebrow">COMPARE BY PURPOSE</div><div class="rule left"></div>
+<h1>撮影目的別の<span class="grad-text">比較</span></h1>
+<p>七五三・お宮参り・家族写真・ニューボーンなど、撮影目的と料金・撮影時間・納品枚数の条件で、収録した公式プランを絞り込んで比較できます。代表プラン5件の中央値は24,200円（母数5件・収録データの中央値）です。</p>
 </div></div>
+
 <section><div class="wrap">
-<div class="tool-box">
-<div class="f-grid2">
-<label>撮影目的
-<select id="purpose-select">
-<option value="">指定なし（全プラン）</option>
-<option value="shichigosan">七五三</option>
-<option value="omiyamairi">お宮参り</option>
-<option value="family">家族写真</option>
-<option value="newborn">ニューボーン</option>
-<option value="seijinshiki">成人式</option>
-</select></label>
-<label>料金の下限（円）
-<input type="number" id="price-min" min="0" step="1000" placeholder="指定なし"></label>
-<label>料金の上限（円）
-<input type="number" id="price-max" min="0" step="1000" placeholder="指定なし"></label>
-<label>撮影時間の下限（分）
-<input type="number" id="duration-min" min="0" step="10" placeholder="指定なし"></label>
-<label>撮影時間の上限（分）
-<input type="number" id="duration-max" min="0" step="10" placeholder="指定なし"></label>
-<label>納品枚数の下限（枚）
-<input type="number" id="photo-min" min="0" step="10" placeholder="指定なし"></label>
+<div class="sec-head left"><p class="eyebrow">FILTER BY PURPOSE</p><div class="rule left"></div><h2>撮影目的で絞り込む</h2>
+<p>撮影目的で絞る場合、その目的向けであることが各サービスの公式案内で確認できたプランだけを表示します（目的を限定しないプランは「指定なし（全プラン）」で表示されます）。撮影時間・納品枚数が「公表なし」のプランは、その条件を指定すると表示されません。撮影時間の条件は、プランの目安時間（上限側の分数）で判定しています。</p></div>
+<div class="tool-card">
+<p class="tool-step">STEP 1 ― 条件を選ぶ</p>
+<div class="ss-grid">
+<div class="ss-field"><label for="pc-purpose">撮影目的</label><select class="ss-input" id="pc-purpose"><option value="all" selected>指定なし（全プラン）</option><option value="shichigosan">七五三</option><option value="omiyamairi">お宮参り</option><option value="family">家族写真</option><option value="newborn">ニューボーン</option><option value="kinenbi">記念日</option></select></div>
+<div class="ss-field"><label for="pc-delivery">納品枚数の下限（枚）</label><input class="ss-input" type="number" id="pc-delivery" min="0" step="1" inputmode="numeric" placeholder="例：75"></div>
 </div>
-<div class="f-grid2">
-<label class="chk"><input type="checkbox" id="travel-included"> 出張費込みのみ</label>
-<label class="chk"><input type="checkbox" id="weekday"> 平日に対応</label>
-<label class="chk"><input type="checkbox" id="holiday"> 土日祝に対応</label>
+<div class="ss-grid">
+<div class="ss-field"><label for="pc-price-min">料金の下限（円）</label><input class="ss-input" type="number" id="pc-price-min" min="0" step="100" inputmode="numeric" placeholder="例：20000"></div>
+<div class="ss-field"><label for="pc-price-max">料金の上限（円）</label><input class="ss-input" type="number" id="pc-price-max" min="0" step="100" inputmode="numeric" placeholder="例：30000"></div>
 </div>
-<p style="margin-top:16px"><button class="btn btn-grad" id="search-btn" type="button">検索</button>
-<button class="btn btn-ghost" id="reset-btn" type="button">条件をリセット</button></p>
-<p class="tool-note">撮影目的で絞る場合、その目的向けであることが各サービスの公式案内で確認できたプランだけを表示します（目的を限定しないプランは「指定なし（全プラン）」で表示されます）。撮影時間・納品枚数が「公表なし」のプランは、その条件を指定すると表示されません。撮影時間の条件は、プランの目安時間（上限側の分数）で判定しています。</p>
+<div class="ss-grid">
+<div class="ss-field"><label for="pc-time-min">撮影時間の下限（分）</label><input class="ss-input" type="number" id="pc-time-min" min="0" step="10" inputmode="numeric" placeholder="例：60"></div>
+<div class="ss-field"><label for="pc-time-max">撮影時間の上限（分）</label><input class="ss-input" type="number" id="pc-time-max" min="0" step="10" inputmode="numeric" placeholder="例：90"></div>
 </div>
-<p class="count-line" id="result-count"></p>
-<div style="overflow-x:auto">
-<table class="cmp" id="results-table">
-<thead><tr><th>業者名・プラン</th><th>料金</th><th>撮影時間</th><th>納品枚数</th><th>出張費</th><th>平日・土日祝</th><th>予約前確認事項</th><th>出典</th></tr></thead>
-<tbody></tbody>
-</table>
+<div class="check-row">
+<label><input type="checkbox" id="pc-travel-only"> 出張費込みのみ</label>
+<label><input type="checkbox" id="pc-weekday" checked> 平日に対応</label>
+<label><input type="checkbox" id="pc-weekend" checked> 土日祝に対応</label>
 </div>
-<p class="tool-note">出典：各サービスの公式ページ（2026-11-20確認）。料金は税込表示で、「〜」付きは下限の目安です。確認日：2026-11-20。最新の料金と条件は各サービスの公式ページでご確認ください。</p>
+<p><button class="btn btn-grad" type="button" id="pc-apply">条件に合うプランを見る</button></p>
+<div class="ss-result" aria-live="polite">
+<p class="ss-label">撮影目的・料金・撮影時間・納品枚数の条件で絞り込んだ結果</p>
+<div id="pc-result-list"></div>
+<p class="ss-note" id="pc-note">条件を選ぶと、収録した公式プラン16件の中から合うものだけを表示します。</p>
+</div>
+<p class="ss-note">※ 料金は税込表示で、「〜」付きは下限の目安です。確認日：2026-11-20。最新の料金と条件は各サービスの公式ページでご確認ください。出典：各サービスの公式ページ（2026-11-20確認）。</p>
+<noscript><p class="ss-note">この絞り込みにはJavaScriptが必要です。JavaScriptが使えない場合は、下の目的別プラン比較の表をご覧ください。</p></noscript>
+</div>
 </div></section>
-<script>
-const PLANS = [{"v": "fotowa（フォトワ）", "plan": "撮影基本料（平日）", "price": 24200, "from": false, "dur": 60, "durLabel": "60分（目安）", "photo": 75, "photoLabel": "75枚以上（ニューボーンは40枚以上）", "travel": "included", "travelLabel": "込み（一部フォトグラファーは遠方出張料+3,000円の場合あり）", "days": "weekday", "purposes": ["shichigosan", "omiyamairi", "family", "newborn"], "note": "全ジャンル共通料金。撮影前日まで日時変更料は無料、全額返金保証（適用条件あり）", "src": "/services/fotowa/"}, {"v": "fotowa（フォトワ）", "plan": "撮影基本料（土日祝）", "price": 29700, "from": false, "dur": 60, "durLabel": "60分（目安）", "photo": 75, "photoLabel": "75枚以上（ニューボーンは40枚以上）", "travel": "included", "travelLabel": "込み（一部フォトグラファーは遠方出張料+3,000円の場合あり）", "days": "holiday", "purposes": ["shichigosan", "omiyamairi", "family", "newborn"], "note": "全ジャンル共通料金。撮影前日まで日時変更料は無料、全額返金保証（適用条件あり）", "src": "/services/fotowa/"}, {"v": "OurPhoto（アワーフォト）", "plan": "出張撮影 1枠", "price": 11000, "from": true, "dur": 50, "durLabel": "50分（1枠）", "photo": 30, "photoLabel": "30枚以上", "travel": "included", "travelLabel": "込み（出張費・交通費・データ料を含む）", "days": "both", "purposes": [], "note": "フォトグラファーごとに料金が異なり、平日料金と土日祝日料金があります。衣装レンタル・着付け・ヘアメイクのオプションはありません", "src": "/services/ourphoto/"}, {"v": "ふぉとる", "plan": "お試し撮影プラン", "price": 10780, "from": false, "dur": 60, "durLabel": "1時間以内", "photo": 10, "photoLabel": "10枚以内", "travel": "included", "travelLabel": "込み（出張費・レタッチ代を含む）", "days": "both", "purposes": [], "note": "土日祝も同額。納品は1週間以内と案内されています", "src": "/services/photoru/"}, {"v": "ふぉとる", "plan": "おすすめ撮影プラン", "price": 21780, "from": false, "dur": 120, "durLabel": "2時間以内", "photo": null, "photoLabel": "公表なし", "travel": "included", "travelLabel": "込み（出張費・レタッチ代を含む）", "days": "both", "purposes": [], "note": "土日祝も同額。納品枚数は公表なし", "src": "/services/photoru/"}, {"v": "ふぉとる", "plan": "よくばり撮影プラン", "price": 52800, "from": false, "dur": 300, "durLabel": "5時間以内", "photo": null, "photoLabel": "公表なし", "travel": "included", "travelLabel": "込み（出張費・レタッチ代を含む）", "days": "both", "purposes": [], "note": "土日祝も同額。納品枚数は公表なし", "src": "/services/photoru/"}, {"v": "ラブグラフ（Lovegraph）", "plan": "ライトプラン", "price": 10780, "from": true, "dur": 60, "durLabel": "60分", "photo": 10, "photoLabel": "10枚", "travel": "included", "travelLabel": "基本込み（担当地域外・離島・遠方は別途の場合あり）", "days": "both", "purposes": [], "note": "撮影場所は一部限定、カメラマンはおまかせ。料金は全国一律で平日・休日も同額", "src": "/services/lovegraph/"}, {"v": "ラブグラフ（Lovegraph）", "plan": "モーニングプラン", "price": 16280, "from": true, "dur": 60, "durLabel": "60分", "photo": 30, "photoLabel": "30枚以上", "travel": "included", "travelLabel": "基本込み（担当地域外・離島・遠方は別途の場合あり）", "days": "both", "purposes": [], "note": "9時30分開始までのプラン。料金は全国一律で平日・休日も同額", "src": "/services/lovegraph/"}, {"v": "ラブグラフ（Lovegraph）", "plan": "スタンダードプラン", "price": 26180, "from": true, "dur": 90, "durLabel": "60〜90分", "photo": 75, "photoLabel": "75枚以上", "travel": "included", "travelLabel": "基本込み（担当地域外・離島・遠方は別途の場合あり）", "days": "both", "purposes": [], "note": "カメラマン指名可（一部のカメラマンは追加指名料の場合あり）。料金は全国一律で平日・休日も同額", "src": "/services/lovegraph/"}, {"v": "ラブグラフ（Lovegraph）", "plan": "産着セットプラン", "price": 38280, "from": true, "dur": 90, "durLabel": "60〜90分", "photo": 75, "photoLabel": "75枚以上", "travel": "included", "travelLabel": "基本込み（担当地域外・離島・遠方は別途の場合あり）", "days": "both", "purposes": ["omiyamairi"], "note": "お宮参り向け、産着レンタル付き。料金は全国一律で平日・休日も同額", "src": "/services/lovegraph/"}, {"v": "ラブグラフ（Lovegraph）", "plan": "すくすく3回プラン", "price": 65780, "from": true, "dur": 90, "durLabel": "60〜90分×3回", "photo": 75, "photoLabel": "75枚以上／回", "travel": "included", "travelLabel": "基本込み（担当地域外・離島・遠方は別途の場合あり）", "days": "both", "purposes": [], "note": "スタンダードプラン3回分。料金は全国一律で平日・休日も同額", "src": "/services/lovegraph/"}, {"v": "LIFESNAP（ライフスナップ）", "plan": "七五三・お宮参り・家族写真（1ロケーション）", "price": 42900, "from": false, "dur": 90, "durLabel": "約60〜90分", "photo": 100, "photoLabel": "約100〜120枚", "travel": "separate", "travelLabel": "エリアにより別途（東京23区・市川・浦安などは無料）", "days": "both", "purposes": ["shichigosan", "omiyamairi", "family"], "note": "公式表示は税別39,000円。指名料3,300円、繁忙期（9月中旬〜12月中旬）の加算は別", "src": "/services/lifesnap/"}, {"v": "LIFESNAP（ライフスナップ）", "plan": "七五三・お宮参り・家族写真（2ロケーション）", "price": 56100, "from": false, "dur": 150, "durLabel": "約120〜150分（移動時間含む）", "photo": 150, "photoLabel": "約150〜200枚", "travel": "separate", "travelLabel": "エリアにより別途（東京23区・市川・浦安などは無料）", "days": "both", "purposes": ["shichigosan", "omiyamairi", "family"], "note": "公式表示は税別51,000円。指名料・繁忙期加算は別", "src": "/services/lifesnap/"}, {"v": "LIFESNAP（ライフスナップ）", "plan": "成人式（1ロケーション）", "price": 49500, "from": false, "dur": null, "durLabel": "公表なし", "photo": null, "photoLabel": "公表なし", "travel": "unknown", "travelLabel": "公表なし", "days": "both", "purposes": ["seijinshiki"], "note": "撮影時間・納品枚数は公式の料金表では確認できませんでした", "src": "/services/lifesnap/"}, {"v": "LIFESNAP（ライフスナップ）", "plan": "成人式（2ロケーション）", "price": 77000, "from": false, "dur": null, "durLabel": "公表なし", "photo": null, "photoLabel": "公表なし", "travel": "unknown", "travelLabel": "公表なし", "days": "both", "purposes": ["seijinshiki"], "note": "撮影時間・納品枚数は公式の料金表では確認できませんでした", "src": "/services/lifesnap/"}, {"v": "LIFESNAP（ライフスナップ）", "plan": "ニューボーンフォト", "price": 49500, "from": false, "dur": null, "durLabel": "公表なし", "photo": null, "photoLabel": "公表なし", "travel": "unknown", "travelLabel": "公表なし", "days": "both", "purposes": ["newborn"], "note": "撮影時間・納品枚数は公式の料金表では確認できませんでした", "src": "/services/lifesnap/"}];
-const yen = n => n.toLocaleString("ja-JP") + "円";
-function render(){
-  const purpose = document.getElementById("purpose-select").value;
-  const pMin = parseFloat(document.getElementById("price-min").value);
-  const pMax = parseFloat(document.getElementById("price-max").value);
-  const dMin = parseFloat(document.getElementById("duration-min").value);
-  const dMax = parseFloat(document.getElementById("duration-max").value);
-  const phMin = parseFloat(document.getElementById("photo-min").value);
-  const travelOnly = document.getElementById("travel-included").checked;
-  const weekday = document.getElementById("weekday").checked;
-  const holiday = document.getElementById("holiday").checked;
-  const rows = PLANS.filter(r => {
-    if (purpose && !r.purposes.includes(purpose)) return false;
-    if (!isNaN(pMin) && r.price < pMin) return false;
-    if (!isNaN(pMax) && r.price > pMax) return false;
-    if (!isNaN(dMin) && (r.dur === null || r.dur < dMin)) return false;
-    if (!isNaN(dMax) && (r.dur === null || r.dur > dMax)) return false;
-    if (!isNaN(phMin) && (r.photo === null || r.photo < phMin)) return false;
-    if (travelOnly && r.travel !== "included") return false;
-    if (weekday && !(r.days === "weekday" || r.days === "both")) return false;
-    if (holiday && !(r.days === "holiday" || r.days === "both")) return false;
-    return true;
-  }).sort((a,b) => a.price - b.price);
-  const tb = document.querySelector("#results-table tbody");
-  tb.innerHTML = rows.map(r => "<tr><td><b>" + r.v + "</b><span class=\"cond\">" + r.plan + "</span></td>"
-    + "<td class=\"price\">" + yen(r.price) + (r.from ? "〜" : "") + "</td>"
-    + "<td>" + r.durLabel + "</td><td>" + r.photoLabel + "</td>"
-    + "<td>" + (r.travel === "included" ? "○ 込み" : (r.travel === "separate" ? "別途" : "公表なし")) + "<span class=\"cond\">" + r.travelLabel + "</span></td>"
-    + "<td>" + (r.days === "weekday" ? "平日のみ" : (r.days === "holiday" ? "土日祝のみ" : "平日・土日祝")) + "</td>"
-    + "<td>" + r.note + "</td>"
-    + "<td><a href=\"" + r.src + "\">サービス別料金</a><span class=\"cond\">確認日 2026-11-20</span></td></tr>").join("");
-  document.getElementById("result-count").innerHTML = rows.length ? "該当プラン <b>" + rows.length + "</b> 件" : "条件に合うプランは収録データにありませんでした。条件をゆるめてお試しください。";
-}
-document.getElementById("search-btn").addEventListener("click", render);
-document.getElementById("reset-btn").addEventListener("click", () => {
-  ["purpose-select","price-min","price-max","duration-min","duration-max","photo-min"].forEach(id => document.getElementById(id).value = "");
-  ["travel-included","weekday","holiday"].forEach(id => document.getElementById(id).checked = false);
-  render();
-});
-render();
-</script>
+
+<section><div class="wrap">
+<div class="sec-head left"><p class="eyebrow">BY PURPOSE</p><div class="rule left"></div><h2>目的別プラン比較</h2>
+<p>撮影目的ごとに、対応する公式プランを表形式で表示します。公式プランが無い場合は「共通プラン」を表示し、目的別料金があるように見せません。代表プラン5件の中央値は24,200円（母数5件・収録データの中央値）です。市場全体の相場とは区別してください。</p></div>
+<table class="cmp"><thead><tr><th>撮影目的</th><th>対応プラン数</th><th>料金の目安</th><th>対応サービス</th></tr></thead>
+<tbody>
+<tr><td data-label="撮影目的"><a href="#purpose-shichigosan">七五三</a></td><td data-label="対応プラン数">12件</td><td data-label="料金の目安" class="price">10,780円〜 ／ 最高 65,780円〜</td><td data-label="対応サービス">LIFESNAP（ライフスナップ）・OurPhoto（アワーフォト）・fotowa（フォトワ）・ふぉとる・ラブグラフ（Lovegraph）</td></tr>
+<tr><td data-label="撮影目的"><a href="#purpose-omiyamairi">お宮参り</a></td><td data-label="対応プラン数">13件</td><td data-label="料金の目安" class="price">10,780円〜 ／ 最高 65,780円〜</td><td data-label="対応サービス">LIFESNAP（ライフスナップ）・OurPhoto（アワーフォト）・fotowa（フォトワ）・ふぉとる・ラブグラフ（Lovegraph）（産着セットプランはお宮参り向け）</td></tr>
+<tr><td data-label="撮影目的"><a href="#purpose-family">家族写真</a></td><td data-label="対応プラン数">12件</td><td data-label="料金の目安" class="price">10,780円〜 ／ 最高 65,780円〜</td><td data-label="対応サービス">LIFESNAP（ライフスナップ）・OurPhoto（アワーフォト）・fotowa（フォトワ）・ふぉとる・ラブグラフ（Lovegraph）</td></tr>
+<tr><td data-label="撮影目的"><a href="#purpose-newborn">ニューボーン</a></td><td data-label="対応プラン数">3件</td><td data-label="料金の目安" class="price">24,200円〜 ／ 最高 49,500円〜</td><td data-label="対応サービス">LIFESNAP（ライフスナップ）・fotowa（フォトワ）（fotowaは全ジャンル共通料金）</td></tr>
+<tr><td data-label="撮影目的"><a href="#purpose-kinenbi">記念日</a></td><td data-label="対応プラン数">12件</td><td data-label="料金の目安" class="price">10,780円〜 ／ 最高 77,000円〜</td><td data-label="対応サービス">LIFESNAP（ライフスナップ）・OurPhoto（アワーフォト）・fotowa（フォトワ）・ふぉとる・ラブグラフ（Lovegraph）（成人式向け2件を含む。記念日の専用プランは収録なし）</td></tr>
+
+</tbody></table>
+<p class="src">出典：各サービスの公式ページ（2026-11-20確認）。料金の目安は対応プランの下限価格の最安〜最高です。「〜」付きは下限の目安です。</p>
+</div></section>
+
+<section class="pale" id="purpose-shichigosan"><div class="wrap">
+<div class="sec-head left"><p class="eyebrow">PURPOSE</p><div class="rule left"></div><h2>七五三</h2><p>七五三向けであることが公式案内で確認できたプランと、全ジャンル共通のプランを並べました。</p></div>
+<table class="cmp"><thead><tr><th>対応サービス</th><th>プラン</th><th>公式プラン料金</th><th>撮影時間</th><th>納品枚数</th><th>出張費</th><th>土日祝料金</th><th>場所条件</th></tr></thead><tbody>
+<tr><td data-label="対応サービス"><a href="/services/ourphoto/">OurPhoto（アワーフォト）</a></td><td data-label="プラン">出張撮影 1枠</td><td data-label="公式プラン料金" class="price">11,000円〜</td><td data-label="撮影時間">50分</td><td data-label="納品枚数">30枚以上</td><td data-label="出張費">撮影料・出張費・交通費・写真データ料すべて含む</td><td data-label="土日祝料金">フォトグラファーにより異なる（金額は公表なし）</td><td data-label="場所条件">公表なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/fotowa/">fotowa（フォトワ）</a></td><td data-label="プラン">撮影基本料（平日）</td><td data-label="公式プラン料金" class="price">24,200円</td><td data-label="撮影時間">60分</td><td data-label="納品枚数">75枚以上（ニューボーンは40枚以上）</td><td data-label="出張費">出張料込み（一部フォトグラファーは遠方出張料+3,000円の場合あり）</td><td data-label="土日祝料金">29,700円</td><td data-label="場所条件">全ジャンル共通</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/fotowa/">fotowa（フォトワ）</a></td><td data-label="プラン">撮影基本料（土日祝）</td><td data-label="公式プラン料金" class="price">29,700円</td><td data-label="撮影時間">60分</td><td data-label="納品枚数">75枚以上（ニューボーンは40枚以上）</td><td data-label="出張費">出張料込み（一部フォトグラファーは遠方出張料+3,000円の場合あり）</td><td data-label="土日祝料金">29,700円</td><td data-label="場所条件">全ジャンル共通</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lovegraph/">ラブグラフ（Lovegraph）</a></td><td data-label="プラン">ライトプラン</td><td data-label="公式プラン料金" class="price">10,780円〜</td><td data-label="撮影時間">60分</td><td data-label="納品枚数">10枚</td><td data-label="出張費">出張料込み（全国一律・平日休日同額）</td><td data-label="土日祝料金">10,780円〜（平日・休日同額）</td><td data-label="場所条件">撮影場所は一部限定</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lovegraph/">ラブグラフ（Lovegraph）</a></td><td data-label="プラン">モーニングプラン</td><td data-label="公式プラン料金" class="price">16,280円〜</td><td data-label="撮影時間">60分</td><td data-label="納品枚数">30枚以上</td><td data-label="出張費">出張料込み（全国一律・平日休日同額）</td><td data-label="土日祝料金">16,280円〜（平日・休日同額）</td><td data-label="場所条件">9時30分開始までのプラン</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lovegraph/">ラブグラフ（Lovegraph）</a></td><td data-label="プラン">スタンダードプラン</td><td data-label="公式プラン料金" class="price">26,180円〜</td><td data-label="撮影時間">60〜90分</td><td data-label="納品枚数">75枚以上</td><td data-label="出張費">出張料込み（全国一律・平日休日同額）</td><td data-label="土日祝料金">26,180円〜（平日・休日同額）</td><td data-label="場所条件">公表なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lovegraph/">ラブグラフ（Lovegraph）</a></td><td data-label="プラン">すくすく3回プラン</td><td data-label="公式プラン料金" class="price">65,780円〜</td><td data-label="撮影時間">60〜90分×3回</td><td data-label="納品枚数">75枚以上／回</td><td data-label="出張費">出張料込み（全国一律・平日休日同額）</td><td data-label="土日祝料金">65,780円〜（平日・休日同額）</td><td data-label="場所条件">公表なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/photoru/">ふぉとる</a></td><td data-label="プラン">お試し撮影プラン</td><td data-label="公式プラン料金" class="price">10,780円</td><td data-label="撮影時間">1時間以内</td><td data-label="納品枚数">10枚以内</td><td data-label="出張費">出張費込み</td><td data-label="土日祝料金">10,780円（土日祝も同額）</td><td data-label="場所条件">公表なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/photoru/">ふぉとる</a></td><td data-label="プラン">おすすめ撮影プラン</td><td data-label="公式プラン料金" class="price">21,780円</td><td data-label="撮影時間">2時間以内</td><td data-label="納品枚数">公表なし</td><td data-label="出張費">出張費込み</td><td data-label="土日祝料金">21,780円（土日祝も同額）</td><td data-label="場所条件">公表なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/photoru/">ふぉとる</a></td><td data-label="プラン">よくばり撮影プラン</td><td data-label="公式プラン料金" class="price">52,800円</td><td data-label="撮影時間">5時間以内</td><td data-label="納品枚数">公表なし</td><td data-label="出張費">出張費込み</td><td data-label="土日祝料金">52,800円（土日祝も同額）</td><td data-label="場所条件">公表なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lifesnap/">LIFESNAP（ライフスナップ）</a></td><td data-label="プラン">七五三・お宮参り・家族写真（1ロケーション）</td><td data-label="公式プラン料金" class="price">42,900円</td><td data-label="撮影時間">約60〜90分</td><td data-label="納品枚数">約100〜120枚</td><td data-label="出張費">エリア別（東京23区など無料、それ以外は3,300円（税込）から）</td><td data-label="土日祝料金">42,900円（繁忙期の土日祝は+8,800円）</td><td data-label="場所条件">1ロケーション</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lifesnap/">LIFESNAP（ライフスナップ）</a></td><td data-label="プラン">七五三・お宮参り・家族写真（2ロケーション）</td><td data-label="公式プラン料金" class="price">56,100円</td><td data-label="撮影時間">約120〜150分</td><td data-label="納品枚数">約150〜200枚</td><td data-label="出張費">エリア別（東京23区など無料、それ以外は3,300円（税込）から）</td><td data-label="土日祝料金">56,100円（繁忙期の土日祝は+8,800円）</td><td data-label="場所条件">2ロケーション</td></tr>
+</tbody></table>
+<p class="src">出典：各サービスの公式ページ（2026-11-20確認）。公式プランが無い場合は「共通プラン」を表示し、目的別料金があるように見せないこと（承認仕様）。「〜」付きの料金は下限の目安で、条件により上がる場合があります。</p>
+</div></section>
+
+<section class="pale" id="purpose-omiyamairi"><div class="wrap">
+<div class="sec-head left"><p class="eyebrow">PURPOSE</p><div class="rule left"></div><h2>お宮参り</h2><p>お宮参り向けであることが公式案内で確認できたプラン（産着セットプランはお宮参り向け）と、全ジャンル共通のプランを並べました。</p></div>
+<table class="cmp"><thead><tr><th>対応サービス</th><th>プラン</th><th>公式プラン料金</th><th>撮影時間</th><th>納品枚数</th><th>出張費</th><th>土日祝料金</th><th>場所条件</th></tr></thead><tbody>
+<tr><td data-label="対応サービス"><a href="/services/ourphoto/">OurPhoto（アワーフォト）</a></td><td data-label="プラン">出張撮影 1枠</td><td data-label="公式プラン料金" class="price">11,000円〜</td><td data-label="撮影時間">50分</td><td data-label="納品枚数">30枚以上</td><td data-label="出張費">撮影料・出張費・交通費・写真データ料すべて含む</td><td data-label="土日祝料金">フォトグラファーにより異なる（金額は公表なし）</td><td data-label="場所条件">公表なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/fotowa/">fotowa（フォトワ）</a></td><td data-label="プラン">撮影基本料（平日）</td><td data-label="公式プラン料金" class="price">24,200円</td><td data-label="撮影時間">60分</td><td data-label="納品枚数">75枚以上（ニューボーンは40枚以上）</td><td data-label="出張費">出張料込み（一部フォトグラファーは遠方出張料+3,000円の場合あり）</td><td data-label="土日祝料金">29,700円</td><td data-label="場所条件">全ジャンル共通</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/fotowa/">fotowa（フォトワ）</a></td><td data-label="プラン">撮影基本料（土日祝）</td><td data-label="公式プラン料金" class="price">29,700円</td><td data-label="撮影時間">60分</td><td data-label="納品枚数">75枚以上（ニューボーンは40枚以上）</td><td data-label="出張費">出張料込み（一部フォトグラファーは遠方出張料+3,000円の場合あり）</td><td data-label="土日祝料金">29,700円</td><td data-label="場所条件">全ジャンル共通</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lovegraph/">ラブグラフ（Lovegraph）</a></td><td data-label="プラン">ライトプラン</td><td data-label="公式プラン料金" class="price">10,780円〜</td><td data-label="撮影時間">60分</td><td data-label="納品枚数">10枚</td><td data-label="出張費">出張料込み（全国一律・平日休日同額）</td><td data-label="土日祝料金">10,780円〜（平日・休日同額）</td><td data-label="場所条件">撮影場所は一部限定</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lovegraph/">ラブグラフ（Lovegraph）</a></td><td data-label="プラン">モーニングプラン</td><td data-label="公式プラン料金" class="price">16,280円〜</td><td data-label="撮影時間">60分</td><td data-label="納品枚数">30枚以上</td><td data-label="出張費">出張料込み（全国一律・平日休日同額）</td><td data-label="土日祝料金">16,280円〜（平日・休日同額）</td><td data-label="場所条件">9時30分開始までのプラン</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lovegraph/">ラブグラフ（Lovegraph）</a></td><td data-label="プラン">スタンダードプラン</td><td data-label="公式プラン料金" class="price">26,180円〜</td><td data-label="撮影時間">60〜90分</td><td data-label="納品枚数">75枚以上</td><td data-label="出張費">出張料込み（全国一律・平日休日同額）</td><td data-label="土日祝料金">26,180円〜（平日・休日同額）</td><td data-label="場所条件">公表なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lovegraph/">ラブグラフ（Lovegraph）</a></td><td data-label="プラン">産着セットプラン</td><td data-label="公式プラン料金" class="price">38,280円〜</td><td data-label="撮影時間">60〜90分</td><td data-label="納品枚数">75枚以上</td><td data-label="出張費">出張料込み（全国一律・平日休日同額）</td><td data-label="土日祝料金">38,280円〜（平日・休日同額）</td><td data-label="場所条件">お宮参り向け・産着レンタル付き</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lovegraph/">ラブグラフ（Lovegraph）</a></td><td data-label="プラン">すくすく3回プラン</td><td data-label="公式プラン料金" class="price">65,780円〜</td><td data-label="撮影時間">60〜90分×3回</td><td data-label="納品枚数">75枚以上／回</td><td data-label="出張費">出張料込み（全国一律・平日休日同額）</td><td data-label="土日祝料金">65,780円〜（平日・休日同額）</td><td data-label="場所条件">公表なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/photoru/">ふぉとる</a></td><td data-label="プラン">お試し撮影プラン</td><td data-label="公式プラン料金" class="price">10,780円</td><td data-label="撮影時間">1時間以内</td><td data-label="納品枚数">10枚以内</td><td data-label="出張費">出張費込み</td><td data-label="土日祝料金">10,780円（土日祝も同額）</td><td data-label="場所条件">公表なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/photoru/">ふぉとる</a></td><td data-label="プラン">おすすめ撮影プラン</td><td data-label="公式プラン料金" class="price">21,780円</td><td data-label="撮影時間">2時間以内</td><td data-label="納品枚数">公表なし</td><td data-label="出張費">出張費込み</td><td data-label="土日祝料金">21,780円（土日祝も同額）</td><td data-label="場所条件">公表なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/photoru/">ふぉとる</a></td><td data-label="プラン">よくばり撮影プラン</td><td data-label="公式プラン料金" class="price">52,800円</td><td data-label="撮影時間">5時間以内</td><td data-label="納品枚数">公表なし</td><td data-label="出張費">出張費込み</td><td data-label="土日祝料金">52,800円（土日祝も同額）</td><td data-label="場所条件">公表なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lifesnap/">LIFESNAP（ライフスナップ）</a></td><td data-label="プラン">七五三・お宮参り・家族写真（1ロケーション）</td><td data-label="公式プラン料金" class="price">42,900円</td><td data-label="撮影時間">約60〜90分</td><td data-label="納品枚数">約100〜120枚</td><td data-label="出張費">エリア別（東京23区など無料、それ以外は3,300円（税込）から）</td><td data-label="土日祝料金">42,900円（繁忙期の土日祝は+8,800円）</td><td data-label="場所条件">1ロケーション</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lifesnap/">LIFESNAP（ライフスナップ）</a></td><td data-label="プラン">七五三・お宮参り・家族写真（2ロケーション）</td><td data-label="公式プラン料金" class="price">56,100円</td><td data-label="撮影時間">約120〜150分</td><td data-label="納品枚数">約150〜200枚</td><td data-label="出張費">エリア別（東京23区など無料、それ以外は3,300円（税込）から）</td><td data-label="土日祝料金">56,100円（繁忙期の土日祝は+8,800円）</td><td data-label="場所条件">2ロケーション</td></tr>
+</tbody></table>
+<p class="src">出典：各サービスの公式ページ（2026-11-20確認）。公式プランが無い場合は「共通プラン」を表示し、目的別料金があるように見せないこと（承認仕様）。「〜」付きの料金は下限の目安で、条件により上がる場合があります。</p>
+</div></section>
+
+<section class="pale" id="purpose-family"><div class="wrap">
+<div class="sec-head left"><p class="eyebrow">PURPOSE</p><div class="rule left"></div><h2>家族写真</h2><p>家族写真向けであることが公式案内で確認できたプランと、全ジャンル共通のプランを並べました。</p></div>
+<table class="cmp"><thead><tr><th>対応サービス</th><th>プラン</th><th>公式プラン料金</th><th>撮影時間</th><th>納品枚数</th><th>出張費</th><th>土日祝料金</th><th>場所条件</th></tr></thead><tbody>
+<tr><td data-label="対応サービス"><a href="/services/ourphoto/">OurPhoto（アワーフォト）</a></td><td data-label="プラン">出張撮影 1枠</td><td data-label="公式プラン料金" class="price">11,000円〜</td><td data-label="撮影時間">50分</td><td data-label="納品枚数">30枚以上</td><td data-label="出張費">撮影料・出張費・交通費・写真データ料すべて含む</td><td data-label="土日祝料金">フォトグラファーにより異なる（金額は公表なし）</td><td data-label="場所条件">公表なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/fotowa/">fotowa（フォトワ）</a></td><td data-label="プラン">撮影基本料（平日）</td><td data-label="公式プラン料金" class="price">24,200円</td><td data-label="撮影時間">60分</td><td data-label="納品枚数">75枚以上（ニューボーンは40枚以上）</td><td data-label="出張費">出張料込み（一部フォトグラファーは遠方出張料+3,000円の場合あり）</td><td data-label="土日祝料金">29,700円</td><td data-label="場所条件">全ジャンル共通</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/fotowa/">fotowa（フォトワ）</a></td><td data-label="プラン">撮影基本料（土日祝）</td><td data-label="公式プラン料金" class="price">29,700円</td><td data-label="撮影時間">60分</td><td data-label="納品枚数">75枚以上（ニューボーンは40枚以上）</td><td data-label="出張費">出張料込み（一部フォトグラファーは遠方出張料+3,000円の場合あり）</td><td data-label="土日祝料金">29,700円</td><td data-label="場所条件">全ジャンル共通</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lovegraph/">ラブグラフ（Lovegraph）</a></td><td data-label="プラン">ライトプラン</td><td data-label="公式プラン料金" class="price">10,780円〜</td><td data-label="撮影時間">60分</td><td data-label="納品枚数">10枚</td><td data-label="出張費">出張料込み（全国一律・平日休日同額）</td><td data-label="土日祝料金">10,780円〜（平日・休日同額）</td><td data-label="場所条件">撮影場所は一部限定</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lovegraph/">ラブグラフ（Lovegraph）</a></td><td data-label="プラン">モーニングプラン</td><td data-label="公式プラン料金" class="price">16,280円〜</td><td data-label="撮影時間">60分</td><td data-label="納品枚数">30枚以上</td><td data-label="出張費">出張料込み（全国一律・平日休日同額）</td><td data-label="土日祝料金">16,280円〜（平日・休日同額）</td><td data-label="場所条件">9時30分開始までのプラン</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lovegraph/">ラブグラフ（Lovegraph）</a></td><td data-label="プラン">スタンダードプラン</td><td data-label="公式プラン料金" class="price">26,180円〜</td><td data-label="撮影時間">60〜90分</td><td data-label="納品枚数">75枚以上</td><td data-label="出張費">出張料込み（全国一律・平日休日同額）</td><td data-label="土日祝料金">26,180円〜（平日・休日同額）</td><td data-label="場所条件">公表なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lovegraph/">ラブグラフ（Lovegraph）</a></td><td data-label="プラン">すくすく3回プラン</td><td data-label="公式プラン料金" class="price">65,780円〜</td><td data-label="撮影時間">60〜90分×3回</td><td data-label="納品枚数">75枚以上／回</td><td data-label="出張費">出張料込み（全国一律・平日休日同額）</td><td data-label="土日祝料金">65,780円〜（平日・休日同額）</td><td data-label="場所条件">公表なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/photoru/">ふぉとる</a></td><td data-label="プラン">お試し撮影プラン</td><td data-label="公式プラン料金" class="price">10,780円</td><td data-label="撮影時間">1時間以内</td><td data-label="納品枚数">10枚以内</td><td data-label="出張費">出張費込み</td><td data-label="土日祝料金">10,780円（土日祝も同額）</td><td data-label="場所条件">公表なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/photoru/">ふぉとる</a></td><td data-label="プラン">おすすめ撮影プラン</td><td data-label="公式プラン料金" class="price">21,780円</td><td data-label="撮影時間">2時間以内</td><td data-label="納品枚数">公表なし</td><td data-label="出張費">出張費込み</td><td data-label="土日祝料金">21,780円（土日祝も同額）</td><td data-label="場所条件">公表なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/photoru/">ふぉとる</a></td><td data-label="プラン">よくばり撮影プラン</td><td data-label="公式プラン料金" class="price">52,800円</td><td data-label="撮影時間">5時間以内</td><td data-label="納品枚数">公表なし</td><td data-label="出張費">出張費込み</td><td data-label="土日祝料金">52,800円（土日祝も同額）</td><td data-label="場所条件">公表なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lifesnap/">LIFESNAP（ライフスナップ）</a></td><td data-label="プラン">七五三・お宮参り・家族写真（1ロケーション）</td><td data-label="公式プラン料金" class="price">42,900円</td><td data-label="撮影時間">約60〜90分</td><td data-label="納品枚数">約100〜120枚</td><td data-label="出張費">エリア別（東京23区など無料、それ以外は3,300円（税込）から）</td><td data-label="土日祝料金">42,900円（繁忙期の土日祝は+8,800円）</td><td data-label="場所条件">1ロケーション</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lifesnap/">LIFESNAP（ライフスナップ）</a></td><td data-label="プラン">七五三・お宮参り・家族写真（2ロケーション）</td><td data-label="公式プラン料金" class="price">56,100円</td><td data-label="撮影時間">約120〜150分</td><td data-label="納品枚数">約150〜200枚</td><td data-label="出張費">エリア別（東京23区など無料、それ以外は3,300円（税込）から）</td><td data-label="土日祝料金">56,100円（繁忙期の土日祝は+8,800円）</td><td data-label="場所条件">2ロケーション</td></tr>
+</tbody></table>
+<p class="src">出典：各サービスの公式ページ（2026-11-20確認）。公式プランが無い場合は「共通プラン」を表示し、目的別料金があるように見せないこと（承認仕様）。「〜」付きの料金は下限の目安で、条件により上がる場合があります。</p>
+</div></section>
+
+<section class="pale" id="purpose-newborn"><div class="wrap">
+<div class="sec-head left"><p class="eyebrow">PURPOSE</p><div class="rule left"></div><h2>ニューボーン</h2><p>ニューボーン向けであることが公式案内で確認できたプランだけを並べました。fotowaの料金は全ジャンル共通です。</p></div>
+<table class="cmp"><thead><tr><th>対応サービス</th><th>プラン</th><th>公式プラン料金</th><th>撮影時間</th><th>納品枚数</th><th>出張費</th><th>土日祝料金</th><th>場所条件</th></tr></thead><tbody>
+<tr><td data-label="対応サービス"><a href="/services/fotowa/">fotowa（フォトワ）</a></td><td data-label="プラン">撮影基本料（平日）</td><td data-label="公式プラン料金" class="price">24,200円</td><td data-label="撮影時間">60分</td><td data-label="納品枚数">75枚以上（ニューボーンは40枚以上）</td><td data-label="出張費">出張料込み（一部フォトグラファーは遠方出張料+3,000円の場合あり）</td><td data-label="土日祝料金">29,700円</td><td data-label="場所条件">全ジャンル共通</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/fotowa/">fotowa（フォトワ）</a></td><td data-label="プラン">撮影基本料（土日祝）</td><td data-label="公式プラン料金" class="price">29,700円</td><td data-label="撮影時間">60分</td><td data-label="納品枚数">75枚以上（ニューボーンは40枚以上）</td><td data-label="出張費">出張料込み（一部フォトグラファーは遠方出張料+3,000円の場合あり）</td><td data-label="土日祝料金">29,700円</td><td data-label="場所条件">全ジャンル共通</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lifesnap/">LIFESNAP（ライフスナップ）</a></td><td data-label="プラン">ニューボーンフォト</td><td data-label="公式プラン料金" class="price">49,500円</td><td data-label="撮影時間">公表なし</td><td data-label="納品枚数">公表なし</td><td data-label="出張費">エリア別（東京23区など無料、それ以外は3,300円（税込）から）</td><td data-label="土日祝料金">49,500円（繁忙期の土日祝は+8,800円）</td><td data-label="場所条件">ニューボーン向け</td></tr>
+</tbody></table>
+<p class="src">出典：各サービスの公式ページ（2026-11-20確認）。公式プランが無い場合は「共通プラン」を表示し、目的別料金があるように見せないこと（承認仕様）。「〜」付きの料金は下限の目安で、条件により上がる場合があります。</p>
+</div></section>
+
+<section class="pale" id="purpose-kinenbi"><div class="wrap">
+<div class="sec-head left"><p class="eyebrow">PURPOSE</p><div class="rule left"></div><h2>記念日</h2><p>記念日向けの専用プランは収録にないため、全ジャンル共通のプランと、成人式向けのプラン（成人式向けと明記）を並べました。</p></div>
+<table class="cmp"><thead><tr><th>対応サービス</th><th>プラン</th><th>公式プラン料金</th><th>撮影時間</th><th>納品枚数</th><th>出張費</th><th>土日祝料金</th><th>場所条件</th></tr></thead><tbody>
+<tr><td data-label="対応サービス"><a href="/services/ourphoto/">OurPhoto（アワーフォト）</a></td><td data-label="プラン">出張撮影 1枠</td><td data-label="公式プラン料金" class="price">11,000円〜</td><td data-label="撮影時間">50分</td><td data-label="納品枚数">30枚以上</td><td data-label="出張費">撮影料・出張費・交通費・写真データ料すべて含む</td><td data-label="土日祝料金">フォトグラファーにより異なる（金額は公表なし）</td><td data-label="場所条件">公表なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/fotowa/">fotowa（フォトワ）</a></td><td data-label="プラン">撮影基本料（平日）</td><td data-label="公式プラン料金" class="price">24,200円</td><td data-label="撮影時間">60分</td><td data-label="納品枚数">75枚以上（ニューボーンは40枚以上）</td><td data-label="出張費">出張料込み（一部フォトグラファーは遠方出張料+3,000円の場合あり）</td><td data-label="土日祝料金">29,700円</td><td data-label="場所条件">全ジャンル共通</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/fotowa/">fotowa（フォトワ）</a></td><td data-label="プラン">撮影基本料（土日祝）</td><td data-label="公式プラン料金" class="price">29,700円</td><td data-label="撮影時間">60分</td><td data-label="納品枚数">75枚以上（ニューボーンは40枚以上）</td><td data-label="出張費">出張料込み（一部フォトグラファーは遠方出張料+3,000円の場合あり）</td><td data-label="土日祝料金">29,700円</td><td data-label="場所条件">全ジャンル共通</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lovegraph/">ラブグラフ（Lovegraph）</a></td><td data-label="プラン">ライトプラン</td><td data-label="公式プラン料金" class="price">10,780円〜</td><td data-label="撮影時間">60分</td><td data-label="納品枚数">10枚</td><td data-label="出張費">出張料込み（全国一律・平日休日同額）</td><td data-label="土日祝料金">10,780円〜（平日・休日同額）</td><td data-label="場所条件">撮影場所は一部限定</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lovegraph/">ラブグラフ（Lovegraph）</a></td><td data-label="プラン">モーニングプラン</td><td data-label="公式プラン料金" class="price">16,280円〜</td><td data-label="撮影時間">60分</td><td data-label="納品枚数">30枚以上</td><td data-label="出張費">出張料込み（全国一律・平日休日同額）</td><td data-label="土日祝料金">16,280円〜（平日・休日同額）</td><td data-label="場所条件">9時30分開始までのプラン</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lovegraph/">ラブグラフ（Lovegraph）</a></td><td data-label="プラン">スタンダードプラン</td><td data-label="公式プラン料金" class="price">26,180円〜</td><td data-label="撮影時間">60〜90分</td><td data-label="納品枚数">75枚以上</td><td data-label="出張費">出張料込み（全国一律・平日休日同額）</td><td data-label="土日祝料金">26,180円〜（平日・休日同額）</td><td data-label="場所条件">公表なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lovegraph/">ラブグラフ（Lovegraph）</a></td><td data-label="プラン">すくすく3回プラン</td><td data-label="公式プラン料金" class="price">65,780円〜</td><td data-label="撮影時間">60〜90分×3回</td><td data-label="納品枚数">75枚以上／回</td><td data-label="出張費">出張料込み（全国一律・平日休日同額）</td><td data-label="土日祝料金">65,780円〜（平日・休日同額）</td><td data-label="場所条件">公表なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/photoru/">ふぉとる</a></td><td data-label="プラン">お試し撮影プラン</td><td data-label="公式プラン料金" class="price">10,780円</td><td data-label="撮影時間">1時間以内</td><td data-label="納品枚数">10枚以内</td><td data-label="出張費">出張費込み</td><td data-label="土日祝料金">10,780円（土日祝も同額）</td><td data-label="場所条件">公表なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/photoru/">ふぉとる</a></td><td data-label="プラン">おすすめ撮影プラン</td><td data-label="公式プラン料金" class="price">21,780円</td><td data-label="撮影時間">2時間以内</td><td data-label="納品枚数">公表なし</td><td data-label="出張費">出張費込み</td><td data-label="土日祝料金">21,780円（土日祝も同額）</td><td data-label="場所条件">公表なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/photoru/">ふぉとる</a></td><td data-label="プラン">よくばり撮影プラン</td><td data-label="公式プラン料金" class="price">52,800円</td><td data-label="撮影時間">5時間以内</td><td data-label="納品枚数">公表なし</td><td data-label="出張費">出張費込み</td><td data-label="土日祝料金">52,800円（土日祝も同額）</td><td data-label="場所条件">公表なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lifesnap/">LIFESNAP（ライフスナップ）</a></td><td data-label="プラン">成人式（1ロケーション）</td><td data-label="公式プラン料金" class="price">49,500円</td><td data-label="撮影時間">公表なし</td><td data-label="納品枚数">公表なし</td><td data-label="出張費">エリア別（東京23区など無料、それ以外は3,300円（税込）から）</td><td data-label="土日祝料金">49,500円（繁忙期の土日祝は+8,800円）</td><td data-label="場所条件">成人式向け・1ロケーション</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lifesnap/">LIFESNAP（ライフスナップ）</a></td><td data-label="プラン">成人式（2ロケーション）</td><td data-label="公式プラン料金" class="price">77,000円</td><td data-label="撮影時間">公表なし</td><td data-label="納品枚数">公表なし</td><td data-label="出張費">エリア別（東京23区など無料、それ以外は3,300円（税込）から）</td><td data-label="土日祝料金">77,000円（繁忙期の土日祝は+8,800円）</td><td data-label="場所条件">成人式向け・2ロケーション</td></tr>
+</tbody></table>
+<p class="src">出典：各サービスの公式ページ（2026-11-20確認）。公式プランが無い場合は「共通プラン」を表示し、目的別料金があるように見せないこと（承認仕様）。「〜」付きの料金は下限の目安で、条件により上がる場合があります。</p>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head left"><p class="eyebrow">NEXT STEP</p><div class="rule left"></div><h3>次のステップへ</h3>
+<p>条件に合うプランが見つかったら、サービス別の内訳で時間と枚数まで確認し、公式ページで最新の料金を確認してください。</p></div>
+<p><a class="btn btn-grad" href="/estimate/">見積もりを確認する</a> <a class="btn btn-ghost" href="/total/">総額で比べる</a> <a class="btn btn-ghost" href="/#services">サービス別の料金を見る</a></p>
+<p class="src">出典：各サービスの公式ページ（2026-11-20確認）。中央値の算出方法は<a href="/about/">このサイトについて</a>に明記しています。</p>
+</div></section>
+
+<div class="wrap"><div class="ad-slot" style="margin-top:28px"><span style="display:inline-block;border:1px solid #8a846e;border-radius:4px;padding:0 6px;margin-right:8px;font-size:11px;">PR</span>出張撮影の依頼なら <a href="https://px.a8.net/svt/ejp?a8mat=4BGV64+4LJJZM+58O8+5YJRM" rel="sponsored noopener" target="_blank" style="color:#5a5340;font-weight:700;text-decoration:underline;">OurPhotoの公式サイトを見る</a><p style="margin:8px 0 0;font-size:11px;color:#8a846e;">※本ページはプロモーションを含みます</p></div></div>
 <footer class="site"><div class="wrap">
 <div class="f-grid">
 <div>
@@ -280,12 +353,73 @@ render();
 <nav>
 <a href="/#services">サービス別料金</a>
 <a href="/#plans">プラン別の比較</a>
-<a href="/tools/purpose-compare/">目的別比較ツール</a>
 <a href="/faq/">よくある質問</a>
 <a href="/about/">このサイトについて</a>
 </nav>
 </div>
 <div class="copy">運営：出張撮影相場データベース運営事務局｜料金データ確認日：2026-11-20｜掲載料金は各サービスの公式ページで確認したものです。最新情報は各サービスの公式ページでご確認ください。</div>
 </div></footer>
+
+<script>
+(function(){
+  var PLANS = [{"key": "ourphoto-1", "service": "OurPhoto（アワーフォト）", "plan": "出張撮影 1枠", "price": "11,000円〜", "pmin": 11000, "pmax": null, "time": "50分", "tmin": 50, "tmax": 50, "delivery": "30枚以上", "dmin": 30, "travel": "撮影料・出張費・交通費・写真データ料すべて含む", "travel_inc": true, "wprice": "フォトグラファーにより異なる（金額は公表なし）", "weekday_ok": true, "weekend_ok": true, "purposes": ["shichigosan", "omiyamairi", "family", "kinenbi"], "link": "/services/ourphoto/"}, {"key": "fotowa-weekday", "service": "fotowa（フォトワ）", "plan": "撮影基本料（平日）", "price": "24,200円", "pmin": 24200, "pmax": 24200, "time": "60分", "tmin": 60, "tmax": 60, "delivery": "75枚以上（ニューボーンは40枚以上）", "dmin": 75, "travel": "出張料込み（一部フォトグラファーは遠方出張料+3,000円の場合あり）", "travel_inc": true, "wprice": "29,700円", "weekday_ok": true, "weekend_ok": true, "purposes": ["shichigosan", "omiyamairi", "family", "newborn", "kinenbi"], "link": "/services/fotowa/"}, {"key": "fotowa-weekend", "service": "fotowa（フォトワ）", "plan": "撮影基本料（土日祝）", "price": "29,700円", "pmin": 29700, "pmax": 29700, "time": "60分", "tmin": 60, "tmax": 60, "delivery": "75枚以上（ニューボーンは40枚以上）", "dmin": 75, "travel": "出張料込み（一部フォトグラファーは遠方出張料+3,000円の場合あり）", "travel_inc": true, "wprice": "29,700円", "weekday_ok": true, "weekend_ok": true, "purposes": ["shichigosan", "omiyamairi", "family", "newborn", "kinenbi"], "link": "/services/fotowa/"}, {"key": "lovegraph-light", "service": "ラブグラフ（Lovegraph）", "plan": "ライトプラン", "price": "10,780円〜", "pmin": 10780, "pmax": null, "time": "60分", "tmin": 60, "tmax": 60, "delivery": "10枚", "dmin": 10, "travel": "出張料込み（全国一律・平日休日同額）", "travel_inc": true, "wprice": "10,780円〜（平日・休日同額）", "weekday_ok": true, "weekend_ok": true, "purposes": ["shichigosan", "omiyamairi", "family", "kinenbi"], "link": "/services/lovegraph/"}, {"key": "lovegraph-morning", "service": "ラブグラフ（Lovegraph）", "plan": "モーニングプラン", "price": "16,280円〜", "pmin": 16280, "pmax": null, "time": "60分", "tmin": 60, "tmax": 60, "delivery": "30枚以上", "dmin": 30, "travel": "出張料込み（全国一律・平日休日同額）", "travel_inc": true, "wprice": "16,280円〜（平日・休日同額）", "weekday_ok": true, "weekend_ok": true, "purposes": ["shichigosan", "omiyamairi", "family", "kinenbi"], "link": "/services/lovegraph/"}, {"key": "lovegraph-standard", "service": "ラブグラフ（Lovegraph）", "plan": "スタンダードプラン", "price": "26,180円〜", "pmin": 26180, "pmax": null, "time": "60〜90分", "tmin": 60, "tmax": 90, "delivery": "75枚以上", "dmin": 75, "travel": "出張料込み（全国一律・平日休日同額）", "travel_inc": true, "wprice": "26,180円〜（平日・休日同額）", "weekday_ok": true, "weekend_ok": true, "purposes": ["shichigosan", "omiyamairi", "family", "kinenbi"], "link": "/services/lovegraph/"}, {"key": "lovegraph-ubugi", "service": "ラブグラフ（Lovegraph）", "plan": "産着セットプラン", "price": "38,280円〜", "pmin": 38280, "pmax": null, "time": "60〜90分", "tmin": 60, "tmax": 90, "delivery": "75枚以上", "dmin": 75, "travel": "出張料込み（全国一律・平日休日同額）", "travel_inc": true, "wprice": "38,280円〜（平日・休日同額）", "weekday_ok": true, "weekend_ok": true, "purposes": ["omiyamairi"], "link": "/services/lovegraph/"}, {"key": "lovegraph-3x", "service": "ラブグラフ（Lovegraph）", "plan": "すくすく3回プラン", "price": "65,780円〜", "pmin": 65780, "pmax": null, "time": "60〜90分×3回", "tmin": 60, "tmax": 90, "delivery": "75枚以上／回", "dmin": 75, "travel": "出張料込み（全国一律・平日休日同額）", "travel_inc": true, "wprice": "65,780円〜（平日・休日同額）", "weekday_ok": true, "weekend_ok": true, "purposes": ["shichigosan", "omiyamairi", "family", "kinenbi"], "link": "/services/lovegraph/"}, {"key": "photoru-trial", "service": "ふぉとる", "plan": "お試し撮影プラン", "price": "10,780円", "pmin": 10780, "pmax": 10780, "time": "1時間以内", "tmin": null, "tmax": 60, "delivery": "10枚以内", "dmin": null, "travel": "出張費込み", "travel_inc": true, "wprice": "10,780円（土日祝も同額）", "weekday_ok": true, "weekend_ok": true, "purposes": ["shichigosan", "omiyamairi", "family", "kinenbi"], "link": "/services/photoru/"}, {"key": "photoru-rec", "service": "ふぉとる", "plan": "おすすめ撮影プラン", "price": "21,780円", "pmin": 21780, "pmax": 21780, "time": "2時間以内", "tmin": null, "tmax": 120, "delivery": "公表なし", "dmin": null, "travel": "出張費込み", "travel_inc": true, "wprice": "21,780円（土日祝も同額）", "weekday_ok": true, "weekend_ok": true, "purposes": ["shichigosan", "omiyamairi", "family", "kinenbi"], "link": "/services/photoru/"}, {"key": "photoru-greedy", "service": "ふぉとる", "plan": "よくばり撮影プラン", "price": "52,800円", "pmin": 52800, "pmax": 52800, "time": "5時間以内", "tmin": null, "tmax": 300, "delivery": "公表なし", "dmin": null, "travel": "出張費込み", "travel_inc": true, "wprice": "52,800円（土日祝も同額）", "weekday_ok": true, "weekend_ok": true, "purposes": ["shichigosan", "omiyamairi", "family", "kinenbi"], "link": "/services/photoru/"}, {"key": "lifesnap-1loc", "service": "LIFESNAP（ライフスナップ）", "plan": "七五三・お宮参り・家族写真（1ロケーション）", "price": "42,900円", "pmin": 42900, "pmax": 42900, "time": "約60〜90分", "tmin": 60, "tmax": 90, "delivery": "約100〜120枚", "dmin": 100, "travel": "エリア別（東京23区など無料、それ以外は3,300円（税込）から）", "travel_inc": false, "wprice": "42,900円（繁忙期の土日祝は+8,800円）", "weekday_ok": true, "weekend_ok": true, "purposes": ["shichigosan", "omiyamairi", "family"], "link": "/services/lifesnap/"}, {"key": "lifesnap-2loc", "service": "LIFESNAP（ライフスナップ）", "plan": "七五三・お宮参り・家族写真（2ロケーション）", "price": "56,100円", "pmin": 56100, "pmax": 56100, "time": "約120〜150分", "tmin": 120, "tmax": 150, "delivery": "約150〜200枚", "dmin": 150, "travel": "エリア別（東京23区など無料、それ以外は3,300円（税込）から）", "travel_inc": false, "wprice": "56,100円（繁忙期の土日祝は+8,800円）", "weekday_ok": true, "weekend_ok": true, "purposes": ["shichigosan", "omiyamairi", "family"], "link": "/services/lifesnap/"}, {"key": "lifesnap-seijin1", "service": "LIFESNAP（ライフスナップ）", "plan": "成人式（1ロケーション）", "price": "49,500円", "pmin": 49500, "pmax": 49500, "time": "公表なし", "tmin": null, "tmax": null, "delivery": "公表なし", "dmin": null, "travel": "エリア別（東京23区など無料、それ以外は3,300円（税込）から）", "travel_inc": false, "wprice": "49,500円（繁忙期の土日祝は+8,800円）", "weekday_ok": true, "weekend_ok": true, "purposes": ["kinenbi"], "link": "/services/lifesnap/"}, {"key": "lifesnap-seijin2", "service": "LIFESNAP（ライフスナップ）", "plan": "成人式（2ロケーション）", "price": "77,000円", "pmin": 77000, "pmax": 77000, "time": "公表なし", "tmin": null, "tmax": null, "delivery": "公表なし", "dmin": null, "travel": "エリア別（東京23区など無料、それ以外は3,300円（税込）から）", "travel_inc": false, "wprice": "77,000円（繁忙期の土日祝は+8,800円）", "weekday_ok": true, "weekend_ok": true, "purposes": ["kinenbi"], "link": "/services/lifesnap/"}, {"key": "lifesnap-newborn", "service": "LIFESNAP（ライフスナップ）", "plan": "ニューボーンフォト", "price": "49,500円", "pmin": 49500, "pmax": 49500, "time": "公表なし", "tmin": null, "tmax": null, "delivery": "公表なし", "dmin": null, "travel": "エリア別（東京23区など無料、それ以外は3,300円（税込）から）", "travel_inc": false, "wprice": "49,500円（繁忙期の土日祝は+8,800円）", "weekday_ok": true, "weekend_ok": true, "purposes": ["newborn"], "link": "/services/lifesnap/"}];
+  function num(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)?v:null;}
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+  function fmt(n){return Math.round(n).toLocaleString("ja-JP");}
+  function render(){
+    var purpose=document.getElementById("pc-purpose").value;
+    var dmin=num("pc-delivery"), pmin=num("pc-price-min"), pmax=num("pc-price-max");
+    var tmin=num("pc-time-min"), tmax=num("pc-time-max");
+    var travelOnly=document.getElementById("pc-travel-only").checked;
+    var weekday=document.getElementById("pc-weekday").checked;
+    var weekend=document.getElementById("pc-weekend").checked;
+    var list=PLANS.filter(function(p){
+      if(purpose!=="all" && p.purposes.indexOf(purpose)<0) return false;
+      if(pmin!==null && p.pmax!==null && p.pmax<pmin) return false;
+      if(pmax!==null && p.pmin>pmax) return false;
+      if(tmin!==null || tmax!==null){
+        if(p.tmin===null || p.tmax===null) return false;
+        if(tmin!==null && p.tmax<tmin) return false;
+        if(tmax!==null && p.tmin>tmax) return false;
+      }
+      if(dmin!==null && (p.dmin===null || p.dmin<dmin)) return false;
+      if(travelOnly && !p.travel_inc) return false;
+      if(weekday && !p.weekday_ok) return false;
+      if(weekend && !p.weekend_ok) return false;
+      return true;
+    });
+    var box=document.getElementById("pc-result-list");
+    var note=document.getElementById("pc-note");
+    if(!list.length){
+      box.innerHTML="<p class=\"ss-note\">条件に合うプランは見つかりませんでした。条件をゆるめてお試しください。</p>";
+      note.textContent="撮影時間・納品枚数が「公表なし」のプランは、その条件を指定すると表示されません。";
+      return;
+    }
+    var html="";
+    list.forEach(function(p){
+      html+="<div class=\"ss-plan\"><h3>"+esc(p.service)+" <span>"+esc(p.plan)+"</span></h3>"
+        +"<p class=\"price\">"+esc(p.price)+"</p>"
+        +"<ul class=\"ss-rows\">"
+        +"<li><span>撮影料金</span><b>"+esc(p.price)+"</b></li>"
+        +"<li><span>撮影時間</span><b>"+esc(p.time)+"</b></li>"
+        +"<li><span>納品条件</span><b>"+esc(p.delivery)+"</b></li>"
+        +"<li><span>出張費</span><b>"+esc(p.travel)+"</b></li>"
+        +"<li><span>土日祝料金</span><b>"+esc(p.wprice)+"</b></li>"
+        +"</ul>"
+        +"<p style=\"margin-top:12px\"><a class=\"more\" href=\""+esc(p.link)+"\">プランの内訳を見る →</a></p></div>";
+    });
+    box.innerHTML=html;
+    note.textContent="表示は"+list.length+"件です（収録16件の中から条件に合うもの）。表示は各サービスの公式ページで確認した料金（2026-11-20確認）です。";
+  }
+  ["pc-purpose","pc-delivery","pc-price-min","pc-price-max","pc-time-min","pc-time-max",
+   "pc-travel-only","pc-weekday","pc-weekend"].forEach(function(id){
+    document.getElementById(id).addEventListener("change",render);
+    document.getElementById(id).addEventListener("input",render);
+  });
+  document.getElementById("pc-apply").addEventListener("click",render);
+  render();
+})();
+</script>
+
 </body>
 </html>

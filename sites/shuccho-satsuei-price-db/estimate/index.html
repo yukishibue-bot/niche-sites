@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMETRK8BX6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BMETRK8BX6');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>見積もり確認｜出張撮影相場データベース</title>
+<meta name="description" content="撮影目的・プラン・曜日・出張費を選ぶと、収録プラン16件の公式料金から料金目安と内訳を表示します（試算例。確定料金の算出ではありません）。想定ケース・試算例と納品枚数・料金比較付き。">
+<meta name="google-site-verification" content="_Cl3dykdJT_y5_Ea0K1ZLRhkz50O_8cl7t365VP74uA">
+<link rel="canonical" href="https://shuccho-satsuei-price-db.vercel.app/estimate/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="出張撮影相場データベース">
+<meta property="og:title" content="見積もり確認｜出張撮影相場データベース">
+<meta property="og:description" content="撮影目的・プラン・曜日・出張費を選ぶと、収録プラン16件の公式料金から料金目安と内訳を表示します（試算例。確定料金の算出ではありません）。想定ケース・試算例と納品枚数・料金比較付き。">
+<meta property="og:url" content="https://shuccho-satsuei-price-db.vercel.app/estimate/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="見積もり確認｜出張撮影相場データベース">
+<meta name="twitter:description" content="撮影目的・プラン・曜日・出張費を選ぶと、収録プラン16件の公式料金から料金目安と内訳を表示します（試算例。確定料金の算出ではありません）。想定ケース・試算例と納品枚数・料金比較付き。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "出張撮影相場データベース", "url": "https://shuccho-satsuei-price-db.vercel.app/"}</script>
+<style>
+:root{
+  --dark:#0B0F1E; --dark2:#050A14; --ink:#0F172A; --body:#475569; --mut:#64748B;
+  --line:#E5EAF0; --pale:#F7F9FB; --pale2:#F2F5F8;
+  --grad:linear-gradient(90deg,#F2A93B,#E2703A,#C24E2A);
+  --teal:#E2703A; --teal-d:#B34A24;
+  --shadow:0 10px 30px rgba(11,15,30,.06);
+  --shadow-lg:0 18px 44px rgba(11,15,30,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:16px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Kaku Gothic ProN",Arial,sans-serif;color:var(--body);line-height:1.85;background:#fff;-webkit-font-smoothing:antialiased}
+a{color:var(--teal-d);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 26px}
+h1,h2,h3{color:var(--ink);font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font-size:.82rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);text-align:center}
+.eyebrow.left{text-align:left}
+.rule{width:40px;height:4px;border-radius:2px;background:var(--grad);margin:14px auto 0}
+.rule.left{margin:14px 0 0}
+.sec-head{max-width:760px;margin:0 auto 44px;text-align:center}
+.sec-head h2{font-size:clamp(1.75rem,4vw,2.5rem);margin-top:16px}
+.sec-head p{margin-top:14px;font-size:1.02rem}
+.sec-head.left{margin:0 0 36px;text-align:left}
+section{padding:96px 0}
+section.pale{background:var(--pale)}
+section.dark{background:var(--dark);color:#CBD5E1}
+section.dark h2,section.dark h3{color:#fff}
+section.dark .sec-head p{color:#94A3B8}
+/* header */
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd-in{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font-weight:800;color:var(--ink);font-size:1.06rem;letter-spacing:-.02em}
+.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav.main{display:flex;gap:26px;font-size:.92rem;font-weight:600}
+nav.main a{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 30px;border-radius:999px;font-weight:700;font-size:.98rem;border:1px solid transparent;transition:.2s}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-grad{background:var(--grad);color:#fff;box-shadow:0 10px 24px rgba(226,112,58,.28)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-white{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn-sm{height:44px;padding:0 22px;font-size:.9rem}
+/* hero */
+.hero{background:radial-gradient(1100px 520px at 85% -10%,rgba(226,112,58,.22),transparent 60%),var(--dark);color:#CBD5E1;padding:84px 0 96px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.hero .eyebrow{text-align:left}
+.hero h1{color:#fff;font-size:clamp(2.1rem,5vw,3.3rem);margin-top:18px}
+.hero p.lead{margin-top:20px;font-size:1.06rem;color:#A7B4C8;max-width:34em}
+.hero-cta{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+.hero-note{margin-top:18px;font-size:.85rem;color:#7C8DA6}
+.hero-card{background:#fff;border-radius:22px;box-shadow:var(--shadow-lg);overflow:hidden;color:var(--body)}
+.hero-card img{width:100%;height:230px;object-fit:cover}
+.hero-card-in{padding:26px 28px 28px}
+.hero-card .cap{font-size:.85rem;font-weight:700;letter-spacing:.08em;color:var(--teal)}
+.bignum{font-size:clamp(2.9rem,6vw,3.9rem);font-weight:800;line-height:1.1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bignum small{font-size:1.15rem;font-weight:800}
+.hero-stats{display:flex;gap:26px;margin-top:14px;flex-wrap:wrap}
+.hero-stats div b{display:block;color:var(--ink);font-size:1.25rem}
+.hero-stats div span{font-size:.82rem;color:var(--mut)}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:28px;transition:.2s;position:relative}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.card h3{font-size:1.3rem}
+.card .type{display:inline-block;font-size:.78rem;font-weight:700;color:var(--teal-d);background:#FBF0E4;border-radius:999px;padding:3px 12px;margin-bottom:12px}
+.card p{font-size:.95rem;margin-top:10px}
+.card .price-line{margin-top:16px;padding-top:16px;border-top:1px solid var(--pale2);display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.card .price-line b{color:var(--ink);font-size:1.3rem}
+.card .more{font-weight:700;font-size:.92rem;white-space:nowrap}
+.card.feature{border:2px solid var(--teal)}
+.badge{position:absolute;top:-13px;left:24px;background:var(--grad);color:#fff;font-size:.76rem;font-weight:700;border-radius:999px;padding:4px 14px}
+/* tables */
+table.cmp{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+table.cmp th,table.cmp td{padding:15px 18px;text-align:left;font-size:.97rem;border-bottom:1px solid var(--pale2)}
+table.cmp thead th{background:var(--dark);color:#fff;font-weight:700;border-bottom:none}
+table.cmp tbody tr:last-child td{border-bottom:none}
+table.cmp td.price{font-weight:800;color:var(--ink);white-space:nowrap;font-size:1.05rem}
+table.cmp td .cond{display:block;font-size:.8rem;color:var(--mut);font-weight:400}
+.axis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.axis-card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:26px;transition:.2s}
+.axis-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.axis-card .num{font-size:.85rem;font-weight:800;color:var(--teal);letter-spacing:.1em}
+.axis-card h3{font-size:1.18rem;margin-top:8px}
+.axis-card .med{margin-top:12px}
+.axis-card .med b{font-size:2rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.axis-card p{font-size:.9rem;margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.step{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:28px}
+.step .num{font-size:.9rem;font-weight:800;color:#F2A93B;letter-spacing:.12em}
+.step h3{margin-top:10px;font-size:1.15rem}
+.step p{font-size:.93rem;margin-top:8px;color:#A7B4C8}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 28px;margin-bottom:16px;box-shadow:var(--shadow)}
+.faq-item h3{font-size:1.08rem}
+.faq-item p{margin-top:8px;font-size:.96rem}
+.note-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 28px;box-shadow:var(--shadow)}
+.note-box ul{margin:8px 0 0 1.2em}
+.note-box li{font-size:.95rem;margin-top:6px}
+.src{font-size:.88rem;color:var(--mut);margin-top:18px}
+.ad-slot{border:1.5px dashed #C9D4E0;border-radius:16px;color:#8CA0B5;text-align:center;padding:26px;font-size:.85rem;background:#FBFCFD}
+.crumb{font-size:.85rem;color:var(--mut);padding:22px 0 0}
+.crumb a{color:var(--mut)}
+.page-hero{background:radial-gradient(900px 420px at 85% -10%,rgba(226,112,58,.20),transparent 60%),var(--dark);color:#CBD5E1;padding:64px 0 72px}
+.page-hero h1{color:#fff;font-size:clamp(1.9rem,4.4vw,2.7rem);margin-top:16px}
+.page-hero p{margin-top:14px;max-width:44em;color:#A7B4C8}
+.page-hero .eyebrow{text-align:left}
+.cta-band{text-align:center}
+.cta-band .hero-cta{justify-content:center}
+footer.site{background:var(--dark2);color:#94A3B8;padding:64px 0 40px;font-size:.9rem}
+footer.site .f-grid{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+footer.site a{color:#CBD5E1}
+footer.site .f-logo{color:#fff;font-weight:800;font-size:1.05rem}
+footer.site nav{display:flex;gap:22px;flex-wrap:wrap}
+footer.site .copy{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);font-size:.82rem}
+@media (max-width:720px){
+  html{font-size:16px}
+  section{padding:64px 0}
+  .hero{padding:56px 0 64px}
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .cards,.axis-grid,.steps{grid-template-columns:1fr}
+  nav.main{display:none}
+  .btn{height:48px;padding:0 24px}
+  table.cmp,table.cmp thead,table.cmp tbody,table.cmp tr,table.cmp td{display:block;width:100%}
+  table.cmp thead{display:none}
+  table.cmp tr{border-bottom:1px solid var(--pale2);padding:10px 4px}
+  table.cmp td{border-bottom:none;padding:7px 16px}
+  table.cmp td::before{content:attr(data-label);display:block;font-size:.76rem;font-weight:700;color:var(--teal-d);letter-spacing:.06em;margin-bottom:2px}
+  table.cmp td.price{font-size:1.15rem}
+  .hero-card img{height:190px}
+}
+
+.tool-card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:28px}
+.tool-step{font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--teal-d);margin:22px 0 10px}
+.tool-step:first-of-type{margin-top:0}
+.ss-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.ss-field{margin:0 0 14px}
+.ss-field label{display:block;font-weight:700;font-size:.95rem;margin-bottom:6px;color:var(--ink)}
+.ss-input{width:100%;max-width:340px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:#fff;color:var(--ink)}
+.ss-result{border-top:1px solid var(--line);margin-top:8px;padding-top:18px}
+.ss-label{font-size:.85rem;color:var(--body);margin:0}
+.ss-plan{margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.ss-plan h3{font-size:1.08rem}
+.ss-plan h3 span{font-weight:400;color:var(--mut);font-size:.9rem}
+.ss-plan .price{font-size:1.35rem;font-weight:800;color:var(--ink);margin-top:4px}
+.ss-rows{margin:10px 0 0;padding:0;list-style:none}
+.ss-rows li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+.ss-rows li b{color:var(--ink);text-align:right}
+.ss-note{font-size:.85rem;color:var(--body);margin:14px 0 0}
+.est-total{font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.25;margin:2px 0 6px;color:var(--ink)}
+.est-total small{font-size:1rem;color:var(--body);font-weight:700}
+.locked{opacity:.75}
+.locked .ss-input{background:var(--pale2);color:var(--mut);cursor:not-allowed}
+.check-row{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 14px}
+.check-row label{display:flex;gap:8px;align-items:center;font-weight:700;font-size:.95rem;color:var(--ink);cursor:pointer}
+.check-row input{width:18px;height:18px}
+@media (max-width:720px){.ss-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap hd-in">
+<a class="logo" href="/">出張撮影相場<span>DB</span></a>
+<nav class="main">
+<a href="/#services">サービス別料金</a>
+<a href="/#plans">プラン別の比較</a>
+<a href="/faq/">よくある質問</a>
+<a href="/about/">このサイトについて</a>
+</nav>
+<a class="btn btn-grad btn-sm" href="/#standard">代表プランの相場を見る</a>
+</div></header>
+<div class="wrap"><div class="crumb"><a href="/">ホーム</a> ｜ 見積もり確認</div></div><div class="page-hero"><div class="wrap">
+<div class="eyebrow">ESTIMATE CHECK</div><div class="rule left"></div>
+<h1>見積もり<span class="grad-text">確認</span></h1>
+<p>目的・枚数・オプションを入力し、入力内容に応じた料金目安を表示します（試算例。確定料金の算出ではありません）。入力値は収録プラン16件の料金表から参照します。</p>
+</div></div>
+
+<section><div class="wrap">
+<div class="sec-head left"><p class="eyebrow">ESTIMATE CHECK</p><div class="rule left"></div><h2>見積もり確認</h2>
+<p>目的・枚数・オプションを入力し、入力内容に応じた料金目安を表示します（試算例。確定料金の算出ではありません）。入力値は収録プラン16件の料金表から参照します。確認できなかった項目は「公表なし」と表示し、合計には含めません。</p></div>
+<div class="tool-card">
+<p class="tool-step">STEP 1 ― 撮影目的とプランを選ぶ</p>
+<div class="ss-grid">
+<div class="ss-field"><label for="es-purpose">撮影目的</label><select class="ss-input" id="es-purpose"><option value="all" selected>指定なし</option><option value="shichigosan">七五三</option><option value="omiyamairi">お宮参り</option><option value="family">家族写真</option><option value="newborn">ニューボーン</option><option value="kinenbi">記念日</option></select></div>
+<div class="ss-field"><label for="es-plan">プラン（収録16件）</label><select class="ss-input" id="es-plan"><optgroup label="OurPhoto（アワーフォト）"><option value="ourphoto-1" data-base="11000" data-weekend="" data-nomination="" data-service="ourphoto">出張撮影 1枠（11,000円〜）</option></optgroup><optgroup label="fotowa（フォトワ）"><option value="fotowa-weekday" data-base="24200" data-weekend="29700" data-nomination="0" data-service="fotowa">撮影基本料（平日）（24,200円）</option><option value="fotowa-weekend" data-base="29700" data-weekend="29700" data-nomination="0" data-service="fotowa">撮影基本料（土日祝）（29,700円）</option></optgroup><optgroup label="ラブグラフ（Lovegraph）"><option value="lovegraph-light" data-base="10780" data-weekend="10780" data-nomination="" data-service="lovegraph">ライトプラン（10,780円〜）</option><option value="lovegraph-morning" data-base="16280" data-weekend="16280" data-nomination="" data-service="lovegraph">モーニングプラン（16,280円〜）</option><option value="lovegraph-standard" data-base="26180" data-weekend="26180" data-nomination="" data-service="lovegraph">スタンダードプラン（26,180円〜）</option><option value="lovegraph-ubugi" data-base="38280" data-weekend="38280" data-nomination="" data-service="lovegraph">産着セットプラン（38,280円〜）</option><option value="lovegraph-3x" data-base="65780" data-weekend="65780" data-nomination="" data-service="lovegraph">すくすく3回プラン（65,780円〜）</option></optgroup><optgroup label="ふぉとる"><option value="photoru-trial" data-base="10780" data-weekend="10780" data-nomination="" data-service="photoru">お試し撮影プラン（10,780円）</option><option value="photoru-rec" data-base="21780" data-weekend="21780" data-nomination="" data-service="photoru">おすすめ撮影プラン（21,780円）</option><option value="photoru-greedy" data-base="52800" data-weekend="52800" data-nomination="" data-service="photoru">よくばり撮影プラン（52,800円）</option></optgroup><optgroup label="LIFESNAP（ライフスナップ）"><option value="lifesnap-1loc" data-base="42900" data-weekend="42900" data-nomination="" data-service="lifesnap">七五三・お宮参り・家族写真（1ロケーション）（42,900円）</option><option value="lifesnap-2loc" data-base="56100" data-weekend="56100" data-nomination="" data-service="lifesnap">七五三・お宮参り・家族写真（2ロケーション）（56,100円）</option><option value="lifesnap-seijin1" data-base="49500" data-weekend="49500" data-nomination="" data-service="lifesnap">成人式（1ロケーション）（49,500円）</option><option value="lifesnap-seijin2" data-base="77000" data-weekend="77000" data-nomination="" data-service="lifesnap">成人式（2ロケーション）（77,000円）</option><option value="lifesnap-newborn" data-base="49500" data-weekend="49500" data-nomination="" data-service="lifesnap">ニューボーンフォト（49,500円）</option></optgroup></select></div>
+</div>
+<p class="tool-step">STEP 2 ― 曜日・出張費・オプションを選ぶ</p>
+<div class="ss-grid">
+<div class="ss-field"><label for="es-day">曜日</label><select class="ss-input" id="es-day"><option value="weekday" selected>平日</option><option value="weekend">土日祝</option></select></div>
+<div class="ss-field"><label for="es-travel">出張費</label><select class="ss-input" id="es-travel"><option value="included" selected>込み・無料の範囲内（追加なし）</option><option value="lifesnap-outside">LIFESNAP：対象エリア外（+3,300円〜）</option><option value="lifesnap-busy-weekday">LIFESNAP：繁忙期（9月中旬〜12月中旬）の平日（+3,300円）</option><option value="lifesnap-busy-weekend">LIFESNAP：繁忙期（9月中旬〜12月中旬）の土日祝（+8,800円）</option><option value="fotowa-far">fotowa：遠方（+3,000円）</option></select></div>
+</div>
+<div class="ss-grid">
+<div class="ss-field locked"><label for="es-nomination">指名料</label><input class="ss-input" type="text" id="es-nomination" value="プランにより異なります" disabled></div>
+<div class="ss-field locked"><label for="es-extra">延長・オプション</label><input class="ss-input" type="text" id="es-extra" value="公表なしのため入力できません" disabled></div>
+</div>
+<p class="ss-note">指名料・延長・オプションは、収録データに金額の公表がないため入力できません（ロック表示）。fotowaは指名料なしです。LIFESNAPは指名料が別料金ですが、金額は公表なしです。延長料金・追加オプションの料金は、収録16プランすべてで公表なしです。</p>
+<div class="ss-result" aria-live="polite">
+<p class="ss-label">試算結果と内訳（試算例。確定料金の算出ではありません）</p>
+<p class="est-total"><span id="es-total">—</span></p>
+<ul class="ss-rows">
+<li><span>基本料金</span><b id="es-row-base">—</b></li>
+<li><span>出張費</span><b id="es-row-travel">—</b></li>
+<li><span>指名料</span><b id="es-row-nomination">—</b></li>
+<li><span>延長</span><b id="es-row-extension">公表なし</b></li>
+<li><span>オプション</span><b id="es-row-option">公表なし</b></li>
+</ul>
+<p class="ss-note" id="es-formula">プランを選ぶと、ここに計算式の内訳を表示します。</p>
+<p class="ss-note">合計は試算例です。指名料・延長・オプションなど、金額が公表なしの項目は合計に含んでいません。実際の料金は、公式ページの見積もり・予約時の条件で変わります。</p>
+</div>
+<noscript><p class="ss-note">この見積もり確認にはJavaScriptが必要です。JavaScriptが使えない場合は、下の納品枚数・料金比較の表で収録料金をご確認ください。</p></noscript>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head left"><p class="eyebrow">PRICE &amp; DELIVERY</p><div class="rule left"></div><h2>納品枚数・料金比較</h2>
+<p>収録プラン16件を、料金・時間・保証枚数・出張費・データ料・指名料で横並びにしました。確認できなかった項目は「公表なし」としています。</p></div>
+<table class="cmp"><thead><tr><th>対応サービス</th><th>プラン</th><th>料金</th><th>時間</th><th>保証枚数</th><th>出張費</th><th>データ料</th><th>指名料</th></tr></thead>
+<tbody>
+<tr><td data-label="対応サービス"><a href="/services/ourphoto/">OurPhoto（アワーフォト）</a></td><td data-label="プラン">出張撮影 1枠</td><td data-label="公式プラン料金" class="price">11,000円〜</td><td data-label="撮影時間">50分</td><td data-label="保証枚数">30枚以上</td><td data-label="出張費">撮影料・出張費・交通費・写真データ料すべて含む</td><td data-label="データ料">写真データ料込み</td><td data-label="指名料">フォトグラファー指名制（指名料としての別料金は公表なし）</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/fotowa/">fotowa（フォトワ）</a></td><td data-label="プラン">撮影基本料（平日）</td><td data-label="公式プラン料金" class="price">24,200円</td><td data-label="撮影時間">60分</td><td data-label="保証枚数">75枚以上（ニューボーンは40枚以上）</td><td data-label="出張費">出張料込み（一部フォトグラファーは遠方出張料+3,000円の場合あり）</td><td data-label="データ料">公表なし</td><td data-label="指名料">指名料なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/fotowa/">fotowa（フォトワ）</a></td><td data-label="プラン">撮影基本料（土日祝）</td><td data-label="公式プラン料金" class="price">29,700円</td><td data-label="撮影時間">60分</td><td data-label="保証枚数">75枚以上（ニューボーンは40枚以上）</td><td data-label="出張費">出張料込み（一部フォトグラファーは遠方出張料+3,000円の場合あり）</td><td data-label="データ料">公表なし</td><td data-label="指名料">指名料なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lovegraph/">ラブグラフ（Lovegraph）</a></td><td data-label="プラン">ライトプラン</td><td data-label="公式プラン料金" class="price">10,780円〜</td><td data-label="撮影時間">60分</td><td data-label="保証枚数">10枚</td><td data-label="出張費">出張料込み（全国一律・平日休日同額）</td><td data-label="データ料">公表なし</td><td data-label="指名料">カメラマンはおまかせ（指名料は公表なし）</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lovegraph/">ラブグラフ（Lovegraph）</a></td><td data-label="プラン">モーニングプラン</td><td data-label="公式プラン料金" class="price">16,280円〜</td><td data-label="撮影時間">60分</td><td data-label="保証枚数">30枚以上</td><td data-label="出張費">出張料込み（全国一律・平日休日同額）</td><td data-label="データ料">公表なし</td><td data-label="指名料">公表なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lovegraph/">ラブグラフ（Lovegraph）</a></td><td data-label="プラン">スタンダードプラン</td><td data-label="公式プラン料金" class="price">26,180円〜</td><td data-label="撮影時間">60〜90分</td><td data-label="保証枚数">75枚以上</td><td data-label="出張費">出張料込み（全国一律・平日休日同額）</td><td data-label="データ料">公表なし</td><td data-label="指名料">カメラマン指名可（指名料の金額は公表なし）</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lovegraph/">ラブグラフ（Lovegraph）</a></td><td data-label="プラン">産着セットプラン</td><td data-label="公式プラン料金" class="price">38,280円〜</td><td data-label="撮影時間">60〜90分</td><td data-label="保証枚数">75枚以上</td><td data-label="出張費">出張料込み（全国一律・平日休日同額）</td><td data-label="データ料">公表なし</td><td data-label="指名料">公表なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lovegraph/">ラブグラフ（Lovegraph）</a></td><td data-label="プラン">すくすく3回プラン</td><td data-label="公式プラン料金" class="price">65,780円〜</td><td data-label="撮影時間">60〜90分×3回</td><td data-label="保証枚数">75枚以上／回</td><td data-label="出張費">出張料込み（全国一律・平日休日同額）</td><td data-label="データ料">公表なし</td><td data-label="指名料">公表なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/photoru/">ふぉとる</a></td><td data-label="プラン">お試し撮影プラン</td><td data-label="公式プラン料金" class="price">10,780円</td><td data-label="撮影時間">1時間以内</td><td data-label="保証枚数">10枚以内</td><td data-label="出張費">出張費込み</td><td data-label="データ料">公表なし</td><td data-label="指名料">公表なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/photoru/">ふぉとる</a></td><td data-label="プラン">おすすめ撮影プラン</td><td data-label="公式プラン料金" class="price">21,780円</td><td data-label="撮影時間">2時間以内</td><td data-label="保証枚数">公表なし</td><td data-label="出張費">出張費込み</td><td data-label="データ料">公表なし</td><td data-label="指名料">公表なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/photoru/">ふぉとる</a></td><td data-label="プラン">よくばり撮影プラン</td><td data-label="公式プラン料金" class="price">52,800円</td><td data-label="撮影時間">5時間以内</td><td data-label="保証枚数">公表なし</td><td data-label="出張費">出張費込み</td><td data-label="データ料">公表なし</td><td data-label="指名料">公表なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lifesnap/">LIFESNAP（ライフスナップ）</a></td><td data-label="プラン">七五三・お宮参り・家族写真（1ロケーション）</td><td data-label="公式プラン料金" class="price">42,900円</td><td data-label="撮影時間">約60〜90分</td><td data-label="保証枚数">約100〜120枚</td><td data-label="出張費">エリア別（東京23区など無料、それ以外は3,300円（税込）から）</td><td data-label="データ料">公表なし</td><td data-label="指名料">指名料別（金額は公表なし）</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lifesnap/">LIFESNAP（ライフスナップ）</a></td><td data-label="プラン">七五三・お宮参り・家族写真（2ロケーション）</td><td data-label="公式プラン料金" class="price">56,100円</td><td data-label="撮影時間">約120〜150分</td><td data-label="保証枚数">約150〜200枚</td><td data-label="出張費">エリア別（東京23区など無料、それ以外は3,300円（税込）から）</td><td data-label="データ料">公表なし</td><td data-label="指名料">指名料別（金額は公表なし）</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lifesnap/">LIFESNAP（ライフスナップ）</a></td><td data-label="プラン">成人式（1ロケーション）</td><td data-label="公式プラン料金" class="price">49,500円</td><td data-label="撮影時間">公表なし</td><td data-label="保証枚数">公表なし</td><td data-label="出張費">エリア別（東京23区など無料、それ以外は3,300円（税込）から）</td><td data-label="データ料">公表なし</td><td data-label="指名料">公表なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lifesnap/">LIFESNAP（ライフスナップ）</a></td><td data-label="プラン">成人式（2ロケーション）</td><td data-label="公式プラン料金" class="price">77,000円</td><td data-label="撮影時間">公表なし</td><td data-label="保証枚数">公表なし</td><td data-label="出張費">エリア別（東京23区など無料、それ以外は3,300円（税込）から）</td><td data-label="データ料">公表なし</td><td data-label="指名料">公表なし</td></tr>
+<tr><td data-label="対応サービス"><a href="/services/lifesnap/">LIFESNAP（ライフスナップ）</a></td><td data-label="プラン">ニューボーンフォト</td><td data-label="公式プラン料金" class="price">49,500円</td><td data-label="撮影時間">公表なし</td><td data-label="保証枚数">公表なし</td><td data-label="出張費">エリア別（東京23区など無料、それ以外は3,300円（税込）から）</td><td data-label="データ料">公表なし</td><td data-label="指名料">公表なし</td></tr>
+</tbody></table>
+<p class="src">出典：各サービスの公式ページ（2026-11-20確認）。LIFESNAPの公式表示は税別です（1ロケーション39,000円・2ロケーション51,000円）。税込に換算して表示しています。フォトグラファーごとに料金が変わるサービスは、最安の目安を表示しています。</p>
+</div></section>
+
+<section class="pale" id="cases"><div class="wrap">
+<div class="sec-head left"><p class="eyebrow">EXAMPLES</p><div class="rule left"></div><h2>想定ケース・試算例</h2>
+<p>想定ケース・試算例（※架空の利用シーン）。数値は収録データで示します。いずれも試算例であり、確定料金の算出ではありません。</p></div>
+<div class="cards">
+<div class="card"><span class="type">CASE A — 七五三</span><h3>試算例A（七五三）</h3><p class="fee" style="font-size:1.4rem;font-weight:800;color:var(--ink)">24,200円<small> ／ 合計（試算例）</small></p><p>fotowa 撮影基本料（平日）24,200円、60分、75枚以上、出張料込み。基本料金24,200円＋出張費0円＝24,200円。指名料なし。延長・データ料は公表なしのため加算していません。</p><p><button type="button" class="btn btn-grad" data-case="a">この条件で試算する</button></p></div>
+<div class="card"><span class="type">CASE B — 七五三＋家族写真</span><h3>試算例B（七五三＋家族写真）</h3><p class="fee" style="font-size:1.4rem;font-weight:800;color:var(--ink)">42,900円<small> ／ 合計（試算例・東京23区など無料の場合）</small></p><p>LIFESNAP 七五三・お宮参り・家族写真（1ロケーション）42,900円、約60〜90分、約100〜120枚。基本料金42,900円＋出張費0円（東京23区など無料）＝42,900円。対象エリア外は+3,300円〜で46,200円〜、繁忙期（9月中旬〜12月中旬）の土日祝は+8,800円で51,700円になります。指名料は別料金ですが金額は公表なしのため加算していません。</p><p><button type="button" class="btn btn-grad" data-case="b">この条件で試算する</button></p></div>
+<div class="card"><span class="type">CASE C — 七五三＋家族写真＋延長＋データ料</span><h3>試算例C（延長・データ料を含む場合）</h3><p class="fee" style="font-size:1.4rem;font-weight:800;color:var(--ink)">21,780円<small> ／ 基本料金のみ（試算例）</small></p><p>ふぉとる おすすめ撮影プラン21,780円、2時間以内、出張費・レタッチ代込み。延長撮影・データ料の料金は、収録データに公表がないため加算できません。合計は基本料金21,780円のみの試算例です。延長・データ料が必要な場合は、各サービスの公式ページで確認してください。</p><p><button type="button" class="btn btn-grad" data-case="c">この条件で試算する</button></p></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head left"><p class="eyebrow">NEXT STEP</p><div class="rule left"></div><h3>次のステップへ</h3>
+<p>料金の目安がつかめたら、目的別の比較で条件を絞り込み、総額の比較で土日・出張費・追加オプションまで確認してください。</p></div>
+<p><a class="btn btn-grad" href="/tools/purpose-compare/">目的別に比較する</a> <a class="btn btn-ghost" href="/total/">総額で比べる</a> <a class="btn btn-ghost" href="/#services">サービス別の料金を見る</a></p>
+<p class="src">出典：各サービスの公式ページ（2026-11-20確認）。算出方法は<a href="/about/">このサイトについて</a>に明記しています。</p>
+</div></section>
+
+<div class="wrap"><div class="ad-slot" style="margin-top:28px"><span style="display:inline-block;border:1px solid #8a846e;border-radius:4px;padding:0 6px;margin-right:8px;font-size:11px;">PR</span>出張撮影の依頼なら <a href="https://px.a8.net/svt/ejp?a8mat=4BGV64+4LJJZM+58O8+5YJRM" rel="sponsored noopener" target="_blank" style="color:#5a5340;font-weight:700;text-decoration:underline;">OurPhotoの公式サイトを見る</a><p style="margin:8px 0 0;font-size:11px;color:#8a846e;">※本ページはプロモーションを含みます</p></div></div>
+<footer class="site"><div class="wrap">
+<div class="f-grid">
+<div>
+<div class="f-logo">出張撮影相場データベース</div>
+<p style="margin-top:10px;max-width:26em">出張撮影サービスの公式プラン料金だけを集めた、出張撮影の相場データベースです。</p>
+</div>
+<nav>
+<a href="/#services">サービス別料金</a>
+<a href="/#plans">プラン別の比較</a>
+<a href="/faq/">よくある質問</a>
+<a href="/about/">このサイトについて</a>
+</nav>
+</div>
+<div class="copy">運営：出張撮影相場データベース運営事務局｜料金データ確認日：2026-11-20｜掲載料金は各サービスの公式ページで確認したものです。最新情報は各サービスの公式ページでご確認ください。</div>
+</div></footer>
+
+<script>
+(function(){
+  /* 計算式（承認仕様どおり。試算例であり確定料金の算出ではない）:
+     合計 ＝ 基本料金 ＋ 出張費 ＋ 指名料 ＋ 延長 ＋ オプション。
+     金額が公表なしの項目は合計に含めない。 */
+  function calcEstimate(base, weekend, isWeekend, travelAdd, nomination){
+    var b = isWeekend ? weekend : base;
+    if(b===null || b===undefined || isNaN(b)) return null;
+    var t = travelAdd||0;
+    var n = (nomination===null || nomination===undefined || nomination==="") ? null : nomination;
+    return {base:b, travel:t, nomination:n, total:b+t+(n||0)};
+  }
+  window.__calcEstimate = calcEstimate;
+  var PURPOSES = {"ourphoto-1": ["shichigosan", "omiyamairi", "family", "kinenbi"], "fotowa-weekday": ["shichigosan", "omiyamairi", "family", "newborn", "kinenbi"], "fotowa-weekend": ["shichigosan", "omiyamairi", "family", "newborn", "kinenbi"], "lovegraph-light": ["shichigosan", "omiyamairi", "family", "kinenbi"], "lovegraph-morning": ["shichigosan", "omiyamairi", "family", "kinenbi"], "lovegraph-standard": ["shichigosan", "omiyamairi", "family", "kinenbi"], "lovegraph-ubugi": ["omiyamairi"], "lovegraph-3x": ["shichigosan", "omiyamairi", "family", "kinenbi"], "photoru-trial": ["shichigosan", "omiyamairi", "family", "kinenbi"], "photoru-rec": ["shichigosan", "omiyamairi", "family", "kinenbi"], "photoru-greedy": ["shichigosan", "omiyamairi", "family", "kinenbi"], "lifesnap-1loc": ["shichigosan", "omiyamairi", "family"], "lifesnap-2loc": ["shichigosan", "omiyamairi", "family"], "lifesnap-seijin1": ["kinenbi"], "lifesnap-seijin2": ["kinenbi"], "lifesnap-newborn": ["newborn"]};
+  function fmt(n){return Math.round(n).toLocaleString("ja-JP");}
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+  var purposeSel=document.getElementById("es-purpose"),
+      planSel=document.getElementById("es-plan"),
+      daySel=document.getElementById("es-day"),
+      travelSel=document.getElementById("es-travel");
+  function travelAddFor(service){
+    var v=travelSel.value;
+    if(v==="lifesnap-outside") return service==="lifesnap" ? {add:3300, note:"LIFESNAP対象エリア外（+3,300円〜）"} : {add:0, note:"この出張費の選択は、選んだプランには適用されません"};
+    if(v==="lifesnap-busy-weekday") return service==="lifesnap" ? {add:3300, note:"LIFESNAP繁忙期の平日（+3,300円）"} : {add:0, note:"この出張費の選択は、選んだプランには適用されません"};
+    if(v==="lifesnap-busy-weekend") return service==="lifesnap" ? {add:8800, note:"LIFESNAP繁忙期の土日祝（+8,800円）"} : {add:0, note:"この出張費の選択は、選んだプランには適用されません"};
+    if(v==="fotowa-far") return service==="fotowa" ? {add:3000, note:"fotowa遠方（+3,000円）"} : {add:0, note:"この出張費の選択は、選んだプランには適用されません"};
+    return {add:0, note:"込み・無料の範囲内"};
+  }
+  function calc(){
+    var opt=planSel.options[planSel.selectedIndex];
+    var base=parseFloat(opt.getAttribute("data-base"));
+    var wv=opt.getAttribute("data-weekend");
+    var weekend=(wv===""||wv===null)?null:parseFloat(wv);
+    var nomAttr=opt.getAttribute("data-nomination");
+    var nomination=(nomAttr===""||nomAttr===null)?null:parseFloat(nomAttr);
+    var service=opt.getAttribute("data-service");
+    var isWeekend=daySel.value==="weekend";
+    var tr=travelAddFor(service);
+    var r=calcEstimate(base, weekend, isWeekend, tr.add, nomination);
+    var nomInput=document.getElementById("es-nomination");
+    nomInput.value=(nomination===null)?"金額は公表なしのため加算できません":"指名料なし（0円）";
+    if(r===null){
+      document.getElementById("es-total").textContent="公表なし";
+      ["es-row-base","es-row-travel","es-row-nomination"].forEach(function(id){document.getElementById(id).textContent="—";});
+      document.getElementById("es-formula").textContent="土日祝の料金はフォトグラファーにより異なり、金額は公表なしのため、合計を算出できません。公式ページでフォトグラファーごとの料金を確認してください。";
+      return;
+    }
+    var unknown=[];
+    if(r.nomination===null) unknown.push("指名料");
+    unknown.push("延長", "オプション");
+    document.getElementById("es-total").textContent=fmt(r.total)+"円";
+    document.getElementById("es-row-base").textContent=fmt(r.base)+"円";
+    document.getElementById("es-row-travel").textContent=(r.travel>0?fmt(r.travel)+"円":"0円")+"（"+tr.note+"）";
+    document.getElementById("es-row-nomination").textContent=(r.nomination===null)?"公表なし":fmt(r.nomination)+"円";
+    document.getElementById("es-formula").textContent=
+      "合計 "+fmt(r.total)+"円 ＝ 基本料金 "+fmt(r.base)+"円 ＋ 出張費 "+fmt(r.travel)+"円 ＋ 指名料 "+(r.nomination===null?"公表なし":fmt(r.nomination)+"円")+"（試算例）。"+unknown.join("・")+"は公表なしのため合計に含んでいません。";
+  }
+  function filterPlans(){
+    var pur=purposeSel.value;
+    var first=null;
+    for(var i=0;i<planSel.options.length;i++){
+      var opt=planSel.options[i];
+      var ok=(pur==="all" || PURPOSES[opt.value].indexOf(pur)>=0);
+      opt.style.display=ok?"":"none";
+      if(ok && first===null) first=opt;
+    }
+    if(first && planSel.options[planSel.selectedIndex].style.display==="none"){
+      planSel.value=first.value;
+    }
+    calc();
+  }
+  [purposeSel,planSel,daySel,travelSel].forEach(function(el){
+    el.addEventListener("change",function(){ if(el===purposeSel){filterPlans();} else {calc();} });
+    el.addEventListener("input",calc);
+  });
+  document.querySelectorAll("[data-case]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var c=btn.getAttribute("data-case");
+      if(c==="a"){ planSel.value="fotowa-weekday"; daySel.value="weekday"; travelSel.value="included"; }
+      if(c==="b"){ planSel.value="lifesnap-1loc"; daySel.value="weekday"; travelSel.value="included"; }
+      if(c==="c"){ planSel.value="photoru-rec"; daySel.value="weekday"; travelSel.value="included"; }
+      purposeSel.value="all";
+      calc();
+      document.getElementById("es-total").scrollIntoView({behavior:"smooth", block:"center"});
+    });
+  });
+  calc();
+})();
+</script>
+
+</body>
+</html>

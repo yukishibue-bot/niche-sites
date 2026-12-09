@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMETRK8BX6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BMETRK8BX6');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="_Cl3dykdJT_y5_Ea0K1ZLRhkz50O_8cl7t365VP74uA">
+<title>物件条件別の比較・検索｜シェアハウス相場DB</title>
+<meta name="description" content="収録47物件をエリア・部屋タイプ・家賃帯・初期費用で絞り込み、最大3件まで並べて比べられます。駅・立地・入居条件は公式掲載がある場合のみ表示（確認日2026-11-20・2026-12-07）。">
+<link rel="canonical" href="https://sharehouse-price-db.vercel.app/compare/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="シェアハウス相場データベース">
+<meta property="og:title" content="物件条件別の比較・検索｜シェアハウス相場DB">
+<meta property="og:description" content="収録47物件をエリア・部屋タイプ・家賃帯・初期費用で絞り込み、最大3件まで並べて比べられます。駅・立地・入居条件は公式掲載がある場合のみ表示（確認日2026-11-20・2026-12-07）。">
+<meta property="og:url" content="https://sharehouse-price-db.vercel.app/compare/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="物件条件別の比較・検索｜シェアハウス相場DB">
+<meta name="twitter:description" content="収録47物件をエリア・部屋タイプ・家賃帯・初期費用で絞り込み、最大3件まで並べて比べられます。駅・立地・入居条件は公式掲載がある場合のみ表示（確認日2026-11-20・2026-12-07）。">
+<style>
+:root{
+  --ink:#0f172a; --body:#475569; --faint:#94a3b8;
+  --line:#e5eaf0; --hair:#eef2f6;
+  --soft:#f2f5f8; --soft2:#f7f9fb;
+  --dark:#050a14; --dark2:#0b0f1e; --dark-card:#171b2e;
+  --grad:linear-gradient(120deg,#34d399,#0d9488 55%,#115e59);
+  --acc:#0d9488; --acc-soft:#e6f4f1;
+  --shadow:0 10px 30px rgba(11,25,55,.07);
+  --shadow-hover:0 18px 42px rgba(11,25,55,.13);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Kaku Gothic ProN",Arial,sans-serif;
+  color:var(--body);font-size:16px;line-height:1.85;background:#fff;-webkit-text-size-adjust:100%}
+a{color:var(--acc)}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+h1,h2,h3{color:var(--ink)}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+header.site{position:sticky;top:0;z-index:20;background:rgba(5,10,20,.94);backdrop-filter:blur(8px)}
+header.site .wrap{display:flex;align-items:center;gap:18px;padding-top:13px;padding-bottom:13px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.02rem;color:#fff;text-decoration:none;line-height:1.4;letter-spacing:-0.02em}
+.logo small{display:block;font-size:.64rem;letter-spacing:.22em;font-weight:700;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.main a{color:#cbd5e1;text-decoration:none;font-size:.9rem;padding:8px 11px;border-radius:999px;transition:background .2s,color .2s}
+nav.main a:hover{background:rgba(255,255,255,.1);color:#fff}
+.hero{background:radial-gradient(circle at 88% 12%,rgba(13,148,136,.42) 0%,rgba(13,148,136,0) 46%),
+  radial-gradient(circle at 6% 96%,rgba(52,211,153,.26) 0%,rgba(52,211,153,0) 44%),var(--dark);
+  padding:84px 0 96px;color:#cbd5e1}
+.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:54px;align-items:center}
+.eyebrow{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#0d9488;margin:0}
+.hero .eyebrow{color:#5eead4}
+.hero h1{color:#fff;font-size:clamp(34px,4.4vw,54px);line-height:1.32;margin:16px 0 20px;font-weight:800;letter-spacing:-0.02em}
+.hero p.lead{font-size:1.05rem;max-width:600px;margin:0 0 34px;color:#cbd5e1}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;background:var(--grad);color:#fff;
+  border-radius:999px;padding:14px 30px;font-size:15px;font-weight:700;text-decoration:none;border:none;
+  transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(13,148,136,.35)}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:52px;background:transparent;color:#fff;
+  border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:14px 30px;font-size:15px;font-weight:700;text-decoration:none}
+.btn-ghost:hover{border-color:#fff}
+.btn-ghost.light{background:#fff;color:var(--ink);border:1.5px solid #d7dee8}
+.hero-card{background:#fff;border-radius:22px;padding:22px 22px 8px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.hero-card figure{margin:0 0 6px}
+.hero-card img{display:block;width:100%;height:230px;object-fit:cover;border-radius:14px}
+.hero-stat{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:15px 6px;border-bottom:1px solid var(--hair)}
+.hero-stat:last-child{border-bottom:none}
+.hero-stat .lbl{font-size:.86rem;color:var(--body);font-weight:600}
+.hero-stat .lbl small{display:block;color:var(--faint);font-weight:400;font-size:.76rem}
+.bignum{font-size:clamp(34px,3.4vw,46px);font-weight:800;letter-spacing:-0.02em;line-height:1.1;white-space:nowrap;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bignum small{font-size:.42em;font-weight:700;letter-spacing:0}
+section{padding:88px 0}
+section.soft{background:var(--soft)}
+section.dark{background:var(--dark2);color:#cbd5e1}
+section.dark h2,section.dark h3{color:#fff}
+.sec-head{text-align:center;margin:0 auto 44px;max-width:760px}
+.sec-head .u-line{width:42px;height:4px;border-radius:99px;background:var(--grad);margin:13px auto 0}
+.sec-head h2{font-size:clamp(27px,3.4vw,40px);margin:18px 0 0;line-height:1.45;font-weight:800;letter-spacing:-0.02em}
+.sec-head p{margin:16px 0 0}
+.sec-head.left{text-align:left;margin-left:0}
+.sec-head.left .u-line{margin-left:0}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tcard{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+  padding:30px 28px;transition:transform .2s,box-shadow .2s}
+.tcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+.tcard .num{font-size:.82rem;font-weight:800;letter-spacing:.14em;color:var(--acc);margin:0 0 10px}
+.tcard b{display:block;color:var(--ink);font-size:1.06rem;margin-bottom:8px;font-weight:800;letter-spacing:-0.01em}
+.tcard p{margin:0;font-size:.94rem}
+.tcard.featured{border:2px solid var(--acc)}
+.badge{position:absolute;top:-13px;left:24px;background:var(--grad);color:#fff;font-size:.72rem;font-weight:800;
+  letter-spacing:.1em;padding:5px 14px;border-radius:999px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.ccard{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+  padding:26px 28px;transition:transform .2s,box-shadow .2s}
+.ccard:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+.ccard .en{display:inline-block;background:var(--acc-soft);color:#115e59;letter-spacing:.1em;
+  font-size:11px;font-weight:800;padding:4px 12px;border-radius:999px;margin:0}
+.ccard h3{margin:12px 0 6px;font-size:1.14rem;font-weight:800;letter-spacing:-0.01em}
+.ccard h3 a{color:var(--ink);text-decoration:none}
+.ccard h3 a:hover{color:var(--acc)}
+.ccard .fee{font-size:1.9rem;font-weight:800;letter-spacing:-0.02em;line-height:1.2;margin:2px 0;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ccard .fee small{font-size:.8rem;color:var(--faint);font-weight:600;letter-spacing:0;-webkit-text-fill-color:var(--faint)}
+.ccard p{font-size:.92rem;margin:6px 0 0}
+.bar{position:relative;height:8px;background:#e2e8f0;border-radius:99px;margin:16px 0 7px}
+.bar .fill{position:absolute;top:0;bottom:0;left:0;background:var(--grad);border-radius:99px}
+.bar-labels{display:flex;justify-content:space-between;font-size:.76rem;color:var(--faint)}
+table.compare{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);
+  border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+table.compare th,table.compare td{padding:15px 18px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+table.compare thead th{background:var(--dark2);color:#fff;font-size:.88rem;font-weight:700;border-bottom:none}
+table.compare td.fee{font-weight:800;color:var(--acc);white-space:nowrap;font-size:1.04rem}
+table.compare td .sub{display:block;font-weight:400;color:var(--faint);font-size:.8rem}
+table.compare td.rank{font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+table.compare tr:last-child td{border-bottom:none}
+table.compare tr.top td{background:#f2faf8}
+.adslot{border:1.5px dashed #cbd5e1;border-radius:18px;color:#a3b0c2;text-align:center;
+  padding:18px;margin:36px 0 0;font-size:.82rem;letter-spacing:.1em;background:transparent}
+section.dark .adslot{border-color:#334155;color:#64748b}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  padding:24px 28px;margin-bottom:14px;text-align:left}
+.faq-item h3{margin:0 0 6px;font-size:1.02rem;font-weight:800}
+.faq-item p{margin:0;font-size:.95rem}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step{background:var(--dark-card);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:30px 28px}
+.step .num{font-size:.84rem;font-weight:800;letter-spacing:.16em;margin:0 0 12px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step b{display:block;color:#fff;font-size:1.05rem;margin-bottom:8px;font-weight:800}
+.step p{margin:0;font-size:.93rem;color:#aebdd2}
+.crumb{font-size:.85rem;color:var(--faint);padding:24px 0 0}
+.crumb a{color:var(--faint)}
+.page-hero{padding:60px 0 0}
+.page-hero h1{font-size:clamp(28px,3.6vw,42px);margin:14px 0 12px;line-height:1.4;font-weight:800;letter-spacing:-0.02em}
+.page-hero p{max-width:800px;margin:0}
+.stat-row{display:flex;gap:44px;flex-wrap:wrap;margin-top:30px}
+.stat-row .stat .v{font-size:clamp(30px,3vw,42px);font-weight:800;letter-spacing:-0.02em;line-height:1.15;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat-row .stat .v.plain{background:none;color:var(--ink);-webkit-text-fill-color:var(--ink)}
+.stat-row .stat span{display:block;font-size:.8rem;color:var(--faint);margin-top:2px}
+.srcbox{background:var(--soft2);border:1px solid var(--line);border-radius:18px;padding:24px 28px;font-size:.93rem}
+.srcbox b{color:var(--ink)}
+.srcbox a{overflow-wrap:anywhere}
+.note-list{font-size:.92rem}
+.type-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.type-card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:30px 28px;text-align:center}
+.type-card .t{font-weight:800;color:var(--ink);font-size:1.05rem;margin:0 0 6px}
+.type-card .status{font-size:1.55rem;font-weight:800;letter-spacing:-0.01em;margin:6px 0}
+.type-card .status.ok{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.type-card .status.none{color:#b6c2d2}
+.type-card p{font-size:.9rem;margin:6px 0 0;text-align:left}
+.cta-band{text-align:center}
+.cta-band h2{color:#fff;font-size:clamp(26px,3.2vw,38px);margin:18px 0 14px;font-weight:800;line-height:1.45}
+.cta-band p{max-width:640px;margin:0 auto 30px}
+.cta-band .eyebrow{color:#5eead4}
+.cta-band .u-line{width:42px;height:4px;border-radius:99px;background:var(--grad);margin:13px auto 0}
+footer.site{background:var(--dark);color:#94a3b8;padding:52px 0 40px}
+footer.site .fname{font-weight:800;color:#fff;font-size:1.05rem;letter-spacing:-0.01em;margin:0}
+footer.site p{font-size:.88rem;margin:10px 0}
+footer.site a{color:#5eead4}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0}
+.foot-links a{text-decoration:none;font-size:.9rem}
+@media (max-width:720px){
+  .hero{padding:56px 0 64px}
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .hero-card img{height:190px}
+  section{padding:56px 0}
+  .page-hero{padding:44px 0 0}
+  .stat-row{gap:26px}
+  .trust,.cards,.steps,.type-grid{grid-template-columns:1fr}
+  table.compare{border:none;background:transparent;box-shadow:none;overflow:visible}
+  table.compare,table.compare tbody,table.compare tr,table.compare td{display:block;width:100%}
+  table.compare thead{display:none}
+  table.compare tr{background:#fff;border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);padding:14px 8px;margin-bottom:14px}
+  table.compare td{border-bottom:none;padding:5px 14px}
+  table.compare td::before{content:attr(data-label);display:block;font-size:.74rem;color:var(--faint);font-weight:700}
+  table.compare td.fee{font-size:1.2rem}
+  nav.main a{padding:9px 10px}
+  .btn,.btn-ghost{width:100%}
+}
+
+.tool-card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:28px}
+table.compare td.fee .unit{font-size:.8rem;color:var(--faint);font-weight:600;white-space:normal}
+.tool-step{font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--acc);margin:22px 0 10px}
+.tool-step:first-of-type{margin-top:0}
+.cl-field{margin:0 0 14px}
+.cl-field label{display:block;font-weight:700;font-size:.95rem;margin-bottom:6px}
+.cl-input{width:100%;max-width:340px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:#fff;color:var(--ink)}
+.cl-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.cl-result{border-top:1px solid var(--hair);margin-top:8px;padding-top:18px}
+.cl-label{font-size:.85rem;color:var(--body);margin:0}
+.cl-amount{font-size:clamp(30px,3.6vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.25;margin:2px 0 6px;color:var(--ink)}
+.cl-amount small{font-size:1rem;color:var(--body);font-weight:700}
+.cl-rows{margin:10px 0 0;padding:0;list-style:none}
+.cl-rows li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+.cl-rows li b{white-space:nowrap;color:var(--ink)}
+.cl-note{font-size:.85rem;color:var(--body);margin:14px 0 0}
+.gc-select{width:100%;max-width:440px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:15px;font-weight:700;color:var(--ink);background:#fff;cursor:pointer}
+.gc-select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.gc-result{margin-top:26px;background:#e9f6ef;border:1px solid #cde8da;border-radius:16px;padding:24px 26px}
+.gc-result .gc-label{font-size:12.5px;font-weight:800;letter-spacing:.1em;color:var(--acc);margin:0 0 6px}
+.gc-foot{font-size:13.5px;color:var(--body);margin:14px 0 0;line-height:1.7}
+.locked{opacity:.75}
+.locked .cl-input{background:var(--soft2);color:var(--faint);cursor:not-allowed}
+.filter-row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-bottom:18px}
+.filter-row .cl-field{margin:0;min-width:180px}
+.type-toggle{display:inline-flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.type-toggle button{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:10px 20px;font-size:.95rem;font-weight:700;cursor:pointer;font-family:inherit}
+.type-toggle button[aria-pressed="true"]{background:var(--grad);color:#fff;border-color:transparent}
+.cmp-bar{display:none;margin:18px 0;padding:18px 20px;background:var(--acc-soft);border:1px solid #cde8da;border-radius:16px}
+.cmp-bar.show{display:block}
+.cmp-bar p{margin:0 0 10px}
+@media(max-width:640px){.cl-grid{grid-template-columns:1fr}}
+
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "シェアハウス相場データベース", "url": "https://sharehouse-price-db.vercel.app/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sharehouse-price-db.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "物件条件別の比較・検索", "item": "https://sharehouse-price-db.vercel.app/compare/"}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><small>SHARE HOUSE PRICE DB</small>シェアハウス相場DB</a>
+<nav class="main">
+<a href="/areas/shinjuku/">新宿区</a><a href="/areas/toshima/">豊島区</a><a href="/areas/adachi/">足立区</a><a href="/areas/itabashi/">板橋区</a><a href="/areas/shinagawa/">品川区</a><a href="/areas/bunkyo/">文京区</a>
+<a href="/faq/">FAQ</a>
+<a href="/about/">集計方法・出典</a>
+</nav>
+</div></header>
+<div class="wrap"><p class="crumb"><a href="/">トップ</a> ＞ 物件条件別の比較・検索</p></div>
+<main>
+
+<div class="wrap"><div class="page-hero">
+<p class="eyebrow">COMPARE BY CONDITIONS</p>
+<h1>物件条件別の比較・検索</h1>
+<p>本ページに掲載の物件は、本サイトの収録データに含まれる物件です。23区全体の代表値ではありません。各物件には全体確認日とは別に個別確認日を表示しています。</p>
+<p class="note-list">収録：47物件（個室45・ドミトリー8・セミプライベート公表13）。個室家賃中央値61,000円（n=45）、実質月額中央値75,000円。確認日：2026-11-20・2026-12-07。個別物件確認日は、物件ごとの異なる日付が正本に存在しないため、全47物件とも全体確認日と同一です。</p>
+</div></div>
+
+<section><div class="wrap">
+<div class="sec-head left"><p class="eyebrow">FILTER</p><div class="u-line"></div><h2>条件で絞り込む</h2>
+<p>個室／ドミトリー、エリア、家賃帯、共益費、初期費用で絞り込めます。駅・立地・入居条件は公式掲載がある場合のみ表示します。</p></div>
+<div class="tool-card">
+<p class="tool-step">絞り込み ― 条件を選ぶ</p>
+<div class="filter-row">
+<div class="cl-field"><label for="cp-ward">エリア</label><select class="cl-input" id="cp-ward"><option value="all" selected>東京23区全体</option><option value="nerima">練馬区</option><option value="adachi">足立区</option><option value="koto">江東区</option><option value="suginami">杉並区</option><option value="ota">大田区</option><option value="edogawa">江戸川区</option><option value="itabashi">板橋区</option><option value="katsushika">葛飾区</option><option value="shinjuku">新宿区</option><option value="shinagawa">品川区</option><option value="nakano">中野区</option><option value="arakawa">荒川区</option><option value="setagaya">世田谷区</option><option value="meguro">目黒区</option><option value="shibuya">渋谷区</option><option value="bunkyo">文京区</option><option value="minato">港区</option><option value="taito">台東区</option><option value="kita">北区</option><option value="chuo">中央区</option><option value="toshima">豊島区</option><option value="chiyoda">千代田区</option><option value="sumida">墨田区</option></select></div>
+<div class="cl-field"><label for="cp-type">部屋タイプ</label><select class="cl-input" id="cp-type"><option value="all" selected>すべて</option><option value="private">個室（鍵付き）</option><option value="dorm">ドミトリー（相部屋）</option><option value="semi">セミプライベート・2人部屋</option></select></div>
+<div class="cl-field"><label for="cp-rent">家賃帯</label><select class="cl-input" id="cp-rent"><option value="all" selected>指定しない</option><option value="u40000">〜40,000円</option><option value="40001-60000">40,001〜60,000円</option><option value="60001-80000">60,001〜80,000円</option><option value="o80000">80,001円〜</option></select></div>
+<div class="cl-field"><label for="cp-initial">初期費用</label><select class="cl-input" id="cp-initial"><option value="all" selected>指定しない</option><option value="30000">30,000円（XROSS HOUSE）</option><option value="45000">45,000円（ボーダレスハウス）</option></select></div>
+<div class="cl-field"><label for="cp-sort">並び替え</label><select class="cl-input" id="cp-sort"><option value="monthly-asc" selected>月額合計の安い順</option><option value="monthly-desc">月額合計の高い順</option><option value="ward">区名順</option></select></div>
+</div>
+<p class="gc-foot" id="cp-count">47物件（個室45・ドミトリー8・セミプライベート公表13の表示行は計66行）を表示しています。比較は最大3件まで選べます（暫定。司令塔裁定で変更する場合があります）。</p>
+<div class="cmp-bar" id="cp-bar" aria-live="polite"></div>
+<noscript><p class="gc-foot">この絞り込みと比較にはJavaScriptが必要です。JavaScriptが使えない場合は、下の一覧をそのままご覧ください。</p></noscript>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head left"><p class="eyebrow">COMPARE</p><div class="u-line"></div><h2>並べて比べる</h2>
+<p>チェックを付けた物件（最大3件）を並べて比べられます。家賃は各物件の最も安い部屋を代表値としています。幅がある物件は下限の金額で並び替えています。</p></div>
+<div id="cp-table-wrap">
+<table class="compare" id="cp-table"><thead><tr><th>比較</th><th>物件</th><th>区名</th><th>部屋タイプ</th><th>家賃</th><th>共益費</th><th>月額合計（家賃＋共益費）</th><th>初期費用</th><th>駅・徒歩</th><th>入居条件</th><th>出典</th></tr></thead>
+<tbody id="cp-body">
+<tr data-ward="adachi" data-type="private" data-rent="40000" data-monthly="55000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="SA193 SA-Xross 梅島3を比較する"></td><td data-label="物件">SA193 SA-Xross 梅島3<span class="sub">XROSS HOUSE（クロスハウス）／足立区</span></td><td data-label="区名"><a href="/areas/adachi/">足立区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">40,000円〜41,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">55,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">東武伊勢崎線 梅島駅 徒歩3分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://x-house.co.jp/ko/sharehouse/tokyo/city/adachi/xross-411/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="adachi" data-type="private" data-rent="40000" data-monthly="55000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="99 Xross 五反野4を比較する"></td><td data-label="物件">99 Xross 五反野4<span class="sub">XROSS HOUSE（クロスハウス）／足立区</span></td><td data-label="区名"><a href="/areas/adachi/">足立区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">40,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">55,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">東武伊勢崎線 小菅駅 徒歩5分・五反野駅 徒歩10分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://x-house.co.jp/ko/sharehouse/tokyo/city/adachi/xross-82/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="adachi" data-type="private" data-rent="52000" data-monthly="67000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="SA230 SA-Xross 北千住3を比較する"></td><td data-label="物件">SA230 SA-Xross 北千住3<span class="sub">XROSS HOUSE（クロスハウス）／足立区</span></td><td data-label="区名"><a href="/areas/adachi/">足立区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">52,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">67,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">北千住駅 徒歩10分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://x-house.co.jp/ko/sharehouse/tokyo/city/adachi/xross-786/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="arakawa" data-type="private" data-rent="56000" data-monthly="71000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="SA245 SA-クロスブラン日暮里1を比較する"></td><td data-label="物件">SA245 SA-クロスブラン日暮里1<span class="sub">XROSS HOUSE（クロスハウス）／荒川区</span></td><td data-label="区名"><a href="/areas/arakawa/">荒川区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">56,000円〜63,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">71,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">JR山手線 日暮里駅 徒歩4分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://x-house.co.jp/sharehouse/tokyo/city/arakawa/xross-1786/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="arakawa" data-type="private" data-rent="61000" data-monthly="74000" data-initial="45000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="町屋1を比較する"></td><td data-label="物件">町屋1<span class="sub">BORDERLESS HOUSE（ボーダレスハウス）／荒川区</span></td><td data-label="区名"><a href="/areas/arakawa/">荒川区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">61,000円〜64,000円</td><td data-label="共益費">13,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">74,000円</td><td data-label="初期費用">45,000円</td><td data-label="駅・徒歩">東京メトロ千代田線 町屋駅 徒歩4分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://www.borderless-house.jp/jp/sharehouse/machiya/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="arakawa" data-type="semi" data-rent="43000" data-monthly="56000" data-initial="45000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="町屋1（セミプライベート・2人部屋）を比較する"></td><td data-label="物件">町屋1<span class="sub">BORDERLESS HOUSE（ボーダレスハウス）／荒川区</span></td><td data-label="区名"><a href="/areas/arakawa/">荒川区のシェアハウス相場</a></td><td data-label="部屋タイプ">セミプライベート・2人部屋</td><td data-label="家賃" class="fee">43,000円</td><td data-label="共益費">13,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">56,000円</td><td data-label="初期費用">45,000円</td><td data-label="駅・徒歩">東京メトロ千代田線 町屋駅 徒歩4分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://www.borderless-house.jp/jp/sharehouse/machiya/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="arakawa" data-type="private" data-rent="61000" data-monthly="74000" data-initial="45000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="町屋2を比較する"></td><td data-label="物件">町屋2<span class="sub">BORDERLESS HOUSE（ボーダレスハウス）／荒川区</span></td><td data-label="区名"><a href="/areas/arakawa/">荒川区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">61,000円〜64,000円</td><td data-label="共益費">13,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">74,000円</td><td data-label="初期費用">45,000円</td><td data-label="駅・徒歩">東京メトロ千代田線 町屋駅 徒歩8分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://www.borderless-house.jp/jp/sharehouse/machiya2/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="arakawa" data-type="semi" data-rent="41000" data-monthly="54000" data-initial="45000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="町屋2（セミプライベート・2人部屋）を比較する"></td><td data-label="物件">町屋2<span class="sub">BORDERLESS HOUSE（ボーダレスハウス）／荒川区</span></td><td data-label="区名"><a href="/areas/arakawa/">荒川区のシェアハウス相場</a></td><td data-label="部屋タイプ">セミプライベート・2人部屋</td><td data-label="家賃" class="fee">41,000円</td><td data-label="共益費">13,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">54,000円</td><td data-label="初期費用">45,000円</td><td data-label="駅・徒歩">東京メトロ千代田線 町屋駅 徒歩8分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://www.borderless-house.jp/jp/sharehouse/machiya2/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="arakawa" data-type="private" data-rent="63000" data-monthly="78000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="SA220 SA-クロス西日暮里2を比較する"></td><td data-label="物件">SA220 SA-クロス西日暮里2<span class="sub">XROSS HOUSE（クロスハウス）／荒川区</span></td><td data-label="区名"><a href="/areas/arakawa/">荒川区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">63,000円〜72,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">78,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">JR山手線・京浜東北線 西日暮里駅 徒歩2分</td><td data-label="入居条件">女性専用</td><td data-label="出典"><a href="https://x-house.co.jp/sharehouse/tokyo/city/arakawa/xross-537/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="bunkyo" data-type="private" data-rent="68000" data-monthly="81000" data-initial="45000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="ボーダレスハウス本駒込1を比較する"></td><td data-label="物件">ボーダレスハウス本駒込1<span class="sub">BORDERLESS HOUSE（ボーダレスハウス）／文京区</span></td><td data-label="区名"><a href="/areas/bunkyo/">文京区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">68,000円〜74,000円</td><td data-label="共益費">13,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">81,000円</td><td data-label="初期費用">45,000円</td><td data-label="駅・徒歩">東京メトロ南北線 本駒込駅 徒歩2分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="http://www.borderless-house-zh.com:8080/jp/sharehouse/honkomagome1" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="bunkyo" data-type="private" data-rent="68000" data-monthly="84000" data-initial="45000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="ボーダレスハウス本駒込2を比較する"></td><td data-label="物件">ボーダレスハウス本駒込2<span class="sub">BORDERLESS HOUSE（ボーダレスハウス）／文京区</span></td><td data-label="区名"><a href="/areas/bunkyo/">文京区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">68,000円〜76,000円</td><td data-label="共益費">16,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">84,000円</td><td data-label="初期費用">45,000円</td><td data-label="駅・徒歩">東京メトロ南北線 本駒込駅 徒歩2分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://www.borderless-house-zh.com/jp/sharehouse/honkomagome2/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="chiyoda" data-type="private" data-rent="78000" data-monthly="93000" data-initial="45000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="神保町1を比較する"></td><td data-label="物件">神保町1<span class="sub">BORDERLESS HOUSE（ボーダレスハウス）／千代田区</span></td><td data-label="区名"><a href="/areas/chiyoda/">千代田区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">78,000円〜80,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">93,000円</td><td data-label="初期費用">45,000円</td><td data-label="駅・徒歩">都営新宿線・三田線 神保町駅 徒歩3分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://www.borderless-house.jp/jp/sharehouse/jimbocho1/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="chuo" data-type="private" data-rent="74000" data-monthly="87000" data-initial="45000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="日本橋1を比較する"></td><td data-label="物件">日本橋1<span class="sub">BORDERLESS HOUSE（ボーダレスハウス）／中央区</span></td><td data-label="区名"><a href="/areas/chuo/">中央区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">74,000円〜79,000円</td><td data-label="共益費">13,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">87,000円</td><td data-label="初期費用">45,000円</td><td data-label="駅・徒歩">東京メトロ日比谷線 人形町駅 徒歩4分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://www.borderless-house.jp/jp/sharehouse/nihombashi/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="chuo" data-type="semi" data-rent="52000" data-monthly="65000" data-initial="45000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="日本橋1（セミプライベート・2人部屋）を比較する"></td><td data-label="物件">日本橋1<span class="sub">BORDERLESS HOUSE（ボーダレスハウス）／中央区</span></td><td data-label="区名"><a href="/areas/chuo/">中央区のシェアハウス相場</a></td><td data-label="部屋タイプ">セミプライベート・2人部屋</td><td data-label="家賃" class="fee">52,000円</td><td data-label="共益費">13,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">65,000円</td><td data-label="初期費用">45,000円</td><td data-label="駅・徒歩">東京メトロ日比谷線 人形町駅 徒歩4分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://www.borderless-house.jp/jp/sharehouse/nihombashi/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="edogawa" data-type="private" data-rent="50000" data-monthly="65000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="101 Xross 小岩1を比較する"></td><td data-label="物件">101 Xross 小岩1<span class="sub">XROSS HOUSE（クロスハウス）／江戸川区</span></td><td data-label="区名"><a href="/areas/edogawa/">江戸川区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">50,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">65,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">京成線 京成小岩駅方面</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://x-house.co.jp/en/sharehouse/tokyo/city/edogawa/xross-943/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="edogawa" data-type="dorm" data-rent="24800" data-monthly="39800" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="101 Xross 小岩1（ドミトリー（相部屋））を比較する"></td><td data-label="物件">101 Xross 小岩1<span class="sub">XROSS HOUSE（クロスハウス）／江戸川区</span></td><td data-label="区名"><a href="/areas/edogawa/">江戸川区のシェアハウス相場</a></td><td data-label="部屋タイプ">ドミトリー（相部屋）</td><td data-label="家賃" class="fee">24,800円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">39,800円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">京成線 京成小岩駅方面</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://x-house.co.jp/en/sharehouse/tokyo/city/edogawa/xross-943/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="itabashi" data-type="private" data-rent="39000" data-monthly="54000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="SA139 SA-Xross 板橋区役所前1を比較する"></td><td data-label="物件">SA139 SA-Xross 板橋区役所前1<span class="sub">XROSS HOUSE（クロスハウス）／板橋区</span></td><td data-label="区名"><a href="/areas/itabashi/">板橋区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">39,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">54,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">都営三田線 板橋区役所前駅 徒歩5分</td><td data-label="入居条件">女性専用</td><td data-label="出典"><a href="http://x-house.co.jp/id/sharehouse/tokyo/itabashiku/xross-358/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="itabashi" data-type="private" data-rent="66000" data-monthly="79000" data-initial="45000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="ボーダレスハウス板橋区役所前1を比較する"></td><td data-label="物件">ボーダレスハウス板橋区役所前1<span class="sub">BORDERLESS HOUSE（ボーダレスハウス）／板橋区</span></td><td data-label="区名"><a href="/areas/itabashi/">板橋区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">66,000円〜70,000円</td><td data-label="共益費">13,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">79,000円</td><td data-label="初期費用">45,000円</td><td data-label="駅・徒歩">都営三田線 板橋区役所前駅 徒歩1分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://www.borderless-house-zh.com/jp/sharehouse/itabashi_kuyakushomae/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="itabashi" data-type="semi" data-rent="42000" data-monthly="55000" data-initial="45000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="ボーダレスハウス板橋区役所前1（セミプライベート・2人部屋）を比較する"></td><td data-label="物件">ボーダレスハウス板橋区役所前1<span class="sub">BORDERLESS HOUSE（ボーダレスハウス）／板橋区</span></td><td data-label="区名"><a href="/areas/itabashi/">板橋区のシェアハウス相場</a></td><td data-label="部屋タイプ">セミプライベート・2人部屋</td><td data-label="家賃" class="fee">42,000円</td><td data-label="共益費">13,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">55,000円</td><td data-label="初期費用">45,000円</td><td data-label="駅・徒歩">都営三田線 板橋区役所前駅 徒歩1分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://www.borderless-house-zh.com/jp/sharehouse/itabashi_kuyakushomae/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="katsushika" data-type="private" data-rent="38000" data-monthly="53000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="SA125 SA-クロス京成小岩1を比較する"></td><td data-label="物件">SA125 SA-クロス京成小岩1<span class="sub">XROSS HOUSE（クロスハウス）／葛飾区</span></td><td data-label="区名"><a href="/areas/katsushika/">葛飾区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">38,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">53,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">京成本線 京成小岩駅 徒歩7分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://x-house.co.jp/sharehouse/tokyo/city/katsushika/xross-345/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="katsushika" data-type="private" data-rent="53000" data-monthly="68000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="SA247 SA-クロス堀切菖蒲園1を比較する"></td><td data-label="物件">SA247 SA-クロス堀切菖蒲園1<span class="sub">XROSS HOUSE（クロスハウス）／葛飾区</span></td><td data-label="区名"><a href="/areas/katsushika/">葛飾区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">53,000円〜55,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">68,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">京成本線 堀切菖蒲園駅 徒歩2分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://x-house.co.jp/sharehouse/tokyo/city/katsushika/xross-1755/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="katsushika" data-type="private" data-rent="73000" data-monthly="88000" data-initial="45000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="新小岩1を比較する"></td><td data-label="物件">新小岩1<span class="sub">BORDERLESS HOUSE（ボーダレスハウス）／葛飾区</span></td><td data-label="区名"><a href="/areas/katsushika/">葛飾区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">73,000円〜75,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">88,000円</td><td data-label="初期費用">45,000円</td><td data-label="駅・徒歩">JR中央・総武線 新小岩駅 徒歩9分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://www.borderless-house.jp/jp/sharehouse/shin_koiwa1/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="kita" data-type="private" data-rent="69000" data-monthly="82000" data-initial="45000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="上野田端1を比較する"></td><td data-label="物件">上野田端1<span class="sub">BORDERLESS HOUSE（ボーダレスハウス）／北区</span></td><td data-label="区名"><a href="/areas/kita/">北区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">69,000円〜70,000円</td><td data-label="共益費">13,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">82,000円</td><td data-label="初期費用">45,000円</td><td data-label="駅・徒歩">JR山手線・京浜東北線 田端駅 徒歩8分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://www.borderless-house.jp/jp/sharehouse/tabata/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="kita" data-type="semi" data-rent="47000" data-monthly="60000" data-initial="45000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="上野田端1（セミプライベート・2人部屋）を比較する"></td><td data-label="物件">上野田端1<span class="sub">BORDERLESS HOUSE（ボーダレスハウス）／北区</span></td><td data-label="区名"><a href="/areas/kita/">北区のシェアハウス相場</a></td><td data-label="部屋タイプ">セミプライベート・2人部屋</td><td data-label="家賃" class="fee">47,000円</td><td data-label="共益費">13,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">60,000円</td><td data-label="初期費用">45,000円</td><td data-label="駅・徒歩">JR山手線・京浜東北線 田端駅 徒歩8分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://www.borderless-house.jp/jp/sharehouse/tabata/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="kita" data-type="private" data-rent="72000" data-monthly="86000" data-initial="45000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="上野田端3を比較する"></td><td data-label="物件">上野田端3<span class="sub">BORDERLESS HOUSE（ボーダレスハウス）／北区</span></td><td data-label="区名"><a href="/areas/kita/">北区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">72,000円〜73,000円</td><td data-label="共益費">14,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">86,000円</td><td data-label="初期費用">45,000円</td><td data-label="駅・徒歩">JR山手線・京浜東北線 田端駅 徒歩12分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://www.borderless-house.jp/jp/sharehouse/tabata3/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="kita" data-type="private" data-rent="73000" data-monthly="88000" data-initial="45000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="十条1を比較する"></td><td data-label="物件">十条1<span class="sub">BORDERLESS HOUSE（ボーダレスハウス）／北区</span></td><td data-label="区名"><a href="/areas/kita/">北区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">73,000円〜76,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">88,000円</td><td data-label="初期費用">45,000円</td><td data-label="駅・徒歩">JR埼京線 十条駅 徒歩7分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://www.borderless-house.jp/jp/sharehouse/jujo1/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="koto" data-type="private" data-rent="42000" data-monthly="57000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="95 Xross 東大島1を比較する"></td><td data-label="物件">95 Xross 東大島1<span class="sub">XROSS HOUSE（クロスハウス）／江東区</span></td><td data-label="区名"><a href="/areas/koto/">江東区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">42,000円〜44,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">57,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">都営新宿線 東大島駅 徒歩7分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://x-house.co.jp/en/sharehouse/tokyo/city/koto/xross-78/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="meguro" data-type="private" data-rent="65000" data-monthly="78000" data-initial="45000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="ボーダレスハウス目黒本町1を比較する"></td><td data-label="物件">ボーダレスハウス目黒本町1<span class="sub">BORDERLESS HOUSE（ボーダレスハウス）／目黒区</span></td><td data-label="区名"><a href="/areas/meguro/">目黒区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">65,000円〜67,000円</td><td data-label="共益費">13,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">78,000円</td><td data-label="初期費用">45,000円</td><td data-label="駅・徒歩">東急目黒線 武蔵小山駅 徒歩8分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://www.borderless-house.jp/jp/sharehouse/musashikoyama/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="meguro" data-type="semi" data-rent="51000" data-monthly="64000" data-initial="45000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="ボーダレスハウス目黒本町1（セミプライベート・2人部屋）を比較する"></td><td data-label="物件">ボーダレスハウス目黒本町1<span class="sub">BORDERLESS HOUSE（ボーダレスハウス）／目黒区</span></td><td data-label="区名"><a href="/areas/meguro/">目黒区のシェアハウス相場</a></td><td data-label="部屋タイプ">セミプライベート・2人部屋</td><td data-label="家賃" class="fee">51,000円</td><td data-label="共益費">13,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">64,000円</td><td data-label="初期費用">45,000円</td><td data-label="駅・徒歩">東急目黒線 武蔵小山駅 徒歩8分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://www.borderless-house.jp/jp/sharehouse/musashikoyama/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="meguro" data-type="private" data-rent="67000" data-monthly="82000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="91 Xross Nakameguro 3を比較する"></td><td data-label="物件">91 Xross Nakameguro 3<span class="sub">XROSS HOUSE（クロスハウス）／目黒区</span></td><td data-label="区名"><a href="/areas/meguro/">目黒区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">67,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">82,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">東急東横線・東京メトロ日比谷線 中目黒駅 徒歩8分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://x-house.co.jp/sharehouse/tokyo/city/meguro/xross-74/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="meguro" data-type="dorm" data-rent="31000" data-monthly="46000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="91 Xross Nakameguro 3（ドミトリー（相部屋））を比較する"></td><td data-label="物件">91 Xross Nakameguro 3<span class="sub">XROSS HOUSE（クロスハウス）／目黒区</span></td><td data-label="区名"><a href="/areas/meguro/">目黒区のシェアハウス相場</a></td><td data-label="部屋タイプ">ドミトリー（相部屋）</td><td data-label="家賃" class="fee">31,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">46,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">東急東横線・東京メトロ日比谷線 中目黒駅 徒歩8分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://x-house.co.jp/sharehouse/tokyo/city/meguro/xross-74/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="minato" data-type="private" data-rent="59000" data-monthly="74000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="88 Xross Shinagawa 1を比較する"></td><td data-label="物件">88 Xross Shinagawa 1<span class="sub">XROSS HOUSE（クロスハウス）／港区</span></td><td data-label="区名"><a href="/areas/minato/">港区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">59,000円〜61,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">74,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">都営浅草線 泉岳寺駅 徒歩3分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://x-house.co.jp/sharehouse/tokyo/city/minato/xross-71/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="minato" data-type="dorm" data-rent="34800" data-monthly="49800" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="88 Xross Shinagawa 1（ドミトリー（相部屋））を比較する"></td><td data-label="物件">88 Xross Shinagawa 1<span class="sub">XROSS HOUSE（クロスハウス）／港区</span></td><td data-label="区名"><a href="/areas/minato/">港区のシェアハウス相場</a></td><td data-label="部屋タイプ">ドミトリー（相部屋）</td><td data-label="家賃" class="fee">34,800円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">49,800円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">都営浅草線 泉岳寺駅 徒歩3分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://x-house.co.jp/sharehouse/tokyo/city/minato/xross-71/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="minato" data-type="private" data-rent="81000" data-monthly="95000" data-initial="45000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="ボーダレスハウス六本木1を比較する"></td><td data-label="物件">ボーダレスハウス六本木1<span class="sub">BORDERLESS HOUSE（ボーダレスハウス）／港区</span></td><td data-label="区名"><a href="/areas/minato/">港区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">81,000円〜82,000円</td><td data-label="共益費">14,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">95,000円</td><td data-label="初期費用">45,000円</td><td data-label="駅・徒歩">東京メトロ日比谷線・都営大江戸線 六本木駅 徒歩4分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://www.borderless-house.jp/jp/sharehouse/roppongi/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="minato" data-type="semi" data-rent="59000" data-monthly="73000" data-initial="45000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="ボーダレスハウス六本木1（セミプライベート・2人部屋）を比較する"></td><td data-label="物件">ボーダレスハウス六本木1<span class="sub">BORDERLESS HOUSE（ボーダレスハウス）／港区</span></td><td data-label="区名"><a href="/areas/minato/">港区のシェアハウス相場</a></td><td data-label="部屋タイプ">セミプライベート・2人部屋</td><td data-label="家賃" class="fee">59,000円</td><td data-label="共益費">14,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">73,000円</td><td data-label="初期費用">45,000円</td><td data-label="駅・徒歩">東京メトロ日比谷線・都営大江戸線 六本木駅 徒歩4分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://www.borderless-house.jp/jp/sharehouse/roppongi/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="nakano" data-type="private" data-rent="58000" data-monthly="73000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="SA249 SA-Xross 中野9を比較する"></td><td data-label="物件">SA249 SA-Xross 中野9<span class="sub">XROSS HOUSE（クロスハウス）／中野区</span></td><td data-label="区名"><a href="/areas/nakano/">中野区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">58,000円〜64,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">73,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">西武新宿線 沼袋駅 徒歩3分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://x-house.co.jp/en/sharehouse/tokyo/city/nakano/xross-1710/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="nakano" data-type="dorm" data-rent="39000" data-monthly="54000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="SA249 SA-Xross 中野9（ドミトリー（相部屋））を比較する"></td><td data-label="物件">SA249 SA-Xross 中野9<span class="sub">XROSS HOUSE（クロスハウス）／中野区</span></td><td data-label="区名"><a href="/areas/nakano/">中野区のシェアハウス相場</a></td><td data-label="部屋タイプ">ドミトリー（相部屋）</td><td data-label="家賃" class="fee">39,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">54,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">西武新宿線 沼袋駅 徒歩3分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://x-house.co.jp/en/sharehouse/tokyo/city/nakano/xross-1710/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="nerima" data-type="private" data-rent="39000" data-monthly="54000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="SA208 SA-クロス大泉学園3を比較する"></td><td data-label="物件">SA208 SA-クロス大泉学園3<span class="sub">XROSS HOUSE（クロスハウス）／練馬区</span></td><td data-label="区名"><a href="/areas/nerima/">練馬区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">39,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">54,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">西武池袋線 大泉学園駅 徒歩14分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://x-house.co.jp/sharehouse/tokyo/city/nerima/xross-506/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="ota" data-type="private" data-rent="48000" data-monthly="63000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="SA229 SA-Xross 平和島5を比較する"></td><td data-label="物件">SA229 SA-Xross 平和島5<span class="sub">XROSS HOUSE（クロスハウス）／大田区</span></td><td data-label="区名"><a href="/areas/ota/">大田区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">48,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">63,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">京急本線 平和島駅</td><td data-label="入居条件">女性専用</td><td data-label="出典"><a href="https://x-house.co.jp/en/sharehouse/tokyo/city/ota/xross-778/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="setagaya" data-type="private" data-rent="42000" data-monthly="57000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="SA128 SA-クロス千歳船橋2を比較する"></td><td data-label="物件">SA128 SA-クロス千歳船橋2<span class="sub">XROSS HOUSE（クロスハウス）／世田谷区</span></td><td data-label="区名"><a href="/areas/setagaya/">世田谷区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">42,000円〜45,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">57,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">小田急小田原線 千歳船橋駅 徒歩6分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://x-house.co.jp/sharehouse/tokyo/city/setagaya/xross-348/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="setagaya" data-type="private" data-rent="59000" data-monthly="74000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="SB030 Xross Sangenjaya 9を比較する"></td><td data-label="物件">SB030 Xross Sangenjaya 9<span class="sub">XROSS HOUSE（クロスハウス）／世田谷区</span></td><td data-label="区名"><a href="/areas/setagaya/">世田谷区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">59,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">74,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">東急田園都市線 三軒茶屋駅 徒歩13分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://x-house.co.jp/en/sharehouse/tokyo/city/setagaya/xross-697/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="setagaya" data-type="private" data-rent="67000" data-monthly="82000" data-initial="45000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="千歳船橋を比較する"></td><td data-label="物件">千歳船橋<span class="sub">BORDERLESS HOUSE（ボーダレスハウス）／世田谷区</span></td><td data-label="区名"><a href="/areas/setagaya/">世田谷区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">67,000円〜68,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">82,000円</td><td data-label="初期費用">45,000円</td><td data-label="駅・徒歩">小田急小田原線 千歳船橋駅 徒歩8分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://www.borderless-house.jp/jp/sharehouse/chitose_funabashi/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="setagaya" data-type="private" data-rent="68000" data-monthly="80000" data-initial="45000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="西下北沢1を比較する"></td><td data-label="物件">西下北沢1<span class="sub">BORDERLESS HOUSE（ボーダレスハウス）／世田谷区</span></td><td data-label="区名"><a href="/areas/setagaya/">世田谷区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">68,000円</td><td data-label="共益費">12,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">80,000円</td><td data-label="初期費用">45,000円</td><td data-label="駅・徒歩">小田急小田原線 経堂駅 徒歩6分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://www.borderless-house.jp/jp/sharehouse/nishi-shimokitazawa/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="setagaya" data-type="semi" data-rent="51000" data-monthly="63000" data-initial="45000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="西下北沢1（セミプライベート・2人部屋）を比較する"></td><td data-label="物件">西下北沢1<span class="sub">BORDERLESS HOUSE（ボーダレスハウス）／世田谷区</span></td><td data-label="区名"><a href="/areas/setagaya/">世田谷区のシェアハウス相場</a></td><td data-label="部屋タイプ">セミプライベート・2人部屋</td><td data-label="家賃" class="fee">51,000円〜54,000円</td><td data-label="共益費">12,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">63,000円〜66,000円</td><td data-label="初期費用">45,000円</td><td data-label="駅・徒歩">小田急小田原線 経堂駅 徒歩6分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://www.borderless-house.jp/jp/sharehouse/nishi-shimokitazawa/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="setagaya" data-type="dorm" data-rent="30000" data-monthly="45000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="17 Xross Sangenjaya 2（ドミトリー（相部屋））を比較する"></td><td data-label="物件">17 Xross Sangenjaya 2<span class="sub">XROSS HOUSE（クロスハウス）／世田谷区</span></td><td data-label="区名"><a href="/areas/setagaya/">世田谷区のシェアハウス相場</a></td><td data-label="部屋タイプ">ドミトリー（相部屋）</td><td data-label="家賃" class="fee">30,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">45,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">東急田園都市線 三軒茶屋駅 徒歩7分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://x-house.co.jp/id/sharehouse/tokyo/city/setagaya/xross-26/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="setagaya" data-type="semi" data-rent="40000" data-monthly="55000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="17 Xross Sangenjaya 2（セミプライベート・2人部屋）を比較する"></td><td data-label="物件">17 Xross Sangenjaya 2<span class="sub">XROSS HOUSE（クロスハウス）／世田谷区</span></td><td data-label="区名"><a href="/areas/setagaya/">世田谷区のシェアハウス相場</a></td><td data-label="部屋タイプ">セミプライベート・2人部屋</td><td data-label="家賃" class="fee">40,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">55,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">東急田園都市線 三軒茶屋駅 徒歩7分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://x-house.co.jp/id/sharehouse/tokyo/city/setagaya/xross-26/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="shibuya" data-type="private" data-rent="67000" data-monthly="82000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="79 Xross Harajuku 4を比較する"></td><td data-label="物件">79 Xross Harajuku 4<span class="sub">XROSS HOUSE（クロスハウス）／渋谷区</span></td><td data-label="区名"><a href="/areas/shibuya/">渋谷区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">67,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">82,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">北参道駅 徒歩3分・千駄ヶ谷駅 徒歩7分</td><td data-label="入居条件">女性専用</td><td data-label="出典"><a href="https://x-house.co.jp/en/sharehouse/tokyo/city/shibuya/xross-62/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="shibuya" data-type="dorm" data-rent="34000" data-monthly="49000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="79 Xross Harajuku 4（ドミトリー（相部屋））を比較する"></td><td data-label="物件">79 Xross Harajuku 4<span class="sub">XROSS HOUSE（クロスハウス）／渋谷区</span></td><td data-label="区名"><a href="/areas/shibuya/">渋谷区のシェアハウス相場</a></td><td data-label="部屋タイプ">ドミトリー（相部屋）</td><td data-label="家賃" class="fee">34,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">49,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">北参道駅 徒歩3分・千駄ヶ谷駅 徒歩7分</td><td data-label="入居条件">女性専用</td><td data-label="出典"><a href="https://x-house.co.jp/en/sharehouse/tokyo/city/shibuya/xross-62/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="shibuya" data-type="private" data-rent="73000" data-monthly="86000" data-initial="45000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="渋谷池尻1を比較する"></td><td data-label="物件">渋谷池尻1<span class="sub">BORDERLESS HOUSE（ボーダレスハウス）／渋谷区</span></td><td data-label="区名"><a href="/areas/shibuya/">渋谷区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">73,000円〜75,000円</td><td data-label="共益費">13,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">86,000円</td><td data-label="初期費用">45,000円</td><td data-label="駅・徒歩">東急田園都市線 池尻大橋駅 徒歩8分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://www.borderless-house.jp/jp/sharehouse/shibuya-ikejiri1/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="shibuya" data-type="semi" data-rent="51000" data-monthly="64000" data-initial="45000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="渋谷池尻1（セミプライベート・2人部屋）を比較する"></td><td data-label="物件">渋谷池尻1<span class="sub">BORDERLESS HOUSE（ボーダレスハウス）／渋谷区</span></td><td data-label="区名"><a href="/areas/shibuya/">渋谷区のシェアハウス相場</a></td><td data-label="部屋タイプ">セミプライベート・2人部屋</td><td data-label="家賃" class="fee">51,000円〜52,000円</td><td data-label="共益費">13,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">64,000円〜65,000円</td><td data-label="初期費用">45,000円</td><td data-label="駅・徒歩">東急田園都市線 池尻大橋駅 徒歩8分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://www.borderless-house.jp/jp/sharehouse/shibuya-ikejiri1/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="shibuya" data-type="private" data-rent="63000" data-monthly="78000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="69 Xross Yoyogi 1を比較する"></td><td data-label="物件">69 Xross Yoyogi 1<span class="sub">XROSS HOUSE（クロスハウス）／渋谷区</span></td><td data-label="区名"><a href="/areas/shibuya/">渋谷区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">63,000円〜67,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">78,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">JR山手線 代々木駅 徒歩11分・小田急線 南新宿駅 徒歩6分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://x-house.co.jp/en/sharehouse/tokyo/city/shibuya/xross-52/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="shibuya" data-type="semi" data-rent="39000" data-monthly="54000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="69 Xross Yoyogi 1（セミプライベート・2人部屋）を比較する"></td><td data-label="物件">69 Xross Yoyogi 1<span class="sub">XROSS HOUSE（クロスハウス）／渋谷区</span></td><td data-label="区名"><a href="/areas/shibuya/">渋谷区のシェアハウス相場</a></td><td data-label="部屋タイプ">セミプライベート・2人部屋</td><td data-label="家賃" class="fee">39,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">54,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">JR山手線 代々木駅 徒歩11分・小田急線 南新宿駅 徒歩6分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://x-house.co.jp/en/sharehouse/tokyo/city/shibuya/xross-52/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="shinagawa" data-type="private" data-rent="54000" data-monthly="69000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="71 Xross 大崎1を比較する"></td><td data-label="物件">71 Xross 大崎1<span class="sub">XROSS HOUSE（クロスハウス）／品川区</span></td><td data-label="区名"><a href="/areas/shinagawa/">品川区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">54,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">69,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">JR山手線 大崎駅</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="http://x-house.co.jp/en/sharehouse/tokyo/shinagawaku/xross-54/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="shinagawa" data-type="private" data-rent="60000" data-monthly="75000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="51 PAL 西小山1を比較する"></td><td data-label="物件">51 PAL 西小山1<span class="sub">XROSS HOUSE（クロスハウス）／品川区</span></td><td data-label="区名"><a href="/areas/shinagawa/">品川区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">60,000円〜64,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">75,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">東急目黒線 西小山駅方面</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://x-house.co.jp/en/sharehouse/tokyo/city/shinagawa/xross-34/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="shinagawa" data-type="semi" data-rent="41000" data-monthly="56000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="51 PAL 西小山1（セミプライベート・2人部屋）を比較する"></td><td data-label="物件">51 PAL 西小山1<span class="sub">XROSS HOUSE（クロスハウス）／品川区</span></td><td data-label="区名"><a href="/areas/shinagawa/">品川区のシェアハウス相場</a></td><td data-label="部屋タイプ">セミプライベート・2人部屋</td><td data-label="家賃" class="fee">41,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">56,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">東急目黒線 西小山駅方面</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://x-house.co.jp/en/sharehouse/tokyo/city/shinagawa/xross-34/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="shinjuku" data-type="private" data-rent="50000" data-monthly="65000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="SA234 SA-Xross 早稲田3を比較する"></td><td data-label="物件">SA234 SA-Xross 早稲田3<span class="sub">XROSS HOUSE（クロスハウス）／新宿区</span></td><td data-label="区名"><a href="/areas/shinjuku/">新宿区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">50,000円〜62,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">65,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">公式掲載なし</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://x-house.co.jp/en/sharehouse/tokyo/city/shinjuku/xross-942/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="shinjuku" data-type="private" data-rent="57000" data-monthly="72000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="83 Xross 神楽坂1を比較する"></td><td data-label="物件">83 Xross 神楽坂1<span class="sub">XROSS HOUSE（クロスハウス）／新宿区</span></td><td data-label="区名"><a href="/areas/shinjuku/">新宿区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">57,000円〜63,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">72,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">東西線 神楽坂駅方面</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://x-house.co.jp/en/sharehouse/tokyo/city/shinjuku/xross-66/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="shinjuku" data-type="dorm" data-rent="34000" data-monthly="49000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="83 Xross 神楽坂1（ドミトリー（相部屋））を比較する"></td><td data-label="物件">83 Xross 神楽坂1<span class="sub">XROSS HOUSE（クロスハウス）／新宿区</span></td><td data-label="区名"><a href="/areas/shinjuku/">新宿区のシェアハウス相場</a></td><td data-label="部屋タイプ">ドミトリー（相部屋）</td><td data-label="家賃" class="fee">34,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">49,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">東西線 神楽坂駅方面</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://x-house.co.jp/en/sharehouse/tokyo/city/shinjuku/xross-66/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="shinjuku" data-type="private" data-rent="62000" data-monthly="77000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="75 Xross 四谷1を比較する"></td><td data-label="物件">75 Xross 四谷1<span class="sub">XROSS HOUSE（クロスハウス）／新宿区</span></td><td data-label="区名"><a href="/areas/shinjuku/">新宿区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">62,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">77,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">JR中央線 四ツ谷駅方面</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://x-house.co.jp/en/sharehouse/tokyo/city/shinjuku/xross-58/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="shinjuku" data-type="semi" data-rent="44000" data-monthly="59000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="75 Xross 四谷1（セミプライベート・2人部屋）を比較する"></td><td data-label="物件">75 Xross 四谷1<span class="sub">XROSS HOUSE（クロスハウス）／新宿区</span></td><td data-label="区名"><a href="/areas/shinjuku/">新宿区のシェアハウス相場</a></td><td data-label="部屋タイプ">セミプライベート・2人部屋</td><td data-label="家賃" class="fee">44,000円〜53,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">59,000円〜68,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">JR中央線 四ツ谷駅方面</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://x-house.co.jp/en/sharehouse/tokyo/city/shinjuku/xross-58/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="suginami" data-type="private" data-rent="45000" data-monthly="60000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="SA138 SA-Xross 方南町2を比較する"></td><td data-label="物件">SA138 SA-Xross 方南町2<span class="sub">XROSS HOUSE（クロスハウス）／杉並区</span></td><td data-label="区名"><a href="/areas/suginami/">杉並区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">45,000円〜55,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">60,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">東京メトロ丸ノ内線 方南町駅 徒歩1分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://x-house.co.jp/en/sharehouse/tokyo/city/suginami/xross-357/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="sumida" data-type="dorm" data-rent="27000" data-monthly="42000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="73 Xross 錦糸町1（ドミトリー（相部屋））を比較する"></td><td data-label="物件">73 Xross 錦糸町1<span class="sub">XROSS HOUSE（クロスハウス）／墨田区</span></td><td data-label="区名"><a href="/areas/sumida/">墨田区のシェアハウス相場</a></td><td data-label="部屋タイプ">ドミトリー（相部屋）</td><td data-label="家賃" class="fee">27,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">42,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">JR総武線 錦糸町駅 徒歩9分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://x-house.co.jp/en/sharehouse/tokyo/city/sumida/xross-56/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="taito" data-type="private" data-rent="71000" data-monthly="86000" data-initial="45000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="ボーダレスハウス浅草橋1を比較する"></td><td data-label="物件">ボーダレスハウス浅草橋1<span class="sub">BORDERLESS HOUSE（ボーダレスハウス）／台東区</span></td><td data-label="区名"><a href="/areas/taito/">台東区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">71,000円〜75,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">86,000円</td><td data-label="初期費用">45,000円</td><td data-label="駅・徒歩">JR総武線・都営浅草線 浅草橋駅</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="http://www.borderless-house-zh.com:8080/jp/sharehouse/asakusabashi1/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="toshima" data-type="private" data-rent="49000" data-monthly="64000" data-initial="30000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="SC001 Xross 要町4を比較する"></td><td data-label="物件">SC001 Xross 要町4<span class="sub">XROSS HOUSE（クロスハウス）／豊島区</span></td><td data-label="区名"><a href="/areas/toshima/">豊島区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">49,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">64,000円</td><td data-label="初期費用">30,000円</td><td data-label="駅・徒歩">東京メトロ有楽町線・副都心線 要町駅</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://x-house.co.jp/en/sharehouse/tokyo/city/toshima/xross-706/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="toshima" data-type="private" data-rent="73000" data-monthly="88000" data-initial="45000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="ボーダレスハウス池袋を比較する"></td><td data-label="物件">ボーダレスハウス池袋<span class="sub">BORDERLESS HOUSE（ボーダレスハウス）／豊島区</span></td><td data-label="区名"><a href="/areas/toshima/">豊島区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">73,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">88,000円</td><td data-label="初期費用">45,000円</td><td data-label="駅・徒歩">東京メトロ有楽町線 東池袋駅 徒歩9分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="http://www.borderless-house-zh.com:8080/jp/sharehouse/ikebukuro/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+<tr data-ward="toshima" data-type="private" data-rent="76000" data-monthly="91000" data-initial="45000"><td data-label="比較"><input type="checkbox" class="cmp-check" aria-label="ボーダレスハウス駒込を比較する"></td><td data-label="物件">ボーダレスハウス駒込<span class="sub">BORDERLESS HOUSE（ボーダレスハウス）／豊島区</span></td><td data-label="区名"><a href="/areas/toshima/">豊島区のシェアハウス相場</a></td><td data-label="部屋タイプ">個室（鍵付き）</td><td data-label="家賃" class="fee">76,000円〜77,000円</td><td data-label="共益費">15,000円</td><td data-label="月額合計（家賃＋共益費）" class="fee">91,000円</td><td data-label="初期費用">45,000円</td><td data-label="駅・徒歩">JR山手線・東京メトロ南北線 駒込駅 徒歩6分</td><td data-label="入居条件">公式掲載なし</td><td data-label="出典"><a href="https://www.borderless-house.jp/jp/sharehouse/komagome/" rel="nofollow noopener" target="_blank">公式物件ページ</a></td></tr>
+</tbody></table>
+</div>
+<p class="note-list">※ 家賃・共益費・初期費用は、各物件の公式ページの表示を転記したものです。月額合計は家賃（最も安い部屋）＋共益費の算出です。セミプライベート・2人部屋の月額合計は、表示した家賃の下限＋共益費です。幅がある物件は下限の金額で並び替えています。</p>
+</div></section>
+
+<section class="soft"><div class="wrap">
+<div class="sec-head left"><p class="eyebrow">COVERAGE</p><div class="u-line"></div><h2>掲載情報の範囲</h2></div>
+<ul class="note-list">
+<li>駅・立地：エリアページの物件表に駅・徒歩分数を掲載しています（例：足立区 梅島駅徒歩3分、五反野駅徒歩10分）。徒歩分数の掲載がない物件は、公式の表示どおり「〜駅方面」などと表示し、掲載がない場合は「公式掲載なし」と表示します。</li>
+<li>入居条件：正本の物件表に入居条件の項目はありません。女性専用と明記がある4物件（荒川区 SA220 SA-クロス西日暮里2、大田区 SA229 SA-Xross 平和島5、板橋区 SA139 SA-Xross 板橋区役所前1、渋谷区 79 Xross Harajuku 4）以外は「公式掲載なし」と表示しています。公式ページで物件ごとに確認してください。</li>
+<li>個別物件確認日：物件ごとの異なる日付は正本に存在しないため、全47物件の確認日は全体確認日（2026-11-20・2026-12-07）と同一です。</li>
+<li>比較の最大件数は暫定で3件です。正本に定めがなく、司令塔の裁定で変更する場合があります。</li>
+</ul>
+<div class="adslot"><span style="display:inline-block;border:1px solid #8a846e;border-radius:4px;padding:0 6px;margin-right:8px;font-size:11px;">PR</span>シェアハウスを探すなら <a href="https://px.a8.net/svt/ejp?a8mat=4BGV64+46NP3E+41A0+5YJRM" rel="sponsored noopener" target="_blank" style="color:#5a5340;font-weight:700;text-decoration:underline;">オークハウスの公式サイトを見る</a> ／ <a href="https://px.a8.net/svt/ejp?a8mat=4BGV64+4CM156+4EZ2+BWVTE" rel="sponsored noopener" target="_blank" style="color:#5a5340;font-weight:700;text-decoration:underline;">クロスワンルームの公式サイトを見る</a><p style="margin:8px 0 0;font-size:11px;color:#8a846e;">※本ページはプロモーションを含みます</p></div>
+<p><a class="btn" href="/budget/">予算から区を探す</a> <a class="btn-ghost light" href="/simulator/">入居初年度の総支出を試算する</a></p>
+<p class="note-list">出典：<a href="/about/">集計方法・出典</a>（確認日2026-11-20・2026-12-07）。各物件の出典URLは一覧の「出典」列から公式物件ページを開けます。</p>
+</div></section>
+
+<script>
+(function(){
+  var ward=document.getElementById("cp-ward"), type=document.getElementById("cp-type"),
+      rent=document.getElementById("cp-rent"), initial=document.getElementById("cp-initial"),
+      sort=document.getElementById("cp-sort"), count=document.getElementById("cp-count"),
+      bar=document.getElementById("cp-bar"), body=document.getElementById("cp-body"),
+      rows=Array.prototype.slice.call(body.querySelectorAll("tr")),
+      checks=Array.prototype.slice.call(body.querySelectorAll(".cmp-check"));
+  function fmt(n){return Math.round(n).toLocaleString("ja-JP");}
+  function apply(){
+    var shown=0;
+    rows.forEach(function(tr){
+      var ok=true;
+      if(ward.value!=="all" && tr.getAttribute("data-ward")!==ward.value) ok=false;
+      if(type.value!=="all" && tr.getAttribute("data-type")!==type.value) ok=false;
+      var r=parseFloat(tr.getAttribute("data-rent"));
+      if(rent.value==="u40000" && !(r<=40000)) ok=false;
+      if(rent.value==="40001-60000" && !(r>40000&&r<=60000)) ok=false;
+      if(rent.value==="60001-80000" && !(r>60000&&r<=80000)) ok=false;
+      if(rent.value==="o80000" && !(r>80000)) ok=false;
+      if(initial.value!=="all" && tr.getAttribute("data-initial")!==initial.value) ok=false;
+      tr.style.display=ok?"":"none"; if(ok) shown++;
+    });
+    count.textContent="表示中："+shown+"行です（個室45・ドミトリー8・セミプライベート公表13の表示行は計66行）。比較は最大3件まで選べます（暫定）。";
+  }
+  function sortRows(){
+    var v=sort.value;
+    function monthly(tr){return parseFloat(tr.getAttribute("data-monthly"));}
+    function wardName(tr){return tr.getAttribute("data-ward");}
+    rows.sort(function(a,b){
+      if(v==="monthly-desc") return monthly(b)-monthly(a);
+      if(v==="ward") return wardName(a)<wardName(b)?-1:1;
+      return monthly(a)-monthly(b);
+    });
+    rows.forEach(function(tr){body.appendChild(tr);});
+  }
+  function updateBar(){
+    var sel=checks.filter(function(c){return c.checked;});
+    if(sel.length===0){ bar.className="cmp-bar"; bar.innerHTML=""; return; }
+    var html='<p class="gc-label">比較中の物件（'+sel.length+'/3件）</p><table class="compare"><thead><tr><th>物件</th><th>部屋タイプ</th><th>家賃</th><th>共益費</th><th>月額合計</th><th>初期費用</th></tr></thead><tbody>';
+    sel.forEach(function(c){
+      var tr=c.closest("tr"), tds=tr.querySelectorAll("td");
+      html+="<tr><td>"+tds[1].textContent+"</td><td>"+tds[3].textContent+"</td><td>"+tds[4].textContent+"</td><td>"+tds[5].textContent+"</td><td>"+tds[6].textContent+"</td><td>"+tds[7].textContent+"</td></tr>";
+    });
+    bar.className="cmp-bar show"; bar.innerHTML=html+"</tbody></table>";
+  }
+  checks.forEach(function(c){
+    c.addEventListener("change", function(){
+      var sel=checks.filter(function(x){return x.checked;});
+      if(sel.length>3){ c.checked=false; alert("比較は最大3件までです。"); return; }
+      updateBar();
+    });
+  });
+  [ward,type,rent,initial].forEach(function(el){ el.addEventListener("change", apply); });
+  sort.addEventListener("change", function(){ sortRows(); apply(); });
+  sortRows(); apply();
+})();
+</script>
+
+</main>
+<footer class="site"><div class="wrap">
+<p class="fname">シェアハウス相場データベース</p>
+<p>運営：シェアハウス相場データベース運営事務局</p>
+<p>掲載している家賃・共益費・初期費用は、運営会社の公式サイトに掲載された物件ページの表示を2026-11-20と2026-12-07に確認して転記したものです。市場全体の平均ではなく、収録物件（47物件）の中での集計です。家賃は変動し、満室の物件も含まれます。空室の確認と申し込みは、各物件の出典リンク先である運営会社の公式サイトで行ってください。</p>
+<div class="foot-links">
+<a href="/">トップ</a><a href="/faq/">FAQ</a><a href="/about/">このサイトについて（集計方法・出典）</a><a href="/privacy/">プライバシーポリシー</a>
+</div>
+<p>© シェアハウス相場データベース運営事務局</p>
+</div></footer>
+</body>
+</html>

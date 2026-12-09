@@ -35,3 +35,6 @@
 - FAQ: https://sharehouse-price-db.vercel.app/faq/
 - このサイトについて（集計方法・出典）: https://sharehouse-price-db.vercel.app/about/
 - プライバシーポリシー: https://sharehouse-price-db.vercel.app/privacy/
+- 予算から探す（共益費込み月額・入居時必要額）: https://sharehouse-price-db.vercel.app/budget/
+- 入居初年度の総支出シミュレーター: https://sharehouse-price-db.vercel.app/simulator/
+- 物件条件別の比較・検索: https://sharehouse-price-db.vercel.app/compare/

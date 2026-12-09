@@ -12,6 +12,9 @@
 - ネズミ駆除の料金相場: https://gaichu-kujo-price-db.vercel.app/category/nezumi/
 - トコジラミ駆除の料金相場: https://gaichu-kujo-price-db.vercel.app/category/tokojirami/
 - ムカデ・アリ・ダニ等の駆除の料金相場: https://gaichu-kujo-price-db.vercel.app/category/other/
+- 見積もりチェック（見積書と公式料金の確認・6カテゴリ対象）: https://gaichu-kujo-price-db.vercel.app/estimate-check/
+- 状況別・害虫駆除の料金判断ガイド（繰り返し発生／発見／巣発見／侵入経路不明）: https://gaichu-kujo-price-db.vercel.app/guide/by-situation/
+- 駆除方法・施工範囲・再発保証の比較: https://gaichu-kujo-price-db.vercel.app/compare/method/
 - データの出典: https://gaichu-kujo-price-db.vercel.app/sources/
 - FAQ: https://gaichu-kujo-price-db.vercel.app/faq/
 - このサイトについて（出典・算出方法）: https://gaichu-kujo-price-db.vercel.app/about/

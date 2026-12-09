@@ -1,12 +1,15 @@
 # 英会話相場データベース
 
-オンライン英会話と通学型スクールの公式サイトに掲載された料金（オンライン月額・通学グループ月謝・マンツーマン単価・入会金）を、料金体系ごとに分けて集めた料金相場データベース。全データに出典URLと確認日を明記。
+オンライン英会話と通学型スクールの公式サイトに掲載された料金（オンライン月額・通学グループ月謝・マンツーマン単価・入会金）を、料金体系ごとに分けて集めた料金相場データベース。全データに出典URLと確認日を明記。レッスン頻度別・目的別・入会から継続までの総費用の比較もトップページに掲載。
+
+- [レッスン頻度別料金比較](https://eikaiwa-price-db.vercel.app/#frequency)
+- [目的別レッスン選択ガイド](https://eikaiwa-price-db.vercel.app/#purpose)
+- [入会から継続までの総費用比較](https://eikaiwa-price-db.vercel.app/#total-cost)
 
 - [オンライン「毎日プラン」の月額の相場](https://eikaiwa-price-db.vercel.app/menus/online/)
 - [通学・グループレッスンの月謝の相場](https://eikaiwa-price-db.vercel.app/menus/group/)
 - [マンツーマンの1レッスンあたりの相場](https://eikaiwa-price-db.vercel.app/menus/mantoman/)
 - [入会金・入学金の相場](https://eikaiwa-price-db.vercel.app/menus/initial/)
-- [受講頻度別・1回単価計算と初年度総費用比較](https://eikaiwa-price-db.vercel.app/tools/unit-price/)
 - [Kimini英会話の料金](https://eikaiwa-price-db.vercel.app/companies/kimini/)
 - [DMM英会話の料金](https://eikaiwa-price-db.vercel.app/companies/dmm/)
 - [ネイティブキャンプの料金](https://eikaiwa-price-db.vercel.app/companies/nativecamp/)

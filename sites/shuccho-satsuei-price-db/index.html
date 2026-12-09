@@ -19,11 +19,12 @@
 <meta property="og:site_name" content="出張撮影相場データベース">
 <meta property="og:title" content="出張撮影相場データベース｜出張撮影サービスの公式プラン料金で相場を比較">
 <meta property="og:description" content="七五三・お宮参り・家族写真などの出張撮影サービス5つの公式プラン料金を収録。代表プラン（1回の撮影）の中央値は24,200円（2026-11-20確認）。撮影時間・納品枚数・出張費の条件まで、出典付きで整理しました。">
-<meta property="og:url" content="https://shuccho-satsuei-price-db.vercel.app/"><meta property="og:image" content="https://shuccho-satsuei-price-db.vercel.app/og.jpg">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://shuccho-satsuei-price-db.vercel.app/og.jpg">
+<meta property="og:url" content="https://shuccho-satsuei-price-db.vercel.app/">
+<meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="出張撮影相場データベース｜出張撮影サービスの公式プラン料金で相場を比較">
 <meta name="twitter:description" content="七五三・お宮参り・家族写真などの出張撮影サービス5つの公式プラン料金を収録。代表プラン（1回の撮影）の中央値は24,200円（2026-11-20確認）。撮影時間・納品枚数・出張費の条件まで、出典付きで整理しました。">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "出張撮影相場データベース", "url": "https://shuccho-satsuei-price-db.vercel.app/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "出張撮影サービスの料金比較一覧", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "Service", "name": "fotowa（フォトワ）", "url": "https://shuccho-satsuei-price-db.vercel.app/services/fotowa/"}}, {"@type": "ListItem", "position": 2, "item": {"@type": "Service", "name": "ラブグラフ（Lovegraph）", "url": "https://shuccho-satsuei-price-db.vercel.app/services/lovegraph/"}}, {"@type": "ListItem", "position": 3, "item": {"@type": "Service", "name": "OurPhoto（アワーフォト）", "url": "https://shuccho-satsuei-price-db.vercel.app/services/ourphoto/"}}, {"@type": "ListItem", "position": 4, "item": {"@type": "Service", "name": "ふぉとる", "url": "https://shuccho-satsuei-price-db.vercel.app/services/photoru/"}}, {"@type": "ListItem", "position": 5, "item": {"@type": "Service", "name": "LIFESNAP（ライフスナップ）", "url": "https://shuccho-satsuei-price-db.vercel.app/services/lifesnap/"}}, {"@type": "ListItem", "position": 6, "item": {"@type": "WebPage", "name": "代表プランの料金比較", "url": "https://shuccho-satsuei-price-db.vercel.app/plans/standard/"}}, {"@type": "ListItem", "position": 7, "item": {"@type": "WebPage", "name": "手軽なプランの料金比較", "url": "https://shuccho-satsuei-price-db.vercel.app/plans/light/"}}, {"@type": "ListItem", "position": 8, "item": {"@type": "WebPage", "name": "長時間・複数回プランの料金比較", "url": "https://shuccho-satsuei-price-db.vercel.app/plans/long/"}}, {"@type": "ListItem", "position": 9, "item": {"@type": "WebPage", "name": "ニューボーンフォトの料金比較", "url": "https://shuccho-satsuei-price-db.vercel.app/plans/newborn/"}}]}</script>
 <style>
 :root{
   --dark:#0B0F1E; --dark2:#050A14; --ink:#0F172A; --body:#475569; --mut:#64748B;
@@ -155,6 +156,25 @@ footer.site .copy{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255
   table.cmp td.price{font-size:1.15rem}
   .hero-card img{height:190px}
 }
+
+.tool-card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:28px}
+.tool-step{font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--teal-d);margin:22px 0 10px}
+.tool-step:first-of-type{margin-top:0}
+.ss-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.ss-field{margin:0 0 14px}
+.ss-field label{display:block;font-weight:700;font-size:.95rem;margin-bottom:6px;color:var(--ink)}
+.ss-input{width:100%;max-width:340px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:#fff;color:var(--ink)}
+.ss-result{border-top:1px solid var(--line);margin-top:8px;padding-top:18px}
+.ss-label{font-size:.85rem;color:var(--body);margin:0}
+.ss-plan{margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.ss-plan h3{font-size:1.08rem}
+.ss-plan h3 span{font-weight:400;color:var(--mut);font-size:.9rem}
+.ss-plan .price{font-size:1.35rem;font-weight:800;color:var(--ink);margin-top:4px}
+.ss-rows{margin:10px 0 0;padding:0;list-style:none}
+.ss-rows li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+.ss-rows li b{color:var(--ink);text-align:right}
+.ss-note{font-size:.85rem;color:var(--body);margin:14px 0 0}
+@media (max-width:720px){.ss-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -162,7 +182,7 @@ footer.site .copy{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255
 <a class="logo" href="/">出張撮影相場<span>DB</span></a>
 <nav class="main">
 <a href="/#services">サービス別料金</a>
-<a href="/#plans">プラン別の比較</a>
+<a href="/#plans">プラン別の比較</a> <a href="/#ss-navi">料金ナビ</a>
 <a href="/faq/">よくある質問</a>
 <a href="/about/">このサイトについて</a>
 </nav>
@@ -172,10 +192,10 @@ footer.site .copy{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255
 <div>
 <div class="eyebrow">LOCATION PHOTO PRICE DATA</div>
 <div class="rule left"></div>
-<h1>出張撮影の料金相場は、<br><span class="grad-text">公式プラン</span>で比べる。</h1>
-<p class="lead">七五三・お宮参り・家族写真・ニューボーンなどの出張撮影サービス5つが、公式サイトで案内しているプラン料金だけを集めました。撮影時間、納品枚数、出張費が含まれるかどうかまで、出典と確認日つきで整理しています。</p>
+<h1>残したい思い出に、<br><span class="grad-text">納得できる撮影プラン</span>を。</h1>
+<p class="lead">撮影シーン・撮影時間・写真の納品条件から、出張撮影の料金を比較できます。七五三・お宮参り・家族写真・ニューボーンなど、5つの出張撮影サービスの公式プラン料金だけを集めました。</p>
 <div class="hero-cta">
-<a class="btn btn-grad" href="#standard">代表プランの相場を見る</a>
+<a class="btn btn-grad" href="#ss-navi">撮影プランと費用を調べる</a>
 <a class="btn btn-white" href="#services">サービス別に見る</a>
 </div>
 <p class="hero-note">掲載は各サービスの公式ページで確認できた料金のみ。確認できなかった項目は「公表なし」と明記し、推測で埋めていません。</p>
@@ -194,27 +214,6 @@ footer.site .copy{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255
 </div>
 </div></div>
 
-
-<section id="fee-check"><div class="wrap">
-<h2>撮影料金目安ツール｜プランで調べる</h2>
-<p>その撮影、いくらが相場？ プランの種類を選ぶと収録料金の目安を表示します。撮影時間と納品枚数はプランごとに違うため、条件もあわせてご確認ください。</p>
-<div style="border:1px solid #e5e0d8;border-radius:12px;padding:20px;margin:16px 0;background:#fff">
-<label>撮影プランの種類 <select id="fc-plan"><option value="代表プラン">代表プラン</option><option value="手軽なプラン">手軽なプラン</option><option value="長時間・複数回プラン">長時間・複数回プラン</option><option value="ニューボーンフォト">ニューボーンフォト</option></select></label>
-<p id="fc-result" style="font-weight:700;font-size:1.15em;margin-top:14px">条件を選ぶと目安を表示します。</p>
-<p style="font-size:.85em;color:#666">※このサイトに収録した公式公表料金から算出した目安です。実際の料金は条件・見積もりで変わります。出典と確認日は各料金表をご覧ください。</p>
-</div>
-<script>
-const D={"\u4ee3\u8868\u30d7\u30e9\u30f3": {"min": 11000, "max": 42900, "med": 24200, "n": 5}, "\u624b\u8efd\u306a\u30d7\u30e9\u30f3": {"min": 10780, "max": 11000, "med": 10780, "n": 3}, "\u9577\u6642\u9593\u30fb\u8907\u6570\u56de\u30d7\u30e9\u30f3": {"min": 52800, "max": 65780, "med": 56100, "n": 3}, "\u30cb\u30e5\u30fc\u30dc\u30fc\u30f3\u30d5\u30a9\u30c8": {"min": 24200, "max": 49500, "med": 36850, "n": 2}};function fc(){const d=D[document.getElementById("fc-plan").value];document.getElementById("fc-result").textContent="撮影料金目安： "+d.min.toLocaleString()+"円〜"+d.max.toLocaleString()+"円（中央値 "+d.med.toLocaleString()+"円／収録"+d.n+"件）";}
-document.getElementById("fc-plan").addEventListener("change",fc);fc();
-</script>
-</div></section>
-
-<section><div class="wrap">
-<h2>撮影目的別の比較ツール</h2>
-<p>七五三・お宮参り・家族写真・ニューボーンなど、撮影目的と料金・撮影時間・納品枚数の条件で、収録した公式プランを絞り込んで比較できます。</p>
-<p style="margin-top:14px"><a class="btn btn-grad" href="/tools/purpose-compare/">目的別に比較する</a></p>
-</div></section>
-
 <section id="standard"><div class="wrap">
 <div class="sec-head">
 <div class="eyebrow">STANDARD PLAN</div><div class="rule"></div>
@@ -225,6 +224,79 @@ document.getElementById("fc-plan").addEventListener("change",fc);fc();
 <p class="src">出典：各サービスの公式ページ（2026-11-20確認）。LIFESNAPの公式表示は税別39,000円のため、税込42,900円に換算して表示しています。フォトグラファーごとに料金が変わるサービスは、最安の目安を表示しています。</p>
 <div class="ad-slot" style="margin-top:28px"><span style="display:inline-block;border:1px solid #8a846e;border-radius:4px;padding:0 6px;margin-right:8px;font-size:11px;">PR</span>出張撮影の依頼なら <a href="https://px.a8.net/svt/ejp?a8mat=4BGV64+4LJJZM+58O8+5YJRM" rel="sponsored noopener" target="_blank" style="color:#5a5340;font-weight:700;text-decoration:underline;">OurPhotoの公式サイトを見る</a><p style="margin:8px 0 0;font-size:11px;color:#8a846e;">※本ページはプロモーションを含みます</p></div>
 </div></section>
+
+<section class="pale" id="ss-navi"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">PLAN NAVI</p><div class="rule"></div><h2>出張撮影プラン・料金ナビ</h2><p>撮りたいシーンと希望の撮影時間をえらぶと、収録した公式プラン料金から、料金とサービス内容を並べて表示します。表示は、入力した条件での目安です。</p></div>
+<div class="tool-card">
+<p class="tool-step">STEP 1 ― どんな写真を残したいですか？</p>
+<div class="ss-grid">
+<div class="ss-field"><label for="ss-scene">撮影シーン</label><select class="ss-input" id="ss-scene"><option value="shichigosan">七五三・お宮参り</option><option value="family">家族写真</option><option value="newborn">ニューボーン</option><option value="other">その他・記念撮影</option></select></div>
+<div class="ss-field"><label for="ss-time">希望撮影時間</label><select class="ss-input" id="ss-time"><option value="60">60分以内</option><option value="90">60〜90分</option><option value="120">2時間程度</option><option value="long">長時間・複数回</option></select></div>
+</div>
+<p><button class="btn btn-grad" type="button" id="ss-calc">希望に合う撮影プランを見る</button></p>
+<div class="ss-result" aria-live="polite">
+<p class="ss-label">撮影料金とサービス内容の比較</p>
+<div id="ss-result-list"></div>
+<p class="ss-note" id="ss-note">撮影時間や納品条件が異なるプランは、単純な価格だけでは比較できません。</p>
+</div>
+<p class="ss-note">※ 追加カットの料金は、今回の収録範囲では公式に公表が確認できなかったため、すべてのプランで「公表なし」としています。出典：各サービスの公式ページ（2026-11-20確認）。</p>
+<p style="margin-top:16px"><a class="btn btn-ghost" href="#check">撮影依頼前の確認項目を見る</a></p>
+</div>
+</div></section>
+<script>
+(function(){
+  var PLANS=[
+    {service:"OurPhoto（アワーフォト）",plan:"出張撮影 1枠",price:"11,000円〜",time:"50分",delivery:"30枚以上",transport:"撮影料・出張費・交通費・写真データ料すべて含む",retouch:"公表なし",extra:"公表なし",scenes:["shichigosan","family","other"],buckets:["60"],link:"/services/ourphoto/"},
+    {service:"fotowa（フォトワ）",plan:"撮影基本料（平日）",price:"24,200円",time:"60分",delivery:"75枚以上",transport:"出張料込み（一部フォトグラファーで遠方出張料+3,000円の場合あり）",retouch:"公表なし",extra:"公表なし",scenes:["shichigosan","family","other"],buckets:["60","90"],link:"/services/fotowa/"},
+    {service:"ラブグラフ（Lovegraph）",plan:"ライトプラン",price:"10,780円〜",time:"60分",delivery:"10枚（撮影場所は一部限定）",transport:"出張料込み（全国一律・平日休日同額）",retouch:"公表なし",extra:"公表なし",scenes:["shichigosan","family","other"],buckets:["60","90"],link:"/services/lovegraph/"},
+    {service:"ふぉとる",plan:"お試し撮影プラン",price:"10,780円",time:"1時間以内",delivery:"10枚以内",transport:"出張費込み",retouch:"料金に含む",extra:"公表なし",scenes:["shichigosan","family","other"],buckets:["60"],link:"/services/photoru/"},
+    {service:"ラブグラフ（Lovegraph）",plan:"スタンダードプラン",price:"26,180円〜",time:"60〜90分",delivery:"75枚以上",transport:"出張料込み（全国一律・平日休日同額）",retouch:"公表なし",extra:"公表なし",scenes:["shichigosan","family","other"],buckets:["90"],link:"/services/lovegraph/"},
+    {service:"LIFESNAP（ライフスナップ）",plan:"七五三・お宮参り・家族写真（1ロケーション）",price:"42,900円",time:"約60〜90分",delivery:"約100〜120枚",transport:"エリア別（東京23区など無料、それ以外は3,300円（税込）から別途）",retouch:"公表なし",extra:"公表なし",scenes:["shichigosan","family"],buckets:["90"],link:"/services/lifesnap/"},
+    {service:"ふぉとる",plan:"おすすめ撮影プラン",price:"21,780円",time:"2時間以内",delivery:"公表なし（納品は1週間以内と案内）",transport:"出張費込み",retouch:"料金に含む",extra:"公表なし",scenes:["shichigosan","family","other"],buckets:["120"],link:"/services/photoru/"},
+    {service:"fotowa（フォトワ）",plan:"撮影基本料（平日）・ニューボーン",price:"24,200円",time:"60分",delivery:"40枚以上",transport:"出張料込み（一部フォトグラファーで遠方出張料+3,000円の場合あり）",retouch:"公表なし",extra:"公表なし",scenes:["newborn"],buckets:["60","90","120","long"],link:"/services/fotowa/"},
+    {service:"LIFESNAP（ライフスナップ）",plan:"ニューボーンフォト",price:"49,500円",time:"公表なし",delivery:"公表なし",transport:"エリア別（出張費はエリアごとに分かれます）",retouch:"公表なし",extra:"公表なし",scenes:["newborn"],buckets:["60","90","120","long"],link:"/services/lifesnap/"},
+    {service:"ふぉとる",plan:"よくばり撮影プラン",price:"52,800円",time:"5時間以内",delivery:"公表なし",transport:"出張費込み",retouch:"料金に含む",extra:"公表なし",scenes:["shichigosan","family","other"],buckets:["long"],link:"/services/photoru/"},
+    {service:"LIFESNAP（ライフスナップ）",plan:"七五三・お宮参り・家族写真（2ロケーション）",price:"56,100円",time:"約120〜150分",delivery:"約150〜200枚",transport:"エリア別（東京23区など無料、それ以外は3,300円（税込）から別途）",retouch:"公表なし",extra:"公表なし",scenes:["shichigosan","family"],buckets:["long"],link:"/services/lifesnap/"},
+    {service:"ラブグラフ（Lovegraph）",plan:"すくすく3回プラン",price:"65,780円〜",time:"60〜90分×3回",delivery:"75枚以上／回",transport:"出張料込み（全国一律・平日休日同額）",retouch:"公表なし",extra:"公表なし",scenes:["shichigosan","family","other"],buckets:["long"],link:"/services/lovegraph/"}
+  ];
+  function matchPlans(scene,time){
+    return PLANS.filter(function(p){return p.scenes.indexOf(scene)>=0 && p.buckets.indexOf(time)>=0;});
+  }
+  function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+  function render(){
+    var scene=document.getElementById("ss-scene").value;
+    var time=document.getElementById("ss-time").value;
+    var list=matchPlans(scene,time);
+    var box=document.getElementById("ss-result-list");
+    var note=document.getElementById("ss-note");
+    if(!list.length){
+      box.innerHTML="<p class=\"ss-note\">条件に合うプランは見つかりませんでした。撮影時間を変えてお試しください。</p>";
+      note.textContent="撮影時間や納品条件が異なるプランは、単純な価格だけでは比較できません。";
+      return;
+    }
+    var html="";
+    list.forEach(function(p){
+      html+="<div class=\"ss-plan\"><h3>"+esc(p.service)+" <span>"+esc(p.plan)+"</span></h3>"
+        +"<p class=\"price\">"+esc(p.price)+"</p>"
+        +"<ul class=\"ss-rows\">"
+        +"<li><span>撮影料金</span><b>"+esc(p.price)+"</b></li>"
+        +"<li><span>撮影時間</span><b>"+esc(p.time)+"</b></li>"
+        +"<li><span>納品条件</span><b>"+esc(p.delivery)+"</b></li>"
+        +"<li><span>交通費</span><b>"+esc(p.transport)+"</b></li>"
+        +"<li><span>レタッチ</span><b>"+esc(p.retouch)+"</b></li>"
+        +"<li><span>追加カット</span><b>"+esc(p.extra)+"</b></li>"
+        +"</ul>"
+        +"<p style=\"margin-top:12px\"><a class=\"more\" href=\""+esc(p.link)+"\">プランの内訳を見る →</a></p></div>";
+    });
+    box.innerHTML=html;
+    note.textContent="撮影時間や納品条件が異なるプランは、単純な価格だけでは比較できません。表示は各サービスの公式ページで確認した料金（2026-11-20確認）です。";
+  }
+  document.getElementById("ss-scene").addEventListener("change",render);
+  document.getElementById("ss-time").addEventListener("change",render);
+  document.getElementById("ss-calc").addEventListener("click",render);
+  render();
+})();
+</script>
 
 <section class="pale" id="services"><div class="wrap">
 <div class="sec-head">
@@ -293,7 +365,22 @@ document.getElementById("fc-plan").addEventListener("change",fc);fc();
 </article></div>
 </div></section>
 
-<section class="dark"><div class="wrap">
+<section class="pale" id="compare"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">COMPARE BY CONDITION</p><div class="rule"></div><h2>条件で<span class="grad-text">比べる</span></h2><p>料金だけでなく、出張費や納品の条件も5社で横並びに比べられます。この2つの比較表は静的な表です。条件で絞り込む料金ナビとは別機能です。</p></div>
+<div class="cards"><article class="card">
+<span class="type">出張費・交通費</span>
+<h3>出張費・交通費の比較表</h3>
+<p>5社の出張費込み可否・無料範囲・エリア外の追加料金・交通費の扱いを横並びにしました。LIFESNAPのエリア別料金やfotowaの遠方追加も確認できます。</p>
+<div class="price-line"><span>5社横並び・出典付き</span><a class="more" href="/compare/travel/">比較表を見る →</a></div>
+</article><article class="card">
+<span class="type">納品・レタッチ</span>
+<h3>納品・レタッチ条件の比較表</h3>
+<p>5社の納品枚数・納品形式・納品期限・レタッチ範囲・追加カットを横並びにしました。確認できなかった項目は「公表なし」としています。</p>
+<div class="price-line"><span>5社横並び・出典付き</span><a class="more" href="/compare/delivery/">比較表を見る →</a></div>
+</article></div>
+</div></section>
+
+<section class="dark" id="check"><div class="wrap">
 <div class="sec-head">
 <div class="eyebrow">HOW TO READ</div><div class="rule"></div>
 <h2>料金を見るときの<span class="grad-text">3つの注意点</span></h2>
@@ -313,6 +400,44 @@ document.getElementById("fc-plan").addEventListener("change",fc);fc();
 </div>
 <div style="max-width:840px;margin:0 auto"><div class="faq-item"><h3>Q. 出張撮影の相場はいくらくらいですか？</h3><p>このサイトに収録した5サービスの代表プラン（1回分の撮影）では、料金は11,000円〜42,900円で、中央値は24,200円でした（2026-11-20確認）。手軽なプランなら10,780円からあります。撮影時間と納品枚数はサービスごとに大きく異なるため、金額だけでなく条件もあわせて見てください。</p></div><div class="faq-item"><h3>Q. 出張費は撮影料金とは別にかかりますか？</h3><p>サービスによって扱いが分かれます。fotowa、OurPhoto、ふぉとる、ラブグラフは基本的に出張料が料金に含まれますが、fotowaは一部のフォトグラファーで遠方出張料（+3,000円）がかかる場合があります。LIFESNAPはエリアごとに分かれ、東京23区などは無料、それ以外は3,300円（税込）から別途かかります。</p></div><div class="faq-item"><h3>Q. 平日と土日祝で料金は変わりますか？</h3><p>変わるサービスと変わらないサービスがあります。fotowaは平日24,200円・土日祝29,700円（税込）と分かれ、OurPhotoもフォトグラファーごとに平日料金と土日祝日料金があります。一方、ラブグラフは全国一律で平日・休日も同額、ふぉとるも土日祝の追加料金はありません。LIFESNAPは繁忙期の土日祝に加算があります。</p></div></div>
 <p style="text-align:center;margin-top:10px"><a class="btn btn-ghost" href="/faq/">質問をもっと見る</a></p>
+</div></section>
+
+
+<section class="pale" id="guides"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">SEARCH BY INTENT</p><div class="rule"></div><h2>撮影の悩み、ここで解決</h2>
+<p>知りたいことに合わせて、相場データベースの使い方を6つに分けました。中央値は収録データ（母数つき）の値で、市場全体の相場とは区別しています。</p></div>
+<div class="cards"><article class="card">
+<span class="type">相場を知る</span>
+<h3>相場を知る</h3>
+<p>収録データの中央値（母数つき）を提示します。代表プラン5件の中央値は24,200円です。市場全体の相場とは区別してください。</p>
+<div class="price-line"><span>代表プラン 11,000円〜42,900円</span><a class="more" href="/#standard">代表プランの中央値を見る →</a></div>
+</article><article class="card">
+<span class="type">条件比較</span>
+<h3>条件比較</h3>
+<p>公式プランと共通プランを横並びで比較します。撮影目的・料金・撮影時間・納品枚数の条件で絞り込めます。</p>
+<div class="price-line"><span>撮影目的別・出張費・納品条件</span><a class="more" href="/tools/purpose-compare/">目的別に比較する →</a></div>
+</article><article class="card">
+<span class="type">自分の場合</span>
+<h3>自分の場合</h3>
+<p>想定ケース・試算例（※架空の利用シーン）。七五三＋家族写真＋延長撮影の例を、収録データで試算しています。</p>
+<div class="price-line"><span>七五三・七五三＋家族写真</span><a class="more" href="/estimate/#cases">試算例を見る →</a></div>
+</article><article class="card">
+<span class="type">見積もり確認</span>
+<h3>見積もり確認</h3>
+<p>目的・枚数・オプションを入力し、入力内容に応じた料金目安を表示します（試算例。確定料金の算出ではありません）。</p>
+<div class="price-line"><span>基本料金・出張費・指名料の内訳</span><a class="more" href="/estimate/">見積もりを確認する →</a></div>
+</article><article class="card">
+<span class="type">失敗回避</span>
+<h3>失敗回避</h3>
+<p>料金の落とし穴・オプションの注意点をまとめました。出張費の扱い、「60分」の数え方、衣装・神社の費用を確認してください。</p>
+<div class="price-line"><span>3つの注意点</span><a class="more" href="/#check">3つの注意点を見る →</a></div>
+</article><article class="card">
+<span class="type">会社探し</span>
+<h3>会社探し</h3>
+<p>取扱い業者の一覧を掲載しています。公式プラン料金と条件をサービス別に整理し、各サービスのページでプランごとの料金・撮影時間・納品枚数・出張費の条件が見られます。</p>
+<div class="price-line"><span>5サービス・16プラン</span><a class="more" href="/#services">サービス別の料金を見る →</a></div>
+</article></div>
+<div class="note-box" style="margin-top:28px"><h3 style="font-size:1.05rem">撮影目的別の比較ツール</h3><p>七五三・お宮参り・家族写真・ニューボーンなど、撮影目的と料金・撮影時間・納品枚数の条件で、収録した公式プランを絞り込んで比較できます。</p><p style="margin-top:12px"><a class="btn btn-grad" href="/tools/purpose-compare/">目的別に比較する</a> <a class="btn btn-ghost" href="/estimate/">見積もりを確認する</a> <a class="btn btn-ghost" href="/total/">総額で比べる</a></p></div>
 </div></section>
 
 <section class="dark cta-band"><div class="wrap">
