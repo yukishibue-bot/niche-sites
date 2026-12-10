@@ -1,12 +1,14 @@
 # ボードゲームランキング
 
-> 世界最大のボードゲームデータベース BoardGameGeek（BGG）の公式ランキング上位30作品を日本語で整理した情報サイト。順位・評価値はBGG掲載値（2026-11-17確認）で、独自の順位付けは行っていない。日本語版がある作品には日本語版タイトルと国内発売元を明記。
+> 世界最大のボードゲームデータベース BoardGameGeek（BGG）の公式ランキング上位30作品を日本語で整理した情報サイト。順位・評価値はBGG掲載値（2026-12-06確認）で、独自の順位付けは行っていない。日本語版がある作品には日本語版タイトルと国内発売元を明記。
 
 運営：ボードゲームランキング運営事務局
 出典：BoardGameGeek https://boardgamegeek.com/browse/boardgame
 
 ## ページ
 - ランキングTOP30: https://boardgame-ranking-jade.vercel.app/
+- 切り口別ランキング（初心者・2人用・短時間・家族向け）: https://boardgame-ranking-jade.vercel.app/#cuts
+- おすすめ診断（3問）: https://boardgame-ranking-jade.vercel.app/#diagnosis
 - 出典・順位の決まり方: https://boardgame-ranking-jade.vercel.app/about/
 - よくある質問: https://boardgame-ranking-jade.vercel.app/faq/
 - BGG1位 Brass: Birmingham: https://boardgame-ranking-jade.vercel.app/games/brass-birmingham/
@@ -37,5 +39,5 @@
 - BGG26位 A Feast for Odin: https://boardgame-ranking-jade.vercel.app/games/a-feast-for-odin/
 - BGG27位 Scythe: https://boardgame-ranking-jade.vercel.app/games/scythe/
 - BGG28位 Clank! Legacy: Acquisitions Incorporated: https://boardgame-ranking-jade.vercel.app/games/clank-legacy/
-- BGG29位 Concordia: https://boardgame-ranking-jade.vercel.app/games/concordia/
-- BGG30位 Lost Ruins of Arnak: https://boardgame-ranking-jade.vercel.app/games/lost-ruins-of-arnak/
+- BGG29位 Lost Ruins of Arnak: https://boardgame-ranking-jade.vercel.app/games/lost-ruins-of-arnak/
+- BGG30位 Concordia: https://boardgame-ranking-jade.vercel.app/games/concordia/
