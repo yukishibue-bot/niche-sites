@@ -18,5 +18,5 @@
 - オーダー家具と既製品の違い（購入検討ガイド）: https://order-kagu-price-db.vercel.app/guide/order-vs-ready/
 - サイズ別に見るオーダー家具の検討ポイント: https://order-kagu-price-db.vercel.app/guide/size/
 - 素材別に見るオーダー家具の検討ポイント: https://order-kagu-price-db.vercel.app/guide/material/
-- オーダー家具の製作事例検索（種類・横幅・素材・予算で検索）: https://order-kagu-price-db.vercel.app/search/
+- オーダー家具の製作事例検索（種類・横幅・素材・予算・仕様で検索）: https://order-kagu-price-db.vercel.app/search/
 - オーダー家具の見積もり比較ツール: https://order-kagu-price-db.vercel.app/estimate/

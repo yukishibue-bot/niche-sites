@@ -12,3 +12,4 @@
 
 ## データの方針
 掲載は各社の公式ページで確認できた単価のみで、全データに出典と確認日を明記しています。単価の単位（原文1文字／原文1ワード／原文100文字／原文50ワード／訳文1ワード）は区別して表示し、単位の違う数字を混ぜて中央値を出すことはしていません。各社の単価の多くは下限（「〜」）表示です。
+- 新しいページ: 1文字単価だけで比較していませんか？（見積比較ツール）: https://honyaku-price-db.vercel.app/tools/quote-compare/ , 分野別・翻訳方式別料金DB: https://honyaku-price-db.vercel.app/fields/ , 翻訳会社選定判断DB: https://honyaku-price-db.vercel.app/select/ , 見積もりは適正？チェックする: https://honyaku-price-db.vercel.app/estimate/
