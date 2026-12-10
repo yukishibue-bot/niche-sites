@@ -19,3 +19,6 @@
 - このサイトについて（出典・算出方法）: https://sumaho-shuri-price-db.vercel.app/about/
 https://sumaho-shuri-price-db.vercel.app/tools/search/
 https://sumaho-shuri-price-db.vercel.app/guide/before-repair/
+- 正規と専門店でいくら違う？（機種別・横並び比較）: https://sumaho-shuri-price-db.vercel.app/tools/compare/
+- 機種と故障で修理総額を調べる: https://sumaho-shuri-price-db.vercel.app/tools/total/
+- 修理に出す前に確認したい7つの条件: https://sumaho-shuri-price-db.vercel.app/guide/compare/

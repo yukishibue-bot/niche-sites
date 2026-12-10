@@ -19,8 +19,8 @@
 <meta property="og:site_name" content="害虫駆除相場データベース">
 <meta property="og:title" content="害虫駆除相場データベース｜対象別の料金相場を公式料金で確認">
 <meta property="og:description" content="害虫駆除の料金相場を対象別に整理。シロアリ駆除の㎡単価、ゴキブリ、ハチ、ネズミ、トコジラミ、ムカデ・アリ・ダニ等の料金を、各社の公式サイトの公表値（出典・確認日付き）だけで掲載。">
-<meta property="og:url" content="https://gaichu-kujo-price-db.vercel.app/">
-<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://gaichu-kujo-price-db.vercel.app/"><meta property="og:image" content="https://gaichu-kujo-price-db.vercel.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://gaichu-kujo-price-db.vercel.app/og.jpg">
 <meta name="twitter:title" content="害虫駆除相場データベース｜対象別の料金相場を公式料金で確認">
 <meta name="twitter:description" content="害虫駆除の料金相場を対象別に整理。シロアリ駆除の㎡単価、ゴキブリ、ハチ、ネズミ、トコジラミ、ムカデ・アリ・ダニ等の料金を、各社の公式サイトの公表値（出典・確認日付き）だけで掲載。">
 <style>
@@ -182,7 +182,7 @@ footer.site a{color:#2fbf8f}
 <div class="hero-text">
 <p class="eyebrow">PEST CONTROL PRICE DATABASE</p>
 <h1>害虫駆除の<span class="grad">料金相場</span>を、<br>各社の公式料金で確かめる。</h1>
-<p class="lead">害虫駆除の会社が公式サイトで公表している料金だけを集めたデータベースです。対象ごとに、料金・条件・出典をそろえて整理しました。「〜」の料金は総額ではないこと、金額の公表がない会社は「公表なし」と明示し、推測では補いません。</p>
+<p class="lead">害虫駆除の会社が公式サイトで公表している<strong>料金だけ</strong>を集めたデータベースです。対象ごとに、料金・条件・出典をそろえて整理しました。「〜」の料金は総額ではないこと、金額の公表がない会社は「公表なし」と明示し、推測では補いません。</p>
 <div class="hero-cta">
 <a class="btn" href="#categories">対象別の相場を見る</a>
 <a class="btn-ghost" href="/sources/">出典と費用の条件</a>
@@ -199,187 +199,35 @@ footer.site a{color:#2fbf8f}
 <div class="hc-body">
 <p class="hc-label">シロアリ駆除の㎡単価の中央値（公表単価4件から算出）</p>
 <p class="hc-num">1,925円<small>／㎡</small></p>
-<p class="hc-note">公表単価は1,320円〜2,475円／㎡（税込）。総額は単価×1階の床面積が目安です（イメージ写真：AI生成）。</p>
+<p class="hc-note">公表単価は<strong>1,320円〜2,475円／㎡（税込）</strong>。総額は単価×1階の床面積が目安です（イメージ写真：AI生成）。</p>
 </div>
 </div>
 </div>
 </div></div>
 
-<style>
-#fee-check .tool-card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:28px}
-#fee-check .tool-step{font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--accent-dark);margin:22px 0 10px}
-#fee-check .tool-step:first-of-type{margin-top:0}
-#fee-check .gc-opts{display:flex;flex-wrap:wrap;gap:10px}
-#fee-check .gc-opt input{position:absolute;opacity:0;pointer-events:none}
-#fee-check .gc-opt span{display:inline-block;padding:10px 18px;border:1.5px solid #d8e0da;border-radius:999px;font-size:14.5px;font-weight:700;color:var(--ink);cursor:pointer;background:#fff;transition:border-color .2s,background .2s}
-#fee-check .gc-opt input:checked+span{background:var(--grad);border-color:transparent;color:#fff}
-#fee-check .gc-opt input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
-#fee-check .gc-area-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-#fee-check .gc-input{width:150px;padding:12px 14px;border:1.5px solid #d8e0da;border-radius:12px;font-size:16px;font-weight:700;color:var(--ink);background:#fff}
-#fee-check .gc-input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-#fee-check .gc-select{width:100%;max-width:440px;padding:12px 14px;border:1.5px solid #d8e0da;border-radius:12px;font-size:15px;font-weight:700;color:var(--ink);background:#fff;cursor:pointer}
-#fee-check .gc-select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-#fee-check .gc-result{margin-top:26px;background:#e9f6ef;border:1px solid #cde8da;border-radius:16px;padding:24px 26px}
-#fee-check .gc-result .gc-label{font-size:12.5px;font-weight:800;letter-spacing:.1em;color:var(--accent-dark);margin:0 0 6px}
-#fee-check .gc-result .gc-amount{font-size:clamp(30px,4.4vw,44px);font-weight:800;letter-spacing:-0.02em;line-height:1.25;margin:0;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-#fee-check .gc-result .gc-amount small{font-size:.5em;-webkit-text-fill-color:var(--muted)}
-#fee-check .gc-result .gc-range{font-size:14px;color:var(--muted);margin:8px 0 0}
-#fee-check .gc-result .gc-note{font-size:14px;color:var(--ink);margin:10px 0 0}
-#fee-check .gc-result .gc-guarantee{font-size:14px;color:#3b423e;margin:8px 0 0}
-#fee-check .gc-foot{font-size:13.5px;color:var(--muted);margin:14px 0 0;line-height:1.7}
-@media (max-width:720px){
-  #fee-check .tool-card{padding:22px 18px}
-  #fee-check .gc-input{width:120px}
-}
-</style>
-<section id="fee-check" class="alt"><div class="wrap">
-<div class="sec-head"><p class="eyebrow">FEE CHECK</p><h2>その害虫、いくらで駆除できる？ 面積別の最低料金・再発保証の相場を診断</h2><p>害虫と広さを選ぶだけ。このページに収録した各社の公式料金（確認日：2026-11-20）から、下限の目安をその場で表示します。表示は目安であり、総額ではありません。</p></div>
-<div class="tool-card">
-<p class="tool-step">STEP 1 ― 害虫を選ぶ</p>
-<div class="gc-opts" role="radiogroup" aria-label="害虫">
-<label class="gc-opt"><input type="radio" name="gc-pest" value="termite" checked><span>シロアリ</span></label>
-<label class="gc-opt"><input type="radio" name="gc-pest" value="cockroach"><span>ゴキブリ</span></label>
-<label class="gc-opt"><input type="radio" name="gc-pest" value="wasp"><span>ハチ</span></label>
-<label class="gc-opt"><input type="radio" name="gc-pest" value="rodent"><span>ネズミ</span></label>
+
+<section id="fee-check"><div class="wrap">
+<h2>駆除料金目安ツール｜害虫と広さで調べる</h2>
+<p>その害虫、いくらで駆除できる？ 種類を選ぶと収録した公式料金から目安を表示します。シロアリは面積を入れてください。</p>
+<div style="border:1px solid #e5e0d8;border-radius:12px;padding:20px;margin:16px 0;background:#fff">
+<label>害虫の種類 <select id="fc-pest"><option value="シロアリ駆除">シロアリ駆除</option><option value="ゴキブリ駆除">ゴキブリ駆除</option><option value="ハチ・蜂の巣駆除">ハチ・蜂の巣駆除</option><option value="ネズミ駆除">ネズミ駆除</option><option value="トコジラミ駆除">トコジラミ駆除</option><option value="ムカデ・アリ・ダニ等の駆除">ムカデ・アリ・ダニ等の駆除</option></select></label><br>
+<label>シロアリの場合の床面積（㎡） <input id="fc-area" type="number" value="60" min="1" step="1"> ※シロアリは㎡単価（1,320円〜2,475円／㎡・中央値1,925円）で計算します</label>
+<p id="fc-result" style="font-weight:700;font-size:1.15em;margin-top:14px">条件を選ぶと目安を表示します。</p>
+<p style="font-size:.85em;color:#666">※このサイトに収録した公式公表料金から算出した目安です。実際の料金は条件・見積もりで変わります。出典と確認日は各料金表をご覧ください。</p>
 </div>
-<div id="gc-area-block">
-<p class="tool-step">STEP 2 ― 広さを入力する</p>
-<div class="gc-area-row">
-<input class="gc-input" type="number" id="gc-area" value="60" min="1" max="1000" step="1" inputmode="decimal" aria-label="広さ">
-<div class="gc-opts" role="radiogroup" aria-label="広さの単位">
-<label class="gc-opt"><input type="radio" name="gc-unit" value="sqm" checked><span>㎡</span></label>
-<label class="gc-opt"><input type="radio" name="gc-unit" value="tsubo"><span>坪</span></label>
-</div>
-</div>
-<p class="gc-foot" id="gc-area-hint">シロアリは1階の床面積で計算します。坪で入力した場合は1坪＝3.30578㎡で換算します。</p>
-</div>
-<div id="gc-wasp-block" hidden>
-<p class="tool-step">STEP 2 ― ハチの種類を選ぶ</p>
-<select class="gc-select" id="gc-kind" aria-label="ハチの種類">
-<option value="unknown" selected>種類がわからない</option>
-<option value="ashinaga">アシナガバチ</option>
-<option value="mitsubachi">ミツバチ</option>
-<option value="suzumebachi">スズメバチ</option>
-</select>
-<p class="tool-step">STEP 3 ― 巣の数</p>
-<div class="gc-area-row">
-<input class="gc-input" type="number" id="gc-nests" value="1" min="1" max="20" step="1" inputmode="numeric" aria-label="巣の数">
-<span style="font-weight:700">個</span>
-</div>
-</div>
-<div class="gc-result" aria-live="polite">
-<p class="gc-label" id="gc-result-label">シロアリ駆除・1階の床面積60㎡の目安</p>
-<p class="gc-amount" id="gc-result-amount">79,200<small>円〜</small></p>
-<p class="gc-range" id="gc-result-range">中央値の目安 115,500円 ／ 上限の目安 148,500円（単価1,320〜2,475円／㎡ × 60㎡・税込）</p>
-<p class="gc-note" id="gc-result-note">収録4件の㎡単価（1,320〜2,475円／㎡、中央値1,925円／㎡）から算出。総額＝単価×1階の床面積が目安です。</p>
-<p class="gc-guarantee">再発保証期間：このサイトに収録した各社の公式料金には、再発保証期間の公表がありません。保証の有無と期間は、各社の公式サイト・見積書で確認してください。</p>
-</div>
-<p class="gc-foot">※ 金額は、各社の公式サイトに公表された料金（税込・確認日：2026-11-20）から算出した目安です。「〜円から」は下限の目安であり、総額ではありません。被害の状況・工法・訪問回数・追加費用で変わるため、最終的には見積書の総額で確認してください。トコジラミ（中央値56,750円）・ムカデ等（中央値22,000円）はこのツールでは対象外です。</p>
+<script>
+const D={"\u30b7\u30ed\u30a2\u30ea\u99c6\u9664": {"min": 1320, "max": 2475, "med": 1925, "n": 4}, "\u30b4\u30ad\u30d6\u30ea\u99c6\u9664": {"min": 16500, "max": 60500, "med": 39600, "n": 8}, "\u30cf\u30c1\u30fb\u8702\u306e\u5de3\u99c6\u9664": {"min": 12100, "max": 49500, "med": 30250, "n": 4}, "\u30cd\u30ba\u30df\u99c6\u9664": {"min": 14300, "max": 260000, "med": 71000, "n": 4}, "\u30c8\u30b3\u30b8\u30e9\u30df\u99c6\u9664": {"min": 20000, "max": 93500, "med": 56750, "n": 2}, "\u30e0\u30ab\u30c7\u30fb\u30a2\u30ea\u30fb\u30c0\u30cb\u7b49\u306e\u99c6\u9664": {"min": 11000, "max": 27500, "med": 22000, "n": 5}};function fc(){const k=document.getElementById("fc-pest").value;const d=D[k];const r=document.getElementById("fc-result");if(k.indexOf("シロアリ")===0){const a=+document.getElementById("fc-area").value||0;r.textContent="駆除料金目安： "+Math.round(1320*a).toLocaleString()+"円〜"+Math.round(2475*a).toLocaleString()+"円（中央値単価では "+Math.round(1925*a).toLocaleString()+"円／面積 "+a+"㎡）";}else{r.textContent="駆除料金目安： "+d.min.toLocaleString()+"円〜"+d.max.toLocaleString()+"円（中央値 "+d.med.toLocaleString()+"円／収録"+d.n+"件）";}}
+document.getElementById("fc-pest").addEventListener("change",fc);document.getElementById("fc-area").addEventListener("input",fc);fc();
+</script>
+</div></section>
+<section class="alt"><div class="wrap">
+<div class="sec-head"><span class="eyebrow">Tools</span><h2>料金検索・面積計算ツール</h2>
+<p>害虫と被害状況から公表料金を検索できるツールと、シロアリ駆除の面積計算ツールを用意しました。どちらも収録した公式料金（出典・確認日つき）だけを使います。</p></div>
+<div class="cards">
+<div class="mcard"><span class="en">Search</span><h3><a href="/tools/search/">害虫別・被害状況別の料金検索</a></h3><p class="desc">害虫を選ぶと、収録27件の公式料金を業者・作業内容・出典つきで一覧表示します。</p></div>
+<div class="mcard"><span class="en">Termite Area</span><h3><a href="/tools/termite-area/">シロアリ駆除面積計算</a></h3><p class="desc">面積（㎡）を入れると、各社の公式㎡単価による試算と、50㎡まで一律料金の条件を反映した金額を表示します。</p></div>
 </div>
 </div></section>
-<script>
-(function(){
-  /* 出典：当サイト トップページの収録データ（確認日 2026-11-20）。
-     シロアリ：㎡単価1,320〜2,475円（税込）、中央値1,925円／㎡（4件）。ダスキン バリア工法2,475円／㎡、1階床面積50㎡までは一律123,750円。
-     ゴキブリ：中央値39,600円、レンジ16,500〜60,500円（8件）。面積別：50㎡以下16,500〜27,500円、200㎡以下60,500円〜。
-     ハチ：中央値30,250円、レンジ12,100〜49,500円（4件）。ダスキン公式基本料金（税込）：アシナガバチ22,000円、ミツバチ38,500円、スズメバチ49,500円。害虫駆除110番は種類を問わない基本料金12,100円〜。
-     ネズミ：中央値71,000円、レンジ14,300〜260,000円（4件）。基本料金14,300円〜（害獣駆除110番）。
-     再発保証期間はページ内に数値の収録がないため、表示上は「公表なし」としている（数値を推測で補っていない）。 */
-  var TSUBO_TO_SQM = 3.30578;
-  var DATA = {
-    termite: {label:"シロアリ駆除", unitMin:1320, unitMedian:1925, unitMax:2475, count:4,
-      duskinFlat:123750, duskinFlatLimit:50},
-    cockroach: {label:"ゴキブリ駆除", median:39600, min:16500, max:60500, count:8,
-      band50Min:16500, band50Max:27500, band200Min:60500, band200Limit:200},
-    wasp: {label:"ハチ・蜂の巣駆除", median:30250, min:12100, max:49500, count:4,
-      kinds:{
-        unknown:{label:"種類がわからない", price:12100, from:true, src:"害虫駆除110番の種類を問わない基本料金"},
-        ashinaga:{label:"アシナガバチ", price:22000, from:false, src:"ダスキン公式の基本料金"},
-        mitsubachi:{label:"ミツバチ", price:38500, from:false, src:"ダスキン公式の基本料金"},
-        suzumebachi:{label:"スズメバチ", price:49500, from:false, src:"ダスキン公式の基本料金"}}},
-    rodent: {label:"ネズミ駆除", median:71000, min:14300, max:260000, count:4, base:14300}
-  };
-  function fmt(n){ return Math.round(n).toLocaleString("ja-JP"); }
-  function pestValue(){ var r = document.querySelector('input[name="gc-pest"]:checked'); return r ? r.value : "termite"; }
-  function unitValue(){ var r = document.querySelector('input[name="gc-unit"]:checked'); return r ? r.value : "sqm"; }
-  function areaSqm(){
-    var raw = parseFloat(document.getElementById("gc-area").value);
-    if(!isFinite(raw) || raw <= 0){ raw = 60; }
-    return unitValue() === "tsubo" ? raw * TSUBO_TO_SQM : raw;
-  }
-  function areaLabel(){
-    var raw = parseFloat(document.getElementById("gc-area").value);
-    if(!isFinite(raw) || raw <= 0){ raw = 60; }
-    if(unitValue() === "tsubo"){ return fmt(raw) + "坪（約" + fmt(raw * TSUBO_TO_SQM) + "㎡）"; }
-    return fmt(raw) + "㎡";
-  }
-  var labelEl = document.getElementById("gc-result-label");
-  var amountEl = document.getElementById("gc-result-amount");
-  var rangeEl = document.getElementById("gc-result-range");
-  var noteEl = document.getElementById("gc-result-note");
-  var areaBlock = document.getElementById("gc-area-block");
-  var waspBlock = document.getElementById("gc-wasp-block");
-  var areaHint = document.getElementById("gc-area-hint");
-  function update(){
-    var pest = pestValue();
-    var d = DATA[pest];
-    areaBlock.hidden = (pest === "wasp" || pest === "rodent");
-    waspBlock.hidden = (pest !== "wasp");
-    if(pest === "termite"){
-      areaHint.textContent = "シロアリは1階の床面積で計算します。坪で入力した場合は1坪＝3.30578㎡で換算します。";
-      var sqm = areaSqm();
-      var low = d.unitMin * sqm, med = d.unitMedian * sqm, high = d.unitMax * sqm;
-      labelEl.textContent = d.label + "・1階の床面積" + areaLabel() + "の目安";
-      amountEl.innerHTML = fmt(low) + "<small>円〜</small>";
-      rangeEl.textContent = "中央値の目安 " + fmt(med) + "円 ／ 上限の目安 " + fmt(high) + "円（単価" + fmt(d.unitMin) + "〜" + fmt(d.unitMax) + "円／㎡ × " + areaLabel() + "・税込）";
-      var note = "収録" + d.count + "件の㎡単価（" + fmt(d.unitMin) + "〜" + fmt(d.unitMax) + "円／㎡、中央値" + fmt(d.unitMedian) + "円／㎡）から算出。総額＝単価×1階の床面積が目安です。";
-      if(sqm <= d.duskinFlatLimit){ note += "ダスキン バリア工法は1階の床面積50㎡までは一律" + fmt(d.duskinFlat) + "円です。"; }
-      noteEl.textContent = note;
-    } else if(pest === "cockroach"){
-      areaHint.textContent = "ゴキブリは対象面積で料金が大きく変わります。単発か定期契約かでも変わります。";
-      var sqm2 = areaSqm();
-      if(sqm2 <= 50){
-        labelEl.textContent = d.label + "・" + areaLabel() + "以下の目安";
-        amountEl.innerHTML = fmt(d.band50Min) + "<small>円〜</small>";
-        rangeEl.textContent = "50㎡以下の料金例：" + fmt(d.band50Min) + "〜" + fmt(d.band50Max) + "円（定期駆除の初回と単発の例）";
-        noteEl.textContent = "収録" + d.count + "件の中央値は" + fmt(d.median) + "円、全体のレンジは" + fmt(d.min) + "〜" + fmt(d.max) + "円です。単発か定期契約かで変わります。";
-      } else if(sqm2 <= d.band200Limit){
-        labelEl.textContent = d.label + "・" + areaLabel() + "以下の目安";
-        amountEl.innerHTML = fmt(d.band200Min) + "<small>円〜</small>";
-        rangeEl.textContent = "200㎡以下の料金例（下限の目安）。収録" + d.count + "件の中央値は" + fmt(d.median) + "円、全体のレンジは" + fmt(d.min) + "〜" + fmt(d.max) + "円です。";
-        noteEl.textContent = "面積と、単発か定期契約かで比べることが大切です。定期契約は初回が安く見えても、2回目以降の料金と初年度の合計で比べる必要があります。";
-      } else {
-        labelEl.textContent = d.label + "・" + areaLabel() + "（面積別の公表データなし）";
-        amountEl.innerHTML = fmt(d.median) + "<small>円</small>";
-        rangeEl.textContent = "収録" + d.count + "件の中央値。全体のレンジは" + fmt(d.min) + "〜" + fmt(d.max) + "円です。";
-        noteEl.textContent = "200㎡を超える面積別の料金は、このサイトに収録した公式料金に公表がありません。面積と、単発か定期契約かで比べることが大切です。";
-      }
-    } else if(pest === "wasp"){
-      var kindKey = document.getElementById("gc-kind").value;
-      var kind = d.kinds[kindKey];
-      var nests = parseInt(document.getElementById("gc-nests").value, 10);
-      if(!isFinite(nests) || nests < 1){ nests = 1; }
-      labelEl.textContent = d.label + "・" + kind.label + "の目安";
-      amountEl.innerHTML = fmt(kind.price) + "<small>円" + (kind.from ? "〜" : "") + "</small>";
-      rangeEl.textContent = kind.src + "（税込）。収録" + d.count + "件の中央値は" + fmt(d.median) + "円、レンジは" + fmt(d.min) + "〜" + fmt(d.max) + "円です。";
-      var wnote = "巣の数：" + nests + "個。巣が増えると1個ごとに加算されます（追加1個あたりの金額は公表なし）。";
-      if(kindKey === "suzumebachi"){ wnote += "スズメバチは危険なため、自分で駆除せず専門業者に依頼してください。"; }
-      noteEl.textContent = wnote;
-    } else {
-      labelEl.textContent = d.label + "・基本料金の目安";
-      amountEl.innerHTML = fmt(d.base) + "<small>円〜</small>";
-      rangeEl.textContent = "基本料金" + fmt(d.base) + "円〜（害獣駆除110番）。収録" + d.count + "件の中央値は" + fmt(d.median) + "円、レンジは" + fmt(d.min) + "〜" + fmt(d.max) + "円です。";
-      noteEl.textContent = "被害の状況・建物の条件で大きく変わります。金額は下限の目安であり、総額ではありません。";
-    }
-  }
-  document.querySelectorAll('input[name="gc-pest"]').forEach(function(r){ r.addEventListener("change", update); });
-  document.querySelectorAll('input[name="gc-unit"]').forEach(function(r){ r.addEventListener("change", update); });
-  document.getElementById("gc-area").addEventListener("input", update);
-  document.getElementById("gc-kind").addEventListener("change", update);
-  document.getElementById("gc-nests").addEventListener("input", update);
-  update();
-})();
-</script>
 
 
 <section><div class="wrap">
@@ -399,7 +247,7 @@ footer.site a{color:#2fbf8f}
 </div></section>
 
 <section class="alt" id="categories"><div class="wrap">
-<div class="sec-head"><p class="eyebrow">PRICE BY PEST</p><h2>対象別の料金相場</h2>
+<div class="sec-head"><p class="eyebrow">PRICE BY PEST</p><h2>害虫駆除・対象別の料金相場</h2>
 <p>対象を選ぶと、各社の公式料金と条件、出典を確認できます。中央値は、収録した公表価格を並べた中央の値です（算出方法は「このサイトについて」に明記）。バーは収録レンジの広がりと中央値の位置を示します。</p></div>
 <div class="cards"><div class="mcard"><p class="en">TERMITE</p><h3><a href="/category/shiroari/">シロアリ駆除</a></h3><p class="median">1,925円<small>／㎡ ／ ㎡単価の中央値（収録した公表単価から算出）</small></p><p class="range">収録レンジ 1,320円〜2,475円（4件）</p><div class="bar"><div class="fill"></div><div class="tick" style="left:52.4%"></div></div><div class="bar-labels"><span>1,320円</span><span>中央値 1,925円</span><span>2,475円</span></div></div><div class="mcard"><p class="en">COCKROACH</p><h3><a href="/category/gokiburi/">ゴキブリ駆除</a></h3><p class="median">39,600円<small> ／ 中央値（収録した公表価格から算出）</small></p><p class="range">収録レンジ 16,500円〜60,500円（8件）</p><div class="bar"><div class="fill"></div><div class="tick" style="left:52.5%"></div></div><div class="bar-labels"><span>16,500円</span><span>中央値 39,600円</span><span>60,500円</span></div></div><div class="mcard"><p class="en">WASP &amp; BEE</p><h3><a href="/category/hachi/">ハチ・蜂の巣駆除</a></h3><p class="median">30,250円<small> ／ 中央値（収録した公表価格から算出）</small></p><p class="range">収録レンジ 12,100円〜49,500円（4件）</p><div class="bar"><div class="fill"></div><div class="tick" style="left:48.5%"></div></div><div class="bar-labels"><span>12,100円</span><span>中央値 30,250円</span><span>49,500円</span></div></div><div class="mcard"><p class="en">RODENT</p><h3><a href="/category/nezumi/">ネズミ駆除</a></h3><p class="median">71,000円<small> ／ 中央値（収録した公表価格から算出）</small></p><p class="range">収録レンジ 14,300円〜260,000円（4件）</p><div class="bar"><div class="fill"></div><div class="tick" style="left:23.1%"></div></div><div class="bar-labels"><span>14,300円</span><span>中央値 71,000円</span><span>260,000円</span></div></div><div class="mcard"><p class="en">BED BUG</p><h3><a href="/category/tokojirami/">トコジラミ駆除</a></h3><p class="median">56,750円<small> ／ 中央値（収録した公表価格から算出）</small></p><p class="range">収録レンジ 20,000円〜93,500円（2件）</p><div class="bar"><div class="fill"></div><div class="tick" style="left:50.0%"></div></div><div class="bar-labels"><span>20,000円</span><span>中央値 56,750円</span><span>93,500円</span></div></div><div class="mcard"><p class="en">OTHER PESTS</p><h3><a href="/category/other/">ムカデ・アリ・ダニ等の駆除</a></h3><p class="median">22,000円<small> ／ 中央値（収録した公表価格から算出）</small></p><p class="range">収録レンジ 11,000円〜27,500円（5件）</p><div class="bar"><div class="fill"></div><div class="tick" style="left:66.7%"></div></div><div class="bar-labels"><span>11,000円</span><span>中央値 22,000円</span><span>27,500円</span></div></div></div>
 </div></section>
