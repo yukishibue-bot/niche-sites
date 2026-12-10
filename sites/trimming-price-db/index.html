@@ -19,8 +19,8 @@
 <meta property="og:site_name" content="トリミング相場データベース">
 <meta property="og:title" content="トリミング相場データベース｜公式料金から算出したトリミング相場">
 <meta property="og:description" content="ペットサロンのトリミング料金相場を、ペットサロン・ペットショップチェーン各社の公式サイトに掲載された料金（税込・基本料金）だけから集計したデータベースです。サイズ・代表犬種とコース（シャンプー／カット）別の中央値を、出典と確認日つきで公開しています。">
-<meta property="og:url" content="https://trimming-price-db.vercel.app/"><meta property="og:image" content="https://niche-og-assets.vercel.app/trimming-price-db.jpg">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://niche-og-assets.vercel.app/trimming-price-db.jpg">
+<meta property="og:url" content="https://trimming-price-db.vercel.app/"><meta property="og:image" content="https://trimming-price-db.vercel.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://trimming-price-db.vercel.app/og.jpg">
 <meta name="theme-color" content="#0D1210">
 <style>
 :root{
@@ -228,9 +228,29 @@ section.narrow{padding:40px 0 88px}
 #fee-check .tm-result .tm-breed-note{font-size:14px;color:#3B423E;margin:8px 0 0}
 #fee-check .tm-result .tm-link{font-size:14px;font-weight:700;margin:12px 0 0}
 #fee-check .tm-foot{font-size:13.5px;color:var(--muted);margin:14px 0 0;line-height:1.7}
+#annual-sim .tool-card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:28px}
+#annual-sim .tool-step{font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--accent-ink);margin:22px 0 10px}
+#annual-sim .tool-step:first-of-type{margin-top:0}
+#annual-sim .tm-opts{display:flex;flex-wrap:wrap;gap:10px}
+#annual-sim .tm-opt input{position:absolute;opacity:0;pointer-events:none}
+#annual-sim .tm-opt span{display:inline-block;padding:10px 18px;border:1.5px solid #D8E0DA;border-radius:999px;
+  font-size:14.5px;font-weight:700;color:var(--ink);cursor:pointer;background:#fff;transition:border-color .2s,background .2s}
+#annual-sim .tm-opt input:checked+span{background:var(--grad);border-color:transparent;color:#fff}
+#annual-sim .tm-opt input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+#annual-sim .tm-result{margin-top:26px;background:#EAF7F1;border:1px solid #CDE8DA;border-radius:16px;padding:24px 26px}
+#annual-sim .tm-result .tm-label{font-size:12.5px;font-weight:800;letter-spacing:.1em;color:var(--accent-ink);margin:0 0 6px}
+#annual-sim .tm-result .tm-amount{font-size:clamp(32px,4.4vw,44px);font-weight:800;letter-spacing:-0.02em;line-height:1.2;margin:0;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+#annual-sim .tm-result .tm-amount small{font-size:.5em;-webkit-text-fill-color:var(--muted)}
+#annual-sim .tm-result .tm-range{font-size:14px;color:var(--muted);margin:8px 0 0}
+#annual-sim .tm-result .tm-note{font-size:14px;color:var(--ink);margin:10px 0 0}
+#annual-sim .tm-result .tm-breed-note{font-size:14px;color:#3B423E;margin:8px 0 0}
+#annual-sim .tm-foot{font-size:13.5px;color:var(--muted);margin:14px 0 0;line-height:1.7}
+#annual-sim .tbl-block{margin-top:28px}
 @media (max-width:720px){
   #fee-check .tool-card{padding:22px 18px}
   #fee-check .tm-select{max-width:none}
+  #annual-sim .tool-card{padding:22px 18px}
 }
 </style>
 <section id="fee-check"><div class="wrap">
@@ -279,6 +299,7 @@ section.narrow{padding:40px 0 88px}
 <p class="tm-link"><a id="tm-result-link" href="/menus/small-cut/">小型犬・カットコースの料金内訳を見る</a></p>
 </div>
 <p class="tm-foot">※ 金額は、各社の公式サイトに公表された料金（税込・基本料金）から算出した中央値・価格帯です（料金の確認日：2026-11-20）。犬種は各チェーンの料金区分で代表犬種と同区分のものを選んでいます。区分ごとの内訳は各メニューのページをご覧ください。</p>
+<p class="tm-foot">収録犬種は11犬種です（チワワ（ロング）・ダックス（ロング）・フレンチブルドッグ・トイプードル・ミニチュアシュナウザー・柴犬・コーギー・ビーグル・ゴールデンレトリバー・ボルゾイ・秋田犬）。一覧にない犬種は「料金未収録」とし、近い犬種の料金は代用しません。犬種×サイズ×コースの区分別の相場は、<a href="#overview">区分別の、トリミング相場の全体像</a>と各メニューのページ（8区分）でもご覧いただけます。</p>
 </div>
 </div></section>
 <script>
@@ -375,6 +396,105 @@ section.narrow{padding:40px 0 88px}
 })();
 </script>
 
+<section id="annual-sim"><div class="wrap">
+<p class="eyebrow">Annual Simulator</p><div class="bar"></div>
+<h2 class="sec">トイプードルのトリミング、<span class="grad-text">年間いくらかかる？</span></h2>
+<p class="sec-lead">通う頻度で、年間のトリミング費用は大きく変わります。計算式は「年間回数＝12÷間隔月数」「年間費用＝1回中央値×年間回数」「半年費用＝年間費用÷2」です。追加料金は含みません。下の金額は「想定ケース・試算例」です。</p>
+<div class="tool-card">
+<p class="tool-step">STEP 1 ― 通う頻度を選ぶ</p>
+<div class="tm-opts" role="radiogroup" aria-label="通う頻度">
+<label class="tm-opt"><input type="radio" name="tm-freq" value="12" checked><span>月1回（年12回）</span></label>
+<label class="tm-opt"><input type="radio" name="tm-freq" value="6"><span>2か月に1回（年6回）</span></label>
+<label class="tm-opt"><input type="radio" name="tm-freq" value="4"><span>3か月に1回（年4回）</span></label>
+</div>
+<div class="tm-result" aria-live="polite">
+<p class="tm-label" id="tm-annual-label">トイプードル・小型犬・カットコースの年間費用（月1回・年12回）</p>
+<p class="tm-amount" id="tm-annual-amount">111,300<small>円／年</small></p>
+<p class="tm-range" id="tm-annual-half">半年費用：55,650円（年間費用÷2）</p>
+<p class="tm-note" id="tm-annual-note">1回中央値 9,275円（収録4件）× 年12回。追加料金は含みません。</p>
+<p class="tm-breed-note">上の「FEE CHECK」で犬種・サイズ・メニューを変えると、1回あたりの金額に連動して年間費用も変わります。毛玉処理などの追加料金は別表示です。詳しくは<a href="#fee-breakdown">料金内訳・追加料金比較</a>をご覧ください。</p>
+</div>
+<p class="tm-foot">※ 試算例は代表区分（トイプードル・小型犬・カットコース、1回中央値9,275円・収録4件、税込・基本料金、確認日2026-11-20）によるものです。実際の料金はサイズ・毛量・毛玉の状態で変わります。</p>
+</div>
+<div class="tbl-block"><h3>トイプードル・カットコースの試算例（1回中央値9,275円・収録4件）</h3>
+<p class="tbl-note">年間費用＝1回中央値×年間回数、半年費用＝年間費用÷2。追加料金は含みません。</p>
+<table class="data"><thead><tr><th>通う頻度</th><th>年間回数</th><th>年間費用</th><th>半年費用</th></tr></thead>
+<tbody>
+<tr><td data-label="通う頻度">月1回</td><td data-label="年間回数">年12回</td><td class="price" data-label="年間費用">111,300円</td><td class="price" data-label="半年費用">55,650円</td></tr>
+<tr><td data-label="通う頻度">2か月に1回</td><td data-label="年間回数">年6回</td><td class="price" data-label="年間費用">55,650円</td><td class="price" data-label="半年費用">27,825円</td></tr>
+<tr><td data-label="通う頻度">3か月に1回</td><td data-label="年間回数">年4回</td><td class="price" data-label="年間費用">37,100円</td><td class="price" data-label="半年費用">18,550円</td></tr>
+</tbody></table>
+<p class="src">出典：各社の公式サイト（2026-11-20確認）。料金はすべて税込・基本料金（起点価格）です。「半年＝頻度回数×6」の式は定義が曖昧なため使わず、半年費用＝年間費用÷2としています。</p></div>
+</div></section>
+<script>
+(function(){
+  /* 年間費用シミュレーター（#2216 優先1）。FEE CHECK の表示中1回中央値を読み、
+     年間費用＝1回中央値×年間回数、半年費用＝年間費用÷2 で表示する。
+     FEE CHECK 本体の作り直しはしない（司令塔最終レビュー 2026-12-09 18:35 JST 裁定）。 */
+  function baseAmount(){
+    var el=document.getElementById("tm-result-amount");
+    if(!el) return null;
+    var n=parseInt(el.textContent.replace(/[^\d]/g,""),10);
+    return isNaN(n)?null:n;
+  }
+  function currentFreq(){
+    var el=document.querySelector('input[name="tm-freq"]:checked');
+    return el?parseInt(el.value,10):12;
+  }
+  function fmt(n){ return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,","); }
+  function render(){
+    var base=baseAmount(), freq=currentFreq();
+    if(base===null) return;
+    var annual=base*freq, half=Math.round(annual/2);
+    var label=document.getElementById("tm-result-label");
+    var freqLabel=freq===12?"月1回・年12回":freq===6?"2か月に1回・年6回":"3か月に1回・年4回";
+    var baseLabel=label?label.textContent.replace("の相場",""):"";
+    document.getElementById("tm-annual-label").textContent=baseLabel+"の年間費用（"+freqLabel+"）";
+    document.getElementById("tm-annual-amount").innerHTML=fmt(annual)+"<small>円／年</small>";
+    document.getElementById("tm-annual-half").textContent="半年費用："+fmt(half)+"円（年間費用÷2）";
+    function sampleInfo(){
+    var el=document.getElementById("tm-result-note");
+    var txt=el?el.textContent:"";
+    var m=txt.match(/収録(\d+)件/);
+    if(!m) return "";
+    return "（収録"+m[1]+"件"+(/参考値/.test(txt)?"・参考値":"")+"）";
+  }
+    document.getElementById("tm-annual-note").textContent="1回中央値 "+fmt(base)+"円"+sampleInfo()+"× 年"+freq+"回。追加料金は含みません。";
+  }
+  var freqInputs=document.querySelectorAll('input[name="tm-freq"]');
+  for(var i=0;i<freqInputs.length;i++){ freqInputs[i].addEventListener("change", render); }
+  var amt=document.getElementById("tm-result-amount");
+  if(amt && window.MutationObserver){
+    new MutationObserver(render).observe(amt,{childList:true,characterData:true,subtree:true});
+  }
+  var feeInputs=document.querySelectorAll('#fee-check input, #fee-check select');
+  for(var j=0;j<feeInputs.length;j++){ feeInputs[j].addEventListener("change", function(){ setTimeout(render,0); }); }
+  render();
+})();
+</script>
+
+<section id="breed-guide"><div class="wrap">
+<p class="eyebrow">Breed Guide</p><div class="bar"></div>
+<h2 class="sec">犬種から<span class="grad-text">料金区分を探す</span></h2>
+<p class="sec-lead">犬種を選ぶと、その犬種が属する料金区分の相場が分かります。各区分の1回あたりの中央値をまとめました。年間費用の試算は<a href="#annual-sim">年間費用シミュレーター</a>をご覧ください。</p>
+<div class="tbl-block"><h3>犬種から料金区分を探す</h3><p class="tbl-note">同じ料金区分の犬種は、同じ区分の相場で表示しています。区分の分け方は各社の料金区分によります（ペッツワンの区分表記を根拠としています）。</p>
+<table class="data"><thead><tr><th>犬種</th><th>サイズ区分</th><th>カットコース（1回中央値）</th><th>シャンプーコース（1回中央値）</th></tr></thead><tbody>
+<tr><td data-label="犬種">チワワ（ロング）</td><td data-label="サイズ区分">超小型犬</td><td class="price" data-label="カットコース（1回中央値）">6,755円</td><td class="price" data-label="シャンプーコース（1回中央値）">5,445円</td></tr>
+<tr><td data-label="犬種">ダックス（ロング）</td><td data-label="サイズ区分">超小型犬</td><td class="price" data-label="カットコース（1回中央値）">6,755円</td><td class="price" data-label="シャンプーコース（1回中央値）">5,445円</td></tr>
+<tr><td data-label="犬種">フレンチブルドッグ</td><td data-label="サイズ区分">超小型犬</td><td class="price" data-label="カットコース（1回中央値）">6,755円</td><td class="price" data-label="シャンプーコース（1回中央値）">5,445円</td></tr>
+<tr><td data-label="犬種">トイプードル</td><td data-label="サイズ区分">小型犬</td><td class="price" data-label="カットコース（1回中央値）">9,275円</td><td class="price" data-label="シャンプーコース（1回中央値）">7,150円</td></tr>
+<tr><td data-label="犬種">ミニチュアシュナウザー</td><td data-label="サイズ区分">小型犬</td><td class="price" data-label="カットコース（1回中央値）">9,275円</td><td class="price" data-label="シャンプーコース（1回中央値）">7,150円</td></tr>
+<tr><td data-label="犬種">柴犬</td><td data-label="サイズ区分">中型犬</td><td class="price" data-label="カットコース（1回中央値）">8,900円（参考値）</td><td class="price" data-label="シャンプーコース（1回中央値）">7,450円</td></tr>
+<tr><td data-label="犬種">コーギー</td><td data-label="サイズ区分">中型犬</td><td class="price" data-label="カットコース（1回中央値）">8,900円（参考値）</td><td class="price" data-label="シャンプーコース（1回中央値）">7,450円</td></tr>
+<tr><td data-label="犬種">ビーグル</td><td data-label="サイズ区分">中型犬</td><td class="price" data-label="カットコース（1回中央値）">8,900円（参考値）</td><td class="price" data-label="シャンプーコース（1回中央値）">7,450円</td></tr>
+<tr><td data-label="犬種">ゴールデンレトリバー</td><td data-label="サイズ区分">大型犬</td><td class="price" data-label="カットコース（1回中央値）">17,350円</td><td class="price" data-label="シャンプーコース（1回中央値）">12,210円</td></tr>
+<tr><td data-label="犬種">ボルゾイ</td><td data-label="サイズ区分">大型犬</td><td class="price" data-label="カットコース（1回中央値）">17,350円</td><td class="price" data-label="シャンプーコース（1回中央値）">12,210円</td></tr>
+<tr><td data-label="犬種">秋田犬</td><td data-label="サイズ区分">大型犬</td><td class="price" data-label="カットコース（1回中央値）">17,350円</td><td class="price" data-label="シャンプーコース（1回中央値）">12,210円</td></tr>
+</tbody></table>
+<p class="src">出典：各社の公式サイト（2026-11-20確認）。料金はすべて税込・基本料金（起点価格）。中型犬・カットコースの中央値8,900円は収録2件のため参考値です。</p></div>
+<p class="src">収録犬種一覧にない犬種（例：マルチーズ、ポメラニアン、ヨークシャーテリア）は「料金未収録」です。近い犬種の料金は代用しません。お探しの犬種がない場合は、サイズ区分から相場をご確認ください。</p>
+</div></section>
+
 <section id="overview"><div class="wrap">
 <p class="eyebrow">Overview</p><div class="bar"></div>
 <h2 class="sec">区分別の、<span class="grad-text">トリミング相場</span>の全体像</h2>
@@ -394,6 +514,23 @@ section.narrow{padding:40px 0 88px}
 <h2 class="sec">含まれているケアまで、<span class="grad-text">並べて比べる。</span></h2>
 <p class="sec-lead">シャンプーコース・カットコースに含まれるケアの内容はチェーンで異なります。同じ「カットコース」でも、含まれるケアが違えば実質の内容も変わります。表は各社の公式案内（コース内容の記載）だけから作っています。</p>
 <div class="tbl-block"><h3>コースに含まれるケアの横並び比較</h3><p class="tbl-note">シャンプーコース・カットコースの料金に含まれるケアです。「含む」はコース料金に含まれるもの、「別料金」はコース外の単品として料金が公表されているもの、「公表なし」は公式案内に記載がなかったものです。料金はすべて税込・基本料金（起点価格）で、実際の料金はサイズ・毛量・毛玉の状態で変わります。</p><table class="data"><thead><tr><th>ケア項目</th><th>ひごペット</th><th>ペットフォレスト</th><th>ワンラブ</th><th>ペッツワン</th></tr></thead><tbody><tr><td data-label="ケア項目">爪切り</td><td data-label="ひごペット">含む</td><td data-label="ペットフォレスト">含む</td><td data-label="ワンラブ">含む</td><td data-label="ペッツワン">含む</td></tr><tr><td data-label="ケア項目">耳掃除</td><td data-label="ひごペット">含む</td><td data-label="ペットフォレスト">含む</td><td data-label="ワンラブ">含む</td><td data-label="ペッツワン">含む</td></tr><tr><td data-label="ケア項目">足裏処理</td><td data-label="ひごペット">含む</td><td data-label="ペットフォレスト">含む（足裏バリカン）</td><td data-label="ワンラブ">含む（足まわりカット）</td><td data-label="ペッツワン">含む</td></tr><tr><td data-label="ケア項目">肛門腺絞り</td><td data-label="ひごペット">含む</td><td data-label="ペットフォレスト">含む</td><td data-label="ワンラブ">含む</td><td data-label="ペッツワン">含む</td></tr><tr><td data-label="ケア項目">歯磨き</td><td data-label="ひごペット">別料金（<a href="#options">単品600円</a>）</td><td data-label="ペットフォレスト"><span class="none">公表なし</span></td><td data-label="ワンラブ"><span class="none">公表なし</span></td><td data-label="ペッツワン">含む（デンタルケア）</td></tr><tr><td data-label="ケア項目">肉球ケア</td><td data-label="ひごペット"><span class="none">公表なし</span></td><td data-label="ペットフォレスト">別料金（単品880円〜）</td><td data-label="ワンラブ"><span class="none">公表なし</span></td><td data-label="ペッツワン">含む</td></tr><tr><td data-label="ケア項目">シャンプー剤</td><td data-label="ひごペット"><span class="none">公表なし</span></td><td data-label="ペットフォレスト">別料金（薬用シャンプー1,100円〜）</td><td data-label="ワンラブ"><span class="none">公表なし</span></td><td data-label="ペッツワン">含む（オゾンシャワー・全コース）</td></tr></tbody></table><p class="src">出典：各社の公式サイト・公式料金表（2026-11-20確認）。ペットフォレストの肉球ケア・薬用シャンプーの単品料金は公式料金表を2026-12-07に再確認しました。ペッツワンのコース内容は公式「トリミングのご案内」によります。シャンプーコースの内容は爪切り・耳掃除・足裏・足回りカット・肛門腺絞り・デンタルケア・肉球ケアで、カットコースはシャンプーコースに全身カットを加えたものです。コースに含まれるケアの詳細は各社の公式案内でご確認ください。</p></div>
+<div class="pr-band">PR ― 広告枠（準備中）</div>
+</div></section>
+
+<section id="fee-breakdown"><div class="wrap">
+<p class="eyebrow">Fee Breakdown</p><div class="bar"></div>
+<h2 class="sec">基本料金だけでは見えない、<span class="grad-text">追加料金まで比べる。</span></h2>
+<p class="sec-lead">代表区分（小型犬・カットコース、トイプードル）の基本料金に、コースに含まれる内容と追加料金の条件を並べました。並びは内容の充実度で構成し、安い順にはしていません。公式料金表に掲載がない項目は「公表なし」とし、推測で埋めることはしません。</p>
+<div class="tbl-block"><h3>料金内訳・追加料金比較（小型犬・カットコース／トイプードル）</h3>
+<p class="tbl-note">基本料金は税込・基本料金（起点価格）です。「含まれる内容」は<a href="#care-compare">コースに含まれるケアの横並び比較</a>、「オプション」は<a href="#options">単品メニューの料金</a>の収録内容によります。指名料は4社とも公式公表なしのため「公表なし」と明記し、推測しません。</p>
+<table class="data"><thead><tr><th>チェーン・店舗</th><th>基本料金</th><th>含まれる内容</th><th>指名料</th><th>毛玉料金</th><th>サイズ超過条件</th><th>オプション（単品例）</th><th>公表有無</th></tr></thead>
+<tbody>
+<tr><td data-label="チェーン・店舗"><a href="/companies/petsone/">ペッツワン（エステカーサ西友平塚店）</a></td><td class="price" data-label="基本料金">9,200円〜</td><td data-label="含まれる内容">爪切り・耳掃除・足裏処理・肛門腺絞り・歯磨き（デンタルケア）・肉球ケアを含む。シャンプー剤（オゾンシャワー・全コース）を含む</td><td data-label="指名料"><span class="none">公表なし</span></td><td data-label="毛玉料金"><span class="none">公表なし</span></td><td data-label="サイズ超過条件">サイズアップは追加料金の対象（公式案内）。加算額は公表なし</td><td data-label="オプション（単品例）">単品4件（料金は #options 参照）</td><td data-label="公表有無">指名料・毛玉料金・サイズ超過加算は公表なし</td></tr>
+<tr><td data-label="チェーン・店舗"><a href="/companies/higopet/">ひごペットフレンドリー（イオンモール橿原ウエストビレッジ店）</a></td><td class="price" data-label="基本料金">8,800円〜</td><td data-label="含まれる内容">爪切り・耳掃除・足裏処理・肛門腺絞りを含む。歯磨きは別料金（単品600円）</td><td data-label="指名料"><span class="none">公表なし</span></td><td data-label="毛玉料金"><span class="none">公表なし</span></td><td data-label="サイズ超過条件">サイズアップは追加料金の対象（公式案内）。加算額は公表なし</td><td data-label="オプション（単品例）">単品4件（料金は #options 参照）</td><td data-label="公表有無">指名料・毛玉料金・サイズ超過加算・肉球ケア・シャンプー剤は公表なし</td></tr>
+<tr><td data-label="チェーン・店舗"><a href="/companies/petforest/">ペットフォレスト（上尾店）</a></td><td class="price" data-label="基本料金">9,350円〜</td><td data-label="含まれる内容">爪切り・耳掃除・足裏処理（足裏バリカン）・肛門腺絞りを含む。肉球ケアは別料金（単品880円〜）、薬用シャンプーは別料金（1,100円〜）</td><td data-label="指名料"><span class="none">公表なし</span></td><td data-label="毛玉料金"><span class="none">公表なし</span></td><td data-label="サイズ超過条件">サイズアップは追加料金の対象（公式案内）。加算額は公表なし。区分上限（トイプードル〜5kgほか）を料金表に掲載</td><td data-label="オプション（単品例）">単品5件（料金は #options 参照）</td><td data-label="公表有無">指名料・毛玉料金・サイズ超過加算・歯磨きは公表なし</td></tr>
+<tr><td data-label="チェーン・店舗"><a href="/companies/onelove/">ワンラブ（ディスワン小牧岩崎店）</a></td><td class="price" data-label="基本料金">9,790円〜</td><td data-label="含まれる内容">爪切り・耳掃除・足裏処理（足まわりカット）・肛門腺絞りを含む</td><td data-label="指名料"><span class="none">公表なし</span></td><td data-label="毛玉料金">毛玉・抜け毛処理 1,100円〜</td><td data-label="サイズ超過条件">サイズアップは追加料金の対象（公式案内）。加算額は公表なし</td><td data-label="オプション（単品例）">単品3件（料金は #options 参照）</td><td data-label="公表有無">指名料・サイズ超過加算・歯磨き・肉球ケア・シャンプー剤は公表なし</td></tr>
+</tbody></table>
+<p class="src">出典：各社の公式サイト・公式料金表（2026-11-20確認）。区分上限の目安（当サイトの区分表記）：トイプードル〜5kg、チワワ（ロング）〜3kg、柴犬〜10kg、ゴールデンレトリバー〜32kg。超過時の加算額は4社とも公表なし。サイズアップ（体重・毛量超過）は各社の公式案内で追加料金の対象とされています（FAQ「表示料金のほかに追加料金がかかることはありますか？」参照）。</p></div>
 <div class="pr-band">PR ― 広告枠（準備中）</div>
 </div></section>
 

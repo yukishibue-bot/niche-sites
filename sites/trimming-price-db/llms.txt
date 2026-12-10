@@ -18,5 +18,8 @@
 - ペッツワン（エステカーサ西友平塚店）の料金: https://trimming-price-db.vercel.app/companies/petsone/
 - よくある質問: https://trimming-price-db.vercel.app/faq/
 - このサイトについて・データの集め方: https://trimming-price-db.vercel.app/about/
+- 年間費用シミュレーター（トイプードル・カットコースの試算例）: https://trimming-price-db.vercel.app/#annual-sim
+- 料金内訳・追加料金比較: https://trimming-price-db.vercel.app/#fee-breakdown
+- 犬種から料金区分を探す: https://trimming-price-db.vercel.app/#breed-guide
 
 運営: トリミング相場データベース運営事務局
