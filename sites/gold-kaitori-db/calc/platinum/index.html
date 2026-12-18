@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMETRK8BX6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BMETRK8BX6');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プラチナの買取価格を計算する｜金・貴金属買取相場DB</title>
+<meta name="description" content="プラチナの買取目安を計算します。重さと品位（純プラチナ／Pt900／Pt850）を入力すると、田中貴金属工業公式のプラチナ買取価格（2026年11月27日17:00公表・1g 7,390円）をもとに概算します。">
+<link rel="canonical" href="https://gold-kaitori-db.vercel.app/calc/platinum/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="金・貴金属買取相場DB">
+<meta property="og:title" content="プラチナの買取価格を計算する｜金・貴金属買取相場DB">
+<meta property="og:description" content="プラチナの買取目安を計算します。重さと品位（純プラチナ／Pt900／Pt850）を入力すると、田中貴金属工業公式のプラチナ買取価格（2026年11月27日17:00公表・1g 7,390円）をもとに概算します。">
+<meta property="og:url" content="https://gold-kaitori-db.vercel.app/calc/platinum/">
+<meta property="og:image" content="https://gold-kaitori-db.vercel.app/assets/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="プラチナの買取価格を計算する｜金・貴金属買取相場DB">
+<meta name="twitter:description" content="プラチナの買取目安を計算します。重さと品位（純プラチナ／Pt900／Pt850）を入力すると、田中貴金属工業公式のプラチナ買取価格（2026年11月27日17:00公表・1g 7,390円）をもとに概算します。">
+<style>
+:root{
+  --ink:#0f172a; --muted:#475569; --faint:#64748b;
+  --line:#e5eaf0; --hair:#edf1f5;
+  --gold:#0e9f8a; --gold-dark:#0b7a6a; --gold-pale:#e6f7f3;
+  --grad:linear-gradient(90deg,#a3e635,#14b8a6 52%,#2563eb);
+  --shadow:0 8px 28px rgba(15,23,42,.06);
+  --shadow-hover:0 14px 34px rgba(15,23,42,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Kaku Gothic ProN",Arial,sans-serif;
+  color:var(--ink);font-size:16px;line-height:1.9;background:#fff;-webkit-text-size-adjust:100%}
+a{color:var(--gold)}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);border-bottom:1px solid var(--hair);backdrop-filter:blur(8px)}
+header.site .wrap{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none;line-height:1.4;letter-spacing:-0.02em}
+.logo small{display:block;font-size:.66rem;letter-spacing:.16em;font-weight:700;color:var(--gold)}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.main a{color:var(--ink);text-decoration:none;font-size:.92rem;padding:8px 12px;border-radius:11px;transition:background .2s}
+nav.main a:hover{background:#f5f5f5}
+.hero{background:linear-gradient(160deg,#050a14 0%,#0b0f1e 55%,#0d1530 100%);padding:72px 0 88px;color:#fff}
+.eyebrow{display:block;background:none;color:#0e9f8a;font-size:13px;font-weight:800;
+  letter-spacing:.16em;text-transform:uppercase;padding:0;border-radius:0;margin:0 0 16px}
+.eyebrow::after{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--grad);margin-top:10px}
+.hero h1{font-size:clamp(32px,4vw,50px);line-height:1.35;margin:0 0 20px;font-weight:800;letter-spacing:-0.03em}
+.hero p.lead{font-size:1.06rem;max-width:720px;margin:0 0 36px;color:#444}
+.hero-stats{display:flex;gap:40px;flex-wrap:wrap}
+.hero-stats .stat b{display:block;font-size:2rem;line-height:1.25;font-weight:800;letter-spacing:-0.03em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-stats .stat span{font-size:.82rem;color:var(--faint)}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+.hero-photo{margin:0}
+.hero-photo img{display:block;width:100%;height:440px;object-fit:cover;object-position:center;
+  border-radius:16px;box-shadow:0 8px 28px rgba(17,17,17,.08)}
+section{padding:72px 0}
+section.tight-top{padding-top:20px}
+table.compare tr.latest td{background:#eafaf5}
+table.compare tr.latest td.price{font-size:1.18rem}
+.sec-head{margin-bottom:28px}
+.sec-head h2{font-size:clamp(24px,3vw,32px);margin:0;line-height:1.45;font-weight:800;letter-spacing:-0.03em}
+.sec-head p{color:var(--muted);margin:12px 0 0;max-width:760px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.trust .tcard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:26px;transition:transform .2s,box-shadow .2s}
+.trust .tcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.trust .tcard b{display:block;font-size:1.02rem;margin-bottom:8px;font-weight:800;letter-spacing:-0.02em}
+.trust .tcard p{margin:0;color:var(--muted);font-size:.93rem}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:26px 28px;transition:transform .2s,box-shadow .2s}
+.mcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.mcard .en{display:block;background:none;color:#0e9f8a;letter-spacing:.16em;
+  font-size:11.5px;font-weight:800;padding:0;border-radius:0;margin:0;text-transform:uppercase}
+.mcard .en::after{content:"";display:block;width:32px;height:3px;border-radius:2px;background:var(--grad);margin-top:8px}
+.mcard h3{margin:12px 0 10px;font-size:1.15rem;font-weight:800;letter-spacing:-0.02em}
+.mcard h3 a{color:var(--ink);text-decoration:none}
+.mcard h3 a:hover{color:var(--gold)}
+.mcard .leadprice{font-size:1.5rem;font-weight:800;letter-spacing:-0.03em;margin:0;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mcard .leadprice small{font-size:.82rem;color:var(--muted);font-weight:600;letter-spacing:0}
+.mcard p.desc{color:var(--muted);font-size:.9rem;margin:8px 0 0}
+table.compare{width:100%;border-collapse:collapse;background:#fff}
+table.compare th,table.compare td{padding:14px 16px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+table.compare th{background:#f2f5f8;font-size:.88rem;font-weight:700;color:#0f172a}
+table.compare td.price{font-weight:800;color:var(--gold-dark);white-space:nowrap;font-variant-numeric:tabular-nums;font-size:1.05rem}
+table.compare td .sub{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
+table.compare tbody tr:nth-child(even){background:#f7f9fb}
+table.compare tr:last-child td{border-bottom:none}
+.kind{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:30px;background:var(--gold-pale);color:var(--gold-dark);white-space:nowrap}
+.kind.actual{background:#e0f5f1;color:#0b7a6a}
+.adslot{border:1px dashed #dcdcdc;border-radius:16px;color:#8a8a8a;text-align:center;
+  padding:28px 18px;margin:32px 0;font-size:.9rem;background:#fff}
+.adslot b{display:block;color:#555;font-size:1rem;margin-bottom:6px}
+.adslot p{margin:0;font-size:.85rem}
+.company-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ccard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:26px;transition:transform .2s,box-shadow .2s}
+.ccard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.ccard h3{margin:0 0 4px;font-size:1.05rem;font-weight:800;letter-spacing:-0.02em}
+.ccard h3 a{color:var(--ink);text-decoration:none}
+.ccard h3 a:hover{color:var(--gold)}
+.ccard .type{font-size:.8rem;color:var(--gold);font-weight:700;margin:0}
+.ccard p{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:24px 26px;margin-bottom:14px}
+.faq-item h3{margin:0 0 6px;font-size:1.02rem;font-weight:800;letter-spacing:-0.02em}
+.faq-item p{margin:0;color:var(--muted)}
+.btn{display:inline-block;background:var(--grad);color:#fff;border-radius:999px;padding:14px 24px;
+  font-size:14px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(20,184,166,.30)}
+.btn-ghost{display:inline-block;background:#fff;border:1px solid #d5d6d9;color:var(--ink);border-radius:999px;
+  padding:14px 24px;font-size:14px;font-weight:700;text-decoration:none}
+.crumb{font-size:.85rem;color:var(--faint);padding:22px 0 0}
+.crumb a{color:var(--faint)}
+.page-hero{padding:56px 0 0}
+.page-hero h1{font-size:clamp(28px,3.4vw,40px);margin:0;line-height:1.4;font-weight:800;letter-spacing:-0.03em}
+.page-hero p{color:var(--muted);max-width:780px}
+.srcbox{background:#f7f9fb;border:1px solid var(--line);border-radius:16px;padding:22px 26px;font-size:.92rem}
+.srcbox b{color:var(--ink)}
+.note-list{color:var(--muted);font-size:.93rem}
+.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.gcard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px}
+.gcard h3{margin:0 0 10px;font-size:1.05rem;font-weight:800;letter-spacing:-0.02em}
+.gcard ul{margin:0;padding-left:1.2em;color:var(--muted);font-size:.93rem}
+.gcard li{margin-bottom:6px}
+footer.site{background:#0b0f1e;color:#cbd5e1;padding:44px 0 36px}
+footer.site .fname{font-weight:800;color:#fff;font-size:1.05rem;letter-spacing:-0.02em}
+footer.site p{font-size:.88rem;margin:8px 0}
+footer.site a{color:#2dd4bf}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0}
+.foot-links a{text-decoration:none;font-size:.9rem}
+::selection{background:var(--gold-pale)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none !important;animation:none !important}html{scroll-behavior:auto}}
+@media (max-width:720px){
+  .hero{padding:48px 0 60px}
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .hero-photo img{height:240px}
+  section{padding:52px 0}
+  .page-hero{padding:44px 0 0}
+  .hero-stats{gap:24px}
+  .trust,.cards,.company-grid,.guide-grid{grid-template-columns:1fr}
+  table.compare{border:none;background:transparent;overflow:visible}
+  table.compare,table.compare tbody,table.compare tr,table.compare td{display:block;width:100%}
+  table.compare thead{display:none}
+  table.compare tr{background:#fff;border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);padding:14px 8px;margin-bottom:14px}
+  table.compare td{border-bottom:none;padding:5px 12px}
+  table.compare td::before{content:attr(data-label);display:block;font-size:.75rem;color:var(--faint);font-weight:700}
+  table.compare td.price{font-size:1.15rem;white-space:normal}
+  nav.main a{padding:10px}
+}
+
+.calcbox{background:#f7f9fb;border:1px solid var(--line);border-radius:16px;padding:26px;margin:26px 0}
+.calcbox label{font-weight:700;margin-right:16px}
+.calcbox input,.calcbox select{margin-left:8px;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:1rem}
+.calcbox .out{font-size:clamp(24px,3vw,32px);font-weight:800;margin:18px 0 0}
+.calcbox .detail{color:var(--muted);margin:6px 0 0}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><small>GOLD / PRECIOUS METAL PRICE DB</small>金・貴金属買取相場DB</a>
+<nav class="main">
+<a href="/gold/">金・金貨</a>
+<a href="/platinum/">プラチナ・銀</a>
+<a href="/guide/">売る前のガイド</a>
+<a href="/faq/">FAQ</a>
+<a href="/about/">このサイトについて</a>
+</nav>
+</div></header>
+<main>
+<div class="wrap"><div class="page-hero">
+<p class="eyebrow">PLATINUM CALCULATOR</p>
+<h1>プラチナの買取価格を計算する</h1>
+<p>プラチナ地金1gの店頭買取価格は7,390円です（2026年11月27日17:00公表）。品位はPt850・Pt900の1000分率で表示されます。</p>
+</div></div>
+<section class="tight-top"><div class="wrap">
+<div class="sec-head"><h2>プラチナの買取価格の考え方</h2><p>プラチナの地金1gあたりの店頭買取価格は7,390円です（田中貴金属工業公式・2026年11月27日17:00公表）。金と違い、プラチナの品位は「Pt850」「Pt900」のように1000分率で表示されます。Pt850はプラチナ含有率85%、Pt900は90%です。金のK18（75%）とは相場単位・純度の考え方が異なるため、金の計算式をそのまま当てはめることはできません。プラチナの純度表記は、刻印に「Pt850」「Pt900」と表示されます。</p></div>
+<table class="compare"><thead><tr><th>品目</th><th>店頭買取価格（参考）</th><th>公表</th></tr></thead><tbody>
+<tr><td data-label="品目">プラチナ（地金・純プラチナ）1g</td><td data-label="店頭買取価格（参考）" class="price">7,390円</td><td data-label="公表">2026年11月27日 17:00</td></tr>
+<tr><td data-label="品目">Pt900 1g（純プラチナ価格×90%の理論値）</td><td data-label="店頭買取価格（参考）" class="price">6,651円</td><td data-label="公表">2026年11月27日 17:00</td></tr>
+<tr><td data-label="品目">Pt850 1g（純プラチナ価格×85%の理論値）</td><td data-label="店頭買取価格（参考）" class="price">6,282円</td><td data-label="公表">2026年11月27日 17:00</td></tr>
+</tbody></table>
+<p class="note-list">※ 品位別の店頭価格は公表されていないため、純プラチナ価格（7,390円/g）に品位の割合を掛けた理論値です（Pt900は7,390円×0.90＝6,651円、Pt850は7,390円×0.85＝6,281.5円→6,282円）。</p><div class="calcbox">
+<p class="eyebrow" style="margin-bottom:10px">買取価格計算機</p>
+<h2 style="font-size:clamp(22px,2.6vw,28px);margin:0 0 10px;font-weight:800;letter-spacing:-0.03em">重さと品位で、買取目安を計算する</h2>
+<p style="color:var(--muted);margin:0 0 16px">田中貴金属工業の公式公表価格（2026年11月27日17:00公表の買取価格）をもとにした、地金としての参考価値です。実際の買取額は品物の状態や買取店の手数料で変わります。</p>
+<label>重さ
+<input id="platGram" type="number" value="10" step="0.1" min="0.1" style="width:100px"> g</label>
+<label>品位
+<select id="platPurity">
+<option value="1">純プラチナ（100%）</option>
+<option value="0.9">Pt900（90%）</option>
+<option value="0.85" selected>Pt850（85%）</option>
+</select></label>
+<p class="out" id="platOut">—</p>
+<p class="detail" id="platDetail"></p>
+<p style="color:var(--faint);font-size:.8rem;margin:12px 0 0">計算に使う価格：プラチナ 7,390円/g（2026年11月27日17:00公表の買取価格）。品位別の店頭価格は田中貴金属工業から公表されていないため、純プラチナ価格に品位の割合を掛けた理論上の地金価値です。</p>
+</div>
+<script>
+(function(){
+  var BASE = 7390;
+  function run(){
+    var g = parseFloat(document.getElementById('platGram').value);
+    var p = parseFloat(document.getElementById('platPurity').value);
+    if (!(g > 0)) { document.getElementById('platOut').textContent = '—'; document.getElementById('platDetail').textContent=''; return; }
+    var total = Math.round(BASE * p * g);
+    document.getElementById('platOut').textContent = '買取目安 ' + total.toLocaleString('ja-JP') + '円';
+    document.getElementById('platDetail').textContent = 'プラチナ 1gあたり買取 7,390円 × 品位' + Math.round(p*100) + '% × ' + g + 'g で計算しました（税込・地金価格ベースの目安）。';
+  }
+  document.getElementById('platGram').addEventListener('input', run);
+  document.getElementById('platPurity').addEventListener('change', run);
+  run();
+})();
+</script>
+<div class="sec-head" style="margin-top:44px"><h2>計算方法</h2><p>参考価値 ＝ 重さ（g）× 品位（Pt900は0.90、Pt850は0.85）× プラチナの1gあたり買取価格（7,390円）。田中貴金属工業は品位別の店頭価格を公表していないため、純プラチナ価格に品位の割合を掛けた理論値です。実際の買取額は、刻印・状態・手数料・店舗の査定基準により変わります。</p></div>
+<div class="sec-head"><h2>注意点</h2><p>プラチナは金より相場の変動が大きい傾向があり、同じ日でも公表時刻により価格が変わります。売却当日の公式公表価格を確認してから判断しましょう。プラチナコイン（1オンスの買取価格233,968円・プレミアム有）は、地金とは別の価格体系で公表されています。詳しくは<a href="/platinum/">プラチナ・銀の価格</a>をご覧ください。地金の売却には重さに応じた手数料が別途かかる場合があり、公表価格がそのまま手取りになるわけではありません。</p></div><div class="sec-head" style="margin-top:44px"><h2>ほかの計算ページ</h2></div>
+<ul class="note-list"><li><a href="/calc/k18-1g/">K18 1gの買取価格を計算する</a></li><li><a href="/calc/gold-10g/">金10gの買取価格を計算する</a></li><li><a href="/calc/gold-100g/">金100gの買取価格を計算する</a></li><li><a href="/calc/gold-coin-1oz/">金貨1オンスの買取価格の見方</a></li><li><a href="/calc/necklace/">ネックレスの買取価格を計算する</a></li><li><a href="/calc/check/">手元の金、いくらになる？（提示査定額の確認）</a></li></ul>
+<p class="note-list">出典：田中貴金属工業 公式「貴金属価格情報」（<a href="https://gold.tanaka.co.jp/commodity/souba/" target="_blank" rel="noopener">gold.tanaka.co.jp/commodity/souba/</a>）。このページの価格は2026年11月27日17:00公表分です（確認日：2026-11-29）。現在の公表価格ではないため、売却前に公式サイトで最新価格をご確認ください。価格は日々変動します。表示は地金としての参考価値（目安）であり、実際の買取額を保証するものではありません。</p>
+</div></section>
+</main>
+<section class="section" style="padding-top:0"><div class="wrap">
+<div class="srcbox" style="background:#eefaf6;border-color:#bfe8dd">
+<p class="eyebrow" style="margin-bottom:10px">PR ・ 無料査定</p>
+<h2 style="font-size:clamp(22px,2.6vw,28px);margin:0 0 12px;font-weight:800;letter-spacing:-0.03em">手持ちの金・貴金属の査定額を知る</h2>
+<p style="color:var(--muted);margin:0 0 18px">公表価格はあくまで店頭価格の目安です。実際の買取額は品物の状態や付属品で変わります。買取専門店「福ちゃん」（株式会社REGATE）では、WEBまたは電話で無料査定の申込みができます。</p>
+<a class="btn" href="https://px.a8.net/svt/ejp?a8mat=4BGNCA+FRZLFM+35HU+HV7V6" rel="sponsored nofollow noopener" target="_blank">福ちゃんで無料査定を申し込む</a>
+<p style="color:var(--faint);font-size:.8rem;margin:14px 0 0">広告（アフィリエイトプログラム）へのリンクです。査定・買取は福ちゃん（株式会社REGATE）のサービスであり、当サイトの掲載価格（田中貴金属工業の公式公表価格）とは別に、品物の状態等で決まります。</p>
+</div></div></section>
+<footer class="site"><div class="wrap">
+<p class="fname">金・貴金属買取相場DB</p>
+<p>運営：金・貴金属買取相場DB運営事務局</p>
+<p>掲載価格は田中貴金属工業が公式サイトで公表した店頭価格（公表日は各表に明記、確認日：2026-11-29）です。買取価格は日々変動し、地金価格と買取価格は異なります。実際の買取価格を保証するものではありません。売却前に公式サイトと査定でご確認ください。</p>
+<div class="foot-links">
+<a href="/">トップ</a><a href="/gold/">金・金貨の価格</a><a href="/platinum/">プラチナ・銀の価格</a><a href="/guide/">売る前に知ることを見る</a><a href="/faq/">FAQ</a><a href="/about/">このサイトについて</a>
+</div>
+<p>© 金・貴金属買取相場DB運営事務局</p>
+</div></footer>
+</body>
+</html>

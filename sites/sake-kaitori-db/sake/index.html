@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMETRK8BX6"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>銘柄から探す｜お酒買取相場DB</title>
+<meta name="description" content="お酒買取相場DBの銘柄ページ78件を一覧から探す。山崎・響・白州・竹鶴・マッカラン、ロマネ・コンティ、ドンペリニヨン、十四代など。JOYLAB・買取大吉の公表価格（確認日：2026-11-17）を出典付きで掲載。">
+<link rel="canonical" href="https://sake-kaitori-db.vercel.app/sake/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="お酒買取相場DB">
+<meta property="og:title" content="銘柄から探す｜お酒買取相場DB">
+<meta property="og:description" content="銘柄ページ78件を一覧から探す。JOYLAB・買取大吉の公表価格（確認日：2026-11-17）を出典付きで掲載。">
+<meta property="og:url" content="https://sake-kaitori-db.vercel.app/sake/">
+<meta property="og:image" content="https://sake-kaitori-db.vercel.app/assets/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="銘柄から探す｜お酒買取相場DB">
+<meta name="twitter:description" content="銘柄ページ78件を一覧から探す。JOYLAB・買取大吉の公表価格（確認日：2026-11-17）を出典付きで掲載。">
+<style>
+:root{
+  --ink:#0f172a; --muted:#475569; --faint:#64748b;
+  --line:#e5eaf0; --hair:#edf1f5;
+  --amber:#9c6218; --amber-dark:#7a4a0d; --amber-pale:#f8ecda;
+  --grad:linear-gradient(90deg,#f0ad3f,#cd8222 52%,#8a4d12);
+  --shadow:0 8px 28px rgba(15,23,42,.06);
+  --shadow-hover:0 14px 34px rgba(15,23,42,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Kaku Gothic ProN",Arial,sans-serif;
+  color:var(--ink);font-size:16px;line-height:1.9;background:#fff;-webkit-text-size-adjust:100%}
+a{color:var(--amber)}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);border-bottom:1px solid var(--hair);backdrop-filter:blur(8px)}
+header.site .wrap{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none;line-height:1.4;letter-spacing:-0.02em}
+.logo small{display:block;font-size:.66rem;letter-spacing:.16em;font-weight:700;color:var(--amber)}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.main a{color:var(--ink);text-decoration:none;font-size:.92rem;padding:8px 12px;border-radius:11px;transition:background .2s}
+nav.main a:hover{background:#f5f5f5}
+.hero{background:linear-gradient(160deg,#050a14 0%,#0b0f1e 55%,#0d1530 100%);padding:72px 0 88px;color:#fff}
+.eyebrow{display:block;background:none;color:var(--amber);font-size:13px;font-weight:800;
+  letter-spacing:.16em;text-transform:uppercase;padding:0;border-radius:0;margin:0 0 16px}
+.eyebrow::after{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--grad);margin-top:10px}
+.hero h1{font-size:clamp(32px,4vw,50px);line-height:1.35;margin:0 0 20px;font-weight:800;letter-spacing:-0.03em}
+.hero p.lead{font-size:1.06rem;max-width:720px;margin:0 0 36px;color:#444}
+.hero-stats{display:flex;gap:40px;flex-wrap:wrap}
+.hero-stats .stat b{display:block;font-size:2rem;line-height:1.25;font-weight:800;letter-spacing:-0.03em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-stats .stat span{font-size:.82rem;color:var(--faint)}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+.hero-photo{margin:0}
+.hero-photo img{display:block;width:100%;height:440px;object-fit:cover;object-position:center;
+  border-radius:16px;box-shadow:0 8px 28px rgba(17,17,17,.08)}
+section{padding:72px 0}
+.hero h1{text-wrap:balance;word-break:auto-phrase}
+.sec-head{margin-bottom:28px}
+.sec-head h2{font-size:clamp(24px,3vw,32px);margin:0;line-height:1.45;font-weight:800;letter-spacing:-0.03em}
+.sec-head p{color:var(--muted);margin:12px 0 0;max-width:760px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.trust .tcard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:26px;transition:transform .2s,box-shadow .2s}
+.trust .tcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.trust .tcard b{display:block;font-size:1.02rem;margin-bottom:8px;font-weight:800;letter-spacing:-0.02em}
+.trust .tcard p{margin:0;color:var(--muted);font-size:.93rem}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:26px 28px;transition:transform .2s,box-shadow .2s}
+.mcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.mcard .en{display:block;background:none;color:var(--amber);letter-spacing:.16em;
+  font-size:11.5px;font-weight:800;padding:0;border-radius:0;margin:0;text-transform:uppercase}
+.mcard .en::after{content:"";display:block;width:32px;height:3px;border-radius:2px;background:var(--grad);margin-top:8px}
+.mcard h3{margin:12px 0 10px;font-size:1.15rem;font-weight:800;letter-spacing:-0.02em}
+.mcard h3 a{color:var(--ink);text-decoration:none}
+.mcard h3 a:hover{color:var(--amber)}
+.mcard .leadprice{font-size:1.5rem;font-weight:800;letter-spacing:-0.03em;margin:0;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mcard .leadprice small{font-size:.82rem;color:var(--muted);font-weight:600;letter-spacing:0}
+.mcard p.desc{color:var(--muted);font-size:.9rem;margin:8px 0 0}
+table.compare{width:100%;border-collapse:collapse;background:#fff}
+table.compare th,table.compare td{padding:14px 16px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+table.compare th{background:#f2f5f8;font-size:.88rem;font-weight:700;color:#0f172a}
+table.compare td.price{font-weight:800;color:var(--amber-dark);white-space:nowrap;font-variant-numeric:tabular-nums;font-size:1.05rem}
+table.compare td .sub{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
+table.compare tbody tr:nth-child(even){background:#f7f9fb}
+table.compare tr:last-child td{border-bottom:none}
+.kind{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:30px;background:var(--amber-pale);color:var(--amber-dark);white-space:nowrap}
+.kind.actual{background:#f3e3c2;color:#7a4a0d}
+.adslot{border:1px dashed #dcdcdc;border-radius:16px;color:#8a8a8a;text-align:center;
+  padding:28px 18px;margin:32px 0;font-size:.9rem;background:#fff}
+.adslot b{display:block;color:#555;font-size:1rem;margin-bottom:6px}
+.adslot p{margin:0;font-size:.85rem}
+.company-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ccard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:26px;transition:transform .2s,box-shadow .2s}
+.ccard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.ccard h3{margin:0 0 4px;font-size:1.05rem;font-weight:800;letter-spacing:-0.02em}
+.ccard h3 a{color:var(--ink);text-decoration:none}
+.ccard h3 a:hover{color:var(--amber)}
+.ccard .type{font-size:.8rem;color:var(--amber);font-weight:700;margin:0}
+.ccard p{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:24px 26px;margin-bottom:14px}
+.faq-item h3{margin:0 0 6px;font-size:1.02rem;font-weight:800;letter-spacing:-0.02em}
+.faq-item p{margin:0;color:var(--muted)}
+.btn{display:inline-block;background:var(--grad);color:#fff;border-radius:999px;padding:14px 24px;
+  font-size:14px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(205,130,34,.30)}
+.btn-ghost{display:inline-block;background:#fff;border:1px solid #d5d6d9;color:var(--ink);border-radius:999px;
+  padding:14px 24px;font-size:14px;font-weight:700;text-decoration:none}
+.crumb{font-size:.85rem;color:var(--faint);padding:22px 0 0}
+.crumb a{color:var(--faint)}
+.page-hero{padding:36px 0 0}
+.page-hero h1{font-size:clamp(28px,3.4vw,40px);margin:0;line-height:1.4;font-weight:800;letter-spacing:-0.03em}
+.page-hero p{color:var(--muted);max-width:780px}
+.srcbox{background:#f7f9fb;border:1px solid var(--line);border-radius:16px;padding:22px 26px;font-size:.92rem}
+.srcbox b{color:var(--ink)}
+.note-list{color:var(--muted);font-size:.93rem}
+.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.gcard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px}
+.gcard h3{margin:0 0 10px;font-size:1.05rem;font-weight:800;letter-spacing:-0.02em}
+.gcard ul{margin:0;padding-left:1.2em;color:var(--muted);font-size:.93rem}
+.gcard li{margin-bottom:6px}
+footer.site{background:#0b0f1e;color:#cbd5e1;padding:44px 0 36px}
+footer.site .fname{font-weight:800;color:#fff;font-size:1.05rem;letter-spacing:-0.02em}
+footer.site p{font-size:.88rem;margin:8px 0}
+footer.site a{color:#f2b04a}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0}
+.foot-links a{text-decoration:none;font-size:.9rem}
+section.first-sec{padding-top:32px}
+table.compare th:first-child,table.compare td:first-child{width:46%}
+table.sortable thead th{cursor:pointer;user-select:none}
+table.sortable thead th::after{content:" \2195";font-size:.72em;color:var(--faint);font-weight:400}
+table.sortable thead th[data-dir="asc"]::after{content:" \2191";color:var(--amber-dark);font-weight:700}
+table.sortable thead th[data-dir="desc"]::after{content:" \2193";color:var(--amber-dark);font-weight:700}
+::selection{background:var(--amber-pale)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
+/* Nyle型 2026-11-21 */
+.hero h1{color:#fff}
+.hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:#cbd5e1}
+.hero .eyebrow{color:#f2b04a}
+.hero-stats .stat span{color:#94a3b8}
+.hero-note{color:#94a3b8}
+.hero-photo img{border:6px solid #fff;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none !important;animation:none !important}html{scroll-behavior:auto}}
+@media (max-width:720px){
+  .hero{padding:48px 0 60px}
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .hero-photo img{height:240px}
+  section{padding:52px 0}
+  .page-hero{padding:44px 0 0}
+  .hero-stats{gap:24px}
+  .trust,.cards,.company-grid,.guide-grid{grid-template-columns:1fr}
+  table.compare{border:none;background:transparent;overflow:visible}
+  table.compare,table.compare tbody,table.compare tr,table.compare td{display:block;width:100%}
+  table.compare thead{display:none}
+  table.compare tr{background:#fff;border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);padding:14px 8px;margin-bottom:14px}
+  table.compare td{border-bottom:none;padding:5px 12px}
+  table.compare td::before{content:attr(data-label);display:block;font-size:.75rem;color:var(--faint);font-weight:700}
+  table.compare td.price{font-size:1.15rem;white-space:normal}
+  nav.main a{padding:10px}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"お酒買取相場DB","url":"https://sake-kaitori-db.vercel.app/"}</script>
+</head><body><header class="site"><div class="wrap">
+<a class="logo" href="/"><small>SAKE / LIQUOR PRICE DB</small>お酒買取相場DB</a>
+<nav class="main">
+<a href="/whisky/">ウイスキー</a>
+<a href="/brandy-wine/">ブランデー・ワイン</a>
+<a href="/japanese/">日本酒・焼酎</a>
+<a href="/sake/">銘柄から探す</a>
+<a href="/guide/">売る前のガイド</a>
+<a href="/faq/">FAQ</a>
+<a href="/about/">このサイトについて</a>
+</nav>
+</div></header>
+<div class="wrap"><p class="crumb"><a href="/">トップ</a> ＞ 銘柄から探す</p></div>
+<main>
+<div class="wrap"><div class="page-hero">
+<p class="eyebrow">BRAND INDEX</p>
+<h1>銘柄から探す</h1>
+<p>銘柄ページ78件の一覧です（収録79件のうち竹鶴 25年 箱付は2業者の価格を1ページにまとめています）。銘柄名をクリックすると、業者別の公表買取価格・出典・確認日を掲載した銘柄別ページを開きます。価格は各業者の公式公表値であり、実際の買取価格を保証するものではありません。</p>
+</div></div>
+<section><div class="wrap">
+<div class="sec-head"><h2>ウイスキー</h2>
+<p><a href="/whisky/">ウイスキーの相場一覧を見る</a></p></div>
+<ul>
+<li><a href="/sake/laphroaig-40y/">ラフロイグ 40年</a>　<span class="price">1,000,000円</span></li>
+<li><a href="/sake/macallan-30y-sherry-oak-blue-label/">マッカラン 30年 シェリーオーク ブルーラベル</a>　<span class="price">1,000,000円</span></li>
+<li><a href="/sake/yamazaki-25y-boxed-new-old-label/">山崎 25年 箱付 新/旧ラベル</a>　<span class="price">900,000円</span></li>
+<li><a href="/sake/hibiki-30y-boxed/">響 30年 箱付</a>　<span class="price">430,000円</span></li>
+<li><a href="/sake/macallan-25y-anniversary-1969/">マッカラン 25年 アニバーサリー 1969</a>　<span class="price">400,000円</span></li>
+<li><a href="/sake/port-ellen-24y-1978-2002-2nd/">ポートエレン 24年 1978-2002 2nd</a>　<span class="price">400,000円</span></li>
+<li><a href="/sake/highland-park-40y/">ハイランドパーク 40年</a>　<span class="price">400,000円</span></li>
+<li><a href="/sake/hakushu-25y-boxed-old-label/">白州 25年 箱付 旧ラベル</a>　<span class="price">300,000円</span></li>
+<li><a href="/sake/taketsuru-25y-boxed/">竹鶴 25年 箱付</a>　<span class="price">160,000円〜180,000円</span></li>
+<li><a href="/sake/yamazaki-18y-boxed/">山崎 18年 箱付</a>　<span class="price">85,000円</span></li>
+<li><a href="/sake/yamazaki-18y/">山崎 18年</a>　<span class="price">70,000円</span></li>
+<li><a href="/sake/hibiki-21y-boxed/">響 21年 箱付</a>　<span class="price">68,000円</span></li>
+<li><a href="/sake/hakushu-18y-boxed/">白州 18年 箱付</a>　<span class="price">65,000円</span></li>
+<li><a href="/sake/taketsuru-21y/">竹鶴 21年</a>　<span class="price">57,000円</span></li>
+<li><a href="/sake/hibiki-17y/">響 17年</a>　<span class="price">48,000円</span></li>
+<li><a href="/sake/macallan-18y-sherry-oak-boxed/">マッカラン 18年 シェリーオーク 箱付</a>　<span class="price">43,000円</span></li>
+<li><a href="/sake/taketsuru-17y/">竹鶴 17年</a>　<span class="price">30,000円</span></li>
+<li><a href="/sake/ballantines-30y-boxed/">バランタイン 30年 箱付（正規品）</a>　<span class="price">30,000円</span></li>
+<li><a href="/sake/royal-household/">ロイヤルハウスホールド</a>　<span class="price">21,000円</span></li>
+<li><a href="/sake/yamazaki-12y-boxed/">山崎 12年 箱付</a>　<span class="price">19,800円</span></li>
+<li><a href="/sake/hakushu-12y/">白州 12年</a>　<span class="price">19,500円</span></li>
+<li><a href="/sake/hibiki-blenders-choice/">響 ブレンダーズチョイス</a>　<span class="price">14,500円</span></li>
+<li><a href="/sake/yamazaki-nv/">山崎 NV</a>　<span class="price">9,600円</span></li>
+<li><a href="/sake/hakushu-nv/">白州 NV</a>　<span class="price">9,500円</span></li>
+<li><a href="/sake/hibiki-japanese-harmony/">響 ジャパニーズハーモニー</a>　<span class="price">9,300円</span></li>
+<li><a href="/sake/macallan-12y-sherry-oak-boxed/">マッカラン 12年 シェリーオーク 箱付</a>　<span class="price">9,000円</span></li>
+<li><a href="/sake/taketsuru-pure-malt-black-label/">竹鶴 ピュアモルト 黒ラベル</a>　<span class="price">7,500円</span></li>
+<li><a href="/sake/macallan-12y-double-cask-boxed/">マッカラン 12年 ダブルカスク 箱付</a>　<span class="price">6,500円</span></li>
+<li><a href="/sake/ichiros-malt-limited-edition-boxed/">イチローズモルト リミテッドエディション 箱付</a>　<span class="price">6,500円</span></li>
+<li><a href="/sake/ichiros-malt-mizunara-wood-reserve-boxed/">イチローズモルト ミズナラウッドリザーブ 箱付</a>　<span class="price">6,000円</span></li>
+<li><a href="/sake/yoichi-nv/">余市 NV</a>　<span class="price">4,300円</span></li>
+<li><a href="/sake/miyagikyo-nv/">宮城峡 NV</a>　<span class="price">4,000円</span></li>
+<li><a href="/sake/ballantines-17y/">バランタイン 17年</a>　<span class="price">3,700円</span></li>
+<li><a href="/sake/chita/">知多</a>　<span class="price">3,500円</span></li>
+<li><a href="/sake/chivas-regal-18y/">シーバスリーガル 18年</a>　<span class="price">3,500円</span></li>
+<li><a href="/sake/bowmore-12y/">ボウモア 12年</a>　<span class="price">3,000円</span></li>
+<li><a href="/sake/ardbeg-10y/">アードベッグ 10年</a>　<span class="price">3,000円</span></li>
+</ul>
+</div></section>
+<section><div class="wrap">
+<div class="sec-head"><h2>ブランデー・ワイン</h2>
+<p><a href="/brandy-wine/">ブランデー・ワインの相場一覧を見る</a></p></div>
+<ul>
+<li><a href="/sake/remy-martin-louis-xiii-black-pearl-magnum-1500ml/">レミーマルタン ルイ13世 ブラックパール・マグナム 1500ml</a>　<span class="price">1,400,000円</span></li>
+<li><a href="/sake/romanee-conti-montrachet/">ロマネ・コンティ モンラッシェ</a>　<span class="price">500,000円</span></li>
+<li><a href="/sake/romanee-conti-la-tache/">ロマネ・コンティ ラ・ターシュ</a>　<span class="price">290,000円</span></li>
+<li><a href="/sake/romanee-conti-richebourg/">ロマネ・コンティ リシュブール</a>　<span class="price">200,000円</span></li>
+<li><a href="/sake/chateau-le-pin-1990/">シャトー・ル・パン 1990</a>　<span class="price">200,000円</span></li>
+<li><a href="/sake/romanee-conti-romanee-saint-vivant/">ロマネ・コンティ ロマネ・サン・ヴィヴァン</a>　<span class="price">185,000円</span></li>
+<li><a href="/sake/hennessy-richard-700ml/">ヘネシー リシャール 700ml</a>　<span class="price">180,000円</span></li>
+<li><a href="/sake/remy-martin-louis-xiii-kannonbiraki-boxed/">レミーマルタン ルイ13世 観音開き 箱付き</a>　<span class="price">150,000円</span></li>
+<li><a href="/sake/romanee-conti-echezeaux/">ロマネ・コンティ エシェゾー</a>　<span class="price">145,000円</span></li>
+<li><a href="/sake/dom-perignon-reserve-de-labbaye-2003-boxed/">ドンペリニヨン レゼルヴドラベイ 2003 箱付</a>　<span class="price">140,000円</span></li>
+<li><a href="/sake/chateau-petrus-1990/">シャトー・ペトリュス 1990</a>　<span class="price">130,000円</span></li>
+<li><a href="/sake/salon-2015/">サロン 2015</a>　<span class="price">118,000円</span></li>
+<li><a href="/sake/courvoisier-essence-700ml/">クルボアジェ エッセンス 700ml</a>　<span class="price">110,000円</span></li>
+<li><a href="/sake/chateau-margaux-2000/">シャトー・マルゴー 2000</a>　<span class="price">70,000円</span></li>
+<li><a href="/sake/hennessy-paradis-extra/">ヘネシー パラディ エクストラ</a>　<span class="price">65,000円</span></li>
+<li><a href="/sake/camus-jubilee-baccarat-700ml/">カミュ ジュビリー バカラ 700ml</a>　<span class="price">65,000円</span></li>
+<li><a href="/sake/chateau-lafite-rothschild-2009/">シャトー・ラフィット・ロートシルト 2009</a>　<span class="price">55,000円</span></li>
+<li><a href="/sake/dom-perignon-p2-2008/">ドンペリニヨン P2 2008</a>　<span class="price">52,000円</span></li>
+<li><a href="/sake/chateau-latour-2005/">シャトー・ラトゥール 2005</a>　<span class="price">50,000円</span></li>
+<li><a href="/sake/opus-one-2018/">オーパスワン 2018</a>　<span class="price">45,000円</span></li>
+<li><a href="/sake/opus-one-2022/">オーパスワン 2022</a>　<span class="price">44,000円</span></li>
+<li><a href="/sake/louis-roederer-cristal-2016/">ルイロデレール クリスタル 2016</a>　<span class="price">31,000円</span></li>
+<li><a href="/sake/armand-de-brignac-brut-gold-boxed/">アルマンドブリニャック ブリュット（ゴールド）箱付</a>　<span class="price">28,500円</span></li>
+<li><a href="/sake/belle-epoque-2018/">ベルエポック 2018</a>　<span class="price">26,000円</span></li>
+<li><a href="/sake/krug-grande-cuvee/">クリュッグ グランキュヴェ</a>　<span class="price">24,000円</span></li>
+<li><a href="/sake/dom-perignon-2017/">ドンペリニヨン 2017</a>　<span class="price">20,000円</span></li>
+<li><a href="/sake/soumei-brut/">ソウメイ ブリュット</a>　<span class="price">20,000円</span></li>
+<li><a href="/sake/hennessy-xo/">ヘネシー XO</a>　<span class="price">14,500円</span></li>
+<li><a href="/sake/martell-cordon-bleu/">マーテル コルドンブルー</a>　<span class="price">10,000円</span></li>
+<li><a href="/sake/remy-martin-xo-excellence/">レミーマルタン XO エクセレンス</a>　<span class="price">7,000円</span></li>
+<li><a href="/sake/hennessy-vsop-fine-champagne/">ヘネシー VSOP フィーヌシャンパーニュ</a>　<span class="price">6,000円</span></li>
+<li><a href="/sake/veuve-clicquot-yellow/">ヴーヴクリコ イエロー</a>　<span class="price">5,300円</span></li>
+<li><a href="/sake/moet-et-chandon-brut/">モエ・エ・シャンドン ブリュット</a>　<span class="price">4,300円</span></li>
+</ul>
+</div></section>
+<section><div class="wrap">
+<div class="sec-head"><h2>日本酒・焼酎</h2>
+<p><a href="/japanese/">日本酒・焼酎の相場一覧を見る</a></p></div>
+<ul>
+<li><a href="/sake/juyondai-honmaru-1800ml/">十四代 本丸 1800ml</a>　<span class="price">35,000円</span></li>
+<li><a href="/sake/moriizo-gokujo-no-itteki-boxed/">森伊蔵 極上の一滴 箱付</a>　<span class="price">14,000円</span></li>
+<li><a href="/sake/moriizo-1800ml/">森伊蔵 1800ml</a>　<span class="price">12,500円</span></li>
+<li><a href="/sake/moriizo-720ml-boxed/">森伊蔵 720ml 箱付</a>　<span class="price">9,700円</span></li>
+<li><a href="/sake/murao-1800ml/">村尾 1800ml</a>　<span class="price">6,500円</span></li>
+<li><a href="/sake/maou-1800ml/">魔王 1800ml</a>　<span class="price">6,000円</span></li>
+<li><a href="/sake/hyakunen-no-kodoku-boxed/">百年の孤独 箱付</a>　<span class="price">3,300円</span></li>
+<li><a href="/sake/maou-720ml/">魔王 720ml</a>　<span class="price">2,500円</span></li>
+</ul>
+</div></section>
+</main>
+<footer class="site"><div class="wrap">
+<p class="fname">お酒買取相場DB</p>
+<p>運営：お酒買取相場DB運営事務局</p>
+<p>掲載価格は各社の公式サイトで公開された買取価格（確認日：2026-11-17）です。買取価格は業者の公表値であり、品物の状態・付属品・在庫状況・相場により変動します。実際の買取価格を保証するものではありません。売却前に各社の公式サイトと査定でご確認ください。お酒の買取は20歳以上の方のみが対象です。</p>
+<div class="foot-links">
+<a href="/">トップ</a><a href="/sake/">銘柄から探す</a><a href="/whisky/">ウイスキーの相場</a><a href="/brandy-wine/">ブランデー・ワインの相場</a><a href="/japanese/">日本酒・焼酎の相場</a><a href="/guide/">売る前のガイド</a><a href="/faq/">FAQ</a><a href="/about/">このサイトについて</a>
+</div>
+<p>© お酒買取相場DB運営事務局</p>
+</div></footer>
+</body>
+</html>

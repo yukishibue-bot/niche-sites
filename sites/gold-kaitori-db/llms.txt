@@ -1,13 +1,16 @@
 # 金・貴金属買取相場DB
 
-金・貴金属買取相場DBは、田中貴金属工業が公式サイトで公表した店頭価格（小売価格・買取価格）だけを収録したデータベースです（確認日：2026-11-17）。
-収録：金地金3件・プラチナ地金3件（公表時刻別）・金貨4件・プラチナコイン4件、合計14件。銀は公式の最新公表値を確認できなかったため未収録です。買取価格は日々変動し、地金価格と買取価格は異なります。価格の保証はしません。
+金・貴金属買取相場DBは、田中貴金属工業が公式サイトで公表した店頭価格（小売価格・買取価格）だけを収録したデータベースです（価格表の確認日：2026-11-17、計算ページは2026年11月27日17:00公表分・確認日2026-11-29）。いずれも公表日時点の記録で、現在の価格ではありません。
+収録：金地金3件・プラチナ地金3件（公表時刻別）・金貨4件・プラチナコイン4件、合計14件。銀は未収録です。買取価格は日々変動し、地金価格と買取価格は異なります。価格の保証はしません。
 運営：金・貴金属買取相場DB運営事務局
 
 ## ページ一覧
-- トップ（直近の公式公表価格ハイライト・高額品目）: https://gold-kaitori-db.vercel.app/
+- トップ（2026年11月16日公表分の公式公表価格ハイライト・高額品目）: https://gold-kaitori-db.vercel.app/
 - 金・金貨の価格: https://gold-kaitori-db.vercel.app/gold/
 - プラチナ・銀の価格: https://gold-kaitori-db.vercel.app/platinum/
 - 売る前に知ること: https://gold-kaitori-db.vercel.app/guide/
 - FAQ: https://gold-kaitori-db.vercel.app/faq/
 - このサイトについて（収録方針・出典）: https://gold-kaitori-db.vercel.app/about/
+- 計算ページ（P1・2026-11-29追加）: K18 1g https://gold-kaitori-db.vercel.app/calc/k18-1g/ ／ 金10g https://gold-kaitori-db.vercel.app/calc/gold-10g/ ／ 金100g https://gold-kaitori-db.vercel.app/calc/gold-100g/ ／ 金貨1オンス https://gold-kaitori-db.vercel.app/calc/gold-coin-1oz/ ／ ネックレス https://gold-kaitori-db.vercel.app/calc/necklace/ ／ プラチナ https://gold-kaitori-db.vercel.app/calc/platinum/ — いずれも田中貴金属工業公式の2026年11月27日17:00公表価格（金買取20,308円/g・プラチナ買取7,390円/g・金貨1オンス買取617,767円）をもとにした参考価値の計算ページ。確認日：2026-11-29。
+- 提示査定額の確認（P2・2026-11-29追加）: https://gold-kaitori-db.vercel.app/calc/check/ — 提示査定額・重量・純度を入力し、地金の参考価値・差額・差額の割合を表示。差額がマイナスの場合のみ確認項目（手数料・送料・刻印・査定基準）を表示。提携査定の遷移先は既存の福ちゃんリンク。確認日：2026-11-29。
+- 金の買取相場の見方（価格が決まる仕組み・純度・手数料・査定前の準備）: https://gold-kaitori-db.vercel.app/guide/souba-no-mikata/

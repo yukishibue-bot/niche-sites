@@ -11,6 +11,7 @@
 - 日本酒・焼酎の買取相場: https://sake-kaitori-db.vercel.app/japanese/
 - 売る前にやること: https://sake-kaitori-db.vercel.app/guide/
 - FAQ: https://sake-kaitori-db.vercel.app/faq/
+- 銘柄から探す（79銘柄一覧・銘柄別ページ）: https://sake-kaitori-db.vercel.app/sake/
 - このサイトについて（収録方針・出典）: https://sake-kaitori-db.vercel.app/about/
 
 ## 出典
