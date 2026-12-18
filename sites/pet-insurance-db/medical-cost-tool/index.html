@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMETRK8BX6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BMETRK8BX6');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="_Cl3dykdJT_y5_Ea0K1ZLRhkz50O_8cl7t365VP74uA">
+<title>ペット医療費準備ツール｜手術・通院・入院の自己負担を試算｜ペット保険料データベース</title>
+<meta name="description" content="手術・通院・入院の医療費を入力すると、収録6社の公式公表値にもとづく支払限度額から補償額と自己負担額を試算するツール。補償割合70%の代表条件。確認日：2026-11-17。">
+<link rel="canonical" href="https://pet-insurance-db.vercel.app/medical-cost-tool/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ペット保険料データベース">
+<meta property="og:title" content="ペット医療費準備ツール｜手術・通院・入院の自己負担を試算｜ペット保険料データベース">
+<meta property="og:description" content="手術・通院・入院の医療費から、6社の公式公表値にもとづく補償額と自己負担額を試算します。">
+<meta property="og:url" content="https://pet-insurance-db.vercel.app/medical-cost-tool/">
+<meta property="og:image" content="https://pet-insurance-db.vercel.app/assets/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}
+:root{--ink:#222;--muted:#666;--line:#ececec;--paper:#fff;--teal:#2e7d74;--teal-dark:#25665e;--teal-pale:#e2efec;--grad:linear-gradient(120deg,#2e7d74,#25665e)}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif;line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+::selection{background:var(--teal-pale)}
+.container{max-width:1180px;margin:0 auto;padding:0 26px}
+.site-head{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:72px}
+.logo{color:var(--ink);text-decoration:none;line-height:1.2}
+.logo small{display:block;color:var(--teal-dark);font-size:10px;font-weight:800;letter-spacing:.22em}
+.logo strong{display:block;font-size:20px;font-weight:800;letter-spacing:-.03em}
+.nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+.nav a{color:#444;text-decoration:none;font-size:14px;font-weight:650}
+.nav a:hover,.nav a[aria-current="page"]{color:var(--teal-dark)}
+.hero{overflow:hidden;background:radial-gradient(circle at 90% 38%,#d6eae4 0%,#eaf3f0 30%,#fff 62%)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:54px 0 58px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;background:#fff;padding:7px 13px;color:var(--teal-dark);font-size:12px;font-weight:800;letter-spacing:.14em}
+.hero h1,.page-hero h1{margin:22px 0 18px;font-size:clamp(34px,4.4vw,54px);line-height:1.12;font-weight:800;letter-spacing:-.045em;text-wrap:balance}
+.hero h1 span{color:var(--teal)}
+.lead{max-width:640px;color:#4d4d4d;font-size:18px;line-height:1.9}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;border-radius:999px;padding:12px 22px;text-decoration:none;font-weight:800;border:1px solid var(--teal)}
+.btn.primary{background:var(--grad);color:#fff;box-shadow:0 10px 24px rgba(46,125,116,.25)}
+.btn.secondary{background:#fff;color:var(--teal-dark)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}
+.stat{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.9);padding:15px}
+.stat b{display:block;font-size:25px;line-height:1.1;letter-spacing:-.03em}
+.stat span{color:var(--muted);font-size:12px}
+.stat-note{margin:10px 2px 0;color:var(--muted);font-size:12.5px}
+.card .cond{margin:10px 0 0;border-radius:10px;background:var(--teal-pale);padding:8px 11px;color:var(--teal-dark);font-size:12.5px;font-weight:700;line-height:1.55}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.toc a{border:1px solid var(--line);border-radius:999px;background:#fff;padding:8px 14px;color:var(--teal-dark);font-size:13.5px;font-weight:750;text-decoration:none;box-shadow:0 4px 14px rgba(17,17,17,.04)}
+.toc a:hover{border-color:var(--teal)}
+.summary-note{margin:12px 2px 0;color:var(--muted);font-size:13px}
+.hero-photo{position:relative}
+.hero-photo img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 30%;border-radius:26px;box-shadow:0 24px 60px rgba(17,17,17,.13)}
+.photo-tag{position:absolute;left:18px;bottom:18px;max-width:calc(100% - 36px);border-radius:14px;background:rgba(255,255,255,.94);padding:12px 15px;font-size:13px;line-height:1.55}
+.photo-tag b{color:var(--teal-dark)}
+.page-hero{padding:62px 0 20px;background:radial-gradient(circle at 88% 20%,#e2efec 0%,#fff 52%)}
+.page-hero p{max-width:760px;color:#4d4d4d;font-size:17px}
+main section{padding:72px 0 0}
+main section:last-child{padding-bottom:78px}
+.section-head{max-width:780px;margin-bottom:30px}
+.section-head .kicker{color:var(--teal);font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.section-head h2{margin:8px 0 10px;font-size:clamp(28px,3.6vw,42px);line-height:1.22;font-weight:800;letter-spacing:-.035em}
+.section-head p{color:#555}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{display:block;border:1px solid var(--line);border-radius:20px;background:#fff;padding:24px;text-decoration:none;box-shadow:0 8px 28px rgba(17,17,17,.05);transition:transform .18s ease,box-shadow .18s ease}
+a.card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(17,17,17,.08)}
+.card h3{margin:8px 0 8px;font-size:21px;line-height:1.35;letter-spacing:-.02em}
+.card p{margin:0;color:#5b5b5b;font-size:14.5px}
+.card .price{margin-top:14px;color:var(--teal-dark);font-size:24px;font-weight:800;letter-spacing:-.02em}
+.card .price small{font-size:12px;color:var(--muted);font-weight:650}
+.kind{display:inline-block;border-radius:999px;background:var(--teal-pale);color:var(--teal-dark);padding:4px 10px;font-size:11.5px;font-weight:800;letter-spacing:.04em}
+.kind.note{background:#f1f1f1;color:#555}
+.arrow{display:inline-block;margin-top:16px;color:var(--teal-dark);font-weight:800;font-size:14px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 8px 28px rgba(17,17,17,.05)}
+table{width:100%;border-collapse:collapse;min-width:640px;font-size:14.5px}
+caption{padding:16px 18px 4px;text-align:left;font-weight:800;font-size:16px;letter-spacing:-.01em}
+caption small{display:block;color:var(--muted);font-weight:600;font-size:12.5px;margin-top:2px}
+th,td{padding:12px 14px;text-align:left;vertical-align:top}
+thead th{background:#eff6f3;color:var(--teal-dark);font-size:13px;white-space:nowrap}
+tbody th{font-weight:750;white-space:nowrap}
+tbody tr+tr td,tbody tr+tr th{border-top:1px solid #f0f0f0}
+tbody tr:nth-child(even) td,tbody tr:nth-child(even) th{background:#fafcfb}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td .sub{display:block;color:var(--muted);font-size:12px;font-weight:600}
+.srcbox{margin-top:14px;border-radius:16px;background:#f7faf9;padding:16px 18px;color:#555;font-size:13.5px}
+.srcbox b{color:var(--teal-dark)}
+.srcbox a{color:var(--teal-dark);word-break:break-all}
+.notice{border:1px solid #ead9a8;border-radius:18px;background:#fffaf0;padding:20px 22px;color:#5d5326}
+.notice h3{margin:0 0 8px;font-size:17px}
+.notice p{margin:0;font-size:14.5px}
+.faq-item{border:1px solid var(--line);border-radius:18px;background:#fff;padding:22px 24px;box-shadow:0 8px 28px rgba(17,17,17,.04)}
+.faq-item+.faq-item{margin-top:14px}
+.faq-item h3{margin:0 0 8px;font-size:18px;line-height:1.5}
+.faq-item p{margin:0;color:#555;font-size:15px}
+.adslot{border:1px dashed #cfe0dc;border-radius:20px;background:#f4f9f7;padding:26px;text-align:center;color:#55706a}
+.adslot b{display:block;color:var(--teal-dark);font-size:17px;margin-bottom:6px}
+.adslot p{margin:0 auto;max-width:640px;font-size:14px}
+.checklist{margin:0;padding-left:1.2em;color:#444}
+.checklist li{margin:7px 0}
+.prose{max-width:820px;color:#444}
+.prose h3{color:var(--ink);font-size:20px;margin:28px 0 8px;letter-spacing:-.02em}
+.prose p{margin:0 0 12px}
+footer{border-top:1px solid var(--line);background:#fafcfb;padding:44px 0 52px;color:#666;font-size:13.5px}
+.fname{color:var(--ink);font-size:17px;font-weight:800;letter-spacing:-.02em}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:16px 0}
+.foot-links a{text-decoration:none}
+.foot-links a:hover{color:var(--teal-dark)}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;padding:44px 0 48px}.grid3,.grid2{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){
+ .head-in{align-items:flex-start;flex-direction:column;padding:14px 0}
+ .nav{gap:4px 14px}
+ main section{padding-top:54px}
+ table{display:block;min-width:0}
+ thead{display:none}
+ tbody,tbody tr,tbody td,tbody th{display:block;width:100%}
+ tbody tr{padding:10px 0;border-top:1px solid #f0f0f0}
+ tbody tr:first-child{border-top:0}
+ tbody th{padding:8px 16px 2px;font-size:15px}
+ tbody td{display:flex;justify-content:space-between;gap:18px;padding:7px 16px;border-top:0!important;text-align:right}
+ tbody td::before{content:attr(data-label);color:var(--muted);font-weight:700;text-align:left}
+ tbody td:first-child{font-weight:750}
+}
+
+.lookup-form{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 8px}
+.lookup-form label{display:block;font-size:13px;font-weight:800;color:var(--teal-dark);letter-spacing:.02em}
+.lookup-form select{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #cfd8d5;border-radius:12px;background:#fff;font-size:16px;color:var(--ink)}
+.lookup-note{color:var(--muted);font-size:13px;margin:10px 2px 0}
+#result-meta{font-weight:800;margin:26px 0 12px;font-size:17px}
+tr.missing td,tr.missing th{color:#999;background:#f7f7f7!important}
+td .kindtag{display:inline-block;border-radius:999px;background:#f1f1f1;color:#555;padding:2px 8px;font-size:11px;font-weight:800;margin-right:6px}
+.breed-hit{outline:2px solid var(--teal);outline-offset:-2px}
+#breed-input{display:block;width:100%;max-width:480px;padding:12px;border:1px solid #cfd8d5;border-radius:12px;font-size:16px}
+@media(max-width:900px){.lookup-form{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){#result-table{display:table;min-width:640px} #result-table thead{display:table-header-group} #result-table tbody{display:table-row-group} #result-table tbody tr{display:table-row;padding:0;border-top:0} #result-table tbody td,#result-table tbody th{display:table-cell;width:auto;text-align:left;padding:12px 14px} #result-table tbody td::before{content:none} #result-table td.num{text-align:right}}
+.lookup-form input{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #cfd8d5;border-radius:12px;background:#fff;font-size:16px;color:var(--ink)}
+</style>
+
+</head>
+<body>
+<header class="site-head"><div class="container head-in">
+<a class="logo" href="/"><small>PET INSURANCE DATABASE</small><strong>ペット保険料データベース</strong></a>
+<nav class="nav" aria-label="サイト内メニュー"><a href="/">トップ</a><a href="/dogs/">犬の保険料</a><a href="/cats/">猫の保険料</a><a href="/guide/">選び方ガイド</a><a href="/faq/">よくある質問</a><a href="/about/">このサイトについて</a></nav>
+</div></header>
+<main>
+
+<div class="page-hero"><div class="container">
+<span class="eyebrow">MEDICAL COST TOOL</span>
+<h1>ペット医療費準備ツール</h1>
+<p>手術・通院・入院の医療費を入力すると、収録6社の公式公表値にもとづく支払限度額から、保険がカバーする範囲と自己負担額を試算します。代表条件は補償割合70%に固定しています。試算であり、実際の保険金の支払いを保証するものではありません。</p>
+</div></div>
+
+<section><div class="container">
+<div class="section-head"><div class="kicker">Input</div><h2>医療費を入力する</h2></div>
+<p>金額を変えると下の試算結果が自動で更新されます。手術は1回分、通院・入院は1日あたりの金額と日数で入力します。初期値は手術1回20万円、通院1万円×5日、入院2万円×3日です。</p>
+<form class="lookup-form" id="tool-form" onsubmit="return false">
+<div><label for="f-surgery">手術費（1回・円）</label><input type="number" id="f-surgery" value="200000" min="0" step="1000"></div>
+<div><label for="f-out-cost">通院費（1日あたり・円）</label><input type="number" id="f-out-cost" value="10000" min="0" step="500"></div>
+<div><label for="f-out-days">通院の日数（日）</label><input type="number" id="f-out-days" value="5" min="0" step="1"></div>
+<div><label for="f-inp-cost">入院費（1日あたり・円）</label><input type="number" id="f-inp-cost" value="20000" min="0" step="1000"></div>
+<div><label for="f-inp-days">入院の日数（日）</label><input type="number" id="f-inp-days" value="3" min="0" step="1"></div>
+</form>
+<p class="lookup-note">入力した医療費の合計：<strong id="tool-total-cost">310,000円</strong></p>
+</div></section>
+
+<section><div class="container">
+<div class="section-head"><div class="kicker">Result</div><h2>試算結果（6社の補償額と自己負担額）</h2></div>
+<div class="table-wrap"><table id="result-table">
+<thead><tr><th>会社・プラン</th><th class="num">手術の補償額</th><th class="num">通院の補償額</th><th class="num">入院の補償額</th><th class="num">合計補償額</th><th class="num">自己負担額</th></tr></thead>
+<tbody id="tool-tbody">
+<tr><th scope="row">アニコム損保「どうぶつ健保ふぁみりぃ」<span class="sub">70%プラン</span><span class="sub">年間総額の公表なし（区分ごとの限度額のみで計算）</span></th><td class="num">140,000円</td><td class="num">35,000円</td><td class="num">42,000円</td><td class="num"><strong>217,000円</strong></td><td class="num"><strong>93,000円</strong></td></tr>
+<tr><th scope="row">第一アイペット損保「うちの子」<span class="sub">70%プラン</span></th><td class="num">140,000円</td><td class="num">35,000円</td><td class="num">42,000円</td><td class="num"><strong>217,000円</strong></td><td class="num"><strong>93,000円</strong></td></tr>
+<tr><th scope="row">株式会社FPC「ペットほけんフィット」<span class="sub">70%プラン</span><span class="sub">区分ごとの限度額なし（年間100万円で頭打ち）</span></th><td class="num">140,000円</td><td class="num">35,000円</td><td class="num">42,000円</td><td class="num"><strong>217,000円</strong></td><td class="num"><strong>93,000円</strong></td></tr>
+<tr><th scope="row">ペットメディカルサポート「PS保険」<span class="sub">70%プラン</span></th><td class="num">100,000円</td><td class="num">35,000円</td><td class="num">42,000円</td><td class="num"><strong>177,000円</strong></td><td class="num"><strong>133,000円</strong></td></tr>
+<tr><th scope="row">楽天ペット保険「スーパーペット保険」<span class="sub">通院つき70%プラン</span><span class="sub">免責金額1日5,000円あり（この試算は控除前）</span></th><td class="num">140,000円</td><td class="num">35,000円</td><td class="num">42,000円</td><td class="num"><strong>217,000円</strong></td><td class="num"><strong>93,000円</strong></td></tr>
+<tr><th scope="row">楽天ペット保険「スーパーペット保険」<span class="sub">手術・入院プラン（90%）</span><span class="sub">通院の補償なし。免責金額1日5,000円あり（この試算は控除前）</span></th><td class="num">180,000円</td><td class="num">0円</td><td class="num">54,000円</td><td class="num"><strong>234,000円</strong></td><td class="num"><strong>76,000円</strong></td></tr>
+<tr><th scope="row">ペット＆ファミリー損保「げんきナンバーわんスリム」<span class="sub">プラン70（70%）</span><span class="sub">1日あたりの限度額なし（年間70万円で頭打ち）</span></th><td class="num">140,000円</td><td class="num">35,000円</td><td class="num">42,000円</td><td class="num"><strong>217,000円</strong></td><td class="num"><strong>93,000円</strong></td></tr>
+</tbody>
+</table></div>
+<p class="lookup-note">楽天ペット保険の免責金額（1日あたり5,000円）は、この試算では差し引いていません。楽天の自己負担額は、表示より通院・入院の日数×5,000円多くなります。免責金額の控除方法は各社の公式の定めによります。</p>
+<p class="lookup-note">アニコム損保は年間の補償限度額（合計）の公表がないため、区分ごとの限度額のみで計算しています。FPC・ペット＆ファミリー損保は区分ごとの限度額がなく、年間の補償限度額（合計）で頭打ちします。</p>
+</div></section>
+
+<section><div class="container">
+<div class="section-head"><div class="kicker">Method</div><h2>算出方法と前提</h2></div>
+<div class="grid3">
+<div class="card"><span class="kind">代表条件</span><h3>補償割合70%に固定</h3><p>各社に共通してある補償割合70%のプランで試算します。楽天ペット保険の手術・入院プランのみ補償割合90%です。犬・猫の区別はありません（補償スペックは犬猫共通の表を使います）。</p></div>
+<div class="card"><span class="kind">計算式</span><h3>限度額の小さい方で頭打ち</h3><p>区分ごとに「治療費×補償割合」と「1回・1日あたりの支払限度額」の小さい方を取り、日数・回数の年間上限と、年間の補償限度額（合計）でも頭打ちします。公表されていない限度額は「なし」として計算します。</p></div>
+<div class="card"><span class="kind">含めないもの</span><h3>試算であり保証ではありません</h3><p>免責金額の控除（楽天のみ注記あり）、年払いの割引・各種割引・特約の保険料、将来の保険料改定や制度変更は反映されません。「これ以上上がらない」などの将来の保証はしません。</p></div>
+</div>
+<div class="srcbox"><b>出典と確認日：</b>支払限度額・免責金額・年間の補償限度額はすべて<a href="/compare/">補償スペック横並び表（6社）</a>と同じ公式公表値（確認日：2026-11-17）です。実際の支払いは、加入するプランの約款・重要事項説明書によります。申込みの前に、必ず各保険会社の公式サイトで最新の内容をご確認ください。</div>
+</div></section>
+
+<section><div class="container">
+<div class="section-head"><div class="kicker">Next</div><h2>あわせて確認したいページ</h2></div>
+<div class="grid2">
+<a class="card" href="/compare/"><span class="kind">COMPARE</span><h3>補償スペック横並び表</h3><p>支払限度額・免責金額・窓口精算・加入年齢・待機期間を6社で横並びにしました。このツールの計算のもとになる数値です。</p><span class="arrow">スペックを見る →</span></a>
+<a class="card" href="/age-cost/"><span class="kind">AGE COST</span><h3>年齢推移と累計総額</h3><p>代表条件を固定して、年齢ごとの保険料の推移と累計総額を公表区分のまま積み上げました。</p><span class="arrow">推移を見る →</span></a>
+</div>
+</div></section>
+
+</main>
+<script>
+// #1126 施策3 ペット医療費準備ツール — 計算ロジック（/compare/ 公式公表値のみ使用・確認日2026-11-17）
+// 検証用に node で実行可。ページ本体の <script> と同一ロジック。
+const COMPANIES = [
+  { name: "アニコム損保「どうぶつ健保ふぁみりぃ」", plan: "70%プラン", rate: 0.70,
+    surgery: { per: 140000, times: 2, annual: null },
+    outpatient: { perDay: 14000, days: 20, annual: null },
+    inpatient: { perDay: 14000, days: 20, annual: null },
+    annualTotal: null, deductible: 0, note: "年間総額の公表なし（区分ごとの限度額のみで計算）" },
+  { name: "第一アイペット損保「うちの子」", plan: "70%プラン", rate: 0.70,
+    surgery: { per: 150000, times: 2, annual: null },
+    outpatient: { perDay: 12000, days: 22, annual: null },
+    inpatient: { perDay: 30000, days: 22, annual: null },
+    annualTotal: 1224000, deductible: 0, note: "" },
+  { name: "株式会社FPC「ペットほけんフィット」", plan: "70%プラン", rate: 0.70,
+    surgery: { per: null, times: null, annual: null },
+    outpatient: { perDay: null, days: null, annual: null },
+    inpatient: { perDay: null, days: null, annual: null },
+    annualTotal: 1000000, deductible: 0, note: "区分ごとの限度額なし（年間100万円で頭打ち）" },
+  { name: "ペットメディカルサポート「PS保険」", plan: "70%プラン", rate: 0.70,
+    surgery: { per: 100000, times: 2, annual: 200000 },
+    outpatient: { perDay: 10000, days: 20, annual: 200000 },
+    inpatient: { perDay: 20000, days: 30, annual: 600000 },
+    annualTotal: 1100000, deductible: 0, note: "" },
+  { name: "楽天ペット保険「スーパーペット保険」", plan: "通院つき70%プラン", rate: 0.70,
+    surgery: { per: 150000, times: 3, annual: null },
+    outpatient: { perDay: 15000, days: 22, annual: null },
+    inpatient: { perDay: 15000, days: 25, annual: null },
+    annualTotal: 1155000, deductible: 5000, note: "免責金額1日5,000円あり（この試算は控除前）" },
+  { name: "楽天ペット保険「スーパーペット保険」", plan: "手術・入院プラン（90%）", rate: 0.90,
+    surgery: { per: 500000, times: 3, annual: null },
+    outpatient: null,
+    inpatient: { perDay: 25000, days: 25, annual: null },
+    annualTotal: 2125000, deductible: 5000, note: "通院の補償なし。免責金額1日5,000円あり（この試算は控除前）" },
+  { name: "ペット＆ファミリー損保「げんきナンバーわんスリム」", plan: "プラン70（70%）", rate: 0.70,
+    surgery: { per: null, times: null, annual: null },
+    outpatient: { perDay: null, days: null, annual: null },
+    inpatient: { perDay: null, days: null, annual: null },
+    annualTotal: 700000, deductible: 0, note: "1日あたりの限度額なし（年間70万円で頭打ち）" }
+];
+
+function catPay(cost, days, spec, rate) {
+  if (!spec || cost <= 0 || days <= 0) return 0;
+  const perDay = Math.min(cost * rate, spec.perDay == null ? Infinity : spec.perDay);
+  let pay = perDay * Math.min(days, spec.days == null ? Infinity : spec.days);
+  if (spec.annual != null) pay = Math.min(pay, spec.annual);
+  return Math.floor(pay);
+}
+function surgPay(cost, spec, rate) {
+  if (!spec || cost <= 0) return 0;
+  let pay = Math.min(cost * rate, spec.per == null ? Infinity : spec.per);
+  if (spec.annual != null) pay = Math.min(pay, spec.annual);
+  return Math.floor(pay);
+}
+function calc(input) {
+  const totalCost = input.surgery + input.outCost * input.outDays + input.inpCost * input.inpDays;
+  return COMPANIES.map(c => {
+    const s = surgPay(input.surgery, c.surgery, c.rate);
+    const o = catPay(input.outCost, input.outDays, c.outpatient, c.rate);
+    const i = catPay(input.inpCost, input.inpDays, c.inpatient, c.rate);
+    let total = s + o + i;
+    if (c.annualTotal != null) total = Math.min(total, c.annualTotal);
+    return { name: c.name, plan: c.plan, s, o, i, total, self: totalCost - total, note: c.note };
+  });
+}
+
+function fmt(n) { return n.toLocaleString("ja-JP"); }
+
+
+function readNum(id) {
+  const v = parseInt(document.getElementById(id).value, 10);
+  return isNaN(v) || v < 0 ? 0 : v;
+}
+function render() {
+  const input = {
+    surgery: readNum("f-surgery"),
+    outCost: readNum("f-out-cost"), outDays: readNum("f-out-days"),
+    inpCost: readNum("f-inp-cost"), inpDays: readNum("f-inp-days")
+  };
+  const totalCost = input.surgery + input.outCost * input.outDays + input.inpCost * input.inpDays;
+  const rows = calc(input);
+  const tb = document.getElementById("tool-tbody");
+  tb.innerHTML = rows.map(r => {
+    const note = r.note ? '<span class="sub">' + r.note + '</span>' : '';
+    return '<tr><th scope="row">' + r.name + '<span class="sub">' + r.plan + '</span>' + note + '</th>'
+      + '<td class="num">' + fmt(r.s) + '円</td><td class="num">' + fmt(r.o) + '円</td><td class="num">' + fmt(r.i) + '円</td>'
+      + '<td class="num"><strong>' + fmt(r.total) + '円</strong></td><td class="num"><strong>' + fmt(r.self) + '円</strong></td></tr>';
+  }).join("\n");
+  document.getElementById("tool-total-cost").textContent = fmt(totalCost) + "円";
+}
+["f-surgery","f-out-cost","f-out-days","f-inp-cost","f-inp-days"].forEach(id => {
+  document.getElementById(id).addEventListener("input", render);
+});
+render();
+
+</script>
+
+<footer><div class="container">
+<div class="fname">ペット保険料データベース</div>
+<p>運営：ペット保険料データベース運営事務局／本サイトは、各保険会社が公式サイト等で公表している保険料例・プラン情報を、条件と出典を明記して整理したデータベースです。保険商品の販売・勧誘・仲介は行っていません。</p>
+<div class="foot-links"><a href="/">トップ</a><a href="/dogs/">犬の保険料</a><a href="/cats/">猫の保険料</a><a href="/guide/">選び方ガイド</a><a href="/faq/">よくある質問</a><a href="/about/">このサイトについて</a></div>
+<p>掲載している保険料は、各社公式の保険料表・保険料例を確認日（2026-11-17）時点で転記したものです。実際の保険料は、ペットの種類・品種・年齢・補償プラン・各種割引や特約の有無などによって変わります。申込みの前に、必ず各保険会社の公式サイト・重要事項説明書・約款で最新の内容をご確認ください。</p>
+<p>© ペット保険料データベース運営事務局</p>
+</div></footer>
+</body>
+</html>
