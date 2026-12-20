@@ -18,3 +18,4 @@
 - 道の駅の使い方・スタンプラリー基礎: https://michinoeki-db.vercel.app/guide/
 - FAQ: https://michinoeki-db.vercel.app/faq/
 - このサイトについて（収録方針・出典）: https://michinoeki-db.vercel.app/about/
+- 道の駅の数（全国1,234駅・都道府県別ランキング・登録回推移）: https://michinoeki-db.vercel.app/kazu/
